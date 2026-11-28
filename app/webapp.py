@@ -2317,7 +2317,9 @@ class Bridge:
             return cur
         if cur is not None:
             try:
-                cur.cancel()
+                # 换模型要真的释放旧会话：只 cancel 会把 codex-acp 和它
+                # 拉起的 MCP 子进程留在后台，切几次模型就攒一堆。
+                cur.close()
             except Exception:
                 pass
         ag = acp_agent.AcpChat(self.doc, model=model or None, on_event=emitter)

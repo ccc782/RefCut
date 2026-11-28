@@ -530,6 +530,15 @@ class AcpChat:
             except Exception:
                 pass
 
+    def close(self):
+        """换模型 / 关软件时真正释放 ACP 进程和它拉起的 MCP 子进程。"""
+        if self.session:
+            try:
+                self.session.close()
+            except Exception:
+                pass
+            self.session = None
+
     def chat(self, text, context_extra="", rounds=None):
         if self.use_mcp:
             return self._chat_native(text, context_extra)
