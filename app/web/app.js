@@ -4777,7 +4777,9 @@ async function syncVideo(t, playing) {
   const gen = playGen;
   const c = clipAt(t);
   const asset = c ? state.doc?.assets?.[c.assetId] : null;
-  if (!c || !asset || asset.kind === 'audio') {
+  /* 不是视频（图片 / 音频 / 空档）就让位：图片由 img-overlay 画。
+     以前只挡 audio，图片段会把 <video> 留在屏幕上，显示上一段的旧帧。 */
+  if (!c || !asset || asset.kind !== 'video') {
     v.pause();
     v.style.display = 'none';
     $('frame').style.display = 'none';
@@ -6733,6 +6735,9 @@ function syncDocView(payload, opts) {
   if (o.enter !== false) showEditor();
   renderMedia();
   fitTimelineToTracks();
+  /* 打开工程就整条铺满（剪映的「适配」）：不复用上一个工程的缩放，
+     否则 20 秒的片子会缩在时间轴最左边一截。 */
+  setTimeout(() => { try { $('tl-fit').click(); } catch (e) {} }, 60);
   renderTimeline();
   updatePlayhead();
   updateTransport();

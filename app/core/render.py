@@ -36,6 +36,8 @@ CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 
 # pad 用的透明底（拼接/交叉时黑边不参与叠加）
 PAD_ALPHA = "0x00000000"
+# libass Fontsize → CSS px 的换算系数（微软雅黑实测）
+ASS_PX = 1.28
 FONT_CANDIDATES = [
     "C:/Windows/Fonts/msyh.ttc",
     "C:/Windows/Fonts/msyhbd.ttc",
@@ -197,8 +199,10 @@ def build_ass(doc, out_path):
     H = doc.height
     W = doc.width
     style_rows = []
+    # libass 的 Fontsize 不是 CSS px：同一字号实测小 ~1.28 倍（微软雅黑）。
+    # 预览按 CSS px 画，导出必须乘回去，两边字号才一样大。
     for name, cfg in STYLES.items():
-        size = max(20, int(H * cfg["font_scale"]))
+        size = max(20, int(H * cfg["font_scale"] * ASS_PX))
         style_rows.append(
             f"Style: {name},{font},{size},{cfg['primary']},&H000000FF,"
             f"{cfg['outline_c']},&H80000000,{cfg['bold']},0,0,0,100,100,0,0,"
@@ -214,13 +218,15 @@ def build_ass(doc, out_path):
         base = STYLES[style]
 
         tb = compose.text_box(doc, c)
-        size = int(tb["fontSize"])
+        size = int(round(tb["fontSize"] * ASS_PX))
         primary = _ass_color(c.get("fill"), base["primary"])
         outline_c = _ass_color(c.get("strokeColor"), base["outline_c"])
         outline = c.get("stroke")
         outline = base["outline"] if outline is None else outline
+        outline = round(float(outline) * ASS_PX, 2)
         shadow = c.get("shadow")
         shadow = base.get("shadow", 0) if shadow is None else shadow
+        shadow = round(float(shadow) * ASS_PX, 2)
         spacing = c.get("spacing") or 0
         bold = -1 if (c.get("bold") or base["bold"]) else 0
         align = int(tb["align"])
