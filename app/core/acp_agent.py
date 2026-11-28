@@ -346,7 +346,14 @@ class AcpAgent:
     def close(self):
         try:
             if self.proc:
-                self.proc.terminate()
+                # npx → node → codex-acp → MCP server 是一棵树。只 terminate
+                # npx 会留下 codex-acp 和 MCP 子进程，切几次模型就攒一堆。
+                if sys.platform == "win32":
+                    subprocess.run(
+                        ["taskkill", "/F", "/T", "/PID", str(self.proc.pid)],
+                        capture_output=True, creationflags=CREATE_NO_WINDOW)
+                else:
+                    self.proc.terminate()
         except Exception:
             pass
         self.proc = None
