@@ -192,6 +192,7 @@ const bridge = {
   async peaks(id, n)     { return this.call('peaks', id, n); },
   async thumbs()         { return this.call('thumbs'); },
   async mediaUrl(id)     { return this.call('media_url', id); },
+  async imageUrl(p)      { return this.call('image_url', p); },
   async generate(mode)   { return this.call('generate', mode); },
   async exportVideo(q)   { return this.call('export', '', q || 'high'); },
   async previewClip()    { return this.call('preview'); },
@@ -3181,7 +3182,7 @@ function ensureThumbs() {
     for (const [aid, uri] of Object.entries(r)) {
       if (uri && state.thumbs[aid] !== uri) { state.thumbs[aid] = uri; got = true; }
     }
-    if (got) { renderTimeline(); renderMedia(); }
+    if (got) { imgKey = ''; renderTimeline(); renderMedia(); syncImageOverlay(); }
   }).catch(() => { state._thumbAsked = false; });
 }
 
@@ -4373,6 +4374,18 @@ function syncImageOverlay() {
   box.innerHTML = items.map(({ c, z, lb }) => {
     const a = state.doc.assets[c.assetId] || {};
     const ph = a.thumb || state.thumbs[c.assetId] || '';
+    /* 老工程 / 别处生成的工程没有 thumb 字段：直接问本机服务要原图地址。
+       只问一次，拿到后塞回同一个缓存槽，后面的帧直接用。 */
+    if (!ph && a.path && !(state._imgUrlAsked || {})[c.assetId]) {
+      state._imgUrlAsked = state._imgUrlAsked || {};
+      state._imgUrlAsked[c.assetId] = true;
+      bridge.imageUrl(a.path).then((u) => {
+        if (!u) return;
+        state.thumbs[c.assetId] = u;
+        imgKey = '';
+        syncImageOverlay();
+      }).catch(() => { delete state._imgUrlAsked[c.assetId]; });
+    }
     const rot = Math.abs(lb.rotate) > 0.01 ? `transform:rotate(${lb.rotate}deg);` : '';
     return `<img class="ov" src="${escAttr(ph)}" alt="" style="left:${(r.left + lb.x * k).toFixed(1)}px;`
       + `top:${(r.top + lb.y * k).toFixed(1)}px;width:${(lb.w * k).toFixed(1)}px;`
@@ -6702,6 +6715,15 @@ function syncDocView(payload, opts) {
   const o = opts || {};
   state.doc = payload.doc;
   state.fps = payload.doc.fps || state.fps || 30;
+  /* 换工程时缩略图缓存要重问一次：ensureThumbs 是全量一次性的，
+     上一个工程问过就把 _thumbAsked 留在 true，新工程的素材就永远没有
+     缩略图 —— 媒体池是灰块、贴纸预览是破图。 */
+  const lacksThumb = Object.keys(payload.doc.assets || {}).some(
+    (id) => !state.thumbs[id] && !((payload.doc.assets || {})[id] || {}).thumb);
+  if (lacksThumb) {
+    state._thumbAsked = false;
+    imgKey = '';
+  }
   const title = payload.name || state.doc.name || "未命名项目";
   $("project-title").textContent = title;
   const convName = $("ai-conv-name");

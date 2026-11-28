@@ -35,7 +35,7 @@ from core import compose  # noqa: E402
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 
 # pad 用的透明底（拼接/交叉时黑边不参与叠加）
-PAD_ALPHA = "color=black@" + "0"
+PAD_ALPHA = "0x00000000"
 FONT_CANDIDATES = [
     "C:/Windows/Fonts/msyh.ttc",
     "C:/Windows/Fonts/msyhbd.ttc",

@@ -1413,8 +1413,12 @@ class Bridge:
         except Exception as exc:
             return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
-    def export(self, path=None, quality="high"):
-        """导出 mp4。quality: original / high / standard。"""
+    def export(self, path=None, quality="high", open_after=True):
+        """导出 mp4。quality: original / high / standard。
+
+        open_after=False 给自动化 / 验收用：导完不拉起系统播放器，
+        免得录屏或批量导出时弹窗、出声。
+        """
         doc = self.doc
         problems = corerender.check(doc)
         if problems:
@@ -1431,10 +1435,11 @@ class Bridge:
                 self._progress(0)
                 self._js("RefCutUI.toast(" + json.dumps(
                     f"导出完成：{Path(path).name}", ensure_ascii=False) + ")")
-                try:
-                    os.startfile(path)
-                except Exception:
-                    pass
+                if open_after:
+                    try:
+                        os.startfile(path)
+                    except Exception:
+                        pass
             except Exception as exc:
                 self._err("导出失败", exc)
                 self._progress(0)
