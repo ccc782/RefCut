@@ -235,16 +235,51 @@ def _replace_track(doc, track, clips):
 
 @register(
     "read_project",
-    "看当前工程的完整情况：画布尺寸、帧率、轨道、每个片段的位置和来源、素材清单、标记。"
-    "动手改之前先调这个。",
-    _obj(),
+    "看当前工程。默认 scope=overview 只给规模和轨道（长工程别一次拉全）。"
+    "要看片段用 scope=timeline；只看某一段用 scope=local+from/to；"
+    "没打开工程时返回明确错误。",
+    _obj({
+        "scope": _prop("string", "overview / timeline / assets / local / full，默认 overview",
+                       enum=["overview", "timeline", "assets", "local", "full"]),
+        "from": _prop("number", "scope=local 时的起始秒"),
+        "to": _prop("number", "scope=local 时的结束秒"),
+        "track": _prop("string", "只看这条轨道"),
+        "limit": _prop("integer", "最多返回多少个片段，默认按 scope 决定"),
+    }),
     read_only=True,
     aliases=("read_timeline",),
 )
 def _read_project(doc, args):
     ordered = _ordered(doc)
+    scope = str(args.get("scope") or "overview").lower()
+    if scope not in ("overview", "timeline", "assets", "local", "full"):
+        scope = "overview"
+    only_track = str(args.get("track") or "").strip()
+    try:
+        limit = int(args.get("limit") or 0)
+    except Exception:
+        limit = 0
+    if not limit:
+        limit = {"overview": 0, "timeline": 260, "assets": 0,
+                 "local": 120, "full": 500}.get(scope, 80)
+    t_from = args.get("from")
+    t_to = args.get("to")
+
+    def in_scope(c):
+        if only_track and c.get("track") != only_track:
+            return False
+        if scope != "local":
+            return True
+        a = float(c.get("start", 0))
+        b = a + clip_duration(c)
+        lo = float(t_from) if t_from is not None else 0.0
+        hi = float(t_to) if t_to is not None else 1e9
+        return b > lo and a < hi
+
     clips = []
     for i, c in enumerate(ordered):
+        if not in_scope(c):
+            continue
         a = doc.assets.get(c.get("assetId") or "") or {}
         clips.append({
             "index": i,
@@ -261,6 +296,13 @@ def _read_project(doc, args):
             "volume": c.get("volume", 1),
             "text": c.get("text", ""),
             "reason": c.get("reason", ""),
+            "style": c.get("style", ""),
+            "x": c.get("x", 0.5),
+            "y": c.get("y", 0.5),
+            "scale": c.get("scale", 1),
+            "rotate": c.get("rotate", 0),
+            "opacity": c.get("opacity", 1),
+            "transitionIn": c.get("transitionIn", "cut"),
         })
 
     assets = []
@@ -291,11 +333,12 @@ def _read_project(doc, args):
             "clipCount": len(doc.clips_on(t["id"])),
         })
 
+    total_clips = len(doc.clips)
     lines = [
         f"# {doc.name}",
         f"画布 {doc.width}×{doc.height} · {doc.fps:g}fps · "
         f"总长 {doc.duration():.1f} 秒 · 版本 r{doc.revision}",
-        f"轨道 {len(tracks)} 条 · 片段 {len(clips)} 个 · 素材 {len(assets)} 个",
+        f"轨道 {len(tracks)} 条 · 片段 {total_clips} 个 · 素材 {len(assets)} 个",
         "",
     ]
     if tracks:
@@ -311,15 +354,20 @@ def _read_project(doc, args):
             lines.append(f"- {t['id']}（{t['kind']}）{t['clipCount']} 段"
                          + (" " + "/".join(flags) if flags else ""))
         lines.append("")
-    if clips:
+    if clips and scope != "assets":
         lines.append("## 片段")
-        for c in clips[:60]:
+        for c in clips[:limit]:
             label = f"「{c['text'][:16]}」" if c["text"] else ""
             lines.append(
                 f"{c['index']}. [{c['id']}] {c['track']} {c['start']:.1f}s 起 · "
                 f"长 {c['duration']:.1f}s · 原片 {c['srcStart']:.1f}s {label}")
-        if len(clips) > 60:
-            lines.append(f"……还有 {len(clips) - 60} 个")
+        if len(clips) > limit:
+            lines.append(f"……还有 {len(clips) - limit} 个；"
+                         f"要看某一段用 scope=local + from/to，或 find_clips。")
+    elif scope == "overview" and total_clips:
+        lines.append("## 片段")
+        lines.append("（overview 不列片段。要看整条时间线用 scope=timeline；"
+                     "只看一段用 scope=local + from/to；找台词用 find_transcript。）")
     if assets:
         lines.append("")
         lines.append("## 素材")
@@ -332,6 +380,10 @@ def _read_project(doc, args):
         for m in doc.markers[:20]:
             lines.append(f"- {m.get('t', 0):.2f}s {m.get('label', '')}".rstrip())
 
+    if scope in ("overview", "assets"):
+        out_clips = []
+    else:
+        out_clips = clips[:limit]
     return {
         "ok": True,
         "text": "\n".join(lines),
@@ -341,14 +393,176 @@ def _read_project(doc, args):
         "height": doc.height,
         "duration": doc.duration(),
         "revision": doc.revision,
-        "clipCount": len(clips),
+        "scope": scope,
+        "clipCount": total_clips,
+        "returnedClips": len(out_clips),
         "assetCount": len(assets),
         "trackCount": len(tracks),
         "tracks": tracks,
-        "clips": clips,
+        "clips": out_clips,
         "assets": assets,
         "markers": copy.deepcopy(doc.markers),
+        "recentOps": list(getattr(doc, "op_log", [])[-12:]),
     }
+
+
+@register(
+    "read_history",
+    "看刚才改过什么：版本号、可撤销几步、最近的编辑动作。接手别人的半成品时先看这个。",
+    _obj({"limit": _prop("integer", "最多返回几条，默认 20")}),
+    read_only=True,
+)
+def _read_history(doc, args):
+    try:
+        limit = max(1, min(60, int(args.get("limit") or 20)))
+    except Exception:
+        limit = 20
+    ops = list(getattr(doc, "op_log", []) or [])[-limit:]
+    lines = [f"版本 r{doc.revision} · 可撤销 {len(getattr(doc, '_undo', []))} 步 · "
+             f"可重做 {len(getattr(doc, '_redo', []))} 步"]
+    for o in ops:
+        n = int(o.get("n", 1))
+        lines.append(f"- r{o.get('revision')} {o.get('op')}"
+                     + (f" ×{n}" if n > 1 else ""))
+    if not ops:
+        lines.append("（这一轮还没有编辑动作）")
+    return {"ok": True, "text": "\n".join(lines), "revision": doc.revision,
+            "undoDepth": len(getattr(doc, "_undo", [])),
+            "redoDepth": len(getattr(doc, "_redo", [])), "ops": ops}
+
+
+@register(
+    "lint_check",
+    "检查工程有没有硬伤：素材丢失、同轨重叠、空字幕、字幕超出画布、时长非法、"
+    "音频超出素材长度。只报问题，不改工程；修完再调一次确认 clean。",
+    _obj({"track": _prop("string", "只查这条轨道")}),
+    read_only=True,
+)
+def _lint_check(doc, args):
+    only = str(args.get("track") or "").strip()
+    issues = []
+    seen_assets = {}
+    for c in doc.clips:
+        if only and c.get("track") != only:
+            continue
+        a = doc.assets.get(c.get("assetId") or "") or {}
+        dur = clip_duration(c)
+        start = float(c.get("start", 0) or 0)
+        if start < -0.001:
+            issues.append({"id": c["id"], "kind": "negative-start",
+                           "detail": f"起点是 {start:.2f}s"})
+        if dur <= 0.001:
+            issues.append({"id": c["id"], "kind": "zero-duration",
+                           "detail": "片段长度为 0"})
+        if c.get("assetId") and not a:
+            issues.append({"id": c["id"], "kind": "missing-asset",
+                           "detail": f"引用了不存在的素材 {c.get('assetId')}"})
+        elif a:
+            aid = a.get("id")
+            if aid not in seen_assets:
+                path = a.get("path") or ""
+                seen_assets[aid] = bool(path) and Path(path).exists()
+            if not seen_assets[aid]:
+                issues.append({"id": c["id"], "kind": "asset-file-missing",
+                               "detail": f"素材文件不在：{a.get('name') or aid}"})
+            adur = float(a.get("duration") or 0)
+            if adur > 0 and (float(c.get("srcEnd") or 0) > adur + 0.05
+                             or float(c.get("srcStart") or 0) < -0.001):
+                issues.append({"id": c["id"], "kind": "src-range",
+                               "detail": f"用了原片 {c.get('srcStart')}–{c.get('srcEnd')}s，"
+                                         f"素材只有 {adur:.1f}s"})
+        track = doc.track(c.get("track")) or {}
+        if track.get("kind") == "text":
+            txt = str(c.get("text") or "")
+            if not txt.strip():
+                issues.append({"id": c["id"], "kind": "empty-text",
+                               "detail": "字幕是空的"})
+            else:
+                size = float(c.get("fontSize") or 0) or 42.0
+                scale = float(c.get("scale") or 1) or 1.0
+                wfrac = (len(txt) * size / max(1, doc.width)) * scale
+                x = float(c.get("x", 0.5))
+                if x - wfrac / 2 < -0.02 or x + wfrac / 2 > 1.02:
+                    issues.append({"id": c["id"], "kind": "text-out-of-canvas",
+                                   "detail": f"文字宽约 {wfrac:.0%} 画布，中心在 x={x:.2f}"})
+
+    by_track = {}
+    for c in doc.clips:
+        if only and c.get("track") != only:
+            continue
+        by_track.setdefault(c.get("track"), []).append(c)
+    for tid, items in by_track.items():
+        items = sorted(items, key=lambda c: float(c.get("start", 0)))
+        for a, b in zip(items, items[1:]):
+            a_end = float(a.get("start", 0)) + clip_duration(a)
+            if float(b.get("start", 0)) < a_end - 0.02:
+                issues.append({"id": b["id"], "kind": "overlap",
+                               "detail": f"{tid} 上 {a['id']} 到 {a_end:.2f}s，"
+                                         f"{b['id']} 从 {float(b.get('start', 0)):.2f}s 开始"})
+    lines = [f"检查了 {len(doc.clips)} 段，发现 {len(issues)} 个问题。"]
+    for it in issues[:40]:
+        lines.append(f"- [{it['kind']}] {it['id']}：{it['detail']}")
+    if not issues:
+        lines.append("没有问题。")
+    return {"ok": True, "clean": not issues, "count": len(issues),
+            "issues": issues, "text": "\n".join(lines)}
+
+
+@register(
+    "read_view",
+    "看界面当前状态：播放头在哪一秒、是否静音、当前预览有没有画面。"
+    "需要知道「用户正看着哪一帧」时用。",
+    _obj(),
+    read_only=True,
+)
+def _read_view(doc, args):
+    import json as _json
+    import os as _os
+    path = None
+    try:
+        import mcp_register
+        path = Path(_os.environ.get("REFCUT_STATE") or mcp_register.state_path())
+    except Exception:
+        env = _os.environ.get("REFCUT_STATE")
+        path = Path(env) if env else None
+    data = {}
+    if path and path.exists():
+        try:
+            data = _json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            data = {}
+    ui = data.get("ui") or {}
+    view = {
+        "playhead": ui.get("playhead"),
+        "muted": ui.get("muted"),
+        "previewReady": ui.get("previewReady"),
+        "window": ui.get("window"),
+    }
+    if view["playhead"] is None:
+        text = "界面没报播放头位置（可能没打开窗口）。工程版本 r%d。" % doc.revision
+    else:
+        text = (f"播放头在 {float(view['playhead']):.2f}s，"
+                f"{'静音' if view['muted'] else '有声'}，"
+                f"预览{'就绪' if view['previewReady'] else '未就绪'}。")
+    return {"ok": True, "text": text, "view": view, "revision": doc.revision}
+
+
+@register(
+    "set_playhead",
+    "把播放头挪到某一秒，让用户看到你在检查哪一帧。只动视图，不改工程。",
+    _obj({"at": _prop("number", "秒")}),
+    required=("at",),
+)
+def _set_playhead(doc, args):
+    try:
+        at = max(0.0, float(args.get("at")))
+    except Exception:
+        return {"ok": False, "error": "at 要是秒数"}
+    dur = doc.duration()
+    if dur and at > dur:
+        at = dur
+    return {"ok": True, "text": f"播放头挪到 {at:.2f}s", "at": at,
+            "_ui": {"seek": at}}
 
 
 @register(

@@ -118,6 +118,9 @@ class Doc:
         self.seq = 0
         self._undo = []
         self._redo = []
+        # 真正干过什么：Agent 下一轮靠它知道「刚才改到哪一步」，
+        # 不依赖模型自己的记忆。只留方法名和时间，不存整份快照。
+        self.op_log = []
         if data:
             self.load(data)
 
@@ -1081,6 +1084,24 @@ class Doc:
 
     def _touch(self):
         self.revision += 1
+        try:
+            import sys as _sys
+            import time as _time
+            frame = _sys._getframe(1)
+            name = frame.f_code.co_name
+            if name.startswith("_"):
+                name = frame.f_back.f_code.co_name if frame.f_back else name
+            now = _time.time()
+            log = self.op_log
+            if log and log[-1].get("op") == name and now - log[-1].get("t", 0) < 0.25:
+                log[-1]["n"] = int(log[-1].get("n", 1)) + 1
+                log[-1]["revision"] = self.revision
+            else:
+                log.append({"op": name, "t": now, "revision": self.revision, "n": 1})
+                if len(log) > 60:
+                    del log[: len(log) - 60]
+        except Exception:
+            pass
 
     def _new_id(self, prefix):
         self.seq += 1

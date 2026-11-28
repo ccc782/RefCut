@@ -47,7 +47,10 @@ SERVER_VERSION = "1.2.0"
 PROTOCOL_VERSION = "2024-11-05"
 
 CLIENT_ENV = "REFCUT_MCP_CLIENT"
-RESULT_TIMEOUT = 20.0
+# 单条工具在界面里要跑多久：读工程、改片段是毫秒级；转写 / 抽帧 / 导出
+# 是秒级到分钟级。以前 20 秒一刀切，Agent 那边只会看到 timeout 然后
+# 以为工具坏了。放到 45 秒，覆盖大部分同步工具；真正长任务走进度事件。
+RESULT_TIMEOUT = 45.0
 RESULT_INTERVAL = 0.15
 
 
@@ -110,13 +113,26 @@ _INSTRUCTIONS_BASE = """# Role
 **先看再改。** 动手前先 read_project 看工程长什么样，或者 read_script 看台词。
 不要凭想象改。
 
+工程信息是分层的：先 `read_project(scope=overview)` 看规模和轨道；要看片段用
+`scope=timeline`；只看某一段用 `scope=local` + `from`/`to`。长片不要一次把
+所有片段都拉进来。刚才改过什么用 `read_history`。
+
 **说人话。** 跟用户描述改动时说“第 42 秒那句‘我倒闭了’”，
 不要说“片段 c3 的 sourceIn 从 1234 帧改成 1500 帧”。
 
 **改完自检。** 用 preview_frames 抽几帧看看，确认没剪坏。
+不确定有没有硬伤就先 `lint_check`；改完再跑一次，`clean=true` 才算完。
 
 **能一次改完就别来回问。** 用户说“把这些前置”，你就一次性挪完，
 不要挪一段问一句。
+
+**别用错工具。** 只是把已有片段挪位置，用 `move_clips`（ids + delta 或 to）；
+`add_clips` 只用于把**新素材**放进时间线，挪片段时用它就是错的。
+改单个片段的入点/出点/时长，用 `edit_item` 的 updates，不要删了重加。
+
+主轨（V1）是没有空隙的链：`move_clips` 平移主轨不会真的右移，只会换顺序；
+要缩短/留白用 `edit_item` 改 duration，再 `close_gaps`。叠加轨（V2/V3）可以
+自由平移。字幕改字或位置用 `edit_item` 的 updates（text/x/y/scale/fontSize）。
 
 # 工具怎么选
 
@@ -278,6 +294,8 @@ def tool_result_payload(result):
     """把 toolcatalog 的 dict 包成 MCP 的 content + structuredContent。"""
     if not isinstance(result, dict):
         result = {"ok": True, "value": result}
+    # _ui 是给界面进程的视图指令（例如 set_playhead），模型不需要看到。
+    result = {k: v for k, v in result.items() if k != "_ui"}
     if result.get("ok"):
         text = result.get("text")
         if not text:

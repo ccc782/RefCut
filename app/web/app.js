@@ -221,6 +221,7 @@ const bridge = {
   async pagePreview(id)  { return this.call('page_preview', id); },
   async agentSend(who, text) { return this.call('agent_send', text, who); },
   async agentCancel()    { return this.call('agent_cancel'); },
+  async reportUi(p)      { return this.call('report_ui', p && p.playhead, p && p.muted, p && p.previewReady); },
   async exportProject()  { return this.call('export_project'); },
   async importFilm(path) { return this.call('import_film', path || ''); },
   async exportJianying(reg) { return this.call('export_jianying', reg !== false); },
@@ -6152,7 +6153,7 @@ function startAgentWatch() {
     if (quiet >= 180) {
       clearInterval(agentWatch); agentWatch = null;
       state.busy = false;
-      $('send').disabled = false;
+      setSendStop(false);
       setAgentState('err', '连接断了');
       addMessage('ai', '这个 Agent 已经 3 分钟没有任何输出（不是慢，是断了）。再发一次，或者换个 Agent。', true);
       return;
@@ -6171,7 +6172,8 @@ async function sendMessage() {
   input.value = '';
   addMessage('me', text);
   state.busy = true;
-  $('send').disabled = true;
+  // 忙的时候这个键变成「停」：用户点它必须真能停下，不能只亮着不动。
+  setSendStop(true);
   setAgentState('busy', '思考中');
   beginRun();             // 步骤块在上，回答在下
   beginStream();          // 立刻给一个「正在思考」，别让人对着空白等
@@ -6180,15 +6182,37 @@ async function sendMessage() {
   const r = await bridge.agentSend(who, text);
   if (!r) {
     state.busy = false;
-    $('send').disabled = false;
+    setSendStop(false);
     setAgentState('err', '内核没连上');
     addMessage('ai', '没有连上剪辑内核。请用「启动RefCut.bat」打开软件，别直接开网页文件。');
   }
 }
 
+function setSendStop(on) {
+  const btn = $('send');
+  if (!btn) return;
+  if (!btn.dataset.idleHtml) btn.dataset.idleHtml = btn.innerHTML;
+  btn.classList.toggle('is-stop', !!on);
+  btn.disabled = false;
+  btn.title = on ? '停止这一轮' : '发送';
+  btn.innerHTML = on
+    ? '<span style="display:block;width:11px;height:11px;border-radius:2px;background:currentColor"></span>'
+    : btn.dataset.idleHtml;
+}
+
+async function stopAgent() {
+  if (!state.busy) return;
+  runStatus('正在停下');
+  setAgentState('busy', '正在停下');
+  try { await bridge.agentCancel(); } catch (e) {}
+  toast('已让它停手，这一轮的改动都还在，可以撤销');
+}
+
 const TOOL_LABEL = {
   read_project: '读取工程', read_timeline: '看时间线', read_script: '看台词稿',
-  read_captions: '看字幕', find_clips: '找片段', find_transcript: '找台词',
+  read_history: '看刚才改了什么', lint_check: '检查工程', read_view: '看当前画面',
+  set_playhead: '定位到某一秒', read_captions: '看字幕',
+  find_clips: '找片段', find_transcript: '找台词',
   transcribe: '转写台词', add_captions: '加字幕', clean_script: '清理台词',
   apply_script: '套用改稿', edit_item: '改片段', split_item: '切片段',
   move_clips: '移动片段', add_clips: '加片段', add_text: '加文字',
@@ -7008,7 +7032,7 @@ function bindTop() {
   /* 片段右键菜单（剪映同款）：复制 / 删除 / 链接 / 分离音频 / 属性 */
   bindClipMenu();
 
-  $('send').onclick = sendMessage;
+  $('send').onclick = () => (state.busy ? stopAgent() : sendMessage());
   $('input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
   });
@@ -7627,6 +7651,18 @@ window.addEventListener('DOMContentLoaded', () => {
   boot();
   bindStickScroll();
   setTimeout(startMcpPoll, 3000);
+  // 让 Agent 知道用户正看着哪一帧：一秒报一次，只报标量。
+  setInterval(() => {
+    if (!state.doc) return;
+    try {
+      const pr = bridge.reportUi({
+        playhead: state.playhead || 0,
+        muted: !!state.muted,
+        previewReady: !!state.doc,
+      });
+      if (pr && pr.catch) pr.catch(() => {});
+    } catch (e) {}
+  }, 1200);
 });
 
 /* 转写引擎：剪映那种「一个下拉换模型」，选中没装的模型自动下 */
@@ -7734,6 +7770,11 @@ window.RefCutUI = {
   idle,
   setDoc: (payload) => applyDoc(payload),
   loadProject: (payload) => applyDoc(payload, true),
+  seek: (t) => {
+    const sec = Number(t);
+    if (!Number.isFinite(sec)) return;
+    seekTo(sec);
+  },
   addMessage,
   setAgentState,
   // Python 侧 test_agent 跑完回调这里。以前 RefCutUI 里没有这个键，
@@ -7851,9 +7892,25 @@ window.RefCutUI = {
       agentCursor('tool', e);
       return;
     }
+    if (e.type === 'tool_progress') {
+      /* 工具跑起来之后的中途回报：不新增一行，只把当前这步改成人话 */
+      const label = humanStep(e.name, e.kind) || '正在处理';
+      setAgentState('busy', label);
+      runStatus(label);
+      return;
+    }
     if (e.type === 'tool_done') {
       /* 工具真跑完了：同一个光标贴它自己返回的结果 */
       agentCursor('result', e);
+      if (e.ok === false) {
+        runStep((humanStep(e.name, e.kind) || '这一步') + ' 没成', 'err');
+      }
+      return;
+    }
+    if (e.type === 'plan') {
+      const items = (e.entries || []).map((x) => (x && (x.title || x.content)) || '')
+        .filter(Boolean);
+      if (items.length) runStatus(`计划：${items[0]}${items.length > 1 ? ` 等 ${items.length} 步` : ''}`);
       return;
     }
     if (e.type === 'reply') {
@@ -7892,7 +7949,7 @@ window.RefCutUI = {
     state._streamBuf = '';
     if (agentWatch) { clearInterval(agentWatch); agentWatch = null; }
     state.busy = false;
-    $('send').disabled = false;
+    setSendStop(false);
     setAgentState('ok', '已就绪');
     refreshButtons();
   },

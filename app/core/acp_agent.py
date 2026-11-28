@@ -27,6 +27,57 @@ CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 PROTOCOL_VERSION = 1
 
 
+def _content_text(blocks):
+    """把 ACP 的 content 数组压成一行字。
+
+    tool_call_update 里可能是 [{type:"content", content:{type:"text", text:"..."}}]
+    也可能直接是字符串 / rawOutput 对象。只取文本，别把结构丢给界面。
+    """
+    if not blocks:
+        return ""
+    if isinstance(blocks, str):
+        return blocks
+    if isinstance(blocks, dict):
+        for key in ("text", "output", "stdout", "stderr", "message"):
+            v = blocks.get(key)
+            if isinstance(v, str) and v.strip():
+                return v.strip()
+        blocks = [blocks]
+    out = []
+    try:
+        for b in blocks:
+            if isinstance(b, str):
+                out.append(b)
+                continue
+            if not isinstance(b, dict):
+                continue
+            inner = b.get("content")
+            if isinstance(inner, dict):
+                t = inner.get("text")
+                if isinstance(t, str):
+                    out.append(t)
+            elif isinstance(b.get("text"), str):
+                out.append(b["text"])
+            elif isinstance(b.get("type"), str) and b.get("type") not in ("text", "content"):
+                out.append(str(b.get("type")))
+    except Exception:
+        return ""
+    return "\n".join(s for s in (x.strip() for x in out) if s)
+
+
+def _tool_name(title, kind=""):
+    """把 ACP 的标题压成工具名。
+
+    Codex 给的是 "Tool: refcut/read_project"（MCP 工具带服务器前缀）。
+    界面按 toolcatalog 的名字做人话映射，这里先归一，原样标题另存 raw。
+    """
+    s = str(title or "").strip()
+    s = re.sub(r"^Tool\s*:\s*", "", s, flags=re.I)
+    if "/" in s:
+        s = s.rsplit("/", 1)[-1]
+    return s.strip() or str(kind or "").strip() or "工具"
+
+
 def _npx():
     for name in ("npx.cmd", "npx"):
         p = shutil.which(name)
@@ -55,20 +106,28 @@ def codex_home():
 class AcpAgent:
     """一个常驻的 ACP 会话。用 prompt() 发一句话，回调里收流式片段。"""
 
-    def __init__(self, cwd=None, on_event=None, timeout=240, package="@zed-industries/codex-acp"):
+    def __init__(self, cwd=None, on_event=None, timeout=900,
+                 package="@zed-industries/codex-acp", mcp_servers=None):
         self.cwd = cwd or os.getcwd()
         self.on_event = on_event or (lambda e: None)
         self.timeout = timeout
         self.package = package
+        # ACP 的 session/new 支持客户端自带 MCP server（stdio）。
+        # 给 Codex 原生工具，模型就会走真正的 tool call，而不是我们
+        # 在提示词里教它写 "TOOL: xxx" 文本。
+        self.mcp_servers = list(mcp_servers or [])
         self.proc = None
         self.session_id = None
         self._id = 0
         self._waiters = {}
         self._lock = threading.Lock()
+        self._prompt_lock = threading.Lock()
         self._reader = None
         self._stderr = []
         self.text = ""
         self._pending = ""
+        self.tool_log = []
+        self.tools_supported = bool(self.mcp_servers)
 
     # ---------------------------------------------------------------- 进程
     def start(self):
@@ -148,7 +207,10 @@ class AcpAgent:
             "protocolVersion": PROTOCOL_VERSION,
             "clientCapabilities": {"fs": {"readTextFile": False, "writeTextFile": False}},
         }, timeout=90)
-        res = self._call("session/new", {"cwd": self.cwd, "mcpServers": []}, timeout=90)
+        res = self._call("session/new", {
+            "cwd": self.cwd,
+            "mcpServers": self.mcp_servers,
+        }, timeout=90)
         self.session_id = res.get("sessionId") or res.get("session_id")
         if not self.session_id:
             raise RuntimeError(f"session/new 没给 sessionId: {res}")
@@ -170,15 +232,56 @@ class AcpAgent:
             if now - getattr(self, "_last_think", 0.0) > 6.0:
                 self._last_think = now
                 self.on_event({"type": "status", "text": "正在想这一步怎么剪"})
-        elif kind in ("tool_call", "tool_call_update"):
+        elif kind == "tool_call":
             # title 是给人看的动作描述（Codex/Claude 会塞整条 shell 命令进来）。
             # 截到 40 字会把命令切一半，前端没法判断这是读文件还是搜索 —— 给全，前端负责说人话。
             raw = upd.get("title") or upd.get("kind") or "工具"
+            tid = str(upd.get("toolCallId") or upd.get("tool_call_id") or "")
+            name = _tool_name(raw, upd.get("kind"))
+            self.tool_log.append({"id": tid, "name": name, "status": "running"})
             self.on_event({
                 "type": "tool",
-                "name": str(raw)[:200],
+                "id": tid,
+                "name": name,
+                "title": str(raw)[:200],
                 "kind": str(upd.get("kind") or ""),
+                "status": str(upd.get("status") or "running"),
             })
+        elif kind == "tool_call_update":
+            tid = str(upd.get("toolCallId") or upd.get("tool_call_id") or "")
+            status = str(upd.get("status") or "")
+            title = str(upd.get("title") or "")
+            rec = next((r for r in self.tool_log if r.get("id") == tid), None)
+            # codex-acp 的 update 有时不带 title：别把名字退化成 "other"，
+            # 用 tool_call 那一次记下来的工具名。
+            name = _tool_name(title, upd.get("kind")) if title else (
+                rec.get("name") if rec else "工具")
+            brief = _content_text(upd.get("content") or upd.get("rawOutput"))
+            if rec:
+                rec["status"] = status or rec.get("status")
+                if title:
+                    rec["name"] = name
+            if status in ("completed", "failed", "cancelled", "error"):
+                self.on_event({
+                    "type": "tool_done",
+                    "id": tid,
+                    "name": name,
+                    "title": title[:200],
+                    "ok": status == "completed",
+                    "brief": brief[:300],
+                })
+            else:
+                self.on_event({
+                    "type": "tool_progress",
+                    "id": tid,
+                    "name": name,
+                    "status": status,
+                    "brief": brief[:200],
+                })
+        elif kind in ("agent_plan", "plan"):
+            entries = upd.get("entries") or upd.get("plan") or []
+            if entries:
+                self.on_event({"type": "plan", "entries": entries})
 
     def _feed(self, piece):
         """行缓冲：凑满一整行再决定要不要推给界面。
@@ -216,14 +319,29 @@ class AcpAgent:
     def prompt(self, text, timeout=None):
         if not self.proc and not self.start():
             return False, ""
-        self.text = ""
-        self._pending = ""
-        res = self._call("session/prompt", {
-            "sessionId": self.session_id,
-            "prompt": [{"type": "text", "text": text}],
-        }, timeout=timeout or self.timeout)
-        self._flush_pending()
-        return True, self.text, res
+        # 一个 session 同时只能跑一条 prompt；前端连点两下时排队，
+        # 不要两个 session/prompt 抢同一个 sessionId。
+        with self._prompt_lock:
+            self.text = ""
+            self._pending = ""
+            self.tool_log = []
+            res = self._call("session/prompt", {
+                "sessionId": self.session_id,
+                "prompt": [{"type": "text", "text": text}],
+            }, timeout=timeout or self.timeout)
+            self._flush_pending()
+            return True, self.text, res
+
+    def cancel_turn(self):
+        """取消当前这一轮，但保留进程和 session（下一句还能接着聊）。"""
+        if not (self.proc and self.session_id):
+            return False
+        try:
+            self._send({"jsonrpc": "2.0", "method": "session/cancel",
+                        "params": {"sessionId": self.session_id}})
+            return True
+        except Exception:
+            return False
 
     def close(self):
         try:
@@ -232,6 +350,7 @@ class AcpAgent:
         except Exception:
             pass
         self.proc = None
+        self.session_id = None
 
 
 if __name__ == "__main__":
@@ -319,7 +438,8 @@ class AcpChat:
     工具协议、TOOL 行解析、时间线操作全部沿用 core.agent，不重写。
     """
 
-    def __init__(self, doc, model=None, cwd=None, on_event=None, max_rounds=3, timeout=240):
+    def __init__(self, doc, model=None, cwd=None, on_event=None, max_rounds=3,
+                 timeout=900, use_mcp=True):
         from core.agent import Agent, describe_tools, parse_calls, rule_edit, run_tool, event_targets
         self._Agent = Agent
         self.describe_tools = describe_tools
@@ -336,7 +456,42 @@ class AcpChat:
         self.session = None
         self.history = []
         self.context = {}
-        self._prompt_builder = Agent(doc, cli_path="acp", who="acp")
+        self.use_mcp = bool(use_mcp)
+        self.native = False
+        self._prompt_builder = Agent(doc, cli_path="acp", who="acp", timeout=timeout)
+
+    # ---------------------------------------------------------------- MCP
+    def _mcp_servers(self):
+        """把 RefCut 自己的 MCP server 交给 ACP。
+
+        codex-acp 的 session/new 支持客户端自带的 stdio MCP server
+        （README: Client MCP servers）。这样 Codex 拿到的是**原生工具**，
+        走真正的 function call 事件，不需要提示词里教它写 TOOL 行。
+        """
+        if not self.use_mcp:
+            return []
+        try:
+            import mcp_register
+            import sys as _sys
+            launch = mcp_register.get_server_launch()
+            exe = str(launch.get("command") or _sys.executable)
+            # pythonw 也能跑 stdio，但优先用同目录的 python.exe：
+            # 某些环境下 pythonw 的 stdout 不是可写管道。
+            low = exe.lower()
+            if low.endswith("pythonw.exe"):
+                cand = exe[:-len("pythonw.exe")] + "python.exe"
+                if os.path.exists(cand):
+                    exe = cand
+            env = dict(launch.get("env") or {})
+            env["REFCUT_MCP_CLIENT"] = "refcut_builtin_agent"
+            return [{
+                "name": "refcut",
+                "command": exe,
+                "args": [str(a) for a in (launch.get("args") or [])],
+                "env": [{"name": str(k), "value": str(v)} for k, v in env.items()],
+            }]
+        except Exception:
+            return []
 
     def _session(self):
         if self.session:
@@ -344,8 +499,20 @@ class AcpChat:
         ensure_home()
         if self.model:
             set_model(self.model)
-        self.session = AcpAgent(cwd=self.cwd, on_event=self.on_event, timeout=self.timeout)
-        self.session.start()
+        servers = self._mcp_servers()
+        self.session = AcpAgent(cwd=self.cwd, on_event=self.on_event,
+                                timeout=self.timeout, mcp_servers=servers)
+        try:
+            self.session.start()
+            self.native = bool(servers)
+        except Exception:
+            # 客户端 MCP 没被这个 ACP 版本接受时，退回不带 MCP 的会话，
+            # 老的工具行走法还能用，不能因为升级适配器就整条挂掉。
+            self.session.close()
+            self.session = AcpAgent(cwd=self.cwd, on_event=self.on_event,
+                                    timeout=self.timeout, mcp_servers=[])
+            self.session.start()
+            self.native = False
         if self.model:
             try:
                 self.session._call("session/set_model",
@@ -356,11 +523,16 @@ class AcpChat:
         return self.session
 
     def cancel(self):
+        """取消当前这一轮；进程留着，下一句还能接着同一个 session。"""
         if self.session:
-            self.session.close()
-            self.session = None
+            try:
+                self.session.cancel_turn()
+            except Exception:
+                pass
 
     def chat(self, text, context_extra="", rounds=None):
+        if self.use_mcp:
+            return self._chat_native(text, context_extra)
         rounds = rounds or self.max_rounds
         ops, reply = [], ""
         convo = self._prompt_builder._prompt(text, context_extra)
@@ -408,3 +580,43 @@ class AcpChat:
         reply = strip_tool_lines(reply) or "改好了。"
         self.history.append({"user": text, "assistant": reply})
         return {"ok": True, "reply": reply, "ops": ops, "revision": self.doc.revision}
+
+    def _chat_native(self, text, context_extra=""):
+        """原生工具路径：一轮 prompt 跑到底，工具由 MCP 真调。"""
+        ops, reply = [], ""
+        convo = self._prompt_builder._prompt(text, context_extra, native=True)
+        self.on_event({"type": "thinking"})
+        try:
+            sess = self._session()
+            ok, out, res = sess.prompt(convo, timeout=self.timeout)
+        except Exception as exc:
+            ok, out, res = False, f"ACP 没起来：{type(exc).__name__}: {exc}", {}
+            self.session = None
+        if not ok:
+            if re.search(r"429|too many requests|rate[_ ]?limit|quota", out or "", re.I):
+                self.on_event({"type": "status",
+                               "text": "被限流了，稍等一会儿再发一次"})
+            return {"ok": False, "reply": (out or "")[-500:], "ops": [],
+                    "hint": "检查 Node.js / npx；Codex 首次会下载 @zed-industries/codex-acp。"}
+        for rec in (sess.tool_log or []):
+            if rec.get("name"):
+                ops.append({"name": rec.get("name"),
+                            "status": rec.get("status")})
+        reply = (out or "").strip()
+        stop = (res or {}).get("stopReason")
+        if stop == "cancelled":
+            from core.agent import strip_tool_lines
+            reply = strip_tool_lines(reply)
+            return {"ok": True,
+                    "reply": (reply + "\n\n" if reply else "")
+                             + "停在这一步了。已经改过的都留在工程里，可以撤销。",
+                    "ops": ops, "revision": self.doc.revision,
+                    "cancelled": True, "stopReason": stop}
+        if not reply:
+            reply = "模型没有返回内容，再发一次试试。"
+        from core.agent import strip_tool_lines
+        reply = strip_tool_lines(reply) or "改好了。"
+        self.history.append({"user": text, "assistant": reply})
+        return {"ok": True, "reply": reply, "ops": ops,
+                "revision": self.doc.revision,
+                "stopReason": (res or {}).get("stopReason")}

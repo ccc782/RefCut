@@ -99,6 +99,10 @@ def launcher_path():
 
 
 def state_path():
+    # 测试 / 多实例可以指到独立队列；不指定就是界面默认那个。
+    forced = os.environ.get("REFCUT_STATE")
+    if forced:
+        return Path(forced)
     d = user_data_dir()
     d.mkdir(parents=True, exist_ok=True)
     return d / "mcp-state.json"
@@ -119,7 +123,9 @@ def get_server_launch():
     env = {
         # 照 ChatCut 的 CHATCUT_MCP_USER_DATA
         "REFCUT_MCP_USER_DATA": str(user_data_dir()),
-        "REFCUT_STATE": str(state_path()),
+        # 测试 / 多实例时允许外面用 REFCUT_STATE 指定独立队列；
+        # 不指定就和界面共用 %APPDATA%\RefCut\mcp-state.json。
+        "REFCUT_STATE": os.environ.get("REFCUT_STATE") or str(state_path()),
         "REFCUT_MCP_APP_VERSION": "1.3.0",
         "PYTHONUTF8": "1",
         "PYTHONIOENCODING": "utf-8",

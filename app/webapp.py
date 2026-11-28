@@ -125,6 +125,23 @@ class Bridge:
         self.tmpdir = Path(os.environ.get("TEMP", "/tmp")) / "refcut-frames"
         self.tmpdir.mkdir(parents=True, exist_ok=True)
         self._asr_cancel = None
+        # 界面当前视图（播放头 / 静音 / 预览就绪）。Agent 需要知道用户
+        # 正看着哪一帧；只存标量，每次 _sync_mcp_state 随工程一起写出去。
+        self._ui = {"playhead": 0.0, "muted": False, "previewReady": False}
+
+    def report_ui(self, playhead=None, muted=None, preview_ready=None):
+        """前端每秒报一次视图状态；只更新变化的字段。"""
+        ui = self._ui
+        if playhead is not None:
+            try:
+                ui["playhead"] = max(0.0, float(playhead))
+            except Exception:
+                pass
+        if muted is not None:
+            ui["muted"] = bool(muted)
+        if preview_ready is not None:
+            ui["previewReady"] = bool(preview_ready)
+        return {"ok": True}
 
     # ------------------------------------------------------------ 状态
 
@@ -206,6 +223,20 @@ class Bridge:
                     r = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
                 _args = item.get("args") or {}
+                # 工具可以顺手动一下视图（例如 set_playhead）：这是给界面
+                # 的指令，不算工程修改，也不该混进工具返回值里。
+                ui_cmd = r.get("_ui") if isinstance(r, dict) else None
+                if isinstance(ui_cmd, dict):
+                    try:
+                        if ui_cmd.get("seek") is not None:
+                            self._ui["playhead"] = max(0.0, float(ui_cmd["seek"]))
+                            self._js("RefCutUI.seek(%f)" % float(ui_cmd["seek"]))
+                        if ui_cmd.get("muted") is not None:
+                            self._ui["muted"] = bool(ui_cmd["muted"])
+                            self._js("RefCutUI.setPreviewMuted(%s)"
+                                     % ("true" if ui_cmd["muted"] else "false"))
+                    except Exception:
+                        pass
                 entry = {"id": rid, "ok": bool(r.get("ok")), "result": r,
                          "name": item.get("name") or kind,
                          "targets": {"ids": _args.get("ids") or [],
@@ -491,6 +522,7 @@ class Bridge:
                     "markers": list(doc.markers),
                 },
                 "transcript": transcript,
+                "ui": dict(getattr(self, "_ui", {}) or {}),
                 "pending": prev.get("pending") or [],
                 "results": prev.get("results") or [],
             }
@@ -3156,6 +3188,7 @@ def main():
         bridge.list_agents, bridge.agents_scan, bridge.test_agent, bridge.agent_send,
         bridge.mcp_detect, bridge.mcp_connect, bridge.mcp_disconnect,
         bridge.mcp_manual, bridge.poll_mcp, bridge.mcp_write_config,
+        bridge.report_ui,
         bridge.templates, bridge.add_page_clip, bridge.lint_check,
         bridge.page_preview, bridge.agent_cancel,
         bridge.ask_agent, bridge.apply_edit, bridge.timeline_changed,
