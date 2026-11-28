@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Python 语法检查
+        run: python -m compileall -q app
+
+      - name: 界面脚本语法检查
+        run: |
+          node --check app/web/app.js
+          node --check app/web/cursorfx.js
+          node --check app/web/agent-icons.js
