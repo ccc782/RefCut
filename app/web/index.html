@@ -242,7 +242,7 @@
           <label class="props-row"><span>缩放</span><input id="pm-scale" type="range" min="0.05" max="3" step="0.01"><output id="pm-scalev">1.00</output></label>
           <label class="props-row"><span>旋转</span><input id="pm-rotate" type="range" min="-180" max="180" step="1"><output id="pm-rotatev">0°</output></label>
           <label class="props-row"><span>透明度</span><input id="pm-opacity" type="range" min="0" max="1" step="0.01"><output id="pm-opacityv">100%</output></label>
-          <label class="props-row"><span>音量</span><input id="pm-volume" type="range" min="0" max="1" step="0.01"><output id="pm-volumev">100%</output></label>
+          <label class="props-row" title="1.0 以上是增益；预览与导出共用上限 4.0，总线限幅 0.97"><span>音量</span><input id="pm-volume" type="range" min="0" max="4" step="0.01"><output id="pm-volumev">100%</output></label>
         </div>
         <div class="props-kf">
           <div class="props-kf-head">关键帧<span id="pm-kf-at"></span></div>
@@ -663,6 +663,7 @@
     <section id="preview-panel">
       <div class="panel-head"><span class="panel-name">预览</span></div>
       <div id="viewport">
+        <div id="stage-back"></div>
         <div id="dropzone">
           <svg class="dz-i"><use href="#i-upload"/></svg>
           <div>拖拽媒体到这里</div>

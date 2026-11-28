@@ -3023,10 +3023,9 @@ function kfAt(clip, prop, local, dflt) {
 function layerBox(clip, local) {
   const W = state.plan?.width || state.doc?.width || 1920;
   const H = state.plan?.height || state.doc?.height || 1080;
-  /* 视频轨不做逐帧变换：导出在 ffmpeg 里是常量几何，
-     这里也必须只吃静态值，不然预览动了、成片没动。 */
-  const animated = !clip.type || clip.type !== 'video';
-  const val = (k, d) => (animated ? kfAt(clip, k, local, d) : Number(clip[k] ?? d));
+  /* 视频也会逐帧变换：导出端在 compose.bake_video_clip 里按同一份
+     layer_rect 逐帧画成透明视频，所以预览可以放心吃关键帧。 */
+  const val = (k, d) => kfAt(clip, k, local, d);
   const s = Math.max(0.05, val('scale', 1));
   const w = Math.max(2, Math.floor((W * s) / 2) * 2);
   const h = Math.max(2, Math.floor((H * s) / 2) * 2);
@@ -3085,10 +3084,12 @@ function videoLayersAt(t) {
   const tracks = (state.doc?.tracks || []).filter((x) => x.kind === 'video' && !x.hidden);
   tracks.forEach((tr, zi) => {
     for (const c of clipsOf(tr.id)) {
-      if (!(c.start <= t + 1e-6 && t < c.start + (c.duration || 0))) continue;
+      const meta = transitionOfClip(c);
+      const pre = !!meta && meta.active && t >= meta.start && t < c.start;
+      if (!(c.start <= t + 1e-6 && t < c.start + (c.duration || 0)) && !pre) continue;
       const k = (state.doc.assets[c.assetId] || {}).kind;
       if (k === 'audio' || k === 'image') continue;
-      out.push({ clip: c, track: tr, z: zi });
+      out.push({ clip: c, track: tr, z: zi, pre, meta });
     }
   });
   return out;
@@ -4194,6 +4195,20 @@ function layoutStage() {
   const r = stageRect();
   stageCache = r;
   stageDirty = false;
+  /* 画面底：导出按画幅 pad 黑边，预览也得铺同一块纯黑，
+     否则视频没铺到的地方露出面板白底，看起来就是"画面全白"。 */
+  const back = $('stage-back');
+  if (back) {
+    if (!r || !state.doc) {
+      back.style.display = 'none';
+    } else {
+      back.style.display = 'block';
+      back.style.left = r.left + 'px';
+      back.style.top = r.top + 'px';
+      back.style.width = r.width + 'px';
+      back.style.height = r.height + 'px';
+    }
+  }
   for (const id of ['sub-overlay', 'fx-overlay']) {
     const e = $(id);
     if (!e) continue;
@@ -4207,11 +4222,11 @@ function layoutStage() {
     e.style.transform = 'none';
     e.style.maxWidth = 'none';
     if (id === 'sub-overlay') {
-      // 字幕框是贴在画面里的一整块，字在底部居中
+      // 字幕框是贴在画面里的一整块；具体锚点和底边距由 syncSubtitle()
+      // 按片段 align / MarginV 写。这里只负责尺寸和显隐——
+      // 以前这里顺手写死 padding/对齐，会把 syncSubtitle 算好的值盖回默认，
+      // 预览字幕就比导出低一截（80 → 7.5% 画高）。
       e.style.display = (e.dataset.on === '1') ? 'flex' : 'none';
-      e.style.alignItems = 'flex-end';
-      e.style.justifyContent = 'center';
-      e.style.paddingBottom = (r.height * 0.075).toFixed(1) + 'px';
       e.style.boxSizing = 'border-box';
     }
   }
@@ -4276,8 +4291,18 @@ function syncSubtitle() {
   span.style.fontFamily = c.font ? fontFamilyOf(c.font) : '';
   span.style.letterSpacing = c.spacing ? px(c.spacing).toFixed(2) + 'px' : '';
   span.style.fontWeight = c.bold ? '800' : '';
-  span.style.webkitTextStroke = c.stroke
-    ? Math.max(0.4, px(c.stroke)).toFixed(2) + 'px ' + (c.strokeColor || '#000') : '';
+  /* .ass 的 Outline 只往字外扩；CSS 的 -webkit-text-stroke 是沿字形描边
+     （一半在里一半在外），直接填 c.stroke 会把笔画吃掉，字幕变黑块。
+     这里宽度翻倍 + paint-order: stroke fill，让填充盖住内侧，只留外扩那一圈，
+     和导出对齐（实测 Chrome 158 支持 HTML 文字的 paint-order）。 */
+  if (c.stroke) {
+    span.style.webkitTextStroke = (Math.max(0.4, px(c.stroke)) * 2).toFixed(2)
+      + 'px ' + (c.strokeColor || '#000');
+    span.style.paintOrder = 'stroke fill';
+  } else {
+    span.style.webkitTextStroke = '';
+    span.style.paintOrder = '';
+  }
   span.style.textShadow = '';
   if (c.shadow) {
     const col = c.strokeColor || '#000';
@@ -4573,8 +4598,7 @@ async function syncAudio(t, playing) {
       try { el.currentTime = srcT; } catch (e) {}
     }
     el.playbackRate = Math.min(4, Math.max(0.25, pc.speed || 1));
-    el.volume = state.muted ? 0 : Math.max(0, Math.min(1,
-      clipGain(pc, tr, local, pc.duration || 0)));
+    setElementGain(el, state.muted ? 0 : clipGain(pc, tr, local, pc.duration || 0));
     if (playing) { if (el.paused) el.play().catch(() => {}); }
     else if (!el.paused) el.pause();
   }
@@ -4594,7 +4618,67 @@ function clipGain(pc, tr, local, dur) {
   if (fo > 0 && local > (dur - fo)) {
     g *= Math.max(0, (dur - local) / Math.min(fo, (dur || fo) / 3 || fo));
   }
-  return Math.max(0, Math.min(1, g));
+  /* 预览与导出同一条增益曲线：导出端允许到 GAIN_MAX=4.0，
+     预览不能再在 1.0 处截断，否则音量关键帧后半段听感与成片不一致。 */
+  return Math.max(0, Math.min(4, g));
+}
+
+/* 预览音频总线：所有 <video>/<audio> 只接一次 MediaElementSource，
+   串联 GainNode → DynamicsCompressor（限幅到 0.97）→ destination。
+   没有 AudioContext 的环境退回 element.volume（只能 0..1）。 */
+const _previewBus = { ctx: null, nodes: new WeakMap(), broken: false };
+function previewAudioCtx() {
+  if (_previewBus.ctx || _previewBus.broken) return _previewBus.ctx;
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    _previewBus.ctx = C ? new C() : null;
+    if (!_previewBus.ctx) _previewBus.broken = true;
+  } catch (e) {
+    _previewBus.broken = true;
+    _previewBus.ctx = null;
+  }
+  return _previewBus.ctx;
+}
+
+function setElementGain(el, value) {
+  if (!el) return;
+  const g = Math.max(0, Math.min(4, Number(value) || 0));
+  /* ≤1.0 走原生 element.volume：这条路径不碰 WebAudio，
+     不会因为跨源媒体被 MediaElementSource 静音。 */
+  if (g <= 1.0001) {
+    try { el.volume = g; } catch (e) {}
+    const old = _previewBus.nodes.get(el);
+    if (old) old.gain.gain.value = 1;
+    return;
+  }
+  const ctx = previewAudioCtx();
+  if (!ctx) { try { el.volume = 1; } catch (e) {} return; }
+  let rec = _previewBus.nodes.get(el);
+  if (!rec) {
+    try {
+      const src = ctx.createMediaElementSource(el);
+      const gain = ctx.createGain();
+      const limiter = ctx.createDynamicsCompressor();
+      limiter.threshold.value = -0.3;
+      limiter.knee.value = 0;
+      limiter.ratio.value = 20;
+      limiter.attack.value = 0.003;
+      limiter.release.value = 0.05;
+      src.connect(gain);
+      gain.connect(limiter);
+      limiter.connect(ctx.destination);
+      rec = { gain };
+      _previewBus.nodes.set(el, rec);
+    } catch (e) {
+      try { el.volume = 1; } catch (e2) {}
+      return;
+    }
+  }
+  /* g>1 时 element.volume 固定 1，增益只走 GainNode，
+     否则会在两处各乘一遍。 */
+  try { el.volume = 1; } catch (e) {}
+  rec.gain.gain.value = g;
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
 }
 
 /* 有些机器上 WebView2 不让网页直接播本地文件，那就退回逐帧抽图 */
@@ -4657,7 +4741,7 @@ let playGen = 0;
 /* 把一层画面按合成计划摆到预览里。
    box 是画布像素，stage 是画布在预览框里的显示矩形，k 是缩放比。
    导出那边是 scale→pad→overlay，这里换算之后位置逐个数字对得上。 */
-function applyLayerStyle(el, box, stage, z, rotOk) {
+function applyLayerStyle(el, box, stage, z, rotOk, extraTransform) {
   if (!el || !stage) return;
   const k = stage.width / box.W;
   el.style.left = (stage.left + box.x * k).toFixed(1) + 'px';
@@ -4671,78 +4755,346 @@ function applyLayerStyle(el, box, stage, z, rotOk) {
   el.style.maxHeight = 'none';
   el.style.objectFit = 'contain';
   el.style.opacity = String(box.opacity);
-  /* 视频轨的旋转导出还没落地（ffmpeg 只能绕画布中心转，位置会偏），
-     预览就先不转，避免「预览转了、成片没转」。贴纸/图片照转。 */
-  el.style.transform = (rotOk !== false && Math.abs(box.rotate) > 0.01)
-    ? `rotate(${box.rotate}deg)` : '';
+  /* 旋转中心 = 片段框中心。导出端逐帧烘片时用同一中心
+     （PIL rotate 后按 cx/cy 贴回画布），两边一致。 */
+  const rot = (rotOk !== false && Math.abs(box.rotate) > 0.01)
+    ? `rotate(${box.rotate.toFixed(3)}deg)` : '';
+  el.style.transformOrigin = '50% 50%';
+  el.style.transform = [extraTransform || '', rot].filter(Boolean).join(' ');
   el.style.zIndex = String(z);
+}
+
+/* ── 转场预览 ──────────────────────────────────────────────────────────
+   导出走 ffmpeg xfade，预览用 CSS 做同一方向的合成：
+   两层视频同时在场，按进度改透明度 / 位移 / 裁切 / 颜色罩。
+   没有等价实现的转场（马赛克、条带切片）不静默降级，界面直接提示
+   「仅导出生效」。 */
+const TRANS_APPROX = new Set([
+  'hblur', 'smoothleft', 'smoothright', 'smoothup', 'smoothdown',
+  'radial', 'zoomin', 'distance', 'squeezeh', 'squeezev', 'fadegrays',
+  'rectcrop', 'fadefast', 'fadeslow', 'fadeblack', 'fadewhite',
+]);
+
+function transitionOfClip(c) {
+  return (planClip(c.id) || c || {}).transition || null;
+}
+
+function transitionVisual(meta, u, W, H) {
+  const out = {
+    a: { opacity: 1, transform: '', clip: '' },
+    b: { opacity: 1, transform: '', clip: '' },
+    shade: { color: '', opacity: 0 },
+    note: '',
+    /* true = B 的 z 要压到 A 下面。
+       收缩类转场（squeeze / 关闭 / reveal）是 A 缩走露出 B，
+       B 如果在上面，A 怎么缩都会被 B 整块盖住。 */
+    bBelow: false,
+  };
+  if (!meta || !meta.active) return out;
+  const fam = meta.family || 'cut';
+  const x = String(meta.xfade || '');
+  const px = (n) => `${n.toFixed(1)}px`;
+  if (TRANS_APPROX.has(x)) out.note = '预览为近似效果，导出以 xfade 为准';
+  if (!meta.preview || fam === 'unsupported') {
+    out.note = '这个转场预览暂不支持，仅导出生效';
+    return out;
+  }
+  if (fam === 'dissolve' || fam === 'blur') {
+    out.a.opacity = 1 - u;
+    out.b.opacity = u;
+    return out;
+  }
+  if (fam === 'fade' || fam === 'flash') {
+    out.a.opacity = Math.max(0, 1 - u * 2);
+    out.b.opacity = Math.max(0, u * 2 - 1);
+    const peak = 1 - Math.abs(u * 2 - 1);
+    out.shade.opacity = peak;
+    out.shade.color = (x === 'fadewhite') ? '#fff'
+      : (x === 'fadegrays') ? '#808080' : '#000';
+    return out;
+  }
+  if (fam === 'slide') {
+    const dx = x === 'slideleft' ? -1 : x === 'slideright' ? 1 : 0;
+    const dy = x === 'slideup' ? -1 : x === 'slidedown' ? 1 : 0;
+    out.a.transform = `translate(${px(dx * u * W)}, ${px(dy * u * H)})`;
+    out.b.transform = `translate(${px(-dx * (1 - u) * W)}, ${px(-dy * (1 - u) * H)})`;
+    return out;
+  }
+  if (fam === 'cover' || fam === 'reveal') {
+    const dx = x.endsWith('left') ? -1 : x.endsWith('right') ? 1 : 0;
+    const dy = x.endsWith('up') ? -1 : x.endsWith('down') ? 1 : 0;
+    if (fam === 'cover') {
+      out.b.transform = `translate(${px(-dx * (1 - u) * W)}, ${px(-dy * (1 - u) * H)})`;
+    } else {
+      out.bBelow = true;
+      out.a.transform = `translate(${px(dx * u * W)}, ${px(dy * u * H)})`;
+    }
+    return out;
+  }
+  if (fam === 'squeeze') {
+    /* 实测 xfade：squeezeh 是把 A 竖向压扁（上下露 B），
+       squeezev 是把 A 横向压扁（左右露 B）。B 垫在 A 下面。 */
+    out.bBelow = true;
+    if (x === 'squeezeh') out.a.transform = `scale(1, ${(1 - u).toFixed(3)})`;
+    else out.a.transform = `scale(${(1 - u).toFixed(3)}, 1)`;
+    return out;
+  }
+  if (fam === 'wipe' || fam === 'smooth') {
+    const p = (u * 100).toFixed(2);
+    const q = ((1 - u) * 100).toFixed(2);
+    /* 方向按实测 xfade 帧定：wipeleft 的 B 从右边缘进场（左半边还是 A），
+       所以裁掉 B 的左边 q%。其余三个方向同理。 */
+    if (x === 'wipeleft' || x === 'smoothleft') out.b.clip = `inset(0 0 0 ${q}%)`;
+    else if (x === 'wiperight' || x === 'smoothright') out.b.clip = `inset(0 ${q}% 0 0)`;
+    else if (x === 'wipeup' || x === 'smoothup') out.b.clip = `inset(${q}% 0 0 0)`;
+    else if (x === 'wipedown' || x === 'smoothdown') out.b.clip = `inset(0 0 ${q}% 0)`;
+    else if (x === 'wipetl') out.b.clip = `polygon(0 0, ${p}% 0, ${p}% ${p}%, 0 ${p}%)`;
+    else if (x === 'wipetr') out.b.clip = `polygon(100% 0, 100% ${p}%, ${q}% ${p}%, ${q}% 0)`;
+    else if (x === 'wipebl') out.b.clip = `polygon(0 100%, ${p}% 100%, ${p}% ${q}%, 0 ${q}%)`;
+    else if (x === 'wipebr') out.b.clip = `polygon(100% 100%, ${q}% 100%, ${q}% ${q}%, 100% ${q}%)`;
+    if (fam === 'smooth') out.a.opacity = 1 - u * 0.85;
+    return out;
+  }
+  if (fam === 'circle') {
+    const R = Math.sqrt(W * W + H * H) * 0.52;
+    if (x === 'circleclose') {
+      out.bBelow = true;
+      out.a.clip = `circle(${(R * (1 - u)).toFixed(1)}px at 50% 50%)`;
+    } else {
+      out.b.clip = `circle(${(R * u).toFixed(1)}px at 50% 50%)`;
+    }
+    return out;
+  }
+  if (fam === 'rect') {
+    const q = ((1 - u) * 50).toFixed(2);
+    out.b.clip = `inset(${q}% ${q}% ${q}% ${q}%)`;
+    return out;
+  }
+  if (fam === 'split') {
+    const q = ((1 - u) * 49).toFixed(2);
+    if (x === 'vertopen') {
+      out.b.clip = `inset(0 ${q}% 0 ${q}%)`;
+    } else if (x === 'horzopen') {
+      out.b.clip = `inset(${q}% 0 ${q}% 0)`;
+    } else {
+      /* close：A 收到中间，B 整块垫在下面 */
+      out.bBelow = true;
+      const qq = (u * 49).toFixed(2);
+      out.a.clip = (x === 'vertclose')
+        ? `inset(0 ${qq}% 0 ${qq}%)` : `inset(${qq}% 0 ${qq}% 0)`;
+    }
+    return out;
+  }
+  if (fam === 'diag') {
+    const p = (u * 100).toFixed(2);
+    /* 实测：diagtl 的 B 从右下角长出来，diagtr 左下，diagbl 右上，diagbr 左上。 */
+    const q = ((1 - u) * 100).toFixed(2);
+    if (x === 'diagtl') out.b.clip = `polygon(100% 100%, ${q}% 100%, 100% ${q}%)`;
+    else if (x === 'diagtr') out.b.clip = `polygon(0 100%, ${p}% 100%, 0 ${q}%)`;
+    else if (x === 'diagbl') out.b.clip = `polygon(100% 0, ${q}% 0, 100% ${p}%)`;
+    else out.b.clip = `polygon(0 0, ${p}% 0, 0 ${p}%)`;
+    return out;
+  }
+  if (fam === 'zoom') {
+    /* 实测 zoomin 到中段还全是 A，末段才被 B 顶掉；
+       distance 反过来，中段已经是 B。 */
+    if (x === 'zoomin') {
+      out.b.opacity = Math.max(0, Math.min(1, (u - 0.55) / 0.45));
+      out.b.transform = `scale(${(0.55 + 0.45 * u).toFixed(3)})`;
+    } else {
+      out.b.opacity = Math.min(1, u * 2);
+    }
+    return out;
+  }
+  out.note = '这个转场预览暂不支持，仅导出生效';
+  return out;
+}
+
+const vshadeEls = new Map();
+function transShadeFor(trackId) {
+  let el = vshadeEls.get(trackId);
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'vshade';
+    el.style.position = 'absolute';
+    el.style.pointerEvents = 'none';
+    el.style.display = 'none';
+    $('viewport').appendChild(el);
+    vshadeEls.set(trackId, el);
+  }
+  return el;
+}
+
+function placeShade(el, stage, color, opacity, z) {
+  if (!el) return;
+  if (!color || opacity <= 0.001) { el.style.display = 'none'; return; }
+  el.style.display = 'block';
+  el.style.left = stage.left + 'px';
+  el.style.top = stage.top + 'px';
+  el.style.width = stage.width + 'px';
+  el.style.height = stage.height + 'px';
+  el.style.background = color;
+  el.style.opacity = String(Math.min(1, Math.max(0, opacity)));
+  el.style.zIndex = String(z);
+}
+
+function transNote(text) {
+  let el = $('trans-note');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'trans-note';
+    el.style.cssText = 'position:absolute;left:50%;top:10px;transform:translateX(-50%);'
+      + 'z-index:99;background:rgba(20,20,20,.82);color:#fff;font-size:11.5px;'
+      + 'padding:4px 9px;border-radius:999px;pointer-events:none;display:none';
+    $('viewport').appendChild(el);
+  }
+  if (!text) { el.style.display = 'none'; return; }
+  el.textContent = text;
+  el.style.display = 'block';
 }
 
 /* ---------------------------------------------------------------- 叠加视频轨
    V2 起的视频段各自一个 <video>，按轨道顺序盖在底层画面上。
    以前预览只播一条视频，两条视频轨叠在一起时上面那条根本看不见。 */
-const vlayEls = new Map();
+const vlayPools = new Map();
 
-function vlayFor(trackId) {
-  let el = vlayEls.get(trackId);
-  if (!el) {
-    el = document.createElement('video');
-    el.className = 'vlay';
-    el.playsInline = true;
-    el.preload = 'auto';
-    el.muted = true;
-    el.style.display = 'none';
-    el.style.position = 'absolute';
-    el.style.pointerEvents = 'none';
-    $('viewport').appendChild(el);
-    vlayEls.set(trackId, el);
-  }
+function newVlay() {
+  const el = document.createElement('video');
+  el.className = 'vlay';
+  el.playsInline = true;
+  el.preload = 'auto';
+  el.muted = true;
+  el.style.display = 'none';
+  el.style.position = 'absolute';
+  el.style.pointerEvents = 'none';
+  $('viewport').appendChild(el);
   return el;
+}
+
+function vpoolFor(trackId) {
+  let pool = vlayPools.get(trackId);
+  if (!pool) {
+    pool = { a: newVlay(), b: newVlay() };
+    vlayPools.set(trackId, pool);
+  }
+  return pool;
+}
+
+async function ensureLayerSrc(el, c) {
+  const purl = state.proxy[c.assetId] || '';
+  let url = purl || state.urls[c.assetId];
+  if (!url) {
+    url = await bridge.mediaUrl(c.assetId);
+    if (url) state.urls[c.assetId] = url;
+  }
+  if (!url) return false;
+  if (el.dataset.asset !== c.assetId || el.dataset.proxy !== purl) {
+    el.dataset.asset = c.assetId;
+    el.dataset.proxy = purl;
+    el.src = url;
+  }
+  return true;
+}
+
+async function syncOneLayer(el, item, t, playing, stage, z, vis) {
+  const c = item.clip;
+  const local = t - c.start;
+  const box = layerBox(planClip(c.id) || c, local);
+  el.style.display = 'block';
+  applyLayerStyle(el, box, stage, z, true, vis && vis.transform);
+  el.style.opacity = String(
+    Math.max(0, Math.min(1, box.opacity * ((vis && vis.opacity != null) ? vis.opacity : 1))));
+  el.style.clipPath = (vis && vis.clip) || '';
+  el.style.webkitClipPath = el.style.clipPath;
+  const ok = await ensureLayerSrc(el, c);
+  if (!ok) { el.style.display = 'none'; return; }
+  /* 转场提前量里 local 是负的：导出会回卷到入点之前的素材，
+     回卷不够就冻首帧（tpad clone）。这里负源时间一律夹到 0。 */
+  const want = Math.max(0, c.srcStart + local * (c.speed || 1));
+  if (!el.seeking && Math.abs((el.currentTime || 0) - want) > (playing ? 0.4 : 0.08)) {
+    try { el.currentTime = want; } catch (e) { /* 还没加载好 */ }
+  }
+  el.playbackRate = Math.min(4, Math.max(0.25, c.speed || 1));
+  el.muted = true;                 // 叠加层的声音由音频计划统一出
+  if (playing) { if (el.paused) el.play().catch(() => {}); }
+  else if (!el.paused) el.pause();
 }
 
 async function syncVideoLayers(t, playing) {
   const stage = stageRect();
-  const list = videoLayersAt(t);
-  const alive = new Set();
   if (!stage) return;
-  for (let i = 0; i < list.length; i += 1) {
-    const { clip: c, track: tr, z } = list[i];
-    const local = t - c.start;
-    const box = layerBox(planClip(c.id) || c, local);
-    if (i === 0) {
-      /* 底层还是那两路互相接力的 <video>，位置由 syncVideo 自己摆，
-         这里不重复动它，免得两处样式打架。 */
-      continue;
-    }
-    const el = vlayFor(tr.id);
-    alive.add(tr.id);
-    el.style.display = 'block';
-    /* z-index 只能是整数，小数会被浏览器整条丢掉——上面那层就永远压不到底层上面。 */
-    applyLayerStyle(el, box, stage, 10 + z, false);
-    const purl = state.proxy[c.assetId] || '';
-    let url = purl || state.urls[c.assetId];
-    if (!url) {
-      url = await bridge.mediaUrl(c.assetId);
-      if (url) state.urls[c.assetId] = url;
-    }
-    if (!url) { el.style.display = 'none'; continue; }
-    if (el.dataset.asset !== c.assetId || el.dataset.proxy !== purl) {
-      el.dataset.asset = c.assetId;
-      el.dataset.proxy = purl;
-      el.src = url;
-    }
-    const want = c.srcStart + local * (c.speed || 1);
-    if (!el.seeking && Math.abs((el.currentTime || 0) - want) > (playing ? 0.4 : 0.08)) {
-      try { el.currentTime = want; } catch (e) { /* 还没加载好，下一帧再说 */ }
-    }
-    el.playbackRate = Math.min(4, Math.max(0.25, c.speed || 1));
-    el.volume = 0;                    // 这一层的声音由音频混音器统一出
-    if (playing) { if (el.paused) el.play().catch(() => {}); }
-    else if (!el.paused) el.pause();
+  const list = videoLayersAt(t);
+  const tracks = (state.doc?.tracks || []).filter((x) => x.kind === 'video' && !x.hidden);
+  const bottomId = tracks.length ? tracks[0].id : '';
+  const groups = new Map();
+  for (const it of list) {
+    if (it.track.id === bottomId) continue;   // 底层由 syncVideo 管
+    if (!groups.has(it.track.id)) groups.set(it.track.id, []);
+    groups.get(it.track.id).push(it);
   }
-  for (const [tid, el] of vlayEls) {
-    if (!alive.has(tid)) { try { el.pause(); } catch (e) {} el.style.display = 'none'; }
+  for (const [tid, pool] of vlayPools) {
+    if (!groups.has(tid)) {
+      try { pool.a.pause(); pool.b.pause(); } catch (e) {}
+      pool.a.style.display = 'none';
+      pool.b.style.display = 'none';
+      const sh = vshadeEls.get(tid);
+      if (sh) sh.style.display = 'none';
+    }
   }
+  for (const tr of tracks.slice(1)) {
+    const group = groups.get(tr.id) || [];
+    const pool = vpoolFor(tr.id);
+    const bItem = group.find((x) => x.pre);
+    const zBase = 10 + tracks.indexOf(tr) * 4;
+    if (bItem) {
+      const aItem = group.find((x) => x.clip.id === bItem.meta.prevId)
+        || group.find((x) => !x.pre);
+      const meta = bItem.meta;
+      const u = Math.max(0, Math.min(1, (t - meta.start) / Math.max(1e-6, meta.duration)));
+      const vis = transitionVisual(meta, u, stage.width, stage.height);
+      /* 收缩类转场 B 垫底：z 换位，否则 B 会把缩小的 A 整块盖掉。 */
+      const zA = zBase + (vis.bBelow ? 1 : 0);
+      const zB = zBase + (vis.bBelow ? 0 : 1);
+      if (aItem) await syncOneLayer(pool.a, aItem, t, playing, stage, zA, vis.a);
+      else pool.a.style.display = 'none';
+      await syncOneLayer(pool.b, bItem, t, playing, stage, zB, vis.b);
+      const sh = transShadeFor(tr.id);
+      placeShade(sh, stage, vis.shade.color, vis.shade.opacity, zBase + 2);
+      if (vis.note) transNote(vis.note);
+    } else {
+      const only = group[0];
+      if (only) {
+        await syncOneLayer(pool.a, only, t, playing, stage, zBase, null);
+        pool.b.style.display = 'none';
+        try { pool.b.pause(); } catch (e) {}
+        const sh = vshadeEls.get(tr.id);
+        if (sh) sh.style.display = 'none';
+      } else {
+        pool.a.style.display = 'none';
+        pool.b.style.display = 'none';
+        const sh = vshadeEls.get(tr.id);
+        if (sh) sh.style.display = 'none';
+      }
+    }
+  }
+  if (![...groups.values()].some((g) => g.some((x) => x.pre))) transNote('');
+}
+
+/* 底层轨道（第一条视频轨）此刻是否正处在「下一段提前进来」的转场窗口。 */
+function bottomTransitionAt(t) {
+  const a = clipAt(t);
+  if (!a) return null;
+  const list = clipsOf(a.track);
+  const i = list.findIndex((x) => x.id === a.id);
+  const b = i >= 0 ? list[i + 1] : null;
+  if (!b) return null;
+  const meta = transitionOfClip(b);
+  if (!meta || !meta.active) return null;
+  if (t < meta.start || t >= b.start) return null;
+  return {
+    a, b, meta,
+    u: Math.max(0, Math.min(1, (t - meta.start) / Math.max(1e-6, meta.duration))),
+  };
 }
 
 /* 硬保险：任何时候视频被意外播放，只要用户处于暂停态就立刻压回去。
@@ -4777,11 +5129,16 @@ async function syncVideo(t, playing) {
   const gen = playGen;
   const c = clipAt(t);
   const asset = c ? state.doc?.assets?.[c.assetId] : null;
+  const pair = c ? bottomTransitionAt(t) : null;
   /* 不是视频（图片 / 音频 / 空档）就让位：图片由 img-overlay 画。
      以前只挡 audio，图片段会把 <video> 留在屏幕上，显示上一段的旧帧。 */
   if (!c || !asset || asset.kind !== 'video') {
     v.pause();
     v.style.display = 'none';
+    const o0 = videoOther();
+    if (o0) { try { o0.pause(); } catch (e) {} o0.style.display = 'none'; }
+    const sh0 = vshadeEls.get('__bottom');
+    if (sh0) sh0.style.display = 'none';
     $('frame').style.display = 'none';
     /* 只压着贴纸/画中画的时段也没有视频，但画面不是空的，别把「拖媒体到这里」盖上去 */
     const hasImg = imageClipsAt(t).length > 0;
@@ -4816,14 +5173,58 @@ async function syncVideo(t, playing) {
   v.style.pointerEvents = 'none';
   /* 位置 / 缩放 / 透明度：和导出那张 pad 表同一套数 */
   const _st = stageRect();
-  if (_st) applyLayerStyle(v, layerBox(planClip(c.id) || c, t - c.start), _st, 3, false);
+  const visAll = pair ? transitionVisual(pair.meta, pair.u, _st ? _st.width : 1,
+    _st ? _st.height : 1) : null;
+  const visA = visAll ? visAll.a : null;
+  if (_st) {
+    const zA = visAll && visAll.bBelow ? 4 : 3;
+    applyLayerStyle(v, layerBox(planClip(c.id) || c, t - c.start), _st, zA, true,
+      visA && visA.transform);
+    if (visA) v.style.opacity = String(Math.max(0,
+      Math.min(1, layerBox(planClip(c.id) || c, t - c.start).opacity * visA.opacity)));
+    v.style.clipPath = (visA && visA.clip) || '';
+    v.style.webkitClipPath = v.style.clipPath;
+  }
+  /* 转场窗口：另一路把 B 提前拉进来，同时显示、同时播。 */
+  const ob = videoOther();
+  if (pair && ob && _st) {
+    const okB = await ensureLayerSrc(ob, pair.b);
+    if (okB) {
+      ob.dataset.clip = pair.b.id;
+      const boxB = layerBox(planClip(pair.b.id) || pair.b, t - pair.b.start);
+      ob.style.display = 'block';
+      applyLayerStyle(ob, boxB, _st, visAll.bBelow ? 3 : 4, true, visAll.b.transform);
+      ob.style.opacity = String(Math.max(0,
+        Math.min(1, boxB.opacity * visAll.b.opacity)));
+      ob.style.clipPath = visAll.b.clip || '';
+      ob.style.webkitClipPath = ob.style.clipPath;
+      const wantB = Math.max(0, pair.b.srcStart + (t - pair.b.start) * (pair.b.speed || 1));
+      if (!ob.seeking && Math.abs((ob.currentTime || 0) - wantB) > (playing ? 0.4 : 0.08)) {
+        try { ob.currentTime = wantB; } catch (e) {}
+      }
+      ob.playbackRate = Math.min(4, Math.max(0.25, pair.b.speed || 1));
+      ob.muted = true;
+      ob.volume = 0;
+      if (playing) { if (ob.paused) ob.play().catch(() => {}); }
+      else if (!ob.paused) ob.pause();
+      const sh = transShadeFor('__bottom');
+      placeShade(sh, _st, visAll.shade.color, visAll.shade.opacity, 5);
+      if (visAll.note) transNote(visAll.note);
+    } else {
+      ob.style.display = 'none';
+    }
+  } else if (ob && ob.dataset.clip !== c.id) {
+    ob.style.display = 'none';
+    const sh = vshadeEls.get('__bottom');
+    if (sh) sh.style.display = 'none';
+  }
   const _tr = trackById(c.track);
   // 预览静音闸：state.muted 一开，任何 <video> 都不许出声
   v.muted = !!state.muted || !!(_tr && _tr.muted) || !!c.muted;
   /* 底层这条声音也走同一套增益：音量关键帧 + 淡入淡出 + 轨道音量。
      以前只乘了常量 volume，导出按曲线走、预览是平的。 */
-  v.volume = state.muted ? 0 : Math.min(1, Math.max(0,
-    clipGain(planClip(c.id) || c, _tr, t - c.start, c.duration || 0)));
+  setElementGain(v, state.muted ? 0 :
+    clipGain(planClip(c.id) || c, _tr, t - c.start, c.duration || 0));
   $('frame').style.display = 'none';
   $('dropzone').style.display = 'none';
   if (!v.seeking) {
@@ -4836,6 +5237,10 @@ async function syncVideo(t, playing) {
     if (v.paused) v.play().catch(() => {});
   } else if (!v.paused) {
     v.pause();
+  }
+  if (!pair) {
+    const sh = vshadeEls.get('__bottom');
+    if (sh) sh.style.display = 'none';
   }
 }
 
@@ -4885,8 +5290,10 @@ function applyMuteNow() {
     if (!v) continue;
     try { v.muted = m; if (m) v.volume = 0; } catch (e) {}
   }
-  for (const el of vlayEls.values()) {
-    try { el.muted = true; el.volume = 0; } catch (e) {}
+  for (const pool of vlayPools.values()) {
+    for (const el of [pool.a, pool.b]) {
+      try { el.muted = true; el.volume = 0; } catch (e) {}
+    }
   }
   // 渲染预览用的 <video> 也归这条闸管，不然点一次预览就漏一次声
   const pv = $('previewvid');
@@ -6783,11 +7190,13 @@ function applyDoc(payload, reset) {
     }
     /* 换工程时把上一份的叠加视频层 / 混音元素全部拆掉：
        旧 <video> 留着会继续缓冲、继续解码，几份工程来回切就攒一堆。 */
-    for (const [, el] of vlayEls) {
-      try { el.pause(); } catch (e) {}
-      el.remove();
+    for (const [, pool] of vlayPools) {
+      for (const el of [pool.a, pool.b]) {
+        try { el.pause(); } catch (e) {}
+        el.remove();
+      }
     }
-    vlayEls.clear();
+    vlayPools.clear();
     for (const [id, el] of Array.from(audioEls)) {
       try { el.pause(); } catch (e) {}
       el.remove();

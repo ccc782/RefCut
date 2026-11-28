@@ -188,6 +188,10 @@ def build_ass(doc, out_path):
 
     花字是数据：换字、改字号、改描边、换入场动效都只重写这一份 .ass，
     不重出任何素材。预览层读的是同一组字段，所以预览和导出同一个样子。
+
+    两种栅格器的可接受误差见 docs/字幕渲染容差.md：
+    字号 ±2%、底边 ±1% 画高、描边 ±1px、覆盖率 ±3 个百分点；
+    抗锯齿和 hinting 造成的单像素差不算失败。
     """
     lines = [c for c in doc.clips if c.get("text")]
     if not lines:
@@ -430,17 +434,20 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
             op = 1.0 if is_baked else rect["opacity"]
             lab = f"cv{ti}_{i}"
 
-            trans = _lib.transition_of(c.get("transitionIn"))
-            tsec = float(c.get("transitionDuration") or 0) or float(trans.get("dur") or 0)
+            # 转场类型、有效时长、能不能接，统一由 compose.transition_meta 给。
+            # 以前这里自己夹一次时长，预览拿不到同一套数，两边长度会对不上。
+            trans = compose.transition_meta(doc, c)
+            tsec = float(trans.get("duration") or 0.0)
 
             # 这一段会不会和上一段交叉
             gap = None if seg is None else a - (seg["start"] + seg["dur"])
             joins = seg is not None and abs(gap) <= 0.02
-            use_x = (joins and bool(trans.get("xfade")) and tsec > 0.05
-                     and not (c.get("page")))
+            use_x = bool(joins and trans.get("active") and tsec > 0.05
+                         and not (c.get("page")))
             if use_x:
-                tsec = min(tsec, max(0.06, clip_dur * 0.4),
-                           max(0.06, seg["dur"] * 0.4))
+                # 时长已在 compose 里按上一段 / 本段各 40% 夹过；
+                # 这里只防御脏数据，不再产生第二套规则。
+                tsec = max(0.06, min(tsec, clip_dur * 0.4, seg["dur"] * 0.4))
 
             # 有转场时 B 要先垫 tsec 秒：优先用 srcStart 之前的真实素材，
             # 不够就冻结首帧补，这样交叉发生在切口之前，时间线长度不变。
@@ -606,7 +613,13 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
     else:
         audio_parts.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{dur:.3f}[aout]")
 
-    return ";".join(parts + audio_parts), vlabel, "aout"
+    # 总线上加一道限幅：音量增益允许到 4.0，混音后可能过 0 dBFS。
+    # 预览的 WebAudio 总线用同一个天花板（compose.GAIN_LIMIT）。
+    audio_parts.append(
+        f"[aout]alimiter=limit={compose.GAIN_LIMIT}:attack=5:release=50:"
+        f"level=0[aoutl]")
+
+    return ";".join(parts + audio_parts), vlabel, "aoutl"
 
 
 # ---------------------------------------------------------------- 执行

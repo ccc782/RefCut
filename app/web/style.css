@@ -1299,10 +1299,24 @@ body.screen-editor #btn-back { display: flex; }
   overflow: hidden;
 }
 
+/* 画面底：导出端按画幅 pad 成纯黑，预览必须同底色，
+   否则超出视频/图片覆盖范围的区域是面板白底，一截就"全白"。
+   几何由 layoutStage() 按 stageRect() 铺满画面矩形，z 低于所有图层。 */
+#stage-back {
+  position: absolute;
+  display: none;
+  background: #000;
+  pointer-events: none;
+  z-index: 0;
+}
+
 #dropzone {
   width: min(220px, calc(100% - 8px));
   height: 150px;
   max-height: 100%;
+  /* 空档提示要压在画面黑底上，不能被 #stage-back 盖住 */
+  position: relative;
+  z-index: 1;
   border: 1px dashed var(--border);
   border-radius: var(--radius-sm);
   display: flex;
@@ -1324,6 +1338,8 @@ body.screen-editor #btn-back { display: flex; }
   display: none;
   object-fit: contain;
   background: #000;
+  position: relative;
+  z-index: 1;
 }
 
 /* 双路视频：两路绝对定位叠在同一格。

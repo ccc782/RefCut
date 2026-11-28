@@ -54,6 +54,49 @@ STYLES = {
 KEYFRAME_PROPS = ("x", "y", "scale", "rotate", "opacity", "volume")
 EASINGS = ("linear", "in", "out", "inout", "back", "hold")
 
+# 音频增益上限。预览（WebAudio）和导出（ffmpeg volume）都按这一个数收口，
+# 以前预览卡在 1.0、导出能到 4.0，同一段素材两边听感不一样。
+GAIN_MAX = 4.0
+# 限幅器天花板：0.97 ≈ -0.26 dBFS，留一点余量给 AAC 编码。
+GAIN_LIMIT = 0.97
+
+# 预览能真实表现的转场家族。前端按 family 做 CSS 合成；
+# 不在表里的转场必须在界面上明确提示「仅导出生效」，不允许静默当硬切。
+TRANSITION_FAMILIES = {
+    "cut": "cut",
+    # 实测 ffmpeg xfade：fade / fadefast / fadeslow 都是直接交叉淡化，
+    # 不是过黑场；真正过黑 / 过白的是 fadeblack / fadewhite。
+    "fade": "dissolve", "dissolve": "dissolve",
+    "fadefast": "dissolve", "fadeslow": "dissolve",
+    "fadegrays": "fade",
+    "fadewhite": "flash", "fadeblack": "flash",
+    "hblur": "blur",
+    "slideleft": "slide", "slideright": "slide",
+    "slideup": "slide", "slidedown": "slide",
+    "squeezeh": "squeeze", "squeezev": "squeeze",
+    "wipeleft": "wipe", "wiperight": "wipe", "wipeup": "wipe",
+    "wipedown": "wipe", "wipetl": "wipe", "wipetr": "wipe",
+    "wipebl": "wipe", "wipebr": "wipe",
+    "smoothleft": "smooth", "smoothright": "smooth",
+    "smoothup": "smooth", "smoothdown": "smooth",
+    "coverleft": "cover", "coverright": "cover",
+    "coverup": "cover", "coverdown": "cover",
+    "revealleft": "reveal", "revealright": "reveal",
+    "revealup": "reveal", "revealdown": "reveal",
+    "circleopen": "circle", "circleclose": "circle",
+    "circlecrop": "circle", "radial": "circle",
+    "rectcrop": "rect",
+    "vertopen": "split", "vertclose": "split",
+    "horzopen": "split", "horzclose": "split",
+    "diagtl": "diag", "diagtr": "diag",
+    "diagbl": "diag", "diagbr": "diag",
+    "zoomin": "zoom", "distance": "zoom",
+}
+# 这五个转场需要逐像素/逐条带合成，浏览器预览没有等价实现。
+TRANSITION_PREVIEW_MISSING = {
+    "pixelize", "hlslice", "hrslice", "vuslice", "vdslice",
+}
+
 
 def _f(x, default=0.0):
     try:
@@ -119,6 +162,91 @@ def kf_value(clip, prop, local_t, default=None):
 
 def has_kf(clip, props=KEYFRAME_PROPS):
     return any(kf_list(clip, p) for p in props)
+
+
+def has_visual_kf(clip):
+    """画面类关键帧（不含音量）。音量关键帧只影响声音，不需要烘画面。"""
+    return any(kf_list(clip, p) for p in ("x", "y", "scale", "rotate", "opacity"))
+
+
+# ---------------------------------------------------------------- 转场
+
+def transition_meta(doc, clip):
+    """一条片段入场转场的「事实」：类型、有效时长、前一条、预览能力。
+
+    导出与预览都读这里。时长夹取规则以前只写在 render.build_filter 里，
+    预览拿不到，于是同一段转场两边长度不一样。
+    """
+    from core import library
+
+    cid = clip.get("id")
+    tid = str(clip.get("transitionIn") or "cut").lower()
+    info = library.transition_of(tid)
+    xfade = info.get("xfade")
+    out = {
+        "active": False, "type": tid, "xfade": xfade, "name": info.get("name") or "",
+        "duration": 0.0, "prevId": "", "start": float(clip.get("start") or 0.0),
+        "family": TRANSITION_FAMILIES.get(xfade or "cut", "cut"),
+        "preview": True, "reason": "",
+    }
+    if not xfade or tid == "cut":
+        out["reason"] = "cut"
+        return out
+    if clip.get("page"):
+        out["reason"] = "page"
+        return out
+    prev = None
+    for c in doc.clips_on(clip.get("track")):
+        if c.get("id") == cid:
+            break
+        prev = c
+    if prev is None:
+        out["reason"] = "first"
+        return out
+    gap = float(clip.get("start") or 0.0) - (
+        float(prev.get("start") or 0.0) + clip_duration(prev))
+    if abs(gap) > 0.02:
+        out["reason"] = "gap"
+        return out
+    raw = _f(clip.get("transitionDuration")) or _f(info.get("dur"), 0.5)
+    dur = min(raw, max(0.06, clip_duration(clip) * 0.4),
+              max(0.06, clip_duration(prev) * 0.4))
+    if dur <= 0.05:
+        out["reason"] = "too-short"
+        return out
+    out.update({
+        "active": True,
+        "duration": round(dur, 3),
+        "prevId": prev.get("id") or "",
+        "start": round(float(clip.get("start") or 0.0) - dur, 3),
+        "reason": "",
+    })
+    if (xfade in TRANSITION_PREVIEW_MISSING) or (xfade not in TRANSITION_FAMILIES):
+        out["preview"] = False
+        out["family"] = "unsupported"
+    return out
+
+
+def transition_at(doc, t):
+    """第 t 秒正在进行的转场：[{track, a, b, meta, u}]，u 是 0..1 进度。"""
+    out = []
+    t = max(0.0, _f(t))
+    for tr in doc.tracks:
+        if tr.get("kind") != "video" or tr.get("hidden"):
+            continue
+        for c in doc.clips_on(tr["id"]):
+            meta = transition_meta(doc, c)
+            if not meta["active"]:
+                continue
+            if not (meta["start"] <= t < float(c.get("start") or 0.0)):
+                continue
+            a = doc.clip(meta["prevId"])
+            if not a:
+                continue
+            u = (t - meta["start"]) / max(1e-6, meta["duration"])
+            out.append({"track": tr["id"], "a": a, "b": c,
+                        "meta": meta, "u": max(0.0, min(1.0, u))})
+    return out
 
 
 # ---------------------------------------------------------------- 几何
@@ -197,7 +325,13 @@ def layers_at(doc, t):
             continue
         for c in doc.clips_on(tr["id"]):
             dur = clip_duration(c)
-            if not (c["start"] <= t + 1e-6 and t < c["start"] + dur):
+            meta = transition_meta(doc, c) if kind == "video" else None
+            normal = c["start"] <= t + 1e-6 and t < c["start"] + dur
+            # 转场提前量：B 在正式入点之前就被 xfade 拉进来，
+            # 预览也要在这段窗口里显示 B，否则转场只剩硬切。
+            pre = bool(meta and meta["active"]
+                       and meta["start"] <= t < float(c["start"]))
+            if not (normal or pre):
                 continue
             local = t - c["start"]
             akind = _asset_kind(doc, c)
@@ -252,6 +386,12 @@ def layers_at(doc, t):
                     "effectAmount": _f(c.get("effectAmount"), 1.0),
                     **rect,
                 }
+                if pre:
+                    # 负的 local 表示「入点之前」；srcTime 夹回 0，
+                    # 和导出 tpad 冻首帧的行为一致。
+                    layer["srcTime"] = round(max(0.0, c["srcStart"] + local * speed), 3)
+                    layer["pre"] = True
+                    layer["transition"] = meta
             out.append(layer)
     out.sort(key=lambda x: (x["z"], 0 if x["type"] == "video" else 1))
     return out
@@ -334,7 +474,7 @@ def audio_plan(doc):
                 "srcStart": c["srcStart"],
                 "srcEnd": c["srcEnd"],
                 "speed": max(0.05, _f(c.get("speed"), 1.0)),
-                "gain": round(gain, 4),
+                "gain": round(min(GAIN_MAX, gain), 4),
                 # 关键帧音量要用「轨道音量」单独乘，不能复用已经乘过的 gain
                 "trackVolume": round(max(0.0, _f(tr.get("volume"), 1.0)), 4),
                 "kf": c.get("kf") or {},
@@ -357,7 +497,7 @@ def gain_at(doc, clip, local_t):
         g *= max(0.0, local_t / min(fi, dur / 3 or fi))
     if fo > 0 and local_t > dur - fo:
         g *= max(0.0, (dur - local_t) / min(fo, dur / 3 or fo))
-    return max(0.0, min(4.0, g))
+    return max(0.0, min(GAIN_MAX, g))
 
 
 # ---------------------------------------------------------------- 给界面
@@ -413,6 +553,9 @@ def plan(doc):
             "align": int(_f(c.get("align"), 2) or 2),
             "anim": c.get("anim") or "none",
             "kf": c.get("kf") or {},
+            # 转场：有效时长、前一条、预览能不能表现，全在这里。
+            "transition": transition_meta(doc, c),
+            "visualKf": has_visual_kf(c),
         }
         if typ == "text":
             item["box"] = text_box(doc, c)
@@ -420,6 +563,8 @@ def plan(doc):
     return {"ok": True, "width": W, "height": H, "fps": doc.fps,
             "duration": doc.duration(), "revision": doc.revision,
             "tracks": tracks, "clips": clips,
+            "gainMax": GAIN_MAX, "gainLimit": GAIN_LIMIT,
+            "transitionMissing": sorted(TRANSITION_PREVIEW_MISSING),
             "styles": {k: {"marginV": v["margin_v"], "fontScale": v["font_scale"]}
                        for k, v in STYLES.items()}}
 
@@ -488,16 +633,92 @@ def frames_to_mov(frames_dir, out_path, fps=30):
     return str(out_path) if Path(out_path).exists() else ""
 
 
+def bake_video_clip(doc, clip, out_path, fps=30, progress=None):
+    """把带关键帧 / 旋转的视频片段逐帧画成带 alpha 的透明视频。
+
+    为什么不在 ffmpeg 滤镜里直接写表达式：
+      - scale 能在 eval=frame 下变尺寸，但下游 rotate/overlay 不接受
+        尺寸每帧变化，滤镜图会报 "Frame size changed"；
+      - 旋转中心、位置关键帧、透明度三条曲线要同时成立，表达式拼起来
+        很容易和 compose.layer_rect 走偏。
+    逐帧用同一份 layer_rect 画，预览和导出才是同一条曲线。
+    """
+    import subprocess
+    import sys
+
+    import engine
+    from PIL import Image
+
+    src = doc.assets.get(clip.get("assetId") or "") or {}
+    path = src.get("path")
+    if not path or not Path(path).exists():
+        return ""
+    W, H = frame_size(doc)
+    dur = max(0.04, clip_duration(clip))
+    fps = max(1, int(round(fps or doc.fps or 30)))
+    n = max(1, int(round(dur * fps)))
+    speed = max(0.05, _f(clip.get("speed"), 1.0))
+    work = Path(out_path).with_suffix("")
+    if work.exists():
+        import shutil
+        shutil.rmtree(work, ignore_errors=True)
+    raw = work / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
+    cmd = [engine.FFMPEG, "-y", "-v", "error",
+           "-ss", f"{float(clip['srcStart']):.3f}",
+           "-t", f"{max(0.04, float(clip['srcEnd']) - float(clip['srcStart'])):.3f}",
+           "-i", str(path),
+           # 抽帧先按画布上限缩一遍：4K 原片逐帧 PNG 会把临时盘吃满，
+           # 后面还要按 frame 的 w/h 再缩，这里先降一次没有画质损失。
+           "-vf", (f"setpts=(PTS-STARTPTS)/{speed:g},fps={fps},"
+                   f"scale=w='min(iw,{W})':h='min(ih,{H})':"
+                   f"force_original_aspect_ratio=decrease"),
+           "-q:v", "2", "-start_number", "0", str(raw / "f%05d.jpg")]
+    flags = 0x08000000 if sys.platform == "win32" else 0
+    subprocess.run(cmd, capture_output=True, creationflags=flags)
+    paths = sorted(raw.glob("f*.jpg"))
+    if not paths:
+        return ""
+    for i in range(n):
+        lt = min(dur, i / fps)
+        rect = layer_rect(doc, clip, lt)
+        base = Image.open(paths[min(i, len(paths) - 1)]).convert("RGBA")
+        cw, ch = rect["w"], rect["h"]
+        k = min(cw / base.width, ch / base.height)
+        iw, ih = max(1, int(base.width * k)), max(1, int(base.height * k))
+        img = base.resize((iw, ih), Image.LANCZOS)
+        if abs(rect["rotate"]) > 0.01:
+            img = img.rotate(-rect["rotate"], resample=Image.BICUBIC, expand=True)
+        alpha = rect["opacity"]
+        if alpha < 0.999:
+            a = img.getchannel("A").point(lambda v: int(v * alpha))
+            img.putalpha(a)
+        frame = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        cx = rect["x"] + cw // 2
+        cy = rect["y"] + ch // 2
+        frame.alpha_composite(img, (cx - img.width // 2, cy - img.height // 2))
+        frame.save(work / f"f{i:05d}.png", compress_level=1)
+        if progress and i and i % 60 == 0:
+            progress(f"烘焙视频动效 {i}/{n}")
+    return str(work)
+
+
 def needs_bake(doc, clip):
     """这条片段要不要逐帧烘。
 
-    图片只要带关键帧或旋转就得烘：ffmpeg 的 scale 不吃时间表达式，
-    旋转也会把 pad 的几何算错。普通图片还走老的快路径。
+    图片和视频只要带画面关键帧或旋转就得烘：
+      - 图片本来就要逐帧画；
+      - 视频的 scale 在 ffmpeg 里变尺寸会打断下游滤镜，
+        旋转中心 / 位置关键帧也没法用一条 overlay 表达式同时成立。
+    普通图片、普通视频还走老的快路径。
     """
     a = doc.assets.get(clip.get("assetId") or "") or {}
-    if a.get("kind") != "image":
-        return False
-    return bool(has_kf(clip)) or abs(_f(clip.get("rotate"))) > 0.01
+    kind = a.get("kind")
+    if kind == "image":
+        return bool(has_kf(clip)) or abs(_f(clip.get("rotate"))) > 0.01
+    if kind == "video":
+        return bool(has_visual_kf(clip)) or abs(_f(clip.get("rotate"))) > 0.01
+    return False
 
 
 def bake_layers(doc, fps=None, progress=None, cache_dir=None):
@@ -523,11 +744,21 @@ def bake_layers(doc, fps=None, progress=None, cache_dir=None):
         key = hashlib.sha1(sig.encode("utf-8")).hexdigest()[:16]
         mov = root / f"{key}.mov"
         if not mov.exists():
-            frames = bake_image_clip(doc, c, root / key, fps=fps, progress=progress)
+            a_kind = (doc.assets.get(c.get("assetId") or "") or {}).get("kind")
+            if a_kind == "video":
+                frames = bake_video_clip(doc, c, root / key, fps=fps,
+                                         progress=progress)
+            else:
+                frames = bake_image_clip(doc, c, root / key, fps=fps,
+                                         progress=progress)
             if not frames:
                 continue
             made = frames_to_mov(frames, mov, fps=fps)
             if not made:
                 continue
+            # 中间帧只是烘 mov 的原料，mov 进缓存后立刻清掉，
+            # 否则一条 3 分钟的动效片段能留下上千张全画布 PNG。
+            import shutil
+            shutil.rmtree(frames, ignore_errors=True)
         out[c["id"]] = str(mov)
     return out
