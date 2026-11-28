@@ -1,0 +1,40 @@
+{
+  "format": "motiongit-template",
+  "specVersion": "0.1.0-draft.1",
+  "template": {
+    "id": "refcut-quote-card",
+    "version": "1.0.0",
+    "name": "金句卡",
+    "description": "一句狠话压满画面。引号弹入、文字从左揭开、署名后到，适合直播金句和情绪高点。",
+    "language": "zh"
+  },
+  "runtime": {
+    "profile": "adudir.page/1",
+    "entry": "src/index.html"
+  },
+  "parameters": {
+    "schema": "params.schema.json",
+    "defaultPreset": "presets/demo.json"
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": { "num": 60, "den": 1 },
+    "layouts": {
+      "landscape": { "width": 1920, "height": 1080 },
+      "portrait": { "width": 1080, "height": 1920 }
+    },
+    "defaultLayout": "landscape"
+  },
+  "preview": {
+    "cover": "previews/cover.svg"
+  },
+  "ai": {
+    "entry": "guide.json",
+    "guide": "guide.json"
+  },
+  "license": {
+    "id": "MIT",
+    "file": "licenses/TEMPLATE-LICENSE.txt"
+  }
+}

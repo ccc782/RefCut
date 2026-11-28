@@ -1,0 +1,433 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+语音转录
+========
+
+把素材里的说话变成带时间戳的文字，是"听懂台词"的基础。
+
+没有它，AI 只能靠音量和画面猜；有了它，AI 能说
+"把 42 秒那句『我倒闭了』放前面当钩子"。
+
+三件事：
+    transcribe(path)     整条素材转写
+    to_srt(segments)     转成 SRT
+    to_captions(doc, ...) 直接铺到时间线的字幕轨上
+
+模型：faster-whisper（本地、免费、不上传）。
+模型随安装包一起落地，启动直接读本地目录，不联网。
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+APP_DIR = Path(__file__).resolve().parent.parent
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(0, str(APP_DIR))
+
+CACHE = Path(os.environ.get("TEMP", "/tmp")) / "refcut-asr"
+CACHE.mkdir(parents=True, exist_ok=True)
+
+# 国内访问 HF 经常断，默认走镜像；用户设了 HF_ENDPOINT 就用他的
+if not os.environ.get("HF_ENDPOINT"):
+    os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+
+
+_MODEL_CACHE = {}
+
+
+_HOT_DEFAULTS = (
+    "东东电竞 飘柔 刘旭东 大将军 二创 直播切片 口播 弹幕 三角洲行动 "
+    "绝密航天 航天基地 重楼 威龙 切片 直播"
+)
+
+
+def _user_dir():
+    return Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "RefCut"
+
+
+def default_size():
+    """转写默认用多大的模型。用户可以在 RefCut\\AsrModel.txt 里改。"""
+    size = os.environ.get("REFCUT_ASR_SIZE") or ""
+    try:
+        f = _user_dir() / "AsrModel.txt"
+        if f.exists():
+            size = f.read_text(encoding="utf-8").strip() or size
+    except OSError:
+        pass
+    size = (size or "auto").strip().lower()
+    ok = ("auto", "sensevoice", "tiny", "base", "small", "medium", "large-v3")
+    return size if size in ok else "auto"
+
+
+def hotwords():
+    """专有名词表；第一次运行写一份默认的，用户可以直接改。
+
+    Whisper 对陌生的人名 / 战队名 / 梗名很容易听错，先把这些词喂给它，
+    命中率明显高一截。
+    """
+    f = _user_dir() / "AsrHotwords.txt"
+    if not f.exists():
+        try:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text("\n".join(_HOT_DEFAULTS.split()) + "\n", encoding="utf-8")
+        except OSError:
+            pass
+    try:
+        lines = [x.strip() for x in f.read_text(encoding="utf-8").splitlines()]
+    except OSError:
+        lines = _HOT_DEFAULTS.split()
+    out = []
+    for x in lines:
+        if x and not x.startswith("#") and x not in out:
+            out.append(x)
+    return out
+
+
+def _model_roots():
+    """所有可能落过模型的目录，按优先级排。
+
+    第一个是安装包自带的 models 目录（app\\models），装完即用、不联网；
+    第二个是应用自己的缓存（%TEMP%\\refcut-asr\\models），
+    后面两个是用户机器上本来就有的 HuggingFace 缓存 —— 装了别的
+    whisper 工具的话模型通常躺在那里，不该为同一份权重再下一遍。
+    """
+    roots = [APP_DIR / "models", CACHE / "models"]
+    hub = os.environ.get("HF_HUB_CACHE")
+    if hub:
+        roots.append(Path(hub))
+    home = Path(os.environ.get("USERPROFILE") or Path.home())
+    roots.append(home / ".cache" / "huggingface" / "hub")
+    seen, out = set(), []
+    for r in roots:
+        key = str(r).lower()
+        if key in seen or not r.exists():
+            continue
+        seen.add(key)
+        out.append(r)
+    return out
+
+
+def _local_model_dir(size="small"):
+    """找本地已落地的模型目录；找不到返回 None（调用方再退回按名字加载）。"""
+    want = f"faster-whisper-{size}"
+    for root in _model_roots():
+        for d in root.glob(f"models--*--{want}/snapshots/*"):
+            try:
+                if (d / "model.bin").exists():
+                    return d
+            except OSError:
+                continue
+        # 也认直接摊平的目录（model.bin 直接躺在里面）
+        for d in (root / want, root / size):
+            if (d / "model.bin").exists():
+                return d
+    return None
+
+
+def _model(size="small"):
+    key = str(size)
+    hit = _MODEL_CACHE.get(key)
+    if hit is not None:
+        return hit
+    from faster_whisper import WhisperModel
+    local = _local_model_dir(size)
+    if local is not None:
+        # 传本地目录：faster-whisper 不会再去 hub 探测，加载即用
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+        os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+        model = WhisperModel(str(local), device="cpu", compute_type="int8")
+    else:
+        # 兜底才联网：连不上时快速失败，不要卡在探测上
+        os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "8")
+        os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "15")
+        model = WhisperModel(size, device="cpu", compute_type="int8",
+                             download_root=str(CACHE / "models"))
+    _MODEL_CACHE[key] = model
+    return model
+
+
+def _cache_path(path, size):
+    import hashlib
+    p = Path(path)
+    try:
+        st = p.stat()
+        # 末尾的 hw2 是转写参数版本号：改了热词/解码参数就让旧缓存作废
+        key = f"{p.name}_{st.st_size}_{int(st.st_mtime)}_{size}_hw2"
+    except OSError:
+        key = f"{p.name}_{size}_hw2"
+    h = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+    return CACHE / f"asr_{h}.json"
+
+
+def transcribe(path, size=None, progress=None, force=False, cancel=None):
+    """转写一条素材。返回 {ok, segments, text, ...}。"""
+    path = str(path)
+    size = size or default_size()
+    size = str(size).strip().lower()
+    if not Path(path).exists():
+        return {"ok": False, "error": "找不到文件", "segments": []}
+
+    engine = "whisper"
+
+    def _mod(name):
+        try:
+            return __import__("core." + name, fromlist=[name])
+        except Exception:
+            try:
+                return __import__(name)
+            except Exception:
+                return None
+
+    _sense = _mod("asr_sense")
+    _para = _mod("asr_paraformer")
+
+    if size in ("auto", "sensevoice", "paraformer"):
+        # auto 仍然走 SenseVoice：实测 20 秒切段下 Paraformer 会偶发叠词，
+        # 只有用户明确选「准」才用 Paraformer。
+        want_para = (size == "paraformer")
+        if want_para:
+            if _para is None:
+                return {"ok": False, "error": "Paraformer 模块缺失", "segments": []}
+            if not _para.available():
+                # 选了「准」但模型还没下：先下再转
+                try:
+                    from . import models as _models
+                except Exception:
+                    _models = None
+                if _models is not None:
+                    if progress:
+                        progress("下载 Paraformer 模型（约 227 MB）……")
+                    r = _models.ensure("paraformer", progress=progress)
+                    if not r.get("ok") and size == "paraformer":
+                        return {"ok": False, "error": r.get("error") or "模型下载失败",
+                                "segments": []}
+            if _para.available():
+                engine = "paraformer"
+            elif size == "paraformer":
+                return {"ok": False, "error": "Paraformer 模型不可用", "segments": []}
+        if engine != "paraformer":
+            if _sense is not None and _sense.available():
+                engine = "sensevoice"
+            elif size == "sensevoice":
+                return {"ok": False, "error": "SenseVoice 模型缺失，请重新安装", "segments": []}
+            else:
+                size = "small"
+
+    if size == "whisper-turbo":
+        size = "large-v3-turbo"
+
+    cache_key = f"{size}_{engine}"
+    cached = _cache_path(path, cache_key)
+    if cached.exists() and not force:
+        try:
+            data = json.loads(cached.read_text(encoding="utf-8"))
+            segs = data.get("segments") or []
+            if segs and (data.get("genderV") != 5
+                         or any("gender" not in s for s in segs)):
+                # 旧缓存没有男女声：就地补一次，不必重跑整条转写
+                try:
+                    from . import gender as _gender
+                except Exception:
+                    try:
+                        import gender as _gender  # type: ignore
+                    except Exception:
+                        _gender = None
+                if _gender is not None:
+                    _gender.tag_file(path, segs)
+                    data["genderV"] = 5
+                    try:
+                        cached.write_text(json.dumps(data, ensure_ascii=False),
+                                          encoding="utf-8")
+                    except Exception:
+                        pass
+            data["cached"] = True
+            return data
+        except Exception:
+            pass
+
+    if engine in ("sensevoice", "paraformer"):
+        if progress:
+            progress("加载语音模型……")
+        mod = _para if engine == "paraformer" else _sense
+        data = mod.transcribe(path, progress=progress, cancel=cancel,
+                              hotwords=hotwords())
+        if data.get("ok"):
+            data["genderV"] = 5
+            try:
+                cached.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            except Exception:
+                pass
+        return data
+
+    if progress:
+        progress("加载语音模型……")
+    try:
+        model = _model(size)
+    except Exception as exc:
+        return {"ok": False, "error": f"模型加载失败：{exc}", "segments": []}
+
+    if progress:
+        progress("转写中……")
+    words_hint = hotwords()
+    kwargs = dict(
+        language="zh", vad_filter=True,
+        vad_parameters={"min_silence_duration_ms": 400},
+        word_timestamps=True, beam_size=5,
+        # 不让上一段猜的内容污染下一段，长视频最明显
+        condition_on_previous_text=False,
+        no_speech_threshold=0.6,
+    )
+    if words_hint:
+        kwargs["initial_prompt"] = "以下是中文直播切片口播，可能出现：" + "、".join(words_hint) + "。"
+        kwargs["hotwords"] = " ".join(words_hint)
+    try:
+        try:
+            segs, info = model.transcribe(path, **kwargs)
+        except TypeError:
+            # 老版本 faster-whisper 不认 hotwords
+            kwargs.pop("hotwords", None)
+            segs, info = model.transcribe(path, **kwargs)
+    except Exception as exc:
+        return {"ok": False, "error": f"转写失败：{exc}", "segments": []}
+
+    out = []
+    for s in segs:
+        if cancel and cancel():
+            return {"ok": False, "cancelled": True, "error": "已取消", "segments": []}
+        words = [{"start": round(float(w.start), 2),
+                  "end": round(float(w.end), 2),
+                  "word": w.word} for w in (s.words or [])]
+        out.append({"start": round(float(s.start), 2),
+                    "end": round(float(s.end), 2),
+                    "text": (s.text or "").strip(),
+                    "words": words})
+
+    data = {"ok": True, "language": info.language,
+            "duration": round(float(info.duration), 2),
+            "size": size, "segments": out,
+            "text": "".join(x["text"] for x in out), "genderV": 5}
+    try:
+        from . import gender as _gender
+    except Exception:
+        try:
+            import gender as _gender  # type: ignore
+        except Exception:
+            _gender = None
+    if _gender is not None:
+        try:
+            _gender.tag_file(path, out)
+        except Exception:
+            pass
+    try:
+        cached.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+    return data
+
+
+# ---------------------------------------------------------------- 输出格式
+
+def _ts(t, sep=","):
+    h = int(t // 3600)
+    m = int((t % 3600) // 60)
+    s = t % 60
+    return f"{h:02d}:{m:02d}:{s:06.3f}".replace(".", sep)
+
+
+def to_srt(segments):
+    lines = []
+    for i, s in enumerate(segments, 1):
+        lines.append(f"{i}\n{_ts(s['start'])} --> {_ts(s['end'])}\n{s['text']}\n")
+    return "\n".join(lines)
+
+
+def to_captions(segments, max_chars=16, max_dur=4.0, min_dur=0.6):
+    """把逐句转写切成字幕条（一行不超过 max_chars 字）。"""
+    cues = []
+    for s in segments:
+        text = (s.get("text") or "").strip()
+        if not text:
+            continue
+        words = s.get("words") or []
+        if words:
+            buf, t0 = [], None
+            for w in words:
+                if t0 is None:
+                    t0 = w["start"]
+                buf.append(w["word"])
+                joined = "".join(buf).strip()
+                if len(joined) >= max_chars or (w["end"] - t0) >= max_dur:
+                    cues.append({"start": t0, "end": w["end"], "text": joined})
+                    buf, t0 = [], None
+            if buf:
+                cues.append({"start": t0, "end": words[-1]["end"],
+                             "text": "".join(buf).strip()})
+        else:
+            # 没有词级时间戳就按字数均分
+            n = max(1, len(text) // max_chars + (1 if len(text) % max_chars else 0))
+            step = (s["end"] - s["start"]) / n
+            for k in range(n):
+                piece = text[k * max_chars:(k + 1) * max_chars]
+                if piece:
+                    cues.append({"start": s["start"] + k * step,
+                                 "end": s["start"] + (k + 1) * step,
+                                 "text": piece})
+    return [c for c in cues if c["end"] - c["start"] >= min_dur * 0.5]
+
+
+def captions_to_clips(cues, track="T1", limit=None):
+    """字幕条 → 可以塞进 Doc.add_clips 的条目。"""
+    out = []
+    for c in cues:
+        dur = round(c["end"] - c["start"], 3)
+        if dur <= 0.05:
+            continue
+        out.append({"start": round(c["start"], 3),
+                    "duration": dur, "srcStart": 0, "srcEnd": dur,
+                    "text": c["text"]})
+        if limit and len(out) >= limit:
+            break
+    return out
+
+
+def words_in_range(segments, a, b):
+    """取 [a, b] 时间范围内的文字，用来给 Agent 定位。"""
+    hits = []
+    for s in segments:
+        if s["end"] < a or s["start"] > b:
+            continue
+        hits.append({"start": s["start"], "end": s["end"], "text": s["text"]})
+    return hits
+
+
+def search(segments, query):
+    """在台词里搜一段话，返回时间戳。给"帮我找到他说 XX 的地方"用。"""
+    q = (query or "").strip()
+    if not q:
+        return []
+    def _pack(s):
+        row = {"start": s["start"], "end": s["end"], "text": s["text"]}
+        if s.get("gender"):
+            row["gender"] = s["gender"]
+            row["f0"] = s.get("f0", 0)
+        if s.get("genderSpans"):
+            row["genderSpans"] = s["genderSpans"]
+        return row
+    hits = []
+    for s in segments:
+        if q in (s.get("text") or ""):
+            hits.append(_pack(s))
+    if hits:
+        return hits
+    # 退一步：按字拆开匹配
+    chars = [c for c in q if c.strip()]
+    for s in segments:
+        text = s.get("text") or ""
+        if sum(1 for c in chars if c in text) >= max(2, len(chars) * 0.7):
+            hits.append(_pack(s))
+    return hits

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "quote": {
+      "type": "string",
+      "default": "我不是来赚钱的，我是来改命的。",
+      "maxLength": 48,
+      "title": "金句"
+    },
+    "author": {
+      "type": "string",
+      "default": "—— 冷咖啡",
+      "maxLength": 24,
+      "title": "署名"
+    },
+    "accent": {
+      "type": "string",
+      "format": "color",
+      "default": "#E6AC42",
+      "title": "强调色"
+    },
+    "bg": {
+      "type": "string",
+      "format": "color",
+      "default": "#0B0B0D",
+      "title": "背景色"
+    }
+  }
+}

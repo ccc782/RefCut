@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "type": "string",
+      "enum": ["landscape", "portrait"],
+      "default": "landscape",
+      "title": "画幅"
+    },
+    "title": {
+      "type": "string",
+      "default": "我倒闭了？",
+      "maxLength": 24,
+      "title": "主标题"
+    },
+    "sub": {
+      "type": "string",
+      "default": "大将军来的第一天",
+      "maxLength": 40,
+      "title": "副标题"
+    },
+    "accent": {
+      "type": "string",
+      "format": "color",
+      "default": "#FFD400",
+      "title": "强调色"
+    },
+    "bg": {
+      "type": "string",
+      "format": "color",
+      "default": "#0E0E10",
+      "title": "背景色"
+    },
+    "punch": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.6,
+      "maximum": 1.6,
+      "title": "弹入强度"
+    }
+  }
+}

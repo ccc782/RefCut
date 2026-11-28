@@ -1,0 +1,21 @@
+{
+  "schema": "motiongit-guide/1",
+  "template": "refcut-stat-hit",
+  "name": "数据冲击",
+  "purpose": "用一个滚动的数字把成绩砸出来。数字从 0 滚到目标值，背后扫过一条强调色横杠。",
+  "firstReply": "要突出哪个数？击杀、伤害、胜率、涨粉都行，给我数字和单位。",
+  "fit": {
+    "genres": ["gaming", "live", "sports", "business"],
+    "goodFor": ["击杀/伤害结算", "胜率与战绩", "涨粉与成交额", "纪录刷新"],
+    "notFor": ["多个数字同屏对比", "需要精确小数位的财报"]
+  },
+  "materials": [
+    { "role": "number.value", "required": true, "use": "主数字，例如 5" },
+    { "role": "text.suffix", "required": false, "use": "单位，例如 杀 / % / 万" },
+    { "role": "text.label", "required": false, "use": "这数字是什么，例如 本局最高连杀" }
+  ],
+  "paramGroups": [
+    { "id": "data", "title": "数据", "params": ["value", "suffix", "label"] },
+    { "id": "style", "title": "样式", "params": ["kicker", "accent", "bg"] }
+  ]
+}

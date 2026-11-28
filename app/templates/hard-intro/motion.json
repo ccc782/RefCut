@@ -1,0 +1,14 @@
+{
+  "format": "motiongit-template",
+  "specVersion": "0.1.0-draft.1",
+  "template": {
+    "id": "hard-intro",
+    "name": "硬核片头完整动画链 · HARD INTRO",
+    "version": "1.0.0",
+    "description": "复刻「有点硬核电竞」0-11s 完整片头动画：红色像素相机→白字双行砸屏→倒计时→霓虹大字三组。全部缓动按原片逐帧实测（refA 600帧）。"
+  },
+  "runtime": { "entry": "index.html" },
+  "output": { "width": 1920, "height": 1080, "duration": 11.0, "fps": 30 },
+  "parameters": { "schema": "params.json", "defaultPreset": "preset.json" },
+  "ai": { "guide": "guide.json" }
+}

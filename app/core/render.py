@@ -1,0 +1,698 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+渲染层（内核）
+==============
+
+把工程文档渲染成 mp4：多视频轨叠加、多音频轨混音、文本轨烧进画面。
+保持原分辨率、原宽高比，不放大不裁切。
+
+    render(doc, out, ...)      正式导出
+    preview(doc, out, ...)     低清快速预览
+    export_frame(doc, t, out)  抽某一刻的画面
+
+视频合成：先铺一层黑底，再把每段按它的开始时间叠上去（enable 窗口），
+上层的轨道盖在下层上面。音频：每段裁剪 → 调音量 → 按开始时间延迟 → 混音。
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+APP_DIR = Path(__file__).resolve().parent.parent
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(0, str(APP_DIR))
+
+import engine  # noqa: E402
+from core.doc import Doc, clip_duration  # noqa: E402
+
+CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
+
+# pad 用的透明底（拼接/交叉时黑边不参与叠加）
+PAD_ALPHA = "color=black@" + "0"
+FONT_CANDIDATES = [
+    "C:/Windows/Fonts/msyh.ttc",
+    "C:/Windows/Fonts/msyhbd.ttc",
+    "C:/Windows/Fonts/simhei.ttf",
+    "C:/Windows/Fonts/arial.ttf",
+]
+
+
+# ---------------------------------------------------------------- 工具
+
+def _esc_filter_path(path):
+    """ffmpeg 滤镜里的路径转义（Windows 的 C:\\ 要写成 C\\:/）。"""
+    p = str(path).replace("\\", "/")
+    p = p.replace(":", "\\:")
+    p = p.replace("'", "\\'")
+    return p
+
+
+def _atempo(speed):
+    """0.05~10 倍速拆成若干个 0.5~2.0 的 atempo。"""
+    speed = max(0.05, float(speed))
+    parts = []
+    while speed > 2.0:
+        parts.append(2.0)
+        speed /= 2.0
+    while speed < 0.5:
+        parts.append(0.5)
+        speed /= 0.5
+    parts.append(round(speed, 4))
+    return ",".join(f"atempo={p:g}" for p in parts)
+
+
+def _font_file():
+    for f in FONT_CANDIDATES:
+        if Path(f).exists():
+            return f
+    return ""
+
+
+def _ass_time(t):
+    t = max(0.0, float(t))
+    h = int(t // 3600)
+    m = int(t % 3600 // 60)
+    s = t % 60
+    return f"{h:d}:{m:02d}:{s:05.2f}"
+
+
+# 字幕/花字样式表。花字=大字+粗体+描边+底部抬升，字幕=小字+细描边。
+STYLES = {
+    # 字幕：贴底、白字、细描边
+    "subtitle": dict(font_scale=0.048, bold=0, outline=2, margin_v=80,
+                     primary="&H00FFFFFF", outline_c="&H00000000", shadow=0),
+    "caption":  dict(font_scale=0.048, bold=0, outline=2, margin_v=80,
+                     primary="&H00FFFFFF", outline_c="&H00000000", shadow=0),
+    # 钩子：超大、粗体、厚描边，压在画面中下
+    "hook":     dict(font_scale=0.145, bold=-1, outline=9, margin_v=260,
+                     primary="&H00FFFFFF", outline_c="&H00000000", shadow=2),
+    # 标题：大号，压在顶部
+    "title":    dict(font_scale=0.085, bold=-1, outline=6, margin_v=280,
+                     primary="&H00FFFFFF", outline_c="&H00000000", shadow=1),
+    # 高亮：琥珀色（和界面主色一致），中等大小
+    "highlight": dict(font_scale=0.085, bold=-1, outline=5, margin_v=140,
+                      primary="&H003DA3E8", outline_c="&H00000000", shadow=1),
+    # 说明条：小字，左上角
+    "note":     dict(font_scale=0.040, bold=0, outline=2, margin_v=0,
+                     primary="&H00E0E0E0", outline_c="&H00000000", shadow=0),
+}
+
+
+def _ass_color(value, default):
+    """#RRGGBB → ASS 的 &H00BBGGRR；给的不对就退回预设色。"""
+    v = str(value or "").strip().lstrip("#")
+    if len(v) == 3:
+        v = "".join(ch * 2 for ch in v)
+    if len(v) != 6:
+        return default
+    try:
+        r, g, b = int(v[0:2], 16), int(v[2:4], 16), int(v[4:6], 16)
+    except ValueError:
+        return default
+    return f"&H00{b:02X}{g:02X}{r:02X}"
+
+
+_FONT_ALIASES = {
+    "msyh": "Microsoft YaHei", "msyh.ttc": "Microsoft YaHei",
+    "msyhbd": "Microsoft YaHei", "simhei": "SimHei", "simhei.ttf": "SimHei",
+    "simsun": "SimSun", "simsun.ttc": "SimSun", "deng": "DengXian",
+    "deng.ttf": "DengXian", "dengxian": "DengXian", "arial": "Arial",
+    "arial.ttf": "Arial", "impact": "Impact", "impact.ttf": "Impact",
+    "simkai": "KaiTi", "simkai.ttf": "KaiTi", "simfang": "FangSong",
+    "simfang.ttf": "FangSong",
+}
+
+
+def _ass_font(value, fallback):
+    name = str(value or "").strip()
+    if not name:
+        return fallback
+    key = name.lower()
+    if key in _FONT_ALIASES:
+        return _FONT_ALIASES[key]
+    if key.endswith((".ttf", ".ttc", ".otf")):
+        return Path(name).stem
+    return name
+
+
+def _anchor_xy(align, w, h, margin_v):
+    """按小键盘锚点算 ASS 坐标，给 slide 这类要移动的动效用。"""
+    col = (align - 1) % 3
+    row = (align - 1) // 3
+    x = {0: int(w * 0.08), 1: int(w / 2), 2: int(w * 0.92)}[col]
+    if row == 0:
+        y = int(margin_v)
+    elif row == 1:
+        y = int(h / 2)
+    else:
+        y = int(h - margin_v)
+    return x, y
+
+
+def build_ass(doc, out_path):
+    """文本轨 → .ass。预设样式打底，片段自己的花字字段盖上去。
+
+    花字是数据：换字、改字号、改描边、换入场动效都只重写这一份 .ass，
+    不重出任何素材。预览层读的是同一组字段，所以预览和导出同一个样子。
+    """
+    lines = [c for c in doc.clips if c.get("text")]
+    if not lines:
+        return ""
+    font = Path(_font_file()).name if _font_file() else "Microsoft YaHei"
+    if font.lower().endswith(".ttc"):
+        font = "Microsoft YaHei"
+
+    H = doc.height
+    W = doc.width
+    style_rows = []
+    for name, cfg in STYLES.items():
+        size = max(20, int(H * cfg["font_scale"]))
+        style_rows.append(
+            f"Style: {name},{font},{size},{cfg['primary']},&H000000FF,"
+            f"{cfg['outline_c']},&H80000000,{cfg['bold']},0,0,0,100,100,0,0,"
+            f"1,{cfg['outline']},{cfg.get('shadow', 0)},2,40,40,{cfg['margin_v']},1")
+
+    rows = []
+    for i, c in enumerate(sorted(lines, key=lambda c: c["start"])):
+        raw = str(c["text"]).replace("\n", "\\N")
+        raw = raw.replace("{", "(").replace("}", ")")
+        style = c.get("style") or "subtitle"
+        if style not in STYLES:
+            style = "subtitle"
+        base = STYLES[style]
+
+        size = int(c.get("fontSize") or max(20, int(H * base["font_scale"])))
+        primary = _ass_color(c.get("fill"), base["primary"])
+        outline_c = _ass_color(c.get("strokeColor"), base["outline_c"])
+        outline = c.get("stroke")
+        outline = base["outline"] if outline is None else outline
+        shadow = c.get("shadow")
+        shadow = base.get("shadow", 0) if shadow is None else shadow
+        spacing = c.get("spacing") or 0
+        bold = -1 if (c.get("bold") or base["bold"]) else 0
+        align = int(c.get("align") or 2)
+        margin_v = int(base["margin_v"])
+        fname = _ass_font(c.get("font"), font)
+
+        has_own = any(k in c for k in ("font", "fontSize", "fill", "stroke",
+                                       "strokeColor", "shadow", "spacing",
+                                       "align", "bold"))
+        if has_own:
+            style_name = f"c{i}"
+            style_rows.append(
+                f"Style: {style_name},{fname},{size},{primary},&H000000FF,"
+                f"{outline_c},&H80000000,{bold},0,0,0,100,100,{spacing:g},0,"
+                f"1,{outline:g},{shadow:g},{align},40,40,{margin_v},1")
+        else:
+            style_name = style
+
+        tags = []
+        anim = str(c.get("anim") or "none")
+        x, y = _anchor_xy(align, W, H, margin_v)
+        if align != 2:
+            tags.append(f"\\an{int(align)}")
+        if anim == "fade":
+            tags.append("\\fad(220,220)")
+        elif anim == "pop":
+            tags.append("\\fad(60,120)\\fscx55\\fscy55\\t(0,180,\\fscx100\\fscy100)")
+        elif anim == "boom":
+            tags.append("\\fad(0,120)\\fscx135\\fscy135\\t(0,160,\\fscx100\\fscy100)")
+        elif anim == "slide":
+            tags.append(f"\\fad(120,120)\\move({x},{y + max(12, int(H * 0.05))},{x},{y},0,260)")
+        prefix = ("{" + "".join(tags) + "}") if tags else ""
+        rows.append(
+            f"Dialogue: 0,{_ass_time(c['start'])},"
+            f"{_ass_time(c['start'] + clip_duration(c))},{style_name},,0,0,0,,"
+            f"{prefix}{raw}")
+    # 每条花字自己的样式行要在拼文件之前补齐（预设 + 片段覆盖）
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+{chr(10).join(style_rows)}
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    Path(out_path).write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
+    return str(out_path)
+
+
+# ---------------------------------------------------------------- 合成
+
+def _inputs_for(doc):
+    """每个素材只输入一次。返回 ({path: 输入序号}, [输入参数...])。"""
+    index, args = {}, []
+    for a in doc.assets.values():
+        path = a.get("path")
+        if not path or path in index:
+            continue
+        if not Path(path).exists():
+            continue
+        index[path] = len(index)
+        if a.get("kind") == "image" or (a.get("duration") in (0, None)
+                                        and a.get("width")):
+            args += ["-loop", "1", "-t", "3600", "-i", path]
+        else:
+            args += ["-i", path]
+    return index, args
+
+
+def _scale_box(width, height, clip):
+    s = max(0.05, float(clip.get("scale") or 1.0))
+    w = max(2, int(width * s) // 2 * 2)
+    h = max(2, int(height * s) // 2 * 2)
+    return w, h
+
+
+def _split_inputs(doc, index):
+    """
+    同一个素材被几段用到，就要 split 几份。
+    ffmpeg 里一个输入流只能接一条滤镜链，直接复用会报错。
+    """
+    vcount, acount = {}, {}
+    for t in doc.tracks:
+        if t.get("kind") == "video" and not t.get("hidden"):
+            for c in doc.clips_on(t["id"]):
+                p = (doc.assets.get(c.get("assetId") or "") or {}).get("path")
+                if p in index:
+                    vcount[p] = vcount.get(p, 0) + 1
+        if t.get("kind") in ("video", "audio") and not t.get("muted"):
+            for c in doc.clips_on(t["id"]):
+                a = doc.assets.get(c.get("assetId") or "") or {}
+                p = a.get("path")
+                if p in index and a.get("hasAudio", True):
+                    acount[p] = acount.get(p, 0) + 1
+
+    parts, vpool, apool = [], {}, {}
+    for p, n in vcount.items():
+        labs = [f"sv{index[p]}_{k}" for k in range(n)]
+        base = f"[{index[p]}:v]"
+        if n == 1:
+            parts.append(f"{base}null[{labs[0]}]")
+        else:
+            parts.append(f"{base}split={n}" + "".join(f"[{x}]" for x in labs))
+        vpool[p] = labs
+    for p, n in acount.items():
+        labs = [f"sa{index[p]}_{k}" for k in range(n)]
+        base = f"[{index[p]}:a]"
+        if n == 1:
+            parts.append(f"{base}anull[{labs[0]}]")
+        else:
+            parts.append(f"{base}asplit={n}" + "".join(f"[{x}]" for x in labs))
+        apool[p] = labs
+    return parts, vpool, apool
+
+
+def _emit_parts(parts, acc):
+    """把 library 给的 (输入, 滤镜, 输出) 拼进 filter_complex。
+
+    输入标签可能是 "a+b"（blend 两路），要拆成 [a][b]。
+    """
+    for ins, filt, out in parts:
+        head = "".join(f"[{x}]" for x in ins.split("+"))
+        acc.append(f"{head}{filt}" + (f"[{out}]" if out else ""))
+
+
+def _xfade_name(tid):
+    from core import library as _lib
+    return _lib.transition_of(tid)
+
+
+def build_filter(doc, index, width=None, height=None, fps=None, ass_path=""):
+    """拼 filter_complex。返回 (graph, video_label, audio_label)。"""
+    W = int(width or doc.width or 1920) // 2 * 2
+    H = int(height or doc.height or 1080) // 2 * 2
+    fps = float(fps or doc.fps or 30)
+    dur = max(0.1, doc.duration())
+    parts = [f"color=c=black:s={W}x{H}:r={fps:g}:d={dur:.3f},setsar=1,format=yuva420p[bg]"]
+    split_parts, vpool, apool = _split_inputs(doc, index)
+    parts += split_parts
+    vlabel = "bg"
+
+    from core import library as _lib
+
+    video_tracks = [t for t in doc.tracks if t.get("kind") == "video"
+                    and not t.get("hidden")]
+    # 轨道列表里 V1 在最前 = 最底层，后面的盖在上面
+    for ti, t in enumerate(video_tracks):
+        # 同一轨道上首尾相接的片段拼成一段：切口处用 xfade 真转场，
+        # 没有转场就用 concat。有空隙就断成两段，各自带 enable 窗口叠上去。
+        seg = None          # 当前段：{label, start, dur, idx}
+        for i, c in enumerate(doc.clips_on(t["id"])):
+            src = doc.assets.get(c.get("assetId") or "") or {}
+            path = src.get("path")
+            if path not in index or not vpool.get(path):
+                continue
+            src_lab = vpool[path].pop(0)
+            speed = max(0.05, float(c.get("speed") or 1.0))
+            w, h = _scale_box(W, H, c)
+            a = c["start"]
+            clip_dur = clip_duration(c)
+            x = int((W - w) * float(c.get("x", 0.5)))
+            y = int((H - h) * float(c.get("y", 0.5)))
+            op = float(c.get("opacity", 1.0))
+            lab = f"cv{ti}_{i}"
+
+            trans = _lib.transition_of(c.get("transitionIn"))
+            tsec = float(c.get("transitionDuration") or 0) or float(trans.get("dur") or 0)
+
+            # 这一段会不会和上一段交叉
+            gap = None if seg is None else a - (seg["start"] + seg["dur"])
+            joins = seg is not None and abs(gap) <= 0.02
+            use_x = (joins and bool(trans.get("xfade")) and tsec > 0.05
+                     and not (c.get("page")))
+            if use_x:
+                tsec = min(tsec, max(0.06, clip_dur * 0.4),
+                           max(0.06, seg["dur"] * 0.4))
+
+            # 有转场时 B 要先垫 tsec 秒：优先用 srcStart 之前的真实素材，
+            # 不够就冻结首帧补，这样交叉发生在切口之前，时间线长度不变。
+            trim_from = float(c["srcStart"])
+            pad_head = 0.0
+            if use_x:
+                need_src = tsec * speed
+                head = min(trim_from, need_src)
+                trim_from -= head
+                pad_head = max(0.0, tsec - head / speed)
+            chain = (f"[{src_lab}]trim=start={trim_from:.3f}:end={c['srcEnd']:.3f},"
+                     f"setpts=(PTS-STARTPTS)/{speed:g},fps={fps:g}")
+            if pad_head > 0.01:
+                chain += f",tpad=start_duration={pad_head:.3f}:start_mode=clone"
+            chain += (f",scale={w}:{h}:force_original_aspect_ratio=decrease,"
+                      f"pad={W}:{H}:{x}:{y}:{PAD_ALPHA},"
+                      f"setsar=1,format=yuva420p")
+            parts.append(chain + f"[{lab}in]")
+
+            # 没调色没特效就别插 null，几百段工程能省一半节点
+            fid = c.get("filter") or "none"
+            eid = c.get("effect") or "none"
+            famt = float(c.get("filterAmount", 1.0) or 1.0)
+            eamt = float(c.get("effectAmount", 1.0) or 1.0)
+            cur = f"{lab}in"
+            if fid != "none" and famt > 0.001:
+                _emit_parts(_lib.filter_parts(fid, famt, cur, f"{lab}fx",
+                                              tag=f"f{ti}_{i}"), parts)
+                cur = f"{lab}fx"
+            if eid != "none" and eamt > 0.001:
+                _emit_parts(_lib.effect_parts(eid, eamt, cur, f"{lab}ef",
+                                              tag=f"e{ti}_{i}"), parts)
+                cur = f"{lab}ef"
+            if op < 0.999:
+                parts.append(f"[{cur}]colorchannelmixer=aa={op:g}[{lab}op]")
+                cur = f"{lab}op"
+
+            if seg is None:
+                seg = {"label": cur, "start": a, "dur": clip_dur, "idx": i,
+                       "n": 1}
+                continue
+
+            if joins and not use_x and seg.get("n", 1) >= 24:
+                # 纯 cut 链太长会让 ffmpeg 单链过重：先落地，这一段另起
+                parts.append(
+                    f"[{seg['label']}]setpts=PTS+{seg['start']:.3f}/TB[sg{ti}_{seg['idx']}]")
+                parts.append(
+                    f"[{vlabel}][sg{ti}_{seg['idx']}]overlay=x=0:y=0:"
+                    f"enable='between(t,{seg['start']:.3f},"
+                    f"{seg['start'] + seg['dur']:.3f})':eof_action=pass:"
+                    f"format=auto,format=yuva420p[ov{ti}_{seg['idx']}]")
+                vlabel = f"ov{ti}_{seg['idx']}"
+                seg = {"label": cur, "start": a, "dur": clip_dur, "idx": i,
+                       "n": 1}
+                continue
+
+            if not joins:
+                # 有空隙：先把上一段叠上去，这一段另起
+                parts.append(
+                    f"[{seg['label']}]setpts=PTS+{seg['start']:.3f}/TB[sg{ti}_{seg['idx']}]")
+                parts.append(
+                    f"[{vlabel}][sg{ti}_{seg['idx']}]overlay=x=0:y=0:"
+                    f"enable='between(t,{seg['start']:.3f},"
+                    f"{seg['start'] + seg['dur']:.3f})':eof_action=pass:"
+                    f"format=auto,format=yuva420p[ov{ti}_{seg['idx']}]")
+                vlabel = f"ov{ti}_{seg['idx']}"
+                seg = {"label": cur, "start": a, "dur": clip_dur, "idx": i,
+                       "n": 1}
+                continue
+
+            if use_x:
+                xl = f"xf{ti}_{i}"
+                parts.append(
+                    f"[{seg['label']}][{cur}]xfade=transition={trans['xfade']}:"
+                    f"duration={tsec:.3f}:offset={max(0.0, seg['dur'] - tsec):.3f}"
+                    f",format=yuva420p[{xl}]")
+            else:
+                xl = f"cc{ti}_{i}"
+                parts.append(f"[{seg['label']}][{cur}]concat=n=2:v=1:a=0[{xl}]")
+            seg["label"] = xl
+            seg["dur"] = seg["dur"] + clip_dur
+            seg["n"] = seg.get("n", 1) + 1
+
+        if seg is not None:
+            parts.append(
+                f"[{seg['label']}]setpts=PTS+{seg['start']:.3f}/TB[sg{ti}_{seg['idx']}]")
+            parts.append(
+                f"[{vlabel}][sg{ti}_{seg['idx']}]overlay=x=0:y=0:"
+                f"enable='between(t,{seg['start']:.3f},"
+                f"{seg['start'] + seg['dur']:.3f})':eof_action=pass:"
+                f"format=auto,format=yuva420p[ov{ti}_{seg['idx']}]")
+            vlabel = f"ov{ti}_{seg['idx']}"
+
+
+    # 文本轨
+    if ass_path:
+        parts.append(f"[{vlabel}]subtitles='{_esc_filter_path(ass_path)}'[vsub]")
+        vlabel = "vsub"
+
+    # 音频
+    audio_parts, alabels = [], []
+    audio_tracks = [x for x in doc.tracks if x.get("kind") in ("video", "audio")]
+    for ti, t in enumerate(audio_tracks):
+        if t.get("muted"):
+            continue
+        for i, c in enumerate(doc.clips_on(t["id"])):
+            src = doc.assets.get(c.get("assetId") or "") or {}
+            path = src.get("path")
+            if path not in index or not src.get("hasAudio", True):
+                continue
+            if not apool.get(path):
+                continue
+            src_lab = apool[path].pop(0)
+            speed = max(0.05, float(c.get("speed") or 1.0))
+            vol = max(0.0, float(c.get("volume", 1.0))) * \
+                float(t.get("volume", 1.0) or 1.0)
+            lab = f"a{ti}_{i}"
+            delay = int(round(c["start"] * 1000))
+            chain = (f"[{src_lab}]atrim=start={c['srcStart']:.3f}:"
+                     f"end={c['srcEnd']:.3f},asetpts=PTS-STARTPTS")
+            if abs(speed - 1.0) > 1e-3:
+                chain += f",{_atempo(speed)}"
+
+            # 配乐轨（非视频自带声音）要淡入淡出，避免硬切
+            if t.get("kind") == "audio":
+                fade_in = float(c.get("fadeIn") or 0.0)
+                fade_out = float(c.get("fadeOut") or 0.0)
+                dur_c = clip_duration(c)
+                if fade_in > 0:
+                    chain += f",afade=t=in:st=0:d={min(fade_in, dur_c / 3):.3f}"
+                if fade_out > 0:
+                    st = max(0.0, dur_c - fade_out)
+                    chain += f",afade=t=out:st={st:.3f}:d={min(fade_out, dur_c / 3):.3f}"
+
+            chain += f",volume={vol:g}"
+            if delay:
+                chain += f",adelay={delay}|{delay}"
+            chain += f"[{lab}]"
+            audio_parts.append(chain)
+            alabels.append(f"[{lab}]")
+
+    if alabels:
+        if len(alabels) == 1:
+            audio_parts.append(f"{alabels[0]}anull[aout]")
+        else:
+            audio_parts.append(
+                "".join(alabels) + f"amix=inputs={len(alabels)}:normalize=0:"
+                                    "dropout_transition=0:duration=longest[aout]")
+    else:
+        audio_parts.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{dur:.3f}[aout]")
+
+    return ";".join(parts + audio_parts), vlabel, "aout"
+
+
+# ---------------------------------------------------------------- 执行
+
+def _run_ffmpeg(cmd, total, on_progress=None, timeout=None):
+    cmd = cmd[:-1] + ["-progress", "pipe:1", "-nostats", cmd[-1]]
+    kwargs = {"stdout": subprocess.PIPE, "stderr": subprocess.PIPE}
+    if sys.platform == "win32":
+        kwargs["creationflags"] = CREATE_NO_WINDOW
+    proc = subprocess.Popen(cmd, **kwargs)
+    last = -1.0
+    for raw in proc.stdout:
+        line = raw.decode("utf-8", "ignore").strip()
+        if line.startswith("out_time_ms=") and total > 0 and on_progress:
+            try:
+                sec = float(line.split("=", 1)[1]) / 1_000_000
+                frac = max(0.0, min(1.0, sec / total))
+                if frac - last >= 0.01:
+                    last = frac
+                    on_progress(frac)
+            except ValueError:
+                pass
+        if line == "progress=end" and on_progress:
+            on_progress(1.0)
+    proc.wait()
+    err = (proc.stderr.read() or b"").decode("utf-8", "ignore")
+    if proc.returncode != 0:
+        raise RuntimeError(err[-1200:] or "ffmpeg 渲染失败")
+    return True
+
+
+def _bake_pages(doc, fps, width, height, progress=None):
+    """把 .motion 页面片段先渲染成临时 mp4，再当普通素材参与合成。
+
+    这就是"模型写文件 → 渲染器转像素"的落地：
+    页面是代码，先按帧渲染成视频，再和拍摄素材在同一条时间线上合成。
+    """
+    from core import motionrender
+
+    pages = [c for c in doc.clips if c.get("page")]
+    if not pages:
+        return {}
+
+    baked = {}
+    for i, c in enumerate(pages):
+        page_path = c["page"]
+        if not Path(page_path).exists():
+            continue
+        if page_path in baked:
+            c["assetId"] = baked[page_path]
+            continue
+        if progress:
+            progress(f"渲染动效页 {i + 1}/{len(pages)}……")
+        out = Path(tempfile.mkdtemp(prefix="page-bake-")) / "page.mp4"
+        dur = float(c.get("duration") or 3.0)
+        try:
+            motionrender.render_motion_clip(
+                page_path, dur, str(out), fps=fps,
+                width=width or doc.width, height=height or doc.height,
+                params=c.get("pageParams") or {})
+        except Exception:
+            continue
+        if out.exists():
+            a = doc.add_asset(str(out), {"duration": dur,
+                                         "width": width or doc.width,
+                                         "height": height or doc.height,
+                                         "hasAudio": False, "kind": "video"})
+            baked[page_path] = a["id"]
+            c["assetId"] = a["id"]
+    return baked
+
+
+QUALITY = {
+    # 原画质：只编一次，接近源文件；慢，但尺寸/帧率/色调都不动
+    "original": {"crf": 14, "preset": "slow", "abitrate": "320k"},
+    # 高质量（默认）：肉眼几乎看不出，导出时间可接受
+    "high": {"crf": 18, "preset": "medium", "abitrate": "256k"},
+    # 标准：给预览 / 快速出片用
+    "standard": {"crf": 20, "preset": "veryfast", "abitrate": "192k"},
+}
+
+
+def render(doc, out_path, crf=None, preset=None, width=None, height=None,
+           fps=None, on_progress=None, progress=None, quality="high"):
+    """正式导出。默认保持工程分辨率，按 quality 选编码档位。"""
+    q = QUALITY.get(str(quality or "high").lower(), QUALITY["high"])
+    crf = q["crf"] if crf is None else crf
+    preset = q["preset"] if preset is None else preset
+    abitrate = q["abitrate"]
+    if not doc.clips:
+        raise RuntimeError("时间线是空的")
+
+    # 页面片段先渲染成视频
+    _bake_pages(doc, int(fps or doc.fps or 30), width, height, progress)
+
+    index, inputs = _inputs_for(doc)
+    if not index:
+        raise RuntimeError("素材文件都找不到了")
+    tmp = Path(tempfile.gettempdir()) / "refcut-frames"
+    tmp.mkdir(parents=True, exist_ok=True)
+    ass = build_ass(doc, tmp / "texts.ass") if any(c.get("text") for c in doc.clips) else ""
+    graph, vlabel, alabel = build_filter(doc, index, width, height, fps, ass)
+    out_path = str(out_path)
+    # 长工程（几百上千段）的 filter_complex 会超过 Windows 的 32k 命令行上限，
+    # 直接 FileNotFoundError: [WinError 206]。超过 24k 就落成脚本文件走
+    # -filter_complex_script。
+    graph_arg = ["-filter_complex", graph]
+    if len(graph) > 24000:
+        # ffmpeg 7 起 filter_complex_script 改名成 -/filter_complex <文件>
+        gpath = Path(tempfile.mkdtemp(prefix="refcut-graph-")) / "graph.txt"
+        gpath.write_text(graph, encoding="utf-8")
+        graph_arg = ["-/filter_complex", str(gpath)]
+    cmd = [engine.FFMPEG, "-y", "-v", "error"] + inputs + graph_arg + \
+          ["-map", f"[{vlabel}]", "-map", f"[{alabel}]",
+           "-c:v", "libx264", "-crf", str(crf), "-preset", preset,
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", abitrate,
+           "-movflags", "+faststart", out_path]
+    if progress:
+        progress("渲染中……")
+    return _run_ffmpeg(cmd, doc.duration(), on_progress)
+
+
+def preview(doc, out_path, on_progress=None, progress=None, max_width=1280):
+    """低清预览：快，能看节奏就行。"""
+    w = min(int(max_width), int(doc.width or 1920))
+    h = int(w * (doc.height or 1080) / max(1, doc.width or 1920)) // 2 * 2
+    return render(doc, out_path, crf=28, preset="ultrafast",
+                  width=w, height=h, on_progress=on_progress, progress=progress,
+                  quality="standard")
+
+
+def export_frame(doc, t, out_path, width=960):
+    """某一刻的画面（预览窗口拖进度时用）。"""
+    index, inputs = _inputs_for(doc)
+    t = float(t)
+    # 找这一刻最上面的可见片段
+    for tr in reversed([x for x in doc.tracks if x.get("kind") == "video"]):
+        for c in doc.clips_on(tr["id"]):
+            if c["start"] <= t < c["start"] + clip_duration(c):
+                src = doc.assets.get(c.get("assetId") or "") or {}
+                path = src.get("path")
+                if not path:
+                    continue
+                sec = c["srcStart"] + (t - c["start"]) * float(c.get("speed") or 1.0)
+                out = Path(out_path)
+                subprocess.run(
+                    [engine.FFMPEG, "-y", "-v", "error", "-ss", f"{sec:.3f}",
+                     "-i", path, "-frames:v", "1",
+                     "-vf", f"scale={int(width)}:-2", str(out)],
+                    capture_output=True, creationflags=CREATE_NO_WINDOW
+                    if sys.platform == "win32" else 0)
+                return str(out)
+    return ""
+
+
+def check(doc):
+    """渲染前自检，返回问题清单（空 = 可以渲）。"""
+    problems = []
+    if not doc.clips:
+        problems.append("时间线是空的")
+    missing = []
+    for a in doc.assets.values():
+        p = a.get("path")
+        if p and not Path(p).exists():
+            missing.append(a.get("name") or p)
+    if missing:
+        problems.append("找不到文件：" + "、".join(missing[:5]))
+    return problems

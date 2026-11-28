@@ -1,0 +1,17 @@
+{
+  "format": "motiongit-template",
+  "specVersion": "0.1.0-draft.1",
+  "template": {
+    "id": "titan-title",
+    "name": "大字砸屏 · TITAN",
+    "version": "1.0.0",
+    "description": "超粗大字标题：砸下来 + RGB 分离收拢 + 呼吸 + 横向拉丝出场。复刻自「有点硬核电竞」片头包装。"
+  },
+  "runtime": { "entry": "index.html" },
+  "output": { "width": 1158, "height": 1080, "duration": 3.0, "fps": 30 },
+  "parameters": {
+    "schema": "params.json",
+    "defaultPreset": "preset.json"
+  },
+  "ai": { "guide": "guide.json" }
+}

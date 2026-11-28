@@ -1,0 +1,284 @@
+{
+  "version": "2026-11-25",
+  "source": "app/skills/catalog.json",
+  "total": 145,
+  "engine_count": 8,
+  "note": "145 条按「做什么」归并成 8 个引擎；只有事件剪辑会动时间线。",
+  "engines": [
+    {
+      "id": "event-cut",
+      "name": "事件剪辑",
+      "family": "edit-ops",
+      "family_cn": "剪辑动作",
+      "what": "真的会改时间线：剪口误、长片切片、多机位、翻译、去背景、换脸。",
+      "why": "这是唯一和「吃瓜切片」直接相关的一组，也是我们全部自研 skill 的来源。",
+      "params": [
+        {
+          "key": "pace",
+          "label": "节奏",
+          "type": "select",
+          "options": [
+            "紧凑",
+            "自然",
+            "松弛"
+          ],
+          "default": "紧凑"
+        },
+        {
+          "key": "count",
+          "label": "切几条",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 1
+        },
+        {
+          "key": "length",
+          "label": "每条多长（秒）",
+          "type": "number",
+          "min": 30,
+          "max": 300,
+          "default": 120
+        }
+      ],
+      "maps_to": [
+        "gossip-slice",
+        "speech-clean",
+        "long-to-shorts"
+      ],
+      "note": "13 条收敛成我们的 7 条底层 skill；吃瓜切片实际只用其中 3 条。",
+      "count": 13
+    },
+    {
+      "id": "card-packaging",
+      "name": "卡片包装",
+      "family": "packaging",
+      "family_cn": "包装风格",
+      "what": "给画面套标题卡、花字、转场、边角线条。53 条里 45 条是同一套卡片引擎的不同皮肤。",
+      "why": "吃瓜切片只借 3 样：标题条、重点花字、人名条。其余 50 条不要。",
+      "params": [
+        {
+          "key": "style",
+          "label": "样式",
+          "type": "select",
+          "options": [
+            "标题条",
+            "重点花字",
+            "人名条"
+          ],
+          "default": "标题条"
+        },
+        {
+          "key": "tone",
+          "label": "明暗",
+          "type": "select",
+          "options": [
+            "亮",
+            "暗"
+          ],
+          "default": "亮"
+        }
+      ],
+      "maps_to": [
+        "packaging"
+      ],
+      "note": "45 条 app-saas-* = 1 个「卡片式包装」引擎 + 45 套参数。",
+      "count": 53
+    },
+    {
+      "id": "product-shot",
+      "name": "商品拍摄",
+      "family": "product-shot",
+      "family_cn": "商品拍摄",
+      "what": "产品图、海报、影棚、平铺、场景图。",
+      "why": "和吃瓜切片无关；以后做带货切片再启用。",
+      "params": [
+        {
+          "key": "shot",
+          "label": "机位",
+          "type": "select",
+          "options": [
+            "平铺",
+            "场景",
+            "手持"
+          ],
+          "default": "场景"
+        },
+        {
+          "key": "ratio",
+          "label": "画幅",
+          "type": "select",
+          "options": [
+            "9:16",
+            "16:9",
+            "1:1"
+          ],
+          "default": "9:16"
+        }
+      ],
+      "maps_to": [],
+      "note": "32 条同一类，先归档，不做。",
+      "count": 32
+    },
+    {
+      "id": "ugc-selling",
+      "name": "真人带货",
+      "family": "ugc",
+      "family_cn": "真人带货",
+      "what": "对镜口播、开箱、试穿、手持产品讲解。",
+      "why": "口播剪法可以借（和吃瓜一样都是一个人在说话），卖货包装不借。",
+      "params": [
+        {
+          "key": "camera",
+          "label": "机位",
+          "type": "select",
+          "options": [
+            "对镜",
+            "自拍",
+            "试穿"
+          ],
+          "default": "对镜"
+        },
+        {
+          "key": "tone",
+          "label": "语气",
+          "type": "select",
+          "options": [
+            "真实",
+            "精致"
+          ],
+          "default": "真实"
+        }
+      ],
+      "maps_to": [
+        "speech-clean"
+      ],
+      "note": "15 条 = 1 个「真人讲解」引擎 + 15 种机位；我们只借口播清理。",
+      "count": 15
+    },
+    {
+      "id": "ad-recreation",
+      "name": "广告复刻",
+      "family": "ad-tvc",
+      "family_cn": "广告片",
+      "what": "TVC 质感广告、食品/护肤/饮品广告复刻。",
+      "why": "和吃瓜切片无关；以后接商单再启用。",
+      "params": [
+        {
+          "key": "duration",
+          "label": "时长",
+          "type": "select",
+          "options": [
+            "15s",
+            "30s",
+            "60s"
+          ],
+          "default": "30s"
+        },
+        {
+          "key": "style",
+          "label": "风格",
+          "type": "select",
+          "options": [
+            "质感",
+            "剧情",
+            "口播"
+          ],
+          "default": "质感"
+        }
+      ],
+      "maps_to": [],
+      "note": "10 条 tvc-* + 3 条 *-ad-recreation = 1 个「广告复刻」引擎 + 13 套分镜。",
+      "count": 13
+    },
+    {
+      "id": "explainer-anim",
+      "name": "讲解动画",
+      "family": "explainer",
+      "family_cn": "动画讲解",
+      "what": "把一段话变成动画讲解：黏土、手绘、纸艺、白板、像素、粉彩、童话、拼贴。",
+      "why": "以后做科普/案情复盘切片可用；现在不做。",
+      "params": [
+        {
+          "key": "art",
+          "label": "画风",
+          "type": "select",
+          "options": [
+            "黏土",
+            "手绘",
+            "纸艺",
+            "白板",
+            "像素",
+            "粉彩",
+            "童话",
+            "拼贴"
+          ],
+          "default": "手绘"
+        }
+      ],
+      "maps_to": [],
+      "note": "8 条 = 1 个「讲解动画」引擎 + 8 套画风。",
+      "count": 8
+    },
+    {
+      "id": "ai-gen",
+      "name": "AI 生成",
+      "family": "ai-gen",
+      "family_cn": "AI 生成",
+      "what": "换脸、换衣、换发型、数字人、AI 播客。",
+      "why": "和吃瓜切片无关；本地也跑不动，先归档。",
+      "params": [
+        {
+          "key": "task",
+          "label": "任务",
+          "type": "select",
+          "options": [
+            "换脸",
+            "换衣",
+            "数字人"
+          ],
+          "default": "换脸"
+        }
+      ],
+      "maps_to": [],
+      "note": "7 条，全部要云端 GPU，暂不做。",
+      "count": 7
+    },
+    {
+      "id": "music-lyric",
+      "name": "音乐歌词",
+      "family": "audio-mv",
+      "family_cn": "音乐/歌词",
+      "what": "卡点、歌词视频、音乐可视化、说唱。",
+      "why": "吃瓜切片不需要；以后做二创再启用。",
+      "params": [
+        {
+          "key": "bpm",
+          "label": "节奏",
+          "type": "select",
+          "options": [
+            "自动",
+            "慢",
+            "中",
+            "快"
+          ],
+          "default": "自动"
+        },
+        {
+          "key": "style",
+          "label": "样式",
+          "type": "select",
+          "options": [
+            "卡点",
+            "歌词",
+            "可视化"
+          ],
+          "default": "卡点"
+        }
+      ],
+      "maps_to": [],
+      "note": "4 条 = 1 个「音乐歌词」引擎 + 4 种玩法。",
+      "count": 4
+    }
+  ]
+}

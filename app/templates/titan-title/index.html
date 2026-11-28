@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:100%;height:100%;background:#0b0b0d;overflow:hidden}
+  #bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+  #bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,.18) 0%, rgba(0,0,0,.62) 62%, rgba(0,0,0,.86) 100%)}
+  #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:6vh}
+  #bloom{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 62% 46% at 50% 46%, rgba(255,64,44,.20) 0%, rgba(255,64,44,0) 70%)}
+  #wrap{position:relative;text-align:center;will-change:transform,opacity,filter;}
+  .line{
+    font-family:"Impact","Arial Black","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    font-weight:900; color:#fff; line-height:.92; letter-spacing:-.02em;
+    white-space:nowrap; transform-origin:50% 50%;
+  }
+  #l1{font-size:30vw; letter-spacing:-.005em;}
+  #l2{font-size:23.5vw; margin-top:-.10em; letter-spacing:-.02em;}
+  #sub{
+    position:absolute; left:0; right:0; bottom:4.6vh; text-align:center;
+    font-family:"Microsoft YaHei",sans-serif; font-weight:700;
+    font-size:2.5vw; color:#fff;
+    text-shadow:0 0 2px #000, 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000;
+    opacity:.95;
+  }
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="bloom"></div>
+<div id="stage"><div id="wrap">
+  <div class="line" id="l1">TITAN</div>
+  <div class="line" id="l2">看腻了？</div>
+</div></div>
+<div id="sub">是不是都看腻了</div>
+<script>
+/* titan-title —— 大字标题：砸下来 + RGB 分离收拢 + 呼吸 + 横向拉丝出场
+   全部由 t 决定，同一个 t 画出来永远一样（能逐帧渲染、断点续导）。 */
+const P = {
+  title: 'TITAN',
+  line2: '看腻了？',
+  sub: '是不是都看腻了',
+  color: '#ffffff',
+  glow: 'rgba(255,255,255,.34)',
+  splitA: 'rgba(255,45,45,.55)',
+  splitB: 'rgba(0,225,255,.42)',
+  bg: '#0b0b0d',
+  bgImage: '',
+};
+const IN_END = 0.38, HOLD_END = 2.45, OUT_END = 2.85;
+const DURATION = 3.0;
+
+const wrap = document.getElementById('wrap');
+const l1 = document.getElementById('l1');
+const l2 = document.getElementById('l2');
+const sub = document.getElementById('sub');
+
+const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+
+function applyParams(p) {
+  if (!p) return;
+  Object.assign(P, p);
+  l1.textContent = P.title;
+  l2.textContent = P.line2;
+  sub.textContent = P.sub;
+  for (const el of [l1, l2]) {
+    el.style.color = P.color;
+    el.style.webkitTextStroke = '0.6px ' + P.color;   /* 再压粗一点，接近原片的黑体 */
+  }
+  const bg = document.getElementById('bg');
+  if (bg) {
+    bg.style.background = P.bgImage ? `url("${P.bgImage}") center/cover no-repeat` : (P.bg || '#0b0b0d');
+  }
+}
+
+function frame(t) {
+  let scale = 1, op = 1, dx = 0, blur = 0, stretch = 1;
+  // 入场：1.30 → 1.0，带一点回弹；RGB 分离从 18px 收到 0
+  if (t < IN_END) {
+    const p = easeOutExpo(Math.max(0, t) / IN_END);
+    scale = 1.30 - 0.30 * p;
+    op = Math.min(1, t / 0.12);
+    dx = 18 * (1 - easeOutCubic(Math.min(1, t / 0.5)));
+    blur = 7 * (1 - p);
+  } else if (t < HOLD_END) {
+    // 停留：极轻的呼吸 + 每 0.45s 抖 1 帧
+    const ph = (t - IN_END) * 2.0;
+    scale = 1 + 0.008 * Math.sin(ph * Math.PI);
+    const beat = Math.floor((t - IN_END) / 0.45);
+    const inBeat = ((t - IN_END) % 0.45);
+    if (inBeat < 0.033 && beat % 2 === 1) { scale += 0.006; dx = 1.5; }
+  } else if (t < OUT_END) {
+    // 出场：横向拉丝 + 淡出
+    const p = (t - HOLD_END) / (OUT_END - HOLD_END);
+    stretch = 1 + 0.55 * p;
+    blur = 16 * p;
+    op = 1 - Math.pow(p, 1.6);
+    dx = -60 * p;
+    scale = 1 + 0.02 * p;
+  } else {
+    op = 0;
+  }
+  wrap.style.opacity = op.toFixed(3);
+  wrap.style.transform = `translateX(${dx.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+  wrap.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+  l1.style.transform = `scaleX(${stretch.toFixed(3)})`;
+  l2.style.transform = `scaleX(${stretch.toFixed(3)})`;
+  const s = Math.max(0, 1 - (dx < 0 ? -dx / 60 : dx / 18));
+  for (const el of [l1, l2]) {
+    el.style.textShadow =
+      `${(dx * 0.9).toFixed(1)}px 0 ${P.splitA}, ` +
+      `${(-dx * 0.9).toFixed(1)}px 0 ${P.splitB}, ` +
+      `0 0 ${(18 + 10 * s).toFixed(1)}px ${P.glow}, ` +
+      `0 0 ${(64 + 40 * s).toFixed(1)}px ${P.glow}`;
+  }
+}
+
+window.film = { duration: DURATION, frame, params: P, setParams: applyParams };
+applyParams(P);
+frame(0);
+</script></body></html>

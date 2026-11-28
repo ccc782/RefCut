@@ -1,0 +1,14 @@
+{
+  "format": "motiongit-template",
+  "specVersion": "0.1.0-draft.1",
+  "template": {
+    "id": "green-neon",
+    "name": "绿色霓虹大字 · GREEN NEON",
+    "version": "1.0.0",
+    "description": "绿色霓虹大字标题：缩放砸入 + 辉光点亮 + 呼吸 + 缩小淡出。复刻自「有点硬核电竞」片头 0-19s 霓虹大字段（实测入场3.47s/峰值4.37s/出5.0s，霓虹色 #21F168）。"
+  },
+  "runtime": { "entry": "index.html" },
+  "output": { "width": 1920, "height": 1080, "duration": 19.0, "fps": 30 },
+  "parameters": { "schema": "params.json", "defaultPreset": "preset.json" },
+  "ai": { "guide": "guide.json" }
+}

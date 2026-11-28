@@ -1,0 +1,19 @@
+{
+  "schema": "motiongit-guide/1",
+  "template": "refcut-countdown",
+  "name": "三秒倒计时",
+  "purpose": "用三秒把观众的注意力钉住。数字逐秒砸下，外圈进度环同步走完，适合开场和开团前。",
+  "firstReply": "这段倒计时放在哪一秒？我把它对齐到你的开场或开团前。",
+  "fit": {
+    "genres": ["gaming", "live", "variety", "sports"],
+    "goodFor": ["开场蓄力", "抽奖倒数", "开团前", "规则宣布"],
+    "notFor": ["需要安静叙事的段落", "连续出现两次以上"]
+  },
+  "materials": [
+    { "role": "text.label", "required": false, "use": "底部小字，例如 倒计时 / 三秒后开团" }
+  ],
+  "paramGroups": [
+    { "id": "text", "title": "文字", "params": ["label"] },
+    { "id": "style", "title": "样式", "params": ["accent", "bg"] }
+  ]
+}

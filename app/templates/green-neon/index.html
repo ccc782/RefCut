@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+  #stage{position:absolute;inset:0;}
+  .grp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+  .neon{
+    font-family:"Impact","Arial Black","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    font-weight:900; color:#eafff0; line-height:1.02; letter-spacing:.01em;
+    text-align:center; white-space:nowrap; will-change:transform,opacity,filter;
+    text-shadow:0 0 6px #21F168, 0 0 26px #18d85e, 0 0 70px rgba(33,241,104,.55), 0 0 140px rgba(33,241,104,.30);
+  }
+  .g1 .neon{font-size:25.5vh}
+  .g2 .neon{font-size:17vh}
+  .g3 .neon{font-size:15.5vh}
+  .g3 .neon.l2{font-size:12.5vh; margin-top:.4vh}
+</style></head>
+<body>
+<div id="stage">
+  <div class="grp g1" id="grp1"><div class="neon" id="t1">绝航单3</div></div>
+  <div class="grp g2" id="grp2"><div class="neon" id="t2">13杀天才少年</div></div>
+  <div class="grp g3" id="grp3"><div class="neon" id="t3">对局思路</div><div class="neon l2" id="t4">看完成为高手</div></div>
+</div>
+<script>
+/* green-neon —— 绿色霓虹大字（复刻「有点硬核电竞」片头 0-19s 霓虹段）
+   实测缓动（硬核 30fps）：
+   组1 f104→f131→f145  入场缩放1.35→1（easeOutCubic,0.87s）驻留呼吸 出场缩放淡出0.5s
+   组2 f246→f323       入场放大点亮（面积 22k→331k, 2.6s）驻留 1.2s+ 至片尾
+   组3 双行，入场 0.6s easeOutExpo，驻留至 10.5s，出场缩小淡出 0.5s
+   全部由 t 决定，逐帧确定性渲染。 */
+const P = {
+  t1: '绝航单3',
+  t2: '13杀天才少年',
+  t3: '对局思路',
+  t4: '看完成为高手',
+  color: '#eafff0',
+  glow: '#21F168',
+  glowDeep: 'rgba(33,241,104,.30)',
+  in1: 3.47, out1: 5.0, holdEnd1: 4.37,
+  in2: 5.8,  out2: 7.4,
+  in3: 8.1,  out3: 10.5,
+};
+const DURATION = 19.0;
+const easeOutExpo = (x)=> x>=1?1:1-Math.pow(2,-10*x);
+const easeOutCubic = (x)=> 1-Math.pow(1-x,3);
+const el = {};
+function applyParams(p){
+  if(!p) return;
+  Object.assign(P,p);
+  el.t1=document.getElementById('t1'); el.t2=document.getElementById('t2');
+  el.t3=document.getElementById('t3'); el.t4=document.getElementById('t4');
+  el.t1.textContent=P.t1; el.t2.textContent=P.t2; el.t3.textContent=P.t3; el.t4.textContent=P.t4;
+  for(const e of [el.t1,el.t2,el.t3,el.t4]){
+    e.style.color=P.color;
+    e.style.textShadow = `0 0 6px ${P.glow}, 0 0 26px #18d85e, 0 0 70px rgba(33,241,104,.55), 0 0 140px ${P.glowDeep}`;
+  }
+}
+function setGroup(n, mode, t){
+  // mode: 'in' | 'hold' | 'out' | 'on' | 'off'
+  const grp = document.getElementById('grp'+n);
+  const els = grp.querySelectorAll('.neon');
+  if(mode==='off'){ els.forEach(e=>{e.style.opacity=0}); return; }
+  if(n===1){
+    if(t < P.in1){ els.forEach(e=>e.style.opacity=0); return; }
+    if(t < P.out1){
+      const p = easeOutCubic(Math.min(1,(t-P.in1)/(P.holdEnd1-P.in1)));
+      const scale = 1.35 - 0.35*p;
+      const op = Math.min(1,(t-P.in1)/0.12);
+      const glow = 0.25 + 0.75*Math.min(1,(t-P.in1)/(P.holdEnd1-P.in1));
+      els.forEach(e=>{
+        e.style.opacity = op;
+        e.style.transform = `scale(${scale.toFixed(4)})`;
+        e.style.filter = `brightness(${(0.75+0.35*p).toFixed(3)})`;
+      });
+      grp.style.opacity = 1;
+    } else {
+      const q = Math.min(1,(t-P.out1)/0.5);
+      els.forEach(e=>{
+        e.style.opacity = (1-q);
+        e.style.transform = `scale(${(1-0.25*q).toFixed(4)})`;
+      });
+      grp.style.opacity = 1;
+    }
+  } else if(n===2){
+    // 硬核第2组：入场是辉光点亮（像素面积从小变大），不是位移缩放
+    if(t < P.in2){ els.forEach(e=>e.style.opacity=0); return; }
+    const p = Math.min(1,(t-P.in2)/(P.out2-P.in2));
+    const pp = easeOutExpo(p);
+    els.forEach(e=>{
+      e.style.opacity = Math.min(1, pp*1.6);
+      e.style.transform = `scale(${(1.06-0.06*pp).toFixed(4)})`;
+      e.style.filter = `brightness(${(0.5+0.7*pp).toFixed(3)}) blur(${(6*(1-pp)).toFixed(2)}px)`;
+    });
+    grp.style.opacity = 1;
+    if(t >= P.out2){
+      const q = Math.min(1,(t-P.out2)/0.5);
+      els.forEach(e=>{ e.style.opacity = (1-q).toFixed(3); e.style.transform = `scale(${(1-0.2*q).toFixed(4)})`; });
+      if(q>=1) grp.style.opacity = 0;
+    }
+  } else if(n===3){
+    if(t < P.in3){ els.forEach(e=>e.style.opacity=0); return; }
+    if(t < P.out3){
+      const p = easeOutExpo(Math.min(1,(t-P.in3)/0.6));
+      els.forEach(e=>{
+        e.style.opacity = Math.min(1,(t-P.in3)/0.15) * p;
+        e.style.transform = `scale(${(1.2-0.2*p).toFixed(4)})`;
+        e.style.filter = `blur(${(8*(1-p)).toFixed(2)}px)`;
+      });
+      grp.style.opacity = 1;
+    } else {
+      const q = Math.min(1,(t-P.out3)/0.5);
+      els.forEach(e=>{
+        e.style.opacity = 1-q;
+        e.style.transform = `scale(${(1-0.2*q).toFixed(4)})`;
+      });
+      grp.style.opacity = 1;
+    }
+  }
+}
+function frame(t){
+  setGroup(1,0,t);
+  setGroup(2,0,t);
+  setGroup(3,0,t);
+}
+window.film = { duration: DURATION, frame, params: P, setParams: applyParams };
+applyParams(P);
+frame(0);
+</script></body></html>

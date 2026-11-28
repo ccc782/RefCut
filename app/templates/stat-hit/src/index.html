@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>数据冲击</title>
+<style>
+  :root {
+    --accent: #E6AC42;
+    --bg: #0B0B0D;
+    --ink: #F5F3EE;
+    --font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: var(--bg); overflow: hidden; }
+  #stage {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    font-family: var(--font);
+  }
+  #kicker {
+    position: absolute;
+    top: 14%;
+    color: rgba(245,243,238,.5);
+    font-size: clamp(12px, 1.2vw, 20px);
+    font-weight: 600;
+    letter-spacing: .55em;
+    text-indent: .55em;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  #value-wrap {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    line-height: .86;
+    padding: 0 4%;
+  }
+  #streak {
+    position: absolute;
+    left: 0; right: 0;
+    top: 82%;
+    height: clamp(8px, 1.3vh, 18px);
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    z-index: 1;
+    will-change: transform;
+  }
+  #value {
+    position: relative;
+    z-index: 2;
+    color: var(--ink);
+    font-size: clamp(120px, 30vh, 440px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 8px 0 rgba(0,0,0,.35);
+    will-change: transform, opacity;
+  }
+  #suffix {
+    position: relative;
+    z-index: 2;
+    color: var(--accent);
+    font-size: clamp(28px, 5.4vh, 88px);
+    font-weight: 800;
+    letter-spacing: .02em;
+    margin: 0 0 clamp(14px, 2.4vh, 38px) clamp(10px, 1.2vw, 22px);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  #label {
+    margin-top: clamp(20px, 3.4vh, 48px);
+    color: var(--accent);
+    font-size: clamp(14px, 1.6vw, 28px);
+    font-weight: 700;
+    letter-spacing: .24em;
+    text-indent: .24em;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="kicker">本局数据</div>
+  <div id="value-wrap">
+    <div id="streak"></div>
+    <div id="value">0</div>
+    <div id="suffix">杀</div>
+  </div>
+  <div id="label">本局最高连杀</div>
+</div>
+
+<script>
+const el = {
+  kicker: document.getElementById('kicker'),
+  streak: document.getElementById('streak'),
+  value: document.getElementById('value'),
+  suffix: document.getElementById('suffix'),
+  label: document.getElementById('label'),
+};
+
+const DURATION = 2.8;
+
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeBack = (x) => {
+  const c = 1.70158, c3 = c + 1;
+  const t = clamp(x) - 1;
+  return 1 + c3 * t * t * t + c * t * t;
+};
+
+let target = 5;
+
+window.film = {
+  duration: 2.8,
+
+  params: {
+    value: { type: 'number', default: 5, min: 0, max: 999999, label: '数字' },
+    suffix: { type: 'text', default: '杀', label: '数字后缀' },
+    label: { type: 'text', default: '本局最高连杀', label: '说明' },
+    kicker: { type: 'text', default: '本局数据', label: '顶部小字' },
+    accent: { type: 'color', default: '#E6AC42', label: '强调色' },
+    bg: { type: 'color', default: '#0B0B0D', label: '背景色' },
+  },
+
+  setParams(values) {
+    const v = values || {};
+    if (v.value != null) target = Math.max(0, Number(v.value) || 0);
+    if (v.suffix != null) el.suffix.textContent = String(v.suffix);
+    if (v.label != null) el.label.textContent = String(v.label);
+    if (v.kicker != null) el.kicker.textContent = String(v.kicker);
+    if (v.accent) document.documentElement.style.setProperty('--accent', v.accent);
+    if (v.bg) document.documentElement.style.setProperty('--bg', v.bg);
+  },
+
+  frame(t) {
+    const tt = Math.max(0, Math.min(DURATION, t));
+
+    // 顶部小字 0 ~ 0.3
+    const kp = easeOut(tt / 0.3);
+    el.kicker.style.opacity = String(kp);
+    el.kicker.style.transform = `translateY(${(1 - kp) * -12}px)`;
+
+    // 横杠 0.05 ~ 0.65 从左扫过
+    const bp = easeOut((tt - 0.05) / 0.6);
+    el.streak.style.transform = `scaleX(${bp})`;
+
+    // 数字 0.1 ~ 0.8 从 0 滚到目标值，同时砸入
+    const cp = easeOut((tt - 0.1) / 0.7);
+    el.value.textContent = String(Math.round(target * cp));
+
+    const slam = easeOut(tt / 0.5);
+    const scale = 1.42 - 0.42 * slam;
+    el.value.style.opacity = String(Math.min(1, tt / 0.12));
+    el.value.style.transform = `scale(${scale})`;
+
+    // 后缀 0.5 ~ 0.85
+    const sp = easeOut((tt - 0.5) / 0.35);
+    el.suffix.style.opacity = String(sp);
+    el.suffix.style.transform = `translateY(${(1 - sp) * 22}px)`;
+
+    // 说明 0.7 ~ 1.1
+    const lp = easeOut((tt - 0.7) / 0.4);
+    el.label.style.opacity = String(lp);
+    el.label.style.transform = `translateY(${(1 - lp) * 16}px)`;
+
+    // 结尾整体微呼吸
+    const tail = clamp((tt - (DURATION - 0.35)) / 0.35);
+    el.value.style.transform += ` scale(${1 + tail * 0.014})`;
+  },
+};
+
+window.renderAt = (t) => window.film.frame(t);
+window.seek = (t) => window.film.frame(t);
+
+// 没有 Playwright 时，Chrome 命令行会用 ?p_xxx= 和 #t= 传参
+(function () {
+  const q = new URLSearchParams(location.search);
+  const vals = {};
+  q.forEach((v, k) => {
+    if (!k.startsWith('p_')) return;
+    try { vals[k.slice(2)] = JSON.parse(v); } catch (e) { vals[k.slice(2)] = v; }
+  });
+  if (Object.keys(vals).length) window.film.setParams(vals);
+
+  const m = /t=([0-9.]+)/.exec(location.hash || '');
+  window.film.frame(m ? parseFloat(m[1]) : 0);
+})();
+</script>
+</body>
+</html>

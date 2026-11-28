@@ -1,0 +1,40 @@
+{
+  "format": "motiongit-template",
+  "specVersion": "0.1.0-draft.1",
+  "template": {
+    "id": "refcut-countdown",
+    "version": "1.0.0",
+    "name": "三秒倒计时",
+    "description": "3、2、1 逐秒砸屏，外圈进度环同步收束。适合开场、抽奖、开团前的蓄力。",
+    "language": "zh"
+  },
+  "runtime": {
+    "profile": "adudir.page/1",
+    "entry": "src/index.html"
+  },
+  "parameters": {
+    "schema": "params.schema.json",
+    "defaultPreset": "presets/demo.json"
+  },
+  "output": {
+    "width": 1920,
+    "height": 1080,
+    "fps": { "num": 60, "den": 1 },
+    "layouts": {
+      "landscape": { "width": 1920, "height": 1080 },
+      "portrait": { "width": 1080, "height": 1920 }
+    },
+    "defaultLayout": "landscape"
+  },
+  "preview": {
+    "cover": "previews/cover.svg"
+  },
+  "ai": {
+    "entry": "guide.json",
+    "guide": "guide.json"
+  },
+  "license": {
+    "id": "MIT",
+    "file": "licenses/TEMPLATE-LICENSE.txt"
+  }
+}

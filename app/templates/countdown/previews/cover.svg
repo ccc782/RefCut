@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <rect width="480" height="270" fill="#0B0B0D"/>
+  <circle cx="240" cy="126" r="78" fill="none" stroke="#2A2A2E" stroke-width="4"/>
+  <circle cx="240" cy="126" r="78" fill="none" stroke="#E6AC42" stroke-width="4"
+          stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="150"
+          transform="rotate(-90 240 126)"/>
+  <text x="240" y="166" text-anchor="middle" fill="#F5F3EE"
+        font-family="Microsoft YaHei, sans-serif" font-size="96" font-weight="900">2</text>
+  <text x="240" y="240" text-anchor="middle" fill="#8A8A90"
+        font-family="Microsoft YaHei, sans-serif" font-size="12" letter-spacing="6">倒 计 时</text>
+</svg>

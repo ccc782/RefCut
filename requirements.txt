@@ -1,0 +1,8 @@
+# RefCut 运行依赖
+# 打包时会自动安装；源码运行也需要
+
+pywebview>=5.0        # 网页界面外壳（Windows 用系统自带的 WebView2）
+faster-whisper>=1.0   # 本地语音转录（可选，没有就不转写）
+
+Pillow>=10.0         # 缩略图拼图（首页卡片/素材缩略）
+sherpa-onnx>=1.10     # SenseVoice 中文/口音转录（CPU 快）

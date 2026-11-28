@@ -1,0 +1,21 @@
+{
+  "schema": "motiongit-guide/1",
+  "template": "refcut-hook-title",
+  "name": "钩子大字",
+  "purpose": "短视频开头三秒抓人。用一句最有冲击力的话压住画面，配一条强调色横条和一句副标题。",
+  "firstReply": "这个模板适合做开头钩子。你这期视频里最有冲击力的一句话是什么？我把它做成大字卡。",
+  "fit": {
+    "genres": ["talking-head", "gaming", "variety"],
+    "goodFor": ["开场三秒抓人", "情绪高点强调", "金句定格"],
+    "notFor": ["需要长时间阅读的段落", "信息密集的图表"]
+  },
+  "materials": [
+    { "role": "text.title", "required": true, "use": "主标题，一句最有冲击力的话" },
+    { "role": "text.sub", "required": false, "use": "副标题，补充说明" }
+  ],
+  "paramGroups": [
+    { "id": "text", "title": "文字", "params": ["title", "sub"] },
+    { "id": "style", "title": "样式", "params": ["accent", "bg", "punch"] },
+    { "id": "layout", "title": "画幅", "params": ["layout"] }
+  ]
+}

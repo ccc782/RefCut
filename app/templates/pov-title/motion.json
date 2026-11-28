@@ -1,0 +1,17 @@
+{
+  "format": "motiongit-template",
+  "specVersion": "0.1.0-draft.1",
+  "template": {
+    "id": "pov-title",
+    "name": "模糊聚焦 · POV 双行标题",
+    "version": "1.0.0",
+    "description": "双行白色重黑体标题：失焦入场（26px 模糊收焦）+ 轻微上浮 + 长时间呼吸停留 + 失焦淡出；底部小标三段轮换。逐帧复刻自「玖七97 · 绝航单3」片头。"
+  },
+  "runtime": { "entry": "index.html" },
+  "output": { "width": 1920, "height": 1080, "duration": 5.0, "fps": 30 },
+  "parameters": {
+    "schema": "params.json",
+    "defaultPreset": "preset.json"
+  },
+  "ai": { "guide": "guide.json" }
+}

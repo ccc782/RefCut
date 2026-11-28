@@ -1,0 +1,186 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+  #bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+  #stage{position:absolute;inset:0}
+
+  /* 标题块：1920×1080 画布下，块中心 x=998，首行字面顶 y=415 */
+  #wrap{
+    position:absolute; left:0; top:406px; width:100%;
+    padding-left:76px; box-sizing:border-box; text-align:center;
+    transform-origin:calc(50% + 38px) 42%;
+    will-change:transform,opacity,filter;
+  }
+  .line{
+    font-family:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+    font-weight:900; font-size:128px; line-height:126px;
+    color:#fff; text-align:center; white-space:nowrap;
+    letter-spacing:.018em;
+    -webkit-text-stroke:7px #17120e;
+    paint-order:stroke fill;
+  }
+
+  /* 底部小标：中心 x=998，字面顶 y=890 */
+  #kicker{
+    position:absolute; left:0; top:884px; width:100%;
+    padding-left:76px; box-sizing:border-box; height:60px;
+    will-change:transform,opacity;
+  }
+  #kicker .k{
+    position:absolute; left:0; top:0; width:100%; text-align:center;
+    font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-weight:800; font-size:50px; line-height:56px;
+    color:#fff; white-space:nowrap; letter-spacing:.01em;
+    -webkit-text-stroke:3px #17120e;
+    paint-order:stroke fill;
+    opacity:0;
+  }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="vblur" x="-30%" y="-70%" width="160%" height="240%" color-interpolation-filters="sRGB">
+    <feGaussianBlur id="vblurAmt" stdDeviation="0 0"/>
+  </filter>
+</svg>
+<div id="bg"></div>
+<div id="stage">
+  <div id="wrap">
+    <div class="line" id="l1">绝航单3 13杀天才少年</div>
+    <div class="line" id="l2">对局思路讲解</div>
+  </div>
+  <div id="kicker">
+    <div class="k" id="k1">每天一把POV解析</div>
+    <div class="k" id="k2">学习顶级高手的思路</div>
+    <div class="k" id="k3">让你也能成为下一个本质高手</div>
+  </div>
+</div>
+<script>
+/* pov-title —— 模糊聚焦片头（复刻「玖七97 · 绝航单3」片头）
+   入场：0.10→0.46s，26px 模糊收焦 + 1.05→1.0 缩回 + 下 16px 上浮 + 淡入
+   停留：0.46→3.34s，极轻呼吸（±0.6% 缩放，±0.8px 浮动）
+   出场：3.34→3.72s，0→15px 失焦 + 淡出 + 上飘 10px
+   全部由 t 决定，同一个 t 永远画出同一帧。 */
+const P = {
+  title: '绝航单3 13杀天才少年',
+  line2: '对局思路讲解',
+  kicker1: '每天一把POV解析',
+  kicker2: '学习顶级高手的思路',
+  kicker3: '让你也能成为下一个本质高手',
+  color: '#ffffff',
+  stroke: '#17120e',
+  bg: 'transparent',
+  bgImage: '',
+};
+
+const T = { in0: 0.12, in1: 0.50, out0: 2.70, out1: 3.36 };
+const DURATION = 5.0;
+const KICK_IN = 0.52, KICK_STEP = 0.20;
+const KICK_TIMES = [0.52, 1.78, 3.42];
+const KICK_END = 4.70;   /* 第三段小标停留到 4.70s，再 0.25s 淡出 */
+
+const wrap = document.getElementById('wrap');
+const vblurAmt = document.getElementById('vblurAmt');
+const kicker = document.getElementById('kicker');
+const l1 = document.getElementById('l1');
+const l2 = document.getElementById('l2');
+const ks = [document.getElementById('k1'), document.getElementById('k2'), document.getElementById('k3')];
+
+const clamp01 = (x) => x < 0 ? 0 : (x > 1 ? 1 : x);
+const easeOutQuint = (x) => 1 - Math.pow(1 - x, 5);
+
+function applyParams(p) {
+  if (!p) return;
+  Object.assign(P, p);
+  l1.textContent = P.title;
+  l2.textContent = P.line2;
+  const texts = [P.kicker1, P.kicker2, P.kicker3];
+  for (let i = 0; i < 3; i++) {
+    if (texts[i] !== undefined) ks[i].textContent = texts[i];
+    ks[i].style.color = P.color;
+    ks[i].style.webkitTextStroke = '3px ' + P.stroke;
+  }
+  for (const el of [l1, l2]) {
+    el.style.color = P.color;
+    el.style.webkitTextStroke = '7px ' + P.stroke;
+  }
+  const bg = document.getElementById('bg');
+  if (bg) bg.style.background = P.bgImage ? `url("${P.bgImage}") center/cover no-repeat` : (P.bg || 'transparent');
+}
+
+/* 小标：每段有自己的进场/退场，退场向上飘 9px，进场从下 9px 落定 */
+function kickerState(i, t) {
+  const tin = KICK_TIMES[i];
+  const tout = (i + 1 < KICK_TIMES.length) ? KICK_TIMES[i + 1] - 0.10 : KICK_END;
+  if (t < tin) return null;
+  const pin = clamp01((t - tin) / KICK_STEP);
+  if (t >= tout) {
+    const pout = clamp01((t - tout) / 0.12);
+    if (pout >= 1) return null;
+    return { op: 1 - pout, dy: -9 * pout };
+  }
+  return { op: easeOutQuint(pin), dy: 9 * (1 - easeOutQuint(pin)) };
+}
+
+function frame(t) {
+  let op = 0, blur = 0, scale = 1, dy = 0, glow = 26;
+
+  if (t < T.in0) {
+    op = 0; blur = 26; scale = 1.045; dy = 18;
+  } else if (t < T.in1) {
+    const p = (t - T.in0) / (T.in1 - T.in0);
+    const e = 1 - Math.pow(1 - p, 3);
+    /* 原片是「直接出现 + 收焦」，不是淡入：0.12→0.20 迅速到满不透明 */
+    op = Math.min(1, (t - T.in0) / 0.08);
+    blur = 28 * Math.pow(1 - p, 2.8);
+    scale = 1.045 - 0.045 * e;
+    dy = 18 * Math.pow(1 - p, 1.9);
+    glow = 10 + 16 * p;
+  } else if (t < T.out0) {
+    const h = t - T.in1;
+    scale = 1 + 0.006 * Math.sin(h * 1.9);
+    dy = 0.8 * Math.sin(h * 1.1);
+    op = 1;
+    glow = 26 + 4 * Math.sin(h * 1.3);
+  } else if (t < T.out1) {
+    const p = (t - T.out0) / (T.out1 - T.out0);
+    op = 1 - p;
+    scale = 1 - 0.005 * p;
+  } else {
+    op = 0;
+  }
+
+  wrap.style.opacity = op.toFixed(3);
+  wrap.style.transform = `translateY(${dy.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+  /* 原片入场是竖直方向的运动模糊（字被拉长），不是各向同性高斯模糊 */
+  if (blur > 0.08) {
+    vblurAmt.setAttribute('stdDeviation', `${(blur * 0.22).toFixed(2)} ${blur.toFixed(2)}`);
+    wrap.style.filter = 'url(#vblur)';
+  } else {
+    wrap.style.filter = 'none';
+  }
+
+  const shadow =
+    `0 4px 0 rgba(0,0,0,.34), ` +
+    `0 0 ${glow.toFixed(1)}px rgba(255,255,255,.38), ` +
+    `0 0 ${(glow * 2.7).toFixed(0)}px rgba(255,255,255,.18)`;
+  l1.style.textShadow = shadow;
+  l2.style.textShadow = shadow;
+
+  let kAny = 0;
+  for (let i = 0; i < 3; i++) {
+    const st = kickerState(i, t);
+    const el = ks[i];
+    if (!st) { el.style.opacity = '0'; el.style.transform = 'none'; continue; }
+    el.style.opacity = st.op.toFixed(3);
+    el.style.transform = `translateY(${st.dy.toFixed(2)}px)`;
+    el.style.textShadow = '0 3px 0 rgba(0,0,0,.35), 0 0 18px rgba(255,255,255,.22)';
+    kAny = Math.max(kAny, st.op);
+  }
+  kicker.style.opacity = '1';
+}
+
+window.film = { duration: DURATION, frame, params: P, setParams: applyParams };
+applyParams(P);
+frame(0);
+</script></body></html>

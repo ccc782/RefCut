@@ -1,0 +1,204 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:100%;height:100%;background:#05070a;overflow:hidden}
+  #all{position:absolute;inset:0;will-change:transform,filter,clip-path}
+  #map{position:absolute;inset:0;background:#0a0d12 url(file:///C:/CLuda/RefCut/out/jiuqi/scene_map.png) center/cover no-repeat;will-change:transform}
+  #mapdim{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 46%, rgba(5,8,12,.42) 0%, rgba(5,8,12,.78) 70%, rgba(5,8,12,.94) 100%)}
+  .abs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0}
+  #cam{gap:6px}
+  .grid{display:grid;grid-template-columns:repeat(4,34px);grid-template-rows:repeat(3,34px);gap:6px}
+  .px{width:34px;height:34px;background:#ff3b30}
+  .px.o{background:transparent}
+  .lens{background:#fff}
+  #wrap{flex-direction:column;text-align:center}
+  .wl{font-family:"Impact","Arial Black","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    font-weight:900;color:#fff;line-height:.95;letter-spacing:-.02em;white-space:nowrap;will-change:transform,opacity,filter}
+  #wl1{font-size:30vh}
+  #wl2{font-size:21vh;margin-top:.4vh}
+  #cd{font-family:"Impact","Arial Black",sans-serif;font-weight:900;font-size:40vh;color:#fff;text-shadow:0 0 3px #000}
+  .neon{font-family:"Impact","Arial Black","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    font-weight:900;color:#eafff0;line-height:1.02;text-align:center;white-space:nowrap;will-change:transform,opacity,filter;
+    text-shadow:0 0 6px #21F168,0 0 26px #18d85e,0 0 70px rgba(33,241,104,.55),0 0 140px rgba(33,241,104,.30)}
+  .col{flex-direction:column}
+  #n1{font-size:25.5vh}
+  #n2{font-size:17vh}
+  #n3a{font-size:15.5vh}
+  #n3b{font-size:12.5vh;margin-top:.4vh}
+  #cards{gap:3.2vw}
+  .card{width:20vw;border:3px solid rgba(33,241,104,.55);border-radius:1.2vh;overflow:hidden;
+    box-shadow:0 0 40px rgba(33,241,104,.35);will-change:transform,opacity}
+  .card img{width:100%;display:block;object-fit:cover}
+  .card .cap{background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.78));
+    color:#eafff0;font-family:"Microsoft YaHei",sans-serif;font-weight:800;text-align:center;
+    padding:1.2vh 0;font-size:2.6vh;text-shadow:0 0 8px rgba(33,241,104,.7)}
+  #big{font-family:"Impact","Arial Black","Microsoft YaHei",sans-serif;font-weight:900;font-size:34vh;color:#eafff0;
+    text-shadow:0 0 8px #21F168,0 0 30px #18d85e,0 0 80px rgba(33,241,104,.6);will-change:transform,opacity}
+  #banner{position:absolute;left:0;right:0;bottom:4.5vh;text-align:center;opacity:0;will-change:opacity}
+  #banner .bt{display:inline-block;padding:1.2vh 3.5vh;border:2px solid rgba(33,241,104,.7);border-radius:.6vh;
+    background:rgba(0,10,4,.5);color:#eafff0;font-family:"Microsoft YaHei",sans-serif;font-weight:800;font-size:3.4vh;
+    text-shadow:0 0 10px rgba(33,241,104,.8)}
+  #gl{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;pointer-events:none;will-change:opacity}
+</style></head>
+<body>
+<div id="all">
+  <div id="map"></div>
+  <div id="mapdim"></div>
+  <div class="abs" id="aCam"><div id="cam"><div class="grid">
+    <div class="px o"></div><div class="px"></div><div class="px"></div><div class="px"></div>
+    <div class="px"></div><div class="px lens"></div><div class="px lens"></div><div class="px"></div>
+    <div class="px"></div><div class="px"></div><div class="px"></div><div class="px o"></div>
+  </div></div></div>
+  <div class="abs" id="aWrap"><div id="wrap"><div class="wl" id="wl1">绝航单3</div><div class="wl" id="wl2">13杀天才少年</div></div></div>
+  <div class="abs" id="aCd"><div id="cd">13</div></div>
+  <div class="abs" id="aN1"><div class="neon" id="n1">对局思路</div></div>
+  <div class="abs" id="aN2"><div class="neon" id="n2">看完成为高手</div></div>
+  <div class="abs col" id="aN3"><div class="neon" id="n3a">绝密航天</div><div class="neon" id="n3b">13杀局</div></div>
+  <div class="abs" id="aCards"><div id="cards">
+    <div class="card" id="card1"><img alt=""><div class="cap">开局抢点</div></div>
+    <div class="card" id="card2"><img alt=""><div class="cap">中盘对枪</div></div>
+    <div class="card" id="card3"><img alt=""><div class="cap">尾盘13杀</div></div>
+  </div></div>
+  <div class="abs" id="aBig"><div id="big">13杀 · 收官</div></div>
+  <div id="banner"><span class="bt" id="btext">绝航单3 · 13杀天才少年 · 对局思路</span></div>
+  <div id="gl"></div>
+</div>
+<script>
+/* hard-intro v3 —— 独立片头：硬核黑地图场景 + 镜头缓动 + 段间 glitch 撕裂
+   段：cam 0-0.3 | 砸屏 0.3-2.9 | 倒计时 2.83-3.4 | n1 3.47-4.83 | n2 5.7-7.7 | n3 8.2-10.77
+       角色卡 11-13.5 | glitch 13.5-14.5 | 大字 14.5-15.5 | 字幕 15.5-19
+   镜头：19s 全程 map 缩放 1.18→1.02 + 缓漂；每个段切换处 0.12s glitch（clip抖动+RGB分离+色散条纹） */
+const P = {
+  l1:'绝航单3', l2:'13杀天才少年', cd:'13',
+  n1:'对局思路', n2:'看完成为高手', n3a:'绝密航天', n3b:'13杀局',
+  c1:'', c2:'', c3:'', cap1:'开局抢点', cap2:'中盘对枪', cap3:'尾盘13杀',
+  big:'13杀 · 收官', btext:'绝航单3 · 13杀天才少年 · 对局思路',
+  camT1:0.3,
+  in1:0.30, holdEnd1:2.50, outEnd1:2.90,
+  cdIn:2.83, cdOut:3.40,
+  n1In:3.47, n1Peak:4.37, n1Out:4.83,
+  n2In:5.70, n2Out:7.70,
+  n3In:8.20, n3Out:10.77,
+  cardsIn:11.0, cardsOut:13.5,
+  glitchMid:13.5, glitchMidEnd:14.5,
+  bigIn:14.5, bigOut:15.5,
+  bannerIn:15.5, bannerOut:19.0,
+  mapSrc:'file:///C:/CLuda/RefCut/out/jiuqi/scene_map.png',
+};
+const DURATION = 19.0;
+const eOE = x => x>=1?1:1-Math.pow(2,-10*x);
+const eOC = x => 1-Math.pow(1-x,3);
+const $ = id => document.getElementById(id);
+// glitch 触发点（段切换）
+const CUTS = [0.30,2.90,3.40,4.83,7.70,10.77,13.5,14.5,15.5,18.7];
+function inCut(t){
+  for(const c of CUTS){
+    const d = t-c;
+    if(d>=0 && d<0.12) return d/0.12;   // 0..1 过 cut
+  }
+  return -1;
+}
+function applyParams(p){
+  if(!p) return;
+  Object.assign(P,p);
+  if(P.mapSrc) $('map').style.backgroundImage = `center/cover no-repeat url("${P.mapSrc}")`;
+  $('wl1').textContent=P.l1; $('wl2').textContent=P.l2; $('cd').textContent=P.cd;
+  $('n1').textContent=P.n1; $('n2').textContent=P.n2; $('n3a').textContent=P.n3a; $('n3b').textContent=P.n3b;
+  if(P.c1) $('card1').querySelector('img').src=P.c1;
+  if(P.c2) $('card2').querySelector('img').src=P.c2;
+  if(P.c3) $('card3').querySelector('img').src=P.c3;
+  $('card1').querySelector('.cap').textContent=P.cap1;
+  $('card2').querySelector('.cap').textContent=P.cap2;
+  $('card3').querySelector('.cap').textContent=P.cap3;
+  $('big').textContent=P.big; $('btext').textContent=P.btext;
+  const gl=$('gl');
+  gl.style.background =
+    "repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 2px,transparent 2px 7px," +
+    "rgba(0,225,255,.35) 7px 9px,rgba(255,45,45,.3) 9px 11px,transparent 11px 16px)";
+}
+function frame(t){
+  /* 镜头缓动：缩放 1.18 -> 1.02，慢漂 */
+  const mp = $('map');
+  const zoom = 1.18 - 0.16*(t/DURATION);
+  const px = 1.5*Math.sin(t*0.35) + 2*Math.sin(t*0.13+1.7);
+  const py = 1.2*Math.sin(t*0.28+0.6);
+  mp.style.transform = `scale(${zoom.toFixed(4)}) translate(${px.toFixed(2)}%,${py.toFixed(2)}%)`;
+  /* glitch 撕裂：每个段切换 0.12s */
+  const all = $('all'), gl = $('gl');
+  const ck = inCut(t);
+  if(ck >= 0){
+    const jx = Math.sin(ck*89)*26 + Math.sin(ck*31)*18;
+    const jy = Math.sin(ck*53)*14;
+    const cx = 18+40*Math.abs(Math.sin(ck*23));
+    all.style.clipPath = `inset(${(cx*(1-ck)+ (ck<0.5?cx*2:cx*ck)).toFixed(0)}% 0 ${cx.toFixed(0)}% 0)`;
+    all.style.filter = `hue-rotate(${(ck*160-80).toFixed(0)}deg) saturate(${(1+1.4*(1-ck)).toFixed(2)})`;
+    gl.style.opacity = (0.55*(1-ck)+0.1).toFixed(3);
+    gl.style.transform = `translateX(${jx.toFixed(1)}px)`;
+  } else {
+    all.style.clipPath='none'; all.style.filter='none';
+    /* 中段大 glitch 13.5-14.5（硬核原片）：持续撕裂 */
+    if(t>=P.glitchMid && t<P.glitchMidEnd){
+      const raw=t-P.glitchMid;
+      gl.style.opacity=(0.5+0.4*Math.sin(raw*53)).toFixed(3);
+      gl.style.transform=`translate(${(Math.sin(raw*47)*30+Math.sin(raw*91)*14).toFixed(1)}px,${(Math.sin(raw*31)*22).toFixed(1)}px)`;
+      gl.style.clipPath=`inset(${(20+30*Math.abs(Math.sin(raw*23))).toFixed(0)}% 0 ${(20+30*Math.abs(Math.sin(raw*29+2))).toFixed(0)}% 0)`;
+      all.style.filter=`saturate(${(1+0.8*Math.abs(Math.sin(raw*17))).toFixed(2)})`;
+    } else { gl.style.opacity=0; gl.style.clipPath='none'; }
+  }
+  /* 1) cam */
+  const camOp = t < P.camT1 ? Math.min(1,t/0.05)*Math.min(1,(P.camT1-t)/0.05) : 0;
+  $('aCam').style.opacity = camOp.toFixed(3);
+  /* 2) 白字砸屏 */
+  const w=$('wrap'),wl1=$('wl1'),wl2=$('wl2');
+  if(t>=P.in1 && t<P.outEnd1){
+    let scale=1,op=1,dx=0,blur=0,stretch=1;
+    if(t<P.holdEnd1){const p=eOE((t-P.in1)/0.42);scale=1.30-0.30*p;op=Math.min(1,(t-P.in1)/0.12);dx=18*(1-eOC(Math.min(1,(t-P.in1)/0.5)));blur=7*(1-p);}
+    else{const p=(t-P.holdEnd1)/(P.outEnd1-P.holdEnd1);stretch=1+0.55*p;blur=16*p;op=1-Math.pow(p,1.6);dx=-60*p;scale=1+0.02*p;}
+    w.style.transform=`translateX(${dx.toFixed(2)}px) scale(${scale.toFixed(4)})`;w.style.opacity=op.toFixed(3);
+    w.style.filter=blur>0.05?`blur(${blur.toFixed(2)}px)`:'none';
+    wl1.style.transform=`scaleX(${stretch.toFixed(3)})`;wl2.style.transform=`scaleX(${stretch.toFixed(3)})`;
+    const s=Math.max(0,1-(dx<0?-dx/60:dx/18));
+    for(const el of [wl1,wl2])el.style.textShadow=`${(dx*0.9).toFixed(1)}px 0 rgba(255,45,45,.55),${(-dx*0.9).toFixed(1)}px 0 rgba(0,225,255,.42),0 0 ${(18+10*s).toFixed(1)}px rgba(255,255,255,.34),0 0 ${(64+40*s).toFixed(1)}px rgba(255,255,255,.34)`;
+    $('aWrap').style.opacity=1;
+  } else { $('aWrap').style.opacity=0; w.style.opacity=1; }
+  /* 3) 倒计时 */
+  if(t>=P.cdIn && t<P.cdOut){const p=eOC(Math.min(1,(t-P.cdIn)/0.15));const q=Math.min(1,(P.cdOut-t)/0.12);
+    $('cd').style.transform=`scale(${(1.25-0.25*p).toFixed(4)})`;$('aCd').style.opacity=Math.min(p,q).toFixed(3);}
+  else $('aCd').style.opacity=0;
+  /* 4) n1 */
+  if(t>=P.n1In && t<P.n1Out){const p=eOC(Math.min(1,(t-P.n1In)/(P.n1Peak-P.n1In)));const el=$('n1');
+    if(t<P.n1Peak){el.style.opacity=Math.min(1,(t-P.n1In)/0.12);el.style.transform=`scale(${(1.35-0.35*p).toFixed(4)})`;el.style.filter=`brightness(${(0.75+0.35*p).toFixed(3)})`;}
+    else{const q=(t-P.n1Peak)/(P.n1Out-P.n1Peak);el.style.opacity=(1-q).toFixed(3);el.style.transform=`scale(${(1-0.25*q).toFixed(4)})`;}
+    $('aN1').style.opacity=1;} else $('aN1').style.opacity=0;
+  /* 5) n2 */
+  if(t>=P.n2In && t<P.n2Out){const p=Math.min(1,(t-P.n2In)/(P.n2Out-P.n2In));const pp=eOE(p),el=$('n2');
+    el.style.opacity=Math.min(1,pp*1.6).toFixed(3);el.style.transform=`scale(${(1.06-0.06*pp).toFixed(4)})`;el.style.filter=`brightness(${(0.5+0.7*pp).toFixed(3)}) blur(${(6*(1-pp)).toFixed(2)}px)`;$('aN2').style.opacity=1;}
+  else{const q=t>=P.n2Out?Math.min(1,(t-P.n2Out)/0.4):0;const el=$('n2');el.style.opacity=(1-q).toFixed(3);$('aN2').style.opacity=q>=1?0:1;}
+  /* 6) n3 */
+  if(t>=P.n3In && t<P.n3Out){const p=eOE(Math.min(1,(t-P.n3In)/0.6));const qa=Math.min(1,(P.n3Out-t)/0.5);
+    for(const el of [$('n3a'),$('n3b')]){el.style.opacity=(Math.min(1,(t-P.n3In)/0.15)*p*qa).toFixed(3);el.style.transform=`scale(${(1.2-0.2*p).toFixed(4)})`;el.style.filter=`blur(${(8*(1-p)).toFixed(2)}px)`;}
+    $('aN3').style.opacity=1;} else $('aN3').style.opacity=0;
+  /* 7) 角色卡 */
+  const cards=$('aCards');
+  if(t>=P.cardsIn && t<P.cardsOut){
+    cards.style.opacity=1;
+    ['card1','card2','card3'].forEach((id,k)=>{
+      const c=$('card'+(k+1));const st=P.cardsIn+0.25*k;
+      if(t<st){c.style.opacity=0;return;}
+      const p=eOE(Math.min(1,(t-st)/0.4));
+      c.style.opacity=p.toFixed(3);
+      c.style.transform=`translateY(${((1-p)*40).toFixed(1)}px) scale(${(0.8+0.2*p).toFixed(4)})`;
+    });
+  } else { cards.style.opacity=0; ['card1','card2','card3'].forEach((id,k)=>$('card'+(k+1)).style.opacity=0); }
+  /* 8) 大字 */
+  if(t>=P.bigIn && t<P.bigOut){const p=eOC(Math.min(1,(t-P.bigIn)/0.35));const q=Math.min(1,(P.bigOut-t)/0.3);
+    $('big').style.opacity=(Math.min(p,q)*1.2).toFixed(3);$('big').style.transform=`scale(${(1.4-0.4*p).toFixed(4)})`;$('aBig').style.opacity=1;}
+  else $('aBig').style.opacity=0;
+  /* 9) 字幕横幅 */
+  if(t>=P.bannerIn && t<P.bannerOut){const p=Math.min(1,(t-P.bannerIn)/0.3);const q=Math.min(1,(P.bannerOut-t)/0.4);
+    $('banner').style.opacity=(Math.min(p,q)).toFixed(3);}
+  else $('banner').style.opacity=0;
+}
+window.film = { duration: DURATION, frame, params: P, setParams: applyParams };
+applyParams(P); frame(0);
+</script></body></html>

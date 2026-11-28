@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <rect width="480" height="270" fill="#0E0E10"/>
+  <rect x="120" y="96" width="240" height="5" rx="2.5" fill="#FFD400"/>
+  <text x="240" y="160" text-anchor="middle" fill="#fff"
+        font-family="Microsoft YaHei, sans-serif" font-size="42" font-weight="900">我倒闭了？</text>
+  <text x="240" y="196" text-anchor="middle" fill="#FFD400"
+        font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="600">大将军来的第一天</text>
+</svg>

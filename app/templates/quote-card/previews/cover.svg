@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <rect width="480" height="270" fill="#0B0B0D"/>
+  <text x="34" y="86" fill="#E6AC42" font-family="Georgia, serif"
+        font-size="92" font-weight="700">&#8220;</text>
+  <text x="240" y="150" text-anchor="middle" fill="#F5F3EE"
+        font-family="Microsoft YaHei, sans-serif" font-size="30" font-weight="900">我不是来赚钱的</text>
+  <text x="240" y="190" text-anchor="middle" fill="#F5F3EE"
+        font-family="Microsoft YaHei, sans-serif" font-size="30" font-weight="900">我是来改命的</text>
+  <rect x="204" y="208" width="72" height="4" rx="2" fill="#E6AC42"/>
+  <text x="240" y="238" text-anchor="middle" fill="#E6AC42"
+        font-family="Microsoft YaHei, sans-serif" font-size="12" letter-spacing="3">冷咖啡</text>
+</svg>

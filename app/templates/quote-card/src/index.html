@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>金句卡</title>
+<style>
+  :root {
+    --accent: #E6AC42;
+    --bg: #0B0B0D;
+    --ink: #F5F3EE;
+    --font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: var(--bg); overflow: hidden; }
+  #stage {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 0 9%;
+    font-family: var(--font);
+  }
+  #glow {
+    position: absolute; inset: -20%;
+    background: radial-gradient(60% 55% at 50% 46%, rgba(255,255,255,.07), transparent 70%);
+    opacity: 0;
+    will-change: opacity;
+  }
+  #mark {
+    position: absolute;
+    left: 5%; top: 4%;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(120px, 18vw, 340px);
+    line-height: 1;
+    color: var(--accent);
+    font-weight: 700;
+    opacity: 0;
+    transform-origin: 30% 70%;
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+  #quote {
+    position: relative;
+    max-width: 1180px;
+    color: var(--ink);
+    font-size: clamp(34px, min(5.2vw, 8.6vh), 96px);
+    font-weight: 900;
+    line-height: 1.32;
+    letter-spacing: .01em;
+    text-align: center;
+    text-wrap: balance;
+    will-change: transform, clip-path;
+  }
+  #rule {
+    width: 0;
+    max-width: 220px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 3px;
+    margin-top: clamp(22px, 3.2vh, 44px);
+    will-change: width;
+  }
+  #author {
+    margin-top: clamp(16px, 2.2vh, 30px);
+    color: var(--accent);
+    font-size: clamp(14px, 1.5vw, 26px);
+    font-weight: 600;
+    letter-spacing: .18em;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  /* 竖屏：字放大，行数变多，别让画面空着 */
+  @media (max-aspect-ratio: 3 / 4) {
+    #quote { font-size: clamp(44px, 7.6vw, 120px); line-height: 1.28; }
+    #mark { left: 4%; top: 6%; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+  <div id="mark">&#8220;</div>
+  <blockquote id="quote">我不是来赚钱的，我是来改命的。</blockquote>
+  <div id="rule"></div>
+  <div id="author">—— 冷咖啡</div>
+</div>
+
+<script>
+const el = {
+  glow: document.getElementById('glow'),
+  mark: document.getElementById('mark'),
+  quote: document.getElementById('quote'),
+  rule: document.getElementById('rule'),
+  author: document.getElementById('author'),
+};
+
+const DURATION = 3.4;
+
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeBack = (x) => {
+  const c = 1.70158, c3 = c + 1;
+  const t = clamp(x) - 1;
+  return 1 + c3 * t * t * t + c * t * t;
+};
+
+window.film = {
+  duration: 3.4,
+
+  params: {
+    quote: { type: 'text', default: '我不是来赚钱的，我是来改命的。', label: '金句' },
+    author: { type: 'text', default: '—— 冷咖啡', label: '署名' },
+    accent: { type: 'color', default: '#E6AC42', label: '强调色' },
+    bg: { type: 'color', default: '#0B0B0D', label: '背景色' },
+  },
+
+  setParams(values) {
+    const v = values || {};
+    if (v.quote != null) el.quote.textContent = String(v.quote);
+    if (v.author != null) el.author.textContent = String(v.author);
+    if (v.accent) document.documentElement.style.setProperty('--accent', v.accent);
+    if (v.bg) document.documentElement.style.setProperty('--bg', v.bg);
+  },
+
+  frame(t) {
+    const tt = Math.max(0, Math.min(DURATION, t));
+
+    // 背景光缓慢亮起
+    el.glow.style.opacity = String(0.9 * easeOut(tt / 1.2));
+
+    // 引号 0 ~ 0.5 秒弹入
+    const mp = easeBack(tt / 0.5);
+    el.mark.style.opacity = String(clamp(tt / 0.25));
+    el.mark.style.transform = `rotate(${(1 - mp) * -14}deg) scale(${0.62 + 0.38 * mp})`;
+
+    // 金句 0.15 ~ 0.95 秒从左揭开
+    const qp = easeOut((tt - 0.15) / 0.8);
+    el.quote.style.clipPath = `inset(0 ${(1 - qp) * 100}% 0 0)`;
+    el.quote.style.transform = `translateY(${(1 - qp) * 26}px)`;
+
+    // 强调线 0.85 ~ 1.35 秒长出
+    const rp = easeOut((tt - 0.85) / 0.5);
+    el.rule.style.width = `${rp * 100}%`;
+
+    // 署名 1.0 ~ 1.55 秒淡入
+    const ap = easeOut((tt - 1.0) / 0.55);
+    el.author.style.opacity = String(ap);
+    el.author.style.transform = `translateX(${(1 - ap) * -16}px)`;
+
+    // 结尾轻微推近
+    const tail = clamp((tt - (DURATION - 0.4)) / 0.4);
+    el.quote.style.transform += ` scale(${1 + tail * 0.012})`;
+  },
+};
+
+// 兼容：有些剪辑器找 renderAt / seek
+window.renderAt = (t) => window.film.frame(t);
+window.seek = (t) => window.film.frame(t);
+
+// 没有 Playwright 时，Chrome 命令行会用 ?p_xxx= 和 #t= 传参
+(function () {
+  const q = new URLSearchParams(location.search);
+  const vals = {};
+  q.forEach((v, k) => {
+    if (!k.startsWith('p_')) return;
+    try { vals[k.slice(2)] = JSON.parse(v); } catch (e) { vals[k.slice(2)] = v; }
+  });
+  if (Object.keys(vals).length) window.film.setParams(vals);
+
+  const m = /t=([0-9.]+)/.exec(location.hash || '');
+  window.film.frame(m ? parseFloat(m[1]) : 0);
+})();
+</script>
+</body>
+</html>

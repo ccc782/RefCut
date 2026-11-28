@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "第一行",
+      "default": "绝航单3 13杀天才少年"
+    },
+    "line2": {
+      "type": "string",
+      "title": "第二行",
+      "default": "对局思路讲解"
+    },
+    "kicker1": {
+      "type": "string",
+      "title": "底部小标 · 第 1 段",
+      "default": "每天一把POV解析"
+    },
+    "kicker2": {
+      "type": "string",
+      "title": "底部小标 · 第 2 段",
+      "default": "学习顶级高手的思路"
+    },
+    "kicker3": {
+      "type": "string",
+      "title": "底部小标 · 第 3 段",
+      "default": "让你也能成为下一个本质高手"
+    },
+    "color": {
+      "type": "string",
+      "title": "文字颜色",
+      "format": "color",
+      "default": "#ffffff"
+    },
+    "stroke": {
+      "type": "string",
+      "title": "描边颜色",
+      "format": "color",
+      "default": "#17120e"
+    },
+    "bg": {
+      "type": "string",
+      "title": "背景色（透明可留空）",
+      "default": "transparent"
+    },
+    "bgImage": {
+      "type": "string",
+      "title": "背景图（可选，file:// 或 http）",
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "number",
+      "default": 5,
+      "minimum": 0,
+      "maximum": 999999,
+      "title": "数字"
+    },
+    "suffix": {
+      "type": "string",
+      "default": "杀",
+      "maxLength": 6,
+      "title": "数字后缀"
+    },
+    "label": {
+      "type": "string",
+      "default": "本局最高连杀",
+      "maxLength": 24,
+      "title": "说明"
+    },
+    "kicker": {
+      "type": "string",
+      "default": "本局数据",
+      "maxLength": 16,
+      "title": "顶部小字"
+    },
+    "accent": {
+      "type": "string",
+      "format": "color",
+      "default": "#E6AC42",
+      "title": "强调色"
+    },
+    "bg": {
+      "type": "string",
+      "format": "color",
+      "default": "#0B0B0D",
+      "title": "背景色"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string",
+      "default": "倒计时",
+      "maxLength": 16,
+      "title": "底部小字"
+    },
+    "accent": {
+      "type": "string",
+      "format": "color",
+      "default": "#E6AC42",
+      "title": "强调色"
+    },
+    "bg": {
+      "type": "string",
+      "format": "color",
+      "default": "#0B0B0D",
+      "title": "背景色"
+    }
+  }
+}

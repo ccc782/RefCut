@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <rect width="480" height="270" fill="#0B0B0D"/>
+  <text x="240" y="46" text-anchor="middle" fill="#8A8A90"
+        font-family="Microsoft YaHei, sans-serif" font-size="10" letter-spacing="5">本局数据</text>
+  <rect x="126" y="132" width="228" height="10" rx="5" fill="#E6AC42" opacity="0.9"/>
+  <text x="206" y="176" text-anchor="middle" fill="#F5F3EE"
+        font-family="Microsoft YaHei, sans-serif" font-size="112" font-weight="900">5</text>
+  <text x="268" y="176" fill="#E6AC42"
+        font-family="Microsoft YaHei, sans-serif" font-size="40" font-weight="800">杀</text>
+  <text x="240" y="226" text-anchor="middle" fill="#E6AC42"
+        font-family="Microsoft YaHei, sans-serif" font-size="13" letter-spacing="3">本局最高连杀</text>
+</svg>

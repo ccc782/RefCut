@@ -1,0 +1,43 @@
+# ── 参考 / 逆向 / 对标资料：不进仓库，也不随发行包走 ──────────────
+# 整个 docs 都是研究 / 对标 / 逆向笔记，公开仓库一律不收
+docs/
+app/skills/catalog.json
+app/skills/catalog.json.bak
+docs/**/*.zip
+docs/**/*.7z
+out/
+engine_trash_2/
+dist_old_2/
+dist/
+tools/
+
+# ── 构建中间产物 ────────────────────────────────────────────────
+build/_work/
+build/_winwork/
+build/_dl/
+build/_wheels311/
+build/_tmp/
+build/_tools/
+*.nsi
+RefCut-Setup-*.exe
+
+# ── 本地缓存 / 备份 / 测试脚本 ──────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.bak
+*.bak-*
+_t_*.py
+
+# ── 大文件：模型与转码器走 Release 附件，不进 Git ────────────────
+app/models/
+app/bin/
+app/bin_trash_2/
+dist/*.zip
+dist/*.exe
+
+# ── 工程存档 / 导出的片子 ──────────────────────────────────────
+*.refcut
+*.chatcutproject
+out_*/

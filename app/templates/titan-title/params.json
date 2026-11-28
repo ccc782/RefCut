@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "第一行（英文/大写）",
+      "default": "TITAN"
+    },
+    "line2": {
+      "type": "string",
+      "title": "第二行（中文）",
+      "default": "看腻了？"
+    },
+    "sub": {
+      "type": "string",
+      "title": "底部小字",
+      "default": "是不是都看腻了"
+    },
+    "color": {
+      "type": "string",
+      "title": "主色",
+      "format": "color",
+      "default": "#ffffff"
+    },
+    "glow": {
+      "type": "string",
+      "title": "辉光色",
+      "format": "color",
+      "default": "rgba(255,255,255,.34)"
+    },
+    "splitA": {
+      "type": "string",
+      "title": "RGB 分离 · 红",
+      "format": "color",
+      "default": "rgba(255,45,45,.55)"
+    },
+    "splitB": {
+      "type": "string",
+      "title": "RGB 分离 · 青",
+      "format": "color",
+      "default": "rgba(0,225,255,.42)"
+    },
+    "bg": {
+      "type": "string",
+      "title": "背景色",
+      "format": "color",
+      "default": "#0b0b0d"
+    },
+    "bgImage": {
+      "type": "string",
+      "title": "背景图（可选，file:// 或 http）",
+      "default": ""
+    }
+  }
+}

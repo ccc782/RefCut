@@ -1,0 +1,20 @@
+{
+  "schema": "motiongit-guide/1",
+  "template": "refcut-quote-card",
+  "name": "金句卡",
+  "purpose": "把一句最有冲击力的话做成整屏大字卡。引号先到，文字从左揭开，署名最后落位。",
+  "firstReply": "这期里哪句话最值得单独压一屏？把原话发我，我做成金句卡。",
+  "fit": {
+    "genres": ["talking-head", "live", "variety", "interview"],
+    "goodFor": ["直播金句", "情绪高点", "争议观点定格", "人物语录"],
+    "notFor": ["超过两行的长段落", "需要配图的说明"]
+  },
+  "materials": [
+    { "role": "text.quote", "required": true, "use": "金句原文，一句，不超过 48 字" },
+    { "role": "text.author", "required": false, "use": "署名，例如 —— 冷咖啡" }
+  ],
+  "paramGroups": [
+    { "id": "text", "title": "文字", "params": ["quote", "author"] },
+    { "id": "style", "title": "样式", "params": ["accent", "bg"] }
+  ]
+}

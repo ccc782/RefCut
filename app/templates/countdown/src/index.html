@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>三秒倒计时</title>
+<style>
+  :root {
+    --accent: #E6AC42;
+    --bg: #0B0B0D;
+    --ink: #F5F3EE;
+    --font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: var(--bg); overflow: hidden; }
+  #stage {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    font-family: var(--font);
+  }
+  #glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(38% 38% at 50% 48%, rgba(230,172,66,.14), transparent 70%);
+    opacity: 0;
+    will-change: opacity;
+  }
+  #ring {
+    position: absolute;
+    width: min(46vh, 46vw);
+    aspect-ratio: 1 / 1;
+    left: 50%; top: 47%;
+    transform: translate(-50%, -50%);
+  }
+  #ring svg { width: 100%; height: 100%; display: block; }
+  #ring circle {
+    fill: none;
+    stroke-width: 7;
+    vector-effect: non-scaling-stroke;
+  }
+  #track { stroke: rgba(255,255,255,.09); }
+  #prog {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+  #num {
+    position: relative;
+    color: var(--ink);
+    /* 数字始终装得进外圈：按圆环直径取 62% */
+    font-size: clamp(90px, calc(min(46vh, 46vw) * 0.62), 320px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.02em;
+    will-change: transform, opacity;
+    font-variant-numeric: tabular-nums;
+  }
+  #label {
+    position: absolute;
+    bottom: 12%;
+    display: flex; align-items: center; gap: 14px;
+    color: rgba(245,243,238,.55);
+    font-size: clamp(12px, 1.3vw, 22px);
+    font-weight: 600;
+    letter-spacing: .5em;
+    text-indent: .5em;
+  }
+  #label .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+  <div id="ring">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <circle id="track" cx="200" cy="200" r="168"></circle>
+      <circle id="prog" cx="200" cy="200" r="168"></circle>
+    </svg>
+  </div>
+  <div id="num">3</div>
+  <div id="label"><span class="dot"></span><span id="label-text">倒计时</span></div>
+</div>
+
+<script>
+const el = {
+  glow: document.getElementById('glow'),
+  num: document.getElementById('num'),
+  prog: document.getElementById('prog'),
+  label: document.getElementById('label-text'),
+};
+
+const DURATION = 3.0;
+const CIRC = 2 * Math.PI * 168;
+
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeIn = (x) => Math.pow(clamp(x), 2);
+
+el.prog.style.strokeDasharray = String(CIRC);
+
+window.film = {
+  duration: 3.0,
+
+  params: {
+    label: { type: 'text', default: '倒计时', label: '底部小字' },
+    accent: { type: 'color', default: '#E6AC42', label: '强调色' },
+    bg: { type: 'color', default: '#0B0B0D', label: '背景色' },
+  },
+
+  setParams(values) {
+    const v = values || {};
+    if (v.label != null) el.label.textContent = String(v.label);
+    if (v.accent) document.documentElement.style.setProperty('--accent', v.accent);
+    if (v.bg) document.documentElement.style.setProperty('--bg', v.bg);
+  },
+
+  frame(t) {
+    const tt = Math.max(0, Math.min(DURATION, t));
+
+    // 光晕随每一秒的砸下同步呼吸
+    const sec = Math.min(2, Math.floor(tt));
+    const u = Math.min(1, tt - sec);
+    el.glow.style.opacity = String(0.35 + 0.65 * (1 - u));
+
+    // 数字：3 → 2 → 1，每秒砸入再退出
+    const n = 3 - sec;
+    el.num.textContent = String(n);
+
+    const inP = easeOut(u / 0.18);
+    const outP = easeIn((u - 0.82) / 0.18);
+    const scale = 1.30 - 0.30 * inP + 0.08 * outP;
+    const op = Math.min(1, inP * 1.8) * (1 - outP);
+    el.num.style.transform = `scale(${scale})`;
+    el.num.style.opacity = String(op);
+
+    // 外圈：每一秒从满到空
+    el.prog.style.strokeDashoffset = String(CIRC * u);
+  },
+};
+
+window.renderAt = (t) => window.film.frame(t);
+window.seek = (t) => window.film.frame(t);
+
+// 没有 Playwright 时，Chrome 命令行会用 ?p_xxx= 和 #t= 传参
+(function () {
+  const q = new URLSearchParams(location.search);
+  const vals = {};
+  q.forEach((v, k) => {
+    if (!k.startsWith('p_')) return;
+    try { vals[k.slice(2)] = JSON.parse(v); } catch (e) { vals[k.slice(2)] = v; }
+  });
+  if (Object.keys(vals).length) window.film.setParams(vals);
+
+  const m = /t=([0-9.]+)/.exec(location.hash || '');
+  window.film.frame(m ? parseFloat(m[1]) : 0);
+})();
+</script>
+</body>
+</html>
