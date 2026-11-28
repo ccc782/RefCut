@@ -34,6 +34,7 @@ import workspace
 from core.doc import Doc, DocError, clip_duration, migrate_v1
 from core import media as coremedia
 from core import render as corerender
+from core import compose as corecompose
 from core import agent as coreagent
 from core import persist
 from core import motion
@@ -659,6 +660,51 @@ class Bridge:
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
 
+    def delete_project(self, path):
+        """删一个工程：文件挪进 RefCut\\trash（还能找回），素材原文件不动。"""
+        try:
+            p = Path(str(path or ""))
+            if not p.exists():
+                return {"ok": True, "missing": True}
+            if p.suffix.lower() != ".refcut":
+                return {"ok": False, "error": "只能删工程文件（.refcut）"}
+            base = Path(os.environ.get("LOCALAPPDATA")
+                        or (Path.home() / "AppData" / "Local")) / "RefCut" / "trash"
+            base.mkdir(parents=True, exist_ok=True)
+            dst = base / (time.strftime("%Y%m%d-%H%M%S") + "-" + p.name)
+            shutil.move(str(p), str(dst))
+            # 历史备份一起清，别在「恢复」里又冒出来
+            try:
+                bd = persist.backup_dir()
+                safe = "".join(ch for ch in p.stem
+                               if ch not in r'\\/:*?"<>|').strip() or "工程"
+                for old in bd.glob(f"{safe}_*.json"):
+                    try:
+                        old.unlink()
+                    except Exception:
+                        pass
+            except Exception:
+                pass
+            return {"ok": True, "trash": str(dst)}
+        except Exception as exc:
+            self._err("删除工程失败", exc)
+            return {"ok": False, "error": str(exc)}
+
+    def _mark_manual_captions(self, ids):
+        """手动拖过 / 裁过的字幕条打标记：重新对齐时绕开它们。"""
+        try:
+            want = {str(i) for i in (ids or []) if i}
+            if not want:
+                return
+            for c in self.doc.clips:
+                if c.get("id") not in want:
+                    continue
+                t = self.doc.track(c.get("track")) or {}
+                if t.get("kind") == "text":
+                    c["manual"] = True
+        except Exception:
+            pass
+
     def _media(self, path):
         info = coremedia.info(path)
         return {"name": Path(path).name, "path": str(path),
@@ -671,6 +717,44 @@ class Bridge:
 
     def doc_state(self):
         return self._payload()
+
+    # ---------------------------------------------------------- 合成口径
+    def compose_plan(self):
+        """整份时间线的合成计划：界面的摆位 / 关键帧插值都按它来。"""
+        try:
+            return corecompose.plan(self.doc)
+        except Exception as exc:
+            self._err("合成计划出错", exc)
+            return {"ok": False, "error": str(exc)}
+
+    def compose_at(self, t=0.0):
+        """预览调这个：第 t 秒的图层栈 + 每条声音当时的增益。
+
+        几何、透明度、字号边距、音量全在 core/compose.py 里算，
+        导出走的是同一份函数——预览和成片不会再各算一套。
+        """
+        try:
+            t = max(0.0, float(t))
+            snap = corecompose.snapshot(self.doc, t)
+            audio = []
+            for item in corecompose.audio_plan(self.doc):
+                if not (item["start"] <= t < item["start"] + item["duration"]):
+                    continue
+                clip = self.doc.clip(item["clipId"]) or {}
+                audio.append({
+                    "clipId": item["clipId"],
+                    "track": item["track"],
+                    "assetId": item["assetId"],
+                    "local": round(t - item["start"], 3),
+                    "gain": round(corecompose.gain_at(
+                        self.doc, clip, t - item["start"]), 4),
+                })
+            snap["audio"] = audio
+            snap["ok"] = True
+            return snap
+        except Exception as exc:
+            self._err("合成口径出错", exc)
+            return {"ok": False, "error": str(exc)}
 
     def op(self, payload):
         """界面上的每一个动作都走这里：加/删/移/裁/切/改属性/撤销。"""
@@ -717,9 +801,11 @@ class Bridge:
                                    delta=payload.get("delta"),
                                    to=payload.get("to"),
                                    track=payload.get("track"))
+                    self._mark_manual_captions(payload.get("ids"))
                 elif name == "trim":
                     doc.trim_clip(payload["id"], payload.get("side", "out"),
                                   payload.get("t"))
+                    self._mark_manual_captions([payload.get("id")])
                 elif name == "split":
                     if payload.get("id"):
                         c = doc.clip(payload["id"])
@@ -1427,10 +1513,14 @@ class Bridge:
 
     def save_project(self):
         doc = self.doc
-        out = self._ask_save("保存工程", f"{doc.name or '未命名项目'}.refcut",
-                             ".refcut", "RefCut 工程")
+        # 已经有工程文件就直接覆盖同名：AI 改完 / 用户按 Ctrl+S 都不该再弹一次
+        # 保存对话框（以前每次都弹，坐标一偏就把文件存到别处，看起来就是「没保存」）。
+        out = getattr(self.app, "project_path", "") or ""
         if not out:
-            return None
+            out = self._ask_save("保存工程", f"{doc.name or '未命名项目'}.refcut",
+                                 ".refcut", "RefCut 工程")
+            if not out:
+                return None
         doc.name = Path(out).stem
         doc.save(out)
         self.app.project_path = out
@@ -2197,6 +2287,24 @@ class Bridge:
         type(self)._acp = ag
         return ag
 
+    def _autosave_now(self):
+        """Agent 改完就把同名工程写回磁盘。
+
+        以前只有 self._push()：新文档推到界面、内存里也对，但文件还是旧的。
+        用户关掉重开，AI 那一刀的成果就没了——看起来像「AI 根本没改工程」。
+        """
+        path = getattr(self.app, "project_path", "") or ""
+        if not path:
+            return
+        try:
+            self.doc.save(path)
+            if self.app.saver:
+                self.app.saver.name = self.doc.name
+                self.app.saver.mark_saved()
+                self.app.saver.discard()
+        except Exception as exc:
+            self._err("工程没能写回磁盘", exc)
+
     def agent_send(self, text, who=""):
         """对话里的一句话 → 内核 Agent 改时间线。"""
         if not (text or "").strip():
@@ -2228,6 +2336,7 @@ class Bridge:
                      "没找到本机 Agent（Codex / Claude Code / 豆包）。"}, ensure_ascii=False) + ")")
                 if ok:
                     self._push()
+                    self._autosave_now()
                 self._js("RefCutUI.agentDone()")
                 return
             try:
@@ -2312,6 +2421,7 @@ class Bridge:
                     ev, ensure_ascii=False) + ")")
                 if res.get("ops"):
                     self._push()
+                    self._autosave_now()
                 self._js("RefCutUI.agentDone()")
             except Exception as exc:
                 self._err("Agent 出错", exc)
@@ -3025,7 +3135,8 @@ def main():
 
     window.expose(
         bridge.pick_media, bridge.add_paths, bridge.pick_ref, bridge.pick_source,
-        bridge.doc_state, bridge.op, bridge.undo, bridge.redo, bridge.asset_usage,
+        bridge.doc_state, bridge.compose_plan, bridge.compose_at,
+        bridge.op, bridge.undo, bridge.redo, bridge.asset_usage,
         bridge.strip, bridge.peaks, bridge.frame_at, bridge.thumbs,
         bridge.media_url, bridge.image_url,
         bridge.generate, bridge.render_preview, bridge.preview,

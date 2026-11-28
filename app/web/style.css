@@ -85,7 +85,7 @@
   --tl-side:       #f6f5f3;   /* 浅色主题：--tl-side-panel-bg */
   --tl-ruler-bg:   #fcfcfb;   /* 浅色主题：--tl-track-area-bg */
   --tl-grid:       rgba(0, 0, 0, .09);
-  --tl-clip:       #4f93c9;   /* 浅色主题：--tl-item-video */
+  --tl-clip:       #d6d9de;   /* 浅色主题：--tl-item-video */
   --tl-clip-audio: #7dbb8f;   /* 浅色主题：--tl-item-audio */
   --tl-clip-text:  #815847;   /* --tl-item-captions */
   --tl-edge:       #e6ac42;   /* --tl-edge-color */
@@ -1358,7 +1358,7 @@ body.screen-editor #btn-back { display: flex; }
 /* 预览字幕层：位置和 .ass 的 subtitle 样式对齐（贴底 8%、白字黑描边） */
 #sub-overlay {
   position: absolute;
-  z-index: 6;
+  z-index: 80;
   pointer-events: none;
   display: none;
   text-align: center;
@@ -1426,14 +1426,32 @@ body.screen-editor #btn-back { display: flex; }
 /* 特效层：暗角用径向渐变近似（导出仍是 ffmpeg vignette） */
 #fx-overlay {
   position: absolute;
-  z-index: 5;
+  z-index: 65;
   pointer-events: none;
   border-radius: var(--radius-xs);
   display: none;
 }
 
+/* 图片层：贴纸 / 画中画。几何和导出那份 render.py 对齐——
+   先把图缩进 scale 大小的框里（contain），再按 x/y 摆到剩余空间。 */
+#img-overlay {
+  position: absolute;
+  /* 不建立层叠上下文：里面的贴纸各自按轨道层级给 z-index，
+     才能和上面的视频轨正确穿插（贴纸在 V2、视频在 V3 时视频要压住贴纸）。 */
+  inset: 0;
+  z-index: auto;
+  pointer-events: none;
+  display: none;
+}
+#img-overlay .ov {
+  position: absolute;
+  object-fit: contain;
+  display: block;
+}
+
 #clip-info {
   position: absolute;
+  z-index: 95;
   left: 18px; bottom: 18px;
   font-size: 10.5px;
   color: var(--text-3);
@@ -1953,6 +1971,7 @@ body.filler-open #media-panel { display: none; }
 }
 .run-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .run-count { color: var(--text-3); font-size: 10.5px; }
+.run-sec { color: var(--text-3); font-size: 10.5px; font-variant-numeric: tabular-nums; }
 .run-spin {
   width: 10px; height: 10px; flex: none;
   border-radius: 50%;
@@ -3011,6 +3030,8 @@ body.split-drag * { cursor: inherit !important; }
   font-size: 12px;
   color: var(--text);
 }
+.pop-menu button.danger { color: #c0392b; }
+.pop-menu button.danger:hover { background: #fdf0ee; }
 .pop-menu button:hover { background: var(--hover); }
 .pop-menu button.on { background: #f2f1ee; font-weight: 500; }
 
@@ -3084,6 +3105,8 @@ body.split-drag * { cursor: inherit !important; }
   color: #8f8c86;
   flex-shrink: 0;
 }
+.pj-card .pj-kebab { opacity: 0; transition: opacity .12s; }
+.pj-card:hover .pj-kebab, .pj-card .pj-kebab:focus-visible { opacity: 1; }
 .pj-kebab:hover { background: #f1f0ed; color: var(--text); }
 .pj-kebab svg { width: 13px; height: 13px; }
 
@@ -4317,3 +4340,27 @@ body.screen-pages .tb-right { display: none; }
   0%   { transform: translateY(-4px); filter: brightness(1.35); }
   100% { transform: none; filter: none; }
 }
+
+
+/* ── 片段属性（位置 / 缩放 / 旋转 / 透明度 / 音量 / 关键帧） ── */
+.modal-card.props-card { width: min(560px, calc(100vw - 48px)); }
+.props-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.props-sub { font-size: 12px; color: var(--text-3, #8b8880); margin: -2px 0 14px; }
+.props-grid { display: flex; flex-direction: column; gap: 10px; }
+.props-row { display: grid; grid-template-columns: 64px 1fr 56px; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-2, #6b6862); }
+.props-row input[type="range"] { width: 100%; accent-color: var(--primary, #d97757); }
+.props-row output { text-align: right; font-variant-numeric: tabular-nums; color: var(--text, #1d1c19); }
+.props-kf { margin-top: 16px; border-top: 1px solid var(--line, #e8e6e1); padding-top: 12px; }
+.props-kf-head { font-size: 12.5px; font-weight: 600; color: var(--text, #1d1c19); margin-bottom: 8px; }
+.props-kf-head span { font-weight: 400; color: var(--text-3, #8b8880); margin-left: 6px; }
+.props-kf-rows { display: flex; flex-direction: column; gap: 6px; max-height: 190px; overflow-y: auto; }
+.kf-row { display: grid; grid-template-columns: 64px 66px 1fr; align-items: start; gap: 8px; font-size: 12px; }
+.kf-name { color: var(--text-2, #6b6862); padding-top: 4px; }
+.kf-add { border: 1px dashed var(--line, #e8e6e1); background: transparent; border-radius: 6px; padding: 3px 6px; font-size: 11.5px; color: var(--text-2, #6b6862); cursor: pointer; }
+.kf-add:hover { border-color: var(--primary, #d97757); color: var(--primary, #d97757); }
+.kf-chips { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 2px; }
+.kf-chip { border: 1px solid var(--line, #e8e6e1); background: var(--surface-2, #faf9f7); border-radius: 999px; padding: 2px 8px; font-size: 11px; color: var(--text-2, #6b6862); cursor: pointer; }
+.kf-chip i { font-style: normal; opacity: .55; margin-left: 5px; }
+.kf-chip:hover { border-color: #2f7bff; color: #2f7bff; }
+.kf-none { color: var(--text-3, #8b8880); font-size: 11.5px; padding-top: 3px; }
+.props-tip { margin-right: auto; font-size: 11.5px; color: var(--text-3, #8b8880); }

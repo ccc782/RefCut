@@ -58,6 +58,45 @@ def _round(x):
     return round(_f(x), 3)
 
 
+_KF_PROPS = ("x", "y", "scale", "rotate", "opacity", "volume")
+_KF_EASE = ("linear", "in", "out", "inout", "back", "hold")
+
+
+def _norm_keyframes(raw):
+    """把关键帧洗成能存能算的形状。
+
+    {"x":[{"t":0,"v":0.5,"e":"linear"}, ...]}
+    t 是片段内部秒数，v 是属性值，e 是这一段的缓动。
+    坏数据直接丢，不因为一个坏关键帧整条工程读不进来。
+    """
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for prop in _KF_PROPS:
+        keys = raw.get(prop)
+        if not isinstance(keys, list) or not keys:
+            continue
+        clean = []
+        for k in keys[:240]:
+            if not isinstance(k, dict):
+                continue
+            try:
+                t = float(k.get("t"))
+                v = float(k.get("v"))
+            except (TypeError, ValueError):
+                continue
+            if not (math.isfinite(t) and math.isfinite(v)):
+                continue
+            e = str(k.get("e") or "linear").lower()
+            clean.append({"t": round(max(0.0, t), 3), "v": round(v, 4),
+                          "e": e if e in _KF_EASE else "linear"})
+        if not clean:
+            continue
+        clean.sort(key=lambda k: k["t"])
+        out[prop] = clean
+    return out
+
+
 class DocError(Exception):
     """操作不合法（找不到片段、时间越界之类）。"""
 
@@ -130,11 +169,14 @@ class Doc:
         return {
             "version": VERSION,
             "name": self.name,
-            "fps": self.fps,
+            # 轨道 / 帧率在存档时先归一化：不然「存一次、读一次」之后
+            # tracks 里会凭空多出 muted/volume 默认字段，工程 JSON 前后不一致，
+            # 撤销比较和 diff 都会误报。
+            "fps": round(float(self.fps or 30.0), 3),
             "width": self.width,
             "height": self.height,
             "assets": copy.deepcopy(self.assets),
-            "tracks": copy.deepcopy(self.tracks),
+            "tracks": [self._norm_track(t) for t in self.tracks],
             "clips": [self._out_clip(c) for c in self.clips],
             "markers": copy.deepcopy(self.markers),
             "revision": self.revision,
@@ -812,6 +854,8 @@ class Doc:
         allowed = ("speed", "volume", "opacity", "scale", "x", "y", "text",
                    "reason", "transitionIn", "transitionDuration", "muted", "style",
                    "filter", "filterAmount", "effect", "effectAmount",
+                   # 旋转 / 声音进出 / 关键帧：都是数据，撤销一步就回来
+                   "rotate", "fadeIn", "fadeOut", "kf",
                    # 花字：每个文字片段可以单独定字体、字号、填充、描边、发光影子、
                    # 字距、对齐、入场动效。都是数据，改完撤销一步就回来。
                    "font", "fontSize", "fill", "stroke", "strokeColor",
@@ -862,6 +906,16 @@ class Doc:
                     c[k] = bool(changed[k])
                 elif k == "font":
                     c[k] = str(changed[k] or "").strip()[:100]
+                elif k == "rotate":
+                    c[k] = round(max(-180.0, min(180.0, _f(changed[k], 0.0))), 2)
+                elif k in ("fadeIn", "fadeOut"):
+                    c[k] = round(max(0.0, _f(changed[k], 0.0)), 3)
+                elif k == "kf":
+                    kf = _norm_keyframes(changed[k])
+                    if kf:
+                        c[k] = kf
+                    else:
+                        c.pop("kf", None)
                 else:
                     c[k] = changed[k]
         for tid in {c["track"] for c in out}:
@@ -1097,7 +1151,17 @@ class Doc:
             "filterAmount": round(_f(c.get("filterAmount"), 1.0), 3),
             "effect": c.get("effect") or "none",
             "effectAmount": round(_f(c.get("effectAmount"), 1.0), 3),
+            # 画面旋转（度，顺时针）。以前只能缩放和挪位置，转不了。
+            "rotate": round(max(-180.0, min(180.0, _f(c.get("rotate"), 0.0))), 2),
+            # 声音进出：独立音频轨和视频自带的声音都认这两个字段。
+            "fadeIn": round(max(0.0, _f(c.get("fadeIn"), 0.0)), 3),
+            "fadeOut": round(max(0.0, _f(c.get("fadeOut"), 0.0)), 3),
         }
+        # 关键帧：{"x":[{"t":0,"v":0.5,"e":"linear"}], ...}
+        # 老工程没这个键，读进来也不会凭空多一个空对象。
+        kf = _norm_keyframes(c.get("kf"))
+        if kf:
+            out["kf"] = kf
         for k in ("muted", "path", "name"):
             if k in c:
                 out[k] = c[k]

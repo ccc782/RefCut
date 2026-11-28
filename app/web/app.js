@@ -352,11 +352,6 @@ function showHome() { showScreen('home'); renderRecent(); }
 
 /* ─────────────────────── 崩溃恢复 / 引导 / 关于 ─────────────────────── */
 
-/* 注意：这里以前和 RECENT_KEY 用了同一个字符串，导致
-   「最近项目」和「已看过引导」互相覆盖——每次重启最近项目都被清空，
-   引导反而每次都弹。两个键必须分开。 */
-const SEEN_WELCOME = 'refcut.seen-welcome';
-
 function openModal(id) { const m = $(id); if (m) m.hidden = false; }
 function closeModal(id) { const m = $(id); if (m) m.hidden = true; if (id === 'filler-modal') document.body.classList.remove('filler-open'); }
 
@@ -403,13 +398,6 @@ async function checkRecovery() {
   // 20 秒后自动收起，绝不长时间挡画面（存档文件还在，下次还能恢复）
   clearTimeout(checkRecovery._timer);
   checkRecovery._timer = setTimeout(() => closeModal('recover-modal'), 20000);
-}
-
-function checkWelcome() {
-  try {
-    if (localStorage.getItem(SEEN_WELCOME)) return;
-  } catch (e) {}
-  openModal('welcome-modal');
 }
 
 async function showAbout() {
@@ -518,13 +506,6 @@ async function showManualCommands() {
 }
 
 function bindModals() {
-  const wOk = $('welcome-ok');
-  if (wOk) wOk.onclick = () => {
-    // 只要点过「开始」就记住：引导只该在第一次打开时出现。
-    // 以前只有勾了「不再显示」才记，等于每次启动都弹一遍。
-    try { localStorage.setItem(SEEN_WELCOME, '1'); } catch (e) {}
-    closeModal('welcome-modal');
-  };
   const aDone = $('agent-ok');
   if (aDone) aDone.onclick = () => closeModal('agent-modal');
   const aManualOk = $('agent-manual-ok');
@@ -702,6 +683,23 @@ function onCardMenuOutside(e) {
   }
   closeCardMenu();
 }
+/* 真删：工程文件挪进 RefCut\trash（素材原文件不动），列表同时清掉。 */
+async function deleteProject(path) {
+  const rec = (state.recent || []).find((x) => x.path === path) || {};
+  const name = rec.name || '这个项目';
+  if (!confirm('删除「' + name + '」？\n工程文件会删掉，素材原文件不动。')) return;
+  let res = null;
+  try { res = await bridge.deleteProject(path); } catch (e) { res = { ok: false, error: String(e) }; }
+  if (!res || !res.ok) { toast('删不掉：' + ((res && res.error) || '未知')); return; }
+  state.recent = (state.recent || []).filter((x) => x.path !== path);
+  try { delete _thumbCache[path]; } catch (e) {}
+  saveRecent();
+  renderRecent();
+  renderProjectsPage();
+  if (typeof renderHomeSections === 'function') renderHomeSections();
+  toast('项目已删除');
+}
+
 function openCardMenu(btn, path) {
   closeCardMenu();
   const m = document.createElement('div');
@@ -711,20 +709,23 @@ function openCardMenu(btn, path) {
   const r = btn.getBoundingClientRect();
   m.style.left = Math.max(8, Math.round(r.right - 150)) + 'px';
   m.style.top = Math.round(r.bottom + 4) + 'px';
-  m.innerHTML = '<button data-act="open">打开项目</button><button data-act="remove">从最近移除</button>';
+  m.innerHTML = '<button data-act="open">打开项目</button>'
+    + '<button data-act="remove">从最近移除</button>'
+    + '<button data-act="del" class="danger">删除项目</button>';
   document.body.appendChild(m);
   _cardMenu = m;
-  m.addEventListener('click', (e) => {
+  m.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     closeCardMenu();
-    if (b.dataset.act === 'open') openPath(path);
-    else {
-      state.recent = state.recent.filter((x) => x.path !== path);
-      saveRecent();
-      renderRecent();
-      renderProjectsPage();
-    }
+    const act = b.dataset.act;
+    if (act === 'open') { openPath(path); return; }
+    if (act === 'del') { await deleteProject(path); return; }
+    state.recent = state.recent.filter((x) => x.path !== path);
+    saveRecent();
+    renderRecent();
+    renderProjectsPage();
+    if (typeof renderHomeSections === 'function') renderHomeSections();
   });
   setTimeout(() => document.addEventListener('mousedown', onCardMenuOutside, { once: true }), 0);
 }
@@ -1349,6 +1350,7 @@ function renderHomeSections() {
             <div class="pj-row">
               <span class="pj-dot"></span>
               <span class="pj-name">${esc(r.name || '未命名项目')}</span>
+              <button class="pj-kebab" data-menu="${escAttr(r.path)}" title="更多"><svg><use href="#i-more"/></svg></button>
             </div>
             <div class="pj-time">${esc(relTime(r.at))}</div>
           </div>
@@ -1357,6 +1359,15 @@ function renderHomeSections() {
     '</section>';
   box.querySelectorAll('[data-open]').forEach((el) => {
     el.onclick = () => openPath(el.dataset.open);
+  });
+  box.querySelectorAll('[data-menu]').forEach((el) => {
+    el.onclick = (e) => { e.stopPropagation(); openCardMenu(el, el.dataset.menu); };
+  });
+  box.querySelectorAll('.pj-card').forEach((card) => {
+    card.oncontextmenu = (e) => {
+      e.preventDefault();
+      openCardMenu(card.querySelector('.pj-kebab') || card, card.dataset.path);
+    };
   });
   fillProjectThumbs(box);
 }
@@ -2971,10 +2982,115 @@ function allClips() { return state.doc?.clips || []; }
 function clipsOf(trackId) { return allClips().filter((c) => c.track === trackId); }
 function duration() { return state.doc?.duration || 0; }
 
+/* ── 合成口径 ────────────────────────────────────────────────────────────
+   几何 / 透明度 / 字号边距 / 音量都从内核的 core/compose.py 来。
+   界面只在两次「文档变了」之间做插值，不再自己发明一套坐标。
+   两边的曲线公式是同一组：linear / in / out / inout / back / hold。
+   ─────────────────────────────────────────────────────────────────────── */
+const EASE_FN = {
+  linear: (u) => u,
+  in: (u) => u * u,
+  out: (u) => 1 - (1 - u) * (1 - u),
+  inout: (u) => u * u * (3 - 2 * u),
+  back: (u) => 1 + 2.70158 * Math.pow(u - 1, 3) + 1.70158 * Math.pow(u - 1, 2),
+  hold: () => 0,
+};
+
+function kfAt(clip, prop, local, dflt) {
+  const keys = (clip.kf && clip.kf[prop]) || null;
+  if (!keys || !keys.length) {
+    const v = Number(clip[prop]);
+    return Number.isFinite(v) ? v : dflt;
+  }
+  const t = Math.max(0, local || 0);
+  if (t <= keys[0].t) return keys[0].v;
+  if (t >= keys[keys.length - 1].t) return keys[keys.length - 1].v;
+  for (let i = 0; i + 1 < keys.length; i += 1) {
+    const a = keys[i];
+    const b = keys[i + 1];
+    if (t >= a.t && t <= b.t) {
+      const span = b.t - a.t;
+      const u = span <= 1e-9 ? 1 : (t - a.t) / span;
+      const e = EASE_FN[a.e] || EASE_FN.linear;
+      return a.v + (b.v - a.v) * e(u);
+    }
+  }
+  return keys[keys.length - 1].v;
+}
+
+/* 片段在画布里的矩形：和 render 的 pad 算法逐个数字对齐 */
+function layerBox(clip, local) {
+  const W = state.plan?.width || state.doc?.width || 1920;
+  const H = state.plan?.height || state.doc?.height || 1080;
+  /* 视频轨不做逐帧变换：导出在 ffmpeg 里是常量几何，
+     这里也必须只吃静态值，不然预览动了、成片没动。 */
+  const animated = !clip.type || clip.type !== 'video';
+  const val = (k, d) => (animated ? kfAt(clip, k, local, d) : Number(clip[k] ?? d));
+  const s = Math.max(0.05, val('scale', 1));
+  const w = Math.max(2, Math.floor((W * s) / 2) * 2);
+  const h = Math.max(2, Math.floor((H * s) / 2) * 2);
+  const px = Math.max(0, Math.min(1, val('x', 0.5)));
+  const py = Math.max(0, Math.min(1, val('y', 0.5)));
+  return {
+    W, H, w, h,
+    x: (W - w) * px,
+    y: (H - h) * py,
+    opacity: Math.max(0, Math.min(1, val('opacity', 1))),
+    rotate: val('rotate', 0),
+  };
+}
+
+function planClip(id) {
+  return (state.plan?.clips || []).find((c) => c.id === id) || null;
+}
+
+async function refreshComposePlan() {
+  if (!state.doc) { state.plan = null; return; }
+  try {
+    const r = await bridge.call('compose_plan');
+    if (r && r.ok) {
+      state.plan = r;
+      /* 计划晚于文档到：字幕边距、贴纸矩形都从这份数里取，
+         到了就立刻按新数重摆一遍，别等下一次改参数。 */
+      subKey = '';
+      imgKey = '';
+      try { syncVideo(state.playhead, state.playing); } catch (e) {}
+      syncVideoLayers(state.playhead, state.playing).catch(() => {});
+      syncSubtitle();
+      syncPreviewFx();
+      syncImageOverlay();
+    }
+  } catch (e) { /* 计划拿不到就退回文档里的静态值 */ }
+}
+
 function clipAt(t) {
-  const list = allClips().filter((c) => c.start <= t + 1e-6 && t < c.start + c.duration);
-  const video = list.filter((c) => (state.doc.assets[c.assetId] || {}).kind !== 'audio');
-  return video[0] || list[0] || null;
+  /* 底层那块画面 = 最下面一条视频轨上盖住播放头的段（剪映的 V1）。
+     上面的视频轨由 videoLayersAt 单独铺，不再抢这里的位置。 */
+  const tracks = (state.doc?.tracks || []).filter((x) => x.kind === 'video' && !x.hidden);
+  for (const tr of tracks) {
+    const c = allClips().find((x) => x.track === tr.id &&
+      x.start <= t + 1e-6 && t < x.start + (x.duration || 0));
+    if (!c) continue;
+    const k = (state.doc.assets[c.assetId] || {}).kind;
+    if (k === 'audio' || k === 'image') continue;
+    return c;
+  }
+  return null;
+}
+
+/* 这一刻所有视频轨上的画面段，底层在前 */
+function videoLayersAt(t) {
+  const out = [];
+  const tracks = (state.doc?.tracks || []).filter((x) => x.kind === 'video' && !x.hidden);
+  tracks.forEach((tr, zi) => {
+    for (const c of clipsOf(tr.id)) {
+      if (!(c.start <= t + 1e-6 && t < c.start + (c.duration || 0))) continue;
+      const k = (state.doc.assets[c.assetId] || {}).kind;
+      if (k === 'audio' || k === 'image') continue;
+      out.push({ clip: c, track: tr, z: zi });
+    }
+  });
+  return out;
 }
 
 /* ── 胶片 ────────────────────────────────────────────────────────────────
@@ -3126,6 +3242,20 @@ function clipHTML(c, view) {
     </div>`;
   }
 
+  /* 图片素材（贴纸 / 画中画）：没有时间轴，走不了取帧那条路——
+     以前落进视频分支，去要一条根本不存在的胶片，于是整段是一块浅灰。
+     这里直接铺素材缩略图，和剪映图片段的画法一致。 */
+  if (asset.kind === 'image') {
+    const iph = asset.thumb || state.thumbs[c.assetId] || '';
+    return `<div class="clip${sel}${narrowCls}" data-id="${escAttr(c.id)}" style="left:${x}px;width:${w}px">
+      <div class="clip-handle l" data-edge="l"></div>
+      <div class="clip-handle r" data-edge="r"></div>
+      ${iph ? `<div class="clip-fill clip-fill-repeat" style="background-image:url('${iph}')"></div>` : '<div class="clip-fill clip-loading"></div>'}
+      <div class="clip-head">${c.duration.toFixed(1)}s</div>
+      ${w >= 120 ? `<div class="clip-label"><div class="clip-src">${esc(asset.name || '图片')}</div></div>` : ''}
+    </div>`;
+  }
+
   if (kind === 'text') {
     return `<div class="clip${sel}${narrowCls}" data-id="${escAttr(c.id)}" style="left:${x}px;width:${w}px">
       <div class="clip-handle l" data-edge="l"></div>
@@ -3141,9 +3271,9 @@ function clipHTML(c, view) {
   const cells = narrow ? '' : filmCells(c, asset, kind, view);
   /* 图还没回来时别露出蓝色底：有缩略图就铺缩略图，没有就铺一层浅灰底纹 */
   const ph = asset.thumb || state.thumbs[c.assetId] || '';
-  const filler = narrow ? '' : (cells || (ph
+  const filler = cells || (ph
     ? `<div class="clip-fill clip-fill-repeat" style="background-image:url('${ph}')"></div>`
-    : '<div class="clip-fill clip-loading"></div>'));
+    : '<div class="clip-fill clip-loading"></div>');
   return `<div class="clip${sel}${narrowCls}" data-id="${escAttr(c.id)}" style="left:${x}px;width:${w}px">
     <div class="clip-handle l" data-edge="l"></div>
     <div class="clip-handle r" data-edge="r"></div>
@@ -3373,6 +3503,24 @@ function centerLanes() {
 if (window.ResizeObserver) {
   const _tlScroll = $('tl-scroll');
   if (_tlScroll) new ResizeObserver(() => centerLanes()).observe(_tlScroll);
+}
+
+/* 轨道一多，36% 的默认高度就装不下了：6 条轨道要 480 多像素，
+   高度不改，音频轨就被挤到窗口外面，用户看着像「轨道没了」。
+   只在装不下时往上长，不抢用户自己拖出来的高度。 */
+function fitTimelineToTracks() {
+  const tl = $('timeline');
+  if (!tl || !state.doc) return;
+  let need = 34 + 30;                     // 工具条 + 刻度
+  for (const t of tracks()) need += (TRACK_H[t.kind] || 64) + 6;
+  need += 42;                             // 底部缩放条
+  const cap = Math.round((window.innerHeight || 900) * 0.62);
+  const cur = tl.getBoundingClientRect().height;
+  const target = Math.min(cap, Math.max(cur, need));
+  if (target > cur + 1) {
+    tl.style.height = Math.round(target) + 'px';
+    try { localStorage.setItem('rc.tlH', String(Math.round(target))); } catch (e) {}
+  }
 }
 
 /* 缩放照 openfilm 的「一屏看多少时间」算，不是裸倍率：
@@ -3977,9 +4125,11 @@ function seekTo(t) {
   updatePlayhead();
   updateTransport();
   syncVideo(state.playhead, false);
+  syncVideoLayers(state.playhead, false).catch(() => {});
   syncAudio(state.playhead, false);
   syncSubtitle();
   syncPreviewFx();
+  syncImageOverlay();
   updateClipInfo();
   if (state.tw) { state.tw.active = -1; syncTranscript(state.playhead); }
 }
@@ -4012,14 +4162,26 @@ function stageRect() {
   const vp = $('viewport');
   if (!vp) return null;
   const box = vp.getBoundingClientRect();
-  let el = null;
-  for (const id of [vidActive, 'srcvid', 'srcvid2', 'frame']) {
-    const e = $(id);
-    if (e && e.style.display !== 'none' && e.getBoundingClientRect().width > 4) { el = e; break; }
+  /* 渲染好的成片 / iframe 是另一套画面，按元素自身量。 */
+  const rendered = ['previewvid', 'player'].map((id) => $(id))
+    .find((e) => e && e.style.display !== 'none' &&
+      e.getBoundingClientRect().width > 4);
+  if (rendered) {
+    const r = rendered.getBoundingClientRect();
+    return { left: r.left - box.left, top: r.top - box.top, width: r.width, height: r.height };
   }
-  if (!el) return null;
-  const r = el.getBoundingClientRect();
-  return { left: r.left - box.left, top: r.top - box.top, width: r.width, height: r.height };
+  /* 时间线预览：画面矩形只由工程画幅决定，和里面放了什么无关。
+     以前是量 <video>，没视频的时段（只有贴纸）就只能靠猜；
+     现在同一个函数算，贴纸、字幕、视频永远落在同一块地方。 */
+  const W = (state.doc && state.doc.width) || 16;
+  const H = (state.doc && state.doc.height) || 9;
+  const maxW = Math.max(0, box.width - 28);
+  const maxH = Math.max(0, box.height - 20);
+  if (maxW <= 4 || maxH <= 4) return null;
+  let w = maxW;
+  let h = (w * H) / W;
+  if (h > maxH) { h = maxH; w = (h * W) / H; }
+  return { left: (box.width - w) / 2, top: (box.height - h) / 2, width: w, height: h };
 }
 
 let stageCache = null;
@@ -4099,7 +4261,16 @@ function syncSubtitle() {
   const scale = stage && state.doc && state.doc.height
     ? stage.height / state.doc.height : 1;
   const px = v => Math.max(0, Number(v) || 0) * scale;
-  span.style.fontSize = c.fontSize ? px(c.fontSize).toFixed(1) + 'px' : '';
+  /* 字号必须按工程画幅算，不能交给 CSS 的 vw：预览框多宽就多大，
+     会和导出的 .ass 对不上（小窗口里字幕占半个屏）。 */
+  const tbNow = planClip(c.id)?.box || null;
+  if (c.fontSize) {
+    span.style.fontSize = px(c.fontSize).toFixed(1) + 'px';
+  } else if (tbNow && tbNow.fontSize) {
+    span.style.fontSize = (tbNow.fontSize * scale).toFixed(1) + 'px';
+  } else {
+    span.style.fontSize = '';
+  }
   span.style.color = c.fill || '';
   span.style.fontFamily = c.font ? fontFamilyOf(c.font) : '';
   span.style.letterSpacing = c.spacing ? px(c.spacing).toFixed(2) + 'px' : '';
@@ -4119,15 +4290,18 @@ function syncSubtitle() {
   /* 锚点：小键盘 1-9，和导出那份 .ass 的 \an 对齐 */
   const align = Number(c.align) || 2;
   const col = (align - 1) % 3;
-  const row = Math.floor((align - 1) / 3);
+  /* 1–3 贴底、4–6 居中、7–9 贴顶。行号 2 才是底，
+     直接拿 (align-1)/3 会把字幕甩到画面上方。 */
+  const row = 2 - Math.floor((align - 1) / 3);
   box.style.display = 'flex';
   layoutStage();                    /* 先让外层把位置量好，再盖锚点和边距 */
   box.style.alignItems = ['flex-start', 'center', 'flex-end'][row];
   box.style.justifyContent = ['flex-start', 'center', 'flex-end'][col];
+  const tb = planClip(c.id)?.box || null;
   box.style.paddingTop = row === 0
-    ? (stage ? stage.height * 0.06 : 20) + 'px' : '';
+    ? ((tb ? tb.padTop : 60) * scale).toFixed(1) + 'px' : '';
   box.style.paddingBottom = row === 2
-    ? (stage ? stage.height * 0.075 : 24) + 'px' : '';
+    ? ((tb ? tb.padBottom : 80) * scale).toFixed(1) + 'px' : '';
 
   /* 入场动效：同一句只放一次，切到下一句重新放 */
   span.classList.remove('anim-pop', 'anim-slide', 'anim-boom', 'anim-fade');
@@ -4140,6 +4314,70 @@ function syncSubtitle() {
     }
   }
   box.dataset.on = '1';
+}
+
+/* ── 预览图片层（贴纸 / 画中画） ──
+   导出时 render.py 把图片按 scale 缩进一块、再用 x/y 摆到画面里
+   （_scale_box + pad 那两行）。预览要照同一套几何走，
+   否则用户在属性里把贴纸拖到右上角，画面里根本看不出来。 */
+function imageClipsAt(t) {
+  const out = [];
+  let zi = 0;
+  for (const tr of (state.doc?.tracks || [])) {
+    if (tr.kind !== 'video' || tr.hidden) continue;
+    const z = zi;
+    zi += 1;
+    for (const c of allClips()) {
+      if (c.track !== tr.id) continue;
+      const a = state.doc.assets[c.assetId];
+      if (!a || a.kind !== 'image') continue;
+      if (c.start <= t + 1e-6 && t < c.start + (c.duration || 0)) out.push({ c, z });
+    }
+  }
+  return out;
+}
+
+let imgKey = '';
+function syncImageOverlay() {
+  const box = $('img-overlay');
+  if (!box) return;
+  const list = imageClipsAt(state.playhead);
+  if (!list.length) {
+    if (box.style.display !== 'none') {
+      box.style.display = 'none';
+      box.innerHTML = '';
+    }
+    imgKey = '';
+    return;
+  }
+  const r = stageRect();
+  if (!r) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  /* 容器铺满预览框，贴纸自己按「画布坐标 + 舞台偏移」摆，
+     层号跟视频叠加层同一套（10 + 轨道序号），轨道上下关系才对。 */
+  box.style.left = '0px';
+  box.style.top = '0px';
+  box.style.width = '100%';
+  box.style.height = '100%';
+  const k = r.width / ((state.plan?.width) || state.doc?.width || 1920);
+  const items = list.map(({ c, z }) => ({
+    c, z, lb: layerBox(planClip(c.id) || c, state.playhead - c.start),
+  }));
+  /* 关键帧在动的时候每一帧的矩形都不一样，key 要带上插值结果，
+     否则画面会停在第一次摆好的位置。 */
+  const key = items.map((it) => `${it.c.id}:${it.lb.x.toFixed(1)}:${it.lb.y.toFixed(1)}:`
+    + `${it.lb.w}:${it.lb.h}:${it.lb.opacity.toFixed(2)}:${it.lb.rotate.toFixed(1)}:${it.z}`)
+    .join('|') + `@${Math.round(r.width)}x${Math.round(r.height)}`;
+  if (key === imgKey) return;   // 同一批片段、参数没变，别每帧重建 DOM
+  imgKey = key;
+  box.innerHTML = items.map(({ c, z, lb }) => {
+    const a = state.doc.assets[c.assetId] || {};
+    const ph = a.thumb || state.thumbs[c.assetId] || '';
+    const rot = Math.abs(lb.rotate) > 0.01 ? `transform:rotate(${lb.rotate}deg);` : '';
+    return `<img class="ov" src="${escAttr(ph)}" alt="" style="left:${(r.left + lb.x * k).toFixed(1)}px;`
+      + `top:${(r.top + lb.y * k).toFixed(1)}px;width:${(lb.w * k).toFixed(1)}px;`
+      + `height:${(lb.h * k).toFixed(1)}px;opacity:${lb.opacity};${rot}z-index:${10 + z}">`;
+  }).join('');
 }
 
 /* ── 预览滤镜/特效（近似） ──
@@ -4280,41 +4518,70 @@ function pauseAllAudio() {
 
 async function syncAudio(t, playing) {
   if (!state.doc) return;
-  const tracks = (state.doc.tracks || []).filter((x) => x.kind === 'audio');
+  const plan = state.plan;
   const alive = new Set();
-  for (const tr of tracks) {
-    alive.add(tr.id);
-    const el = audioElFor(tr.id);
-    if (tr.muted) { if (!el.paused) el.pause(); el.muted = true; continue; }
+  const base = clipAt(t);
+  const tracksById = {};
+  for (const x of (state.doc.tracks || [])) tracksById[x.id] = x;
+  /* 声音清单以合成计划为准：独立音频轨和「叠在上层的视频自带的声音」
+     都进同一张表。底层视频的声音还在 <video> 里出，不重复叠一遍。 */
+  const list = plan ? plan.clips : allClips().map((c) => ({
+    id: c.id, track: c.track, start: c.start, duration: c.duration || 0,
+    assetId: c.assetId, speed: c.speed || 1, volume: c.volume ?? 1,
+    hasAudio: true, muted: !!c.muted, fadeIn: 0, fadeOut: 0, kf: {},
+  }));
+  for (const pc of list) {
+    const tr = tracksById[pc.track];
+    if (!tr || tr.kind === 'text') continue;
+    if (!pc.hasAudio || pc.muted) continue;
+    if (pc.start > t + 1e-6 || t >= pc.start + (pc.duration || 0)) continue;
+    if (base && pc.id === base.id) continue;      // 底层视频自己出
+    const key = 'c:' + pc.id;
+    alive.add(key);
+    const el = audioElFor(key);
     el.muted = !!state.muted;
-    const c = clipOnTrackAt(tr.id, t);
-    if (!c) { if (!el.paused) el.pause(); el.dataset.asset = ''; continue; }
-    const asset = state.doc.assets[c.assetId];
+    const asset = state.doc.assets[pc.assetId];
     if (!asset || !asset.path) { if (!el.paused) el.pause(); continue; }
-    if (el.dataset.asset !== c.assetId) {
-      let url = state.urls[c.assetId];
+    if (el.dataset.asset !== pc.assetId) {
+      let url = state.urls[pc.assetId];
       if (!url) {
-        url = await bridge.mediaUrl(c.assetId);
-        if (url) state.urls[c.assetId] = url;
+        url = await bridge.mediaUrl(pc.assetId);
+        if (url) state.urls[pc.assetId] = url;
       }
       if (!url) { if (!el.paused) el.pause(); continue; }
-      el.dataset.asset = c.assetId;
+      el.dataset.asset = pc.assetId;
       el.src = url;
     }
-    const want = (c.srcStart || 0) + (t - c.start) * (c.speed || 1);
-    const drift = Math.abs((el.currentTime || 0) - want);
-    if (drift > (playing ? 0.35 : 0.08)) {
-      try { el.currentTime = want; } catch (e) {}
+    const start = Number(pc.start) || 0;
+    const local = t - start;
+    const clip = allClips().find((x) => x.id === pc.id) || {};
+    const srcT = (clip.srcStart || 0) + local * (pc.speed || 1);
+    if (Math.abs((el.currentTime || 0) - srcT) > (playing ? 0.35 : 0.08)) {
+      try { el.currentTime = srcT; } catch (e) {}
     }
-    el.playbackRate = Math.min(4, Math.max(0.25, c.speed || 1));
-    el.volume = state.muted ? 0
-      : Math.min(1, Math.max(0, (c.volume ?? 1) * (tr.volume ?? 1)));
+    el.playbackRate = Math.min(4, Math.max(0.25, pc.speed || 1));
+    el.volume = state.muted ? 0 : Math.max(0, Math.min(1,
+      clipGain(pc, tr, local, pc.duration || 0)));
     if (playing) { if (el.paused) el.play().catch(() => {}); }
     else if (!el.paused) el.pause();
   }
   for (const [id, el] of Array.from(audioEls)) {
-    if (!alive.has(id)) { try { el.pause(); } catch (e) {} el.remove(); audioEls.delete(id); }
+    if (alive.has(id)) continue;
+    try { el.pause(); } catch (e) {}
+    el.remove();
+    audioEls.delete(id);
   }
+}
+
+function clipGain(pc, tr, local, dur) {
+  let g = kfAt(pc, 'volume', local, 1) * (tr?.volume ?? 1);
+  const fi = pc.fadeIn || 0;
+  const fo = pc.fadeOut || 0;
+  if (fi > 0 && local < fi) g *= Math.max(0, local / Math.min(fi, (dur || fi) / 3 || fi));
+  if (fo > 0 && local > (dur - fo)) {
+    g *= Math.max(0, (dur - local) / Math.min(fo, (dur || fo) / 3 || fo));
+  }
+  return Math.max(0, Math.min(1, g));
 }
 
 /* 有些机器上 WebView2 不让网页直接播本地文件，那就退回逐帧抽图 */
@@ -4374,6 +4641,97 @@ function useProxyIfAny(assetId) {
    这就是"按了暂停又自己播起来"的原因。 */
 let playGen = 0;
 
+/* 把一层画面按合成计划摆到预览里。
+   box 是画布像素，stage 是画布在预览框里的显示矩形，k 是缩放比。
+   导出那边是 scale→pad→overlay，这里换算之后位置逐个数字对得上。 */
+function applyLayerStyle(el, box, stage, z, rotOk) {
+  if (!el || !stage) return;
+  const k = stage.width / box.W;
+  el.style.left = (stage.left + box.x * k).toFixed(1) + 'px';
+  el.style.top = (stage.top + box.y * k).toFixed(1) + 'px';
+  el.style.width = (box.w * k).toFixed(1) + 'px';
+  el.style.height = (box.h * k).toFixed(1) + 'px';
+  el.style.right = 'auto';
+  el.style.bottom = 'auto';
+  el.style.margin = '0';
+  el.style.maxWidth = 'none';
+  el.style.maxHeight = 'none';
+  el.style.objectFit = 'contain';
+  el.style.opacity = String(box.opacity);
+  /* 视频轨的旋转导出还没落地（ffmpeg 只能绕画布中心转，位置会偏），
+     预览就先不转，避免「预览转了、成片没转」。贴纸/图片照转。 */
+  el.style.transform = (rotOk !== false && Math.abs(box.rotate) > 0.01)
+    ? `rotate(${box.rotate}deg)` : '';
+  el.style.zIndex = String(z);
+}
+
+/* ---------------------------------------------------------------- 叠加视频轨
+   V2 起的视频段各自一个 <video>，按轨道顺序盖在底层画面上。
+   以前预览只播一条视频，两条视频轨叠在一起时上面那条根本看不见。 */
+const vlayEls = new Map();
+
+function vlayFor(trackId) {
+  let el = vlayEls.get(trackId);
+  if (!el) {
+    el = document.createElement('video');
+    el.className = 'vlay';
+    el.playsInline = true;
+    el.preload = 'auto';
+    el.muted = true;
+    el.style.display = 'none';
+    el.style.position = 'absolute';
+    el.style.pointerEvents = 'none';
+    $('viewport').appendChild(el);
+    vlayEls.set(trackId, el);
+  }
+  return el;
+}
+
+async function syncVideoLayers(t, playing) {
+  const stage = stageRect();
+  const list = videoLayersAt(t);
+  const alive = new Set();
+  if (!stage) return;
+  for (let i = 0; i < list.length; i += 1) {
+    const { clip: c, track: tr, z } = list[i];
+    const local = t - c.start;
+    const box = layerBox(planClip(c.id) || c, local);
+    if (i === 0) {
+      /* 底层还是那两路互相接力的 <video>，位置由 syncVideo 自己摆，
+         这里不重复动它，免得两处样式打架。 */
+      continue;
+    }
+    const el = vlayFor(tr.id);
+    alive.add(tr.id);
+    el.style.display = 'block';
+    /* z-index 只能是整数，小数会被浏览器整条丢掉——上面那层就永远压不到底层上面。 */
+    applyLayerStyle(el, box, stage, 10 + z, false);
+    const purl = state.proxy[c.assetId] || '';
+    let url = purl || state.urls[c.assetId];
+    if (!url) {
+      url = await bridge.mediaUrl(c.assetId);
+      if (url) state.urls[c.assetId] = url;
+    }
+    if (!url) { el.style.display = 'none'; continue; }
+    if (el.dataset.asset !== c.assetId || el.dataset.proxy !== purl) {
+      el.dataset.asset = c.assetId;
+      el.dataset.proxy = purl;
+      el.src = url;
+    }
+    const want = c.srcStart + local * (c.speed || 1);
+    if (!el.seeking && Math.abs((el.currentTime || 0) - want) > (playing ? 0.4 : 0.08)) {
+      try { el.currentTime = want; } catch (e) { /* 还没加载好，下一帧再说 */ }
+    }
+    el.playbackRate = Math.min(4, Math.max(0.25, c.speed || 1));
+    el.volume = 0;                    // 这一层的声音由音频混音器统一出
+    if (playing) { if (el.paused) el.play().catch(() => {}); }
+    else if (!el.paused) el.pause();
+  }
+  for (const [tid, el] of vlayEls) {
+    if (!alive.has(tid)) { try { el.pause(); } catch (e) {} el.style.display = 'none'; }
+  }
+}
+
 /* 硬保险：任何时候视频被意外播放，只要用户处于暂停态就立刻压回去。
    这条挡住所有异步竞态——不管是谁调了 play()。 */
 const _pauseGuardBound = new WeakSet();
@@ -4410,7 +4768,9 @@ async function syncVideo(t, playing) {
     v.pause();
     v.style.display = 'none';
     $('frame').style.display = 'none';
-    $('dropzone').style.display = asset ? 'none' : 'flex';
+    /* 只压着贴纸/画中画的时段也没有视频，但画面不是空的，别把「拖媒体到这里」盖上去 */
+    const hasImg = imageClipsAt(t).length > 0;
+    $('dropzone').style.display = (asset || hasImg) ? 'none' : 'flex';
     return;
   }
   const want = c.srcStart + (t - c.start) * (c.speed || 1);
@@ -4439,11 +4799,16 @@ async function syncVideo(t, playing) {
   v.dataset.clip = c.id;
   if (v.style.display !== 'block') { v.style.display = 'block'; invalidateStage(); }
   v.style.pointerEvents = 'none';
+  /* 位置 / 缩放 / 透明度：和导出那张 pad 表同一套数 */
+  const _st = stageRect();
+  if (_st) applyLayerStyle(v, layerBox(planClip(c.id) || c, t - c.start), _st, 3, false);
   const _tr = trackById(c.track);
   // 预览静音闸：state.muted 一开，任何 <video> 都不许出声
   v.muted = !!state.muted || !!(_tr && _tr.muted) || !!c.muted;
-  v.volume = state.muted ? 0
-    : Math.min(1, Math.max(0, (c.volume ?? 1) * ((_tr && _tr.volume) ?? 1)));
+  /* 底层这条声音也走同一套增益：音量关键帧 + 淡入淡出 + 轨道音量。
+     以前只乘了常量 volume，导出按曲线走、预览是平的。 */
+  v.volume = state.muted ? 0 : Math.min(1, Math.max(0,
+    clipGain(planClip(c.id) || c, _tr, t - c.start, c.duration || 0)));
   $('frame').style.display = 'none';
   $('dropzone').style.display = 'none';
   if (!v.seeking) {
@@ -4505,6 +4870,9 @@ function applyMuteNow() {
     if (!v) continue;
     try { v.muted = m; if (m) v.volume = 0; } catch (e) {}
   }
+  for (const el of vlayEls.values()) {
+    try { el.muted = true; el.volume = 0; } catch (e) {}
+  }
   // 渲染预览用的 <video> 也归这条闸管，不然点一次预览就漏一次声
   const pv = $('previewvid');
   if (pv) { try { pv.muted = m; pv.volume = m ? 0 : 1; } catch (e) {} }
@@ -4560,6 +4928,7 @@ function startPlay() {
       state.playhead = dur;
       updatePlayhead(); updateTransport();
       syncVideo(Math.max(0, dur - 0.05), false);
+      syncVideoLayers(Math.max(0, dur - 0.05), false).catch(() => {});
       stopPlay();
       return;
     }
@@ -4567,10 +4936,12 @@ function startPlay() {
     updatePlayhead();
     updateTransport();
     syncVideo(t, true);
+    syncVideoLayers(t, true).catch(() => {});
     preloadNext(t);
     syncAudio(t, true);
     syncSubtitle();
     syncPreviewFx();
+    syncImageOverlay();
     syncTranscript(t);
     playRaf = requestAnimationFrame(tick);
   };
@@ -4604,8 +4975,10 @@ function stopPlay() {
   const o = videoOther();
   if (o) { try { o.pause(); } catch (e) {} o.style.display = 'none'; }
   updateTransport();
+  syncVideoLayers(state.playhead, false).catch(() => {});
   syncSubtitle();
   syncPreviewFx();
+  syncImageOverlay();
   updateClipInfo();
 }
 
@@ -4782,7 +5155,8 @@ function beginRun() {
   el.innerHTML = `
     <div class="run-head">
       <span class="run-spin"></span>
-      <span class="run-title">正在思考…</span>
+      <span class="run-title">正在思考</span>
+      <span class="run-sec"></span>
       <span class="run-count"></span>
     </div>
     <div class="run-steps"></div>`;
@@ -4793,13 +5167,15 @@ function beginRun() {
   state._runT0 = Date.now();
   state._runAction = '正在思考';
   if (state._runTick) clearInterval(state._runTick);
+  /* 秒数只改自己那个小格子：以前每 0.5 秒把整行标题重写一遍，
+     配合省略号动画就是不停闪。标题只在状态真的变了才动。 */
   state._runTick = setInterval(() => {
     const box = state._runEl;
     if (!box) return;
     const sec = Math.max(1, Math.round((Date.now() - state._runT0) / 1000));
-    const t = box.querySelector('.run-title');
-    if (t) t.textContent = `${state._runAction || '正在思考'}… ${sec}s`;
-  }, 500);
+    const t = box.querySelector('.run-sec');
+    if (t) t.textContent = sec + 's';
+  }, 1000);
   autoScroll($('messages'));
   return el;
 }
@@ -4845,7 +5221,7 @@ function runStatus(text) {
   const el = state._runEl;
   if (!el || !text) return;
   const t = el.querySelector('.run-title');
-  if (t) t.textContent = text;
+  if (t && t.textContent !== text) t.textContent = text;
   state._runAction = text;
 }
 
@@ -4859,6 +5235,8 @@ function endRun() {
   const n = state._runSteps || 0;
   const spin = el.querySelector('.run-spin');
   if (spin) spin.remove();
+  const secEl = el.querySelector('.run-sec');
+  if (secEl) secEl.textContent = '';
   const title = el.querySelector('.run-title');
   if (title) title.textContent = '完成 · 用时 ' + secs + ' 秒';
   const cnt = el.querySelector('.run-count');
@@ -5357,7 +5735,9 @@ function startAgentWatch() {
       addMessage('ai', '这个 Agent 已经 3 分钟没有任何输出（不是慢，是断了）。再发一次，或者换个 Agent。', true);
       return;
     }
-    setAgentState('busy', `思考中 ${sec}s`);
+    /* 灯只写「思考中」：秒数在下面步骤条里跳，这里跟着跳会闪。
+       真正卡死由上面的 180 秒静默判定处理。 */
+    setAgentState('busy', '思考中');
   }, 1000);
 }
 
@@ -5682,21 +6062,147 @@ async function editClipText(id) {
   if (r && r.ok) applyDoc(r);
 }
 
-/* 属性：剪映的「属性」面板——这里用 prompt 链把最常改的几项一次问完 */
+/* 属性面板：位置 / 缩放 / 旋转 / 透明度 / 音量，外加关键帧。
+   拖滑条先只改本地值和预览（不等后端），松手才落工程；
+   工程数据始终是唯一事实来源，松手后 applyDoc 会把两边对齐。 */
+const PM_DEFS = [
+  { k: 'x', el: 'pm-x', out: 'pm-xv', label: '位置 X', fmt: (v) => Number(v).toFixed(2) },
+  { k: 'y', el: 'pm-y', out: 'pm-yv', label: '位置 Y', fmt: (v) => Number(v).toFixed(2) },
+  { k: 'scale', el: 'pm-scale', out: 'pm-scalev', label: '缩放', fmt: (v) => Number(v).toFixed(2) },
+  { k: 'rotate', el: 'pm-rotate', out: 'pm-rotatev', label: '旋转', fmt: (v) => `${Math.round(v)}°` },
+  { k: 'opacity', el: 'pm-opacity', out: 'pm-opacityv', label: '透明度', fmt: (v) => `${Math.round(v * 100)}%` },
+  { k: 'volume', el: 'pm-volume', out: 'pm-volumev', label: '音量', fmt: (v) => `${Math.round(v * 100)}%` },
+];
+let pmId = null;
+
+function pmClip() {
+  return pmId ? allClips().find((c) => c.id === pmId) || null : null;
+}
+
+function pmPaintPreview() {
+  try { syncVideo(state.playhead, state.playing); } catch (e) {}
+  try { syncVideoLayers(state.playhead, state.playing).catch(() => {}); } catch (e) {}
+  syncSubtitle();
+  syncImageOverlay();
+}
+
+function pmSetLocal(k, v) {
+  const c = pmClip();
+  if (!c) return;
+  c[k] = v;
+  const pc = planClip(c.id);
+  if (pc) pc[k] = v;
+}
+
+function pmFill() {
+  const c = pmClip();
+  if (!c) return;
+  const pc = planClip(c.id) || c;
+  for (const d of PM_DEFS) {
+    const v = Number(pc[d.k] ?? c[d.k] ?? (d.k === 'x' || d.k === 'y' ? 0.5 : 1));
+    const inp = $(d.el);
+    const out = $(d.out);
+    if (inp) inp.value = String(v);
+    if (out) out.textContent = d.fmt(v);
+  }
+  const a = state.doc?.assets?.[c.assetId] || {};
+  const kind = c.text ? '文字' : (a.kind === 'image' ? '图片 / 贴纸' : (a.kind === 'audio' ? '音频' : '视频'));
+  $('pm-sub').textContent = `${c.track} · ${kind} · ${(c.duration || 0).toFixed(2)}s`;
+}
+
+function pmKfRows() {
+  const c = pmClip();
+  const box = $('pm-kf-rows');
+  if (!c || !box) return;
+  const kf = c.kf || {};
+  box.innerHTML = PM_DEFS.map((d) => {
+    const keys = (kf[d.k] || []).slice().sort((a, b) => a.t - b.t);
+    const chips = keys.map((k, i) => `<button class="kf-chip" data-kf="${d.k}" data-i="${i}">`
+      + `${Number(k.t).toFixed(2)}s · ${d.fmt(k.v)}<i>×</i></button>`).join('');
+    return `<div class="kf-row"><span class="kf-name">${d.label}</span>`
+      + `<button class="kf-add" data-add="${d.k}">＋ 记录</button>`
+      + `<div class="kf-chips">${chips || '<span class="kf-none">无</span>'}</div></div>`;
+  }).join('');
+}
+
+async function pmCommit(patch, quiet) {
+  const c = pmClip();
+  if (!c) return;
+  const r = await bridge.op({ op: 'props', ids: [c.id], ...patch });
+  if (r && r.ok) {
+    applyDoc(r);
+    pmFill();
+    pmKfRows();
+    if (!quiet) toast('已更新');
+  } else if (r && r.error) toast(r.error);
+}
+
+function pmBind() {
+  if (pmBind.done) return;
+  pmBind.done = true;
+  for (const d of PM_DEFS) {
+    const inp = $(d.el);
+    if (!inp) continue;
+    inp.addEventListener('input', () => {
+      const v = Number(inp.value);
+      $(d.out).textContent = d.fmt(v);
+      pmSetLocal(d.k, v);
+      pmPaintPreview();
+    });
+    inp.addEventListener('change', () => {
+      pmCommit({ [d.k]: Number(inp.value) }, true);
+    });
+  }
+  $('pm-kf-rows').addEventListener('click', (e) => {
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      const c = pmClip();
+      if (!c) return;
+      const prop = add.dataset.add;
+      const local = Math.max(0, state.playhead - c.start);
+      const val = Number(c[prop] ?? 1);
+      const kf = JSON.parse(JSON.stringify(c.kf || {}));
+      const arr = kf[prop] || [];
+      const i = arr.findIndex((k) => Math.abs(k.t - local) < 0.02);
+      const item = { t: Math.round(local * 1000) / 1000, v: val, e: 'linear' };
+      if (i >= 0) arr[i] = item; else arr.push(item);
+      arr.sort((a, b) => a.t - b.t);
+      kf[prop] = arr;
+      pmCommit({ kf }, true);
+      return;
+    }
+    const chip = e.target.closest('.kf-chip');
+    if (!chip) return;
+    const c = pmClip();
+    if (!c) return;
+    const prop = chip.dataset.kf;
+    const idx = Number(chip.dataset.i);
+    if (e.target.tagName === 'I') {
+      const kf = JSON.parse(JSON.stringify(c.kf || {}));
+      const arr = kf[prop] || [];
+      arr.splice(idx, 1);
+      if (arr.length) kf[prop] = arr; else delete kf[prop];
+      pmCommit({ kf }, true);
+      return;
+    }
+    const keys = ((c.kf || {})[prop] || []).slice().sort((a, b) => a.t - b.t);
+    const k = keys[idx];
+    if (k) seekTo(c.start + k.t);
+  });
+  $('pm-close').addEventListener('click', () => { $('props-modal').hidden = true; });
+  $('pm-done').addEventListener('click', () => { $('props-modal').hidden = true; });
+}
+
 async function showClipProps(id) {
   const c = allClips().find((x) => x.id === id);
   if (!c) return;
-  const sp = window.prompt(`速度（当前 ${c.speed || 1}×，0.05–10）`, String(c.speed || 1));
-  if (sp == null) return;
-  const vol = window.prompt(`音量（当前 ${Math.round((c.volume ?? 1) * 100)}%，0–100）`,
-    String(Math.round((c.volume ?? 1) * 100)));
-  if (vol == null) return;
-  const r = await bridge.op({
-    op: 'props', ids: [id],
-    speed: Math.max(0.05, Math.min(10, +sp || 1)),
-    volume: Math.max(0, Math.min(1, (+vol || 0) / 100)),
-  });
-  if (r && r.ok) { applyDoc(r); toast('属性已更新'); }
+  pmId = id;
+  pmBind();
+  if (!state.plan) await refreshComposePlan();
+  pmFill();
+  pmKfRows();
+  $('pm-kf-at').textContent = `（当前 ${(Math.max(0, state.playhead - c.start)).toFixed(2)}s）`;
+  $('props-modal').hidden = false;
 }
 
 function bindTop() {
@@ -6204,15 +6710,21 @@ function syncDocView(payload, opts) {
 
   if (o.enter !== false) showEditor();
   renderMedia();
+  fitTimelineToTracks();
   renderTimeline();
   updatePlayhead();
   updateTransport();
   syncSubtitle();
   syncPreviewFx();
+  syncImageOverlay();
   updateClipInfo();
   refreshButtons();
+  refreshComposePlan();
   // 第一帧必须画出来，否则导入后是一片空白
-  soon(() => { syncVideo(state.playhead, false).catch(() => {}); });
+  soon(() => {
+    syncVideo(state.playhead, false).catch(() => {});
+    syncVideoLayers(state.playhead, false).catch(() => {});
+  });
   if (o.reset) seekTo(0);
 }
 
@@ -6242,6 +6754,19 @@ function applyDoc(payload, reset) {
       const v = videoById(id);
       if (v) { v.removeAttribute('src'); v.dataset.asset = ''; v.dataset.clip = ''; v.style.display = 'none'; }
     }
+    /* 换工程时把上一份的叠加视频层 / 混音元素全部拆掉：
+       旧 <video> 留着会继续缓冲、继续解码，几份工程来回切就攒一堆。 */
+    for (const [, el] of vlayEls) {
+      try { el.pause(); } catch (e) {}
+      el.remove();
+    }
+    vlayEls.clear();
+    for (const [id, el] of Array.from(audioEls)) {
+      try { el.pause(); } catch (e) {}
+      el.remove();
+      audioEls.delete(id);
+    }
+    subKey = ''; imgKey = '';
     vidActive = 'srcvid';
     videoBroken = false; videoFails = 0;
     /* 换工程必须把上一份台词清掉。
@@ -6558,10 +7083,26 @@ async function boot() {
     if (videoFails >= 3) videoBroken = true;
   });
   // 面板拖动 / 窗口缩放后叠加层要重新贴合视频矩形
-  window.addEventListener('resize', () => { invalidateStage(); soon(layoutStage); });
+  window.addEventListener('resize', () => {
+    invalidateStage();
+    imgKey = '';
+    subKey = '';
+    soon(layoutStage);
+    soon(syncImageOverlay);
+    soon(syncSubtitle);
+    soon(() => syncVideoLayers(state.playhead, state.playing).catch(() => {}));
+  });
   if (window.ResizeObserver) {
     const vp = $('viewport');
-    if (vp) new ResizeObserver(() => { invalidateStage(); soon(layoutStage); }).observe(vp);
+    if (vp) new ResizeObserver(() => {
+      invalidateStage();
+      imgKey = '';
+      subKey = '';
+      soon(layoutStage);
+      soon(syncImageOverlay);
+      soon(syncSubtitle);
+      soon(() => syncVideoLayers(state.playhead, state.playing).catch(() => {}));
+    }).observe(vp);
   }
   const v0 = $('srcvid');
   if (v0) v0.addEventListener('loadedmetadata', () => { invalidateStage(); soon(layoutStage); });
@@ -6591,7 +7132,6 @@ async function boot() {
   }
   await initAgents();
   bindModals();
-  checkWelcome();
   await checkRecovery();
 
   // 启动永远落在首页。空工程只在后台备好，等用户点「新建」或打开项目再进工作台。
@@ -6859,7 +7399,7 @@ window.RefCutUI = {
     if (e.type === 'delta') { endRun(); streamDelta(e.text); return; }
     if (e.type === 'thinking') {
       setAgentState('busy', '思考中');
-      runStep('思考中…', 'think');
+      runStatus('正在想怎么剪');
       if (window.CursorFX) window.CursorFX.begin();
       return;
     }

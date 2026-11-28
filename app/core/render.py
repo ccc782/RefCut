@@ -30,6 +30,7 @@ if str(APP_DIR) not in sys.path:
 
 import engine  # noqa: E402
 from core.doc import Doc, clip_duration  # noqa: E402
+from core import compose  # noqa: E402
 
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 
@@ -67,6 +68,48 @@ def _atempo(speed):
     return ",".join(f"atempo={p:g}" for p in parts)
 
 
+def _kf_ease_expr(name, u):
+    """把 compose 那几条缓动写成 ffmpeg 表达式。"""
+    n = str(name or "linear").lower()
+    if n == "hold":
+        return "0"
+    if n == "in":
+        return f"({u})*({u})"
+    if n == "out":
+        return f"(1-(1-{u})*(1-{u}))"
+    if n == "inout":
+        return f"({u})*({u})*(3-2*({u}))"
+    if n == "back":
+        return f"(1+2.70158*pow({u}-1,3)+1.70158*pow({u}-1,2))"
+    return f"({u})"
+
+
+def _kf_expr(keys, factor=1.0):
+    """关键帧列表 → 一条按 t 取值的表达式（音量用）。
+
+    预览的 kfAt 和这条表达式必须是同一条曲线：linear / in / out /
+    inout / back / hold 六种都在这里落地，导出的音量才会跟进度条一致。
+    """
+    ks = []
+    for k in keys or []:
+        if not isinstance(k, dict):
+            continue
+        ks.append((max(0.0, float(k.get("t") or 0)),
+                   float(k.get("v") or 0),
+                   str(k.get("e") or "linear").lower()))
+    if not ks:
+        return ""
+    ks.sort(key=lambda x: x[0])
+    expr = f"{ks[-1][1]:.6f}"
+    for a, b in reversed(list(zip(ks, ks[1:]))):
+        span = b[0] - a[0]
+        u = f"((t-{a[0]:.6f})/{span:.6f})" if span > 1e-9 else "1"
+        seg = f"({a[1]:.6f}+({b[1]:.6f}-{a[1]:.6f})*{_kf_ease_expr(a[2], u)})"
+        expr = f"if(lt(t,{b[0]:.6f}),{seg},{expr})"
+    expr = f"if(lt(t,{ks[0][0]:.6f}),{ks[0][1]:.6f},{expr})"
+    return f"({expr})*{factor:.6f}"
+
+
 def _font_file():
     for f in FONT_CANDIDATES:
         if Path(f).exists():
@@ -83,25 +126,8 @@ def _ass_time(t):
 
 
 # 字幕/花字样式表。花字=大字+粗体+描边+底部抬升，字幕=小字+细描边。
-STYLES = {
-    # 字幕：贴底、白字、细描边
-    "subtitle": dict(font_scale=0.048, bold=0, outline=2, margin_v=80,
-                     primary="&H00FFFFFF", outline_c="&H00000000", shadow=0),
-    "caption":  dict(font_scale=0.048, bold=0, outline=2, margin_v=80,
-                     primary="&H00FFFFFF", outline_c="&H00000000", shadow=0),
-    # 钩子：超大、粗体、厚描边，压在画面中下
-    "hook":     dict(font_scale=0.145, bold=-1, outline=9, margin_v=260,
-                     primary="&H00FFFFFF", outline_c="&H00000000", shadow=2),
-    # 标题：大号，压在顶部
-    "title":    dict(font_scale=0.085, bold=-1, outline=6, margin_v=280,
-                     primary="&H00FFFFFF", outline_c="&H00000000", shadow=1),
-    # 高亮：琥珀色（和界面主色一致），中等大小
-    "highlight": dict(font_scale=0.085, bold=-1, outline=5, margin_v=140,
-                      primary="&H003DA3E8", outline_c="&H00000000", shadow=1),
-    # 说明条：小字，左上角
-    "note":     dict(font_scale=0.040, bold=0, outline=2, margin_v=0,
-                     primary="&H00E0E0E0", outline_c="&H00000000", shadow=0),
-}
+# 预设只在 compose 里写一份：预览和导出读同一张表，字号 / 边距不会再对不上。
+STYLES = compose.STYLES
 
 
 def _ass_color(value, default):
@@ -142,7 +168,7 @@ def _ass_font(value, fallback):
 
 
 def _anchor_xy(align, w, h, margin_v):
-    """按小键盘锚点算 ASS 坐标，给 slide 这类要移动的动效用。"""
+    """按小键盘锚点算 ASS 坐标（口径在 compose.text_box，这里只做兼容）。"""
     col = (align - 1) % 3
     row = (align - 1) // 3
     x = {0: int(w * 0.08), 1: int(w / 2), 2: int(w * 0.92)}[col]
@@ -187,7 +213,8 @@ def build_ass(doc, out_path):
             style = "subtitle"
         base = STYLES[style]
 
-        size = int(c.get("fontSize") or max(20, int(H * base["font_scale"])))
+        tb = compose.text_box(doc, c)
+        size = int(tb["fontSize"])
         primary = _ass_color(c.get("fill"), base["primary"])
         outline_c = _ass_color(c.get("strokeColor"), base["outline_c"])
         outline = c.get("stroke")
@@ -196,8 +223,8 @@ def build_ass(doc, out_path):
         shadow = base.get("shadow", 0) if shadow is None else shadow
         spacing = c.get("spacing") or 0
         bold = -1 if (c.get("bold") or base["bold"]) else 0
-        align = int(c.get("align") or 2)
-        margin_v = int(base["margin_v"])
+        align = int(tb["align"])
+        margin_v = int(tb["marginV"])
         fname = _ass_font(c.get("font"), font)
 
         has_own = any(k in c for k in ("font", "fontSize", "fill", "stroke",
@@ -214,7 +241,7 @@ def build_ass(doc, out_path):
 
         tags = []
         anim = str(c.get("anim") or "none")
-        x, y = _anchor_xy(align, W, H, margin_v)
+        x, y = compose.anchor_xy(doc, c)
         if align != 2:
             tags.append(f"\\an{int(align)}")
         if anim == "fade":
@@ -251,8 +278,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 # ---------------------------------------------------------------- 合成
 
-def _inputs_for(doc):
-    """每个素材只输入一次。返回 ({path: 输入序号}, [输入参数...])。"""
+def _inputs_for(doc, baked=None):
+    """每个素材只输入一次。返回 ({path: 输入序号}, [输入参数...])。
+
+    baked 是 {clipId: 烘好的透明 mov}：这些不是素材池里的文件，
+    但同样要占一个输入位，所以一起登记进来。
+    """
     index, args = {}, []
     for a in doc.assets.values():
         path = a.get("path")
@@ -266,7 +297,20 @@ def _inputs_for(doc):
             args += ["-loop", "1", "-t", "3600", "-i", path]
         else:
             args += ["-i", path]
+    for path in sorted(set((baked or {}).values())):
+        if not path or path in index or not Path(path).exists():
+            continue
+        index[path] = len(index)
+        args += ["-i", path]
     return index, args
+
+
+def _src_path(doc, clip, baked=None):
+    """这条片段该读哪个输入：优先用烘好的层，其次回到素材本身。"""
+    p = (baked or {}).get(clip.get("id"))
+    if p:
+        return p
+    return (doc.assets.get(clip.get("assetId") or "") or {}).get("path")
 
 
 def _scale_box(width, height, clip):
@@ -276,7 +320,7 @@ def _scale_box(width, height, clip):
     return w, h
 
 
-def _split_inputs(doc, index):
+def _split_inputs(doc, index, baked=None):
     """
     同一个素材被几段用到，就要 split 几份。
     ffmpeg 里一个输入流只能接一条滤镜链，直接复用会报错。
@@ -285,15 +329,15 @@ def _split_inputs(doc, index):
     for t in doc.tracks:
         if t.get("kind") == "video" and not t.get("hidden"):
             for c in doc.clips_on(t["id"]):
-                p = (doc.assets.get(c.get("assetId") or "") or {}).get("path")
+                p = _src_path(doc, c, baked)
                 if p in index:
                     vcount[p] = vcount.get(p, 0) + 1
-        if t.get("kind") in ("video", "audio") and not t.get("muted"):
-            for c in doc.clips_on(t["id"]):
-                a = doc.assets.get(c.get("assetId") or "") or {}
-                p = a.get("path")
-                if p in index and a.get("hasAudio", True):
-                    acount[p] = acount.get(p, 0) + 1
+    # 出声的片段以 compose.audio_plan 为准（它已经排掉静音轨、静音段、
+    # 图片和无音轨素材），这里照着点数量，asplit 才不会留下没接的输出。
+    for item in compose.audio_plan(doc):
+        p = item.get("path")
+        if p in index:
+            acount[p] = acount.get(p, 0) + 1
 
     parts, vpool, apool = [], {}, {}
     for p, n in vcount.items():
@@ -330,14 +374,15 @@ def _xfade_name(tid):
     return _lib.transition_of(tid)
 
 
-def build_filter(doc, index, width=None, height=None, fps=None, ass_path=""):
+def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
+                 baked=None):
     """拼 filter_complex。返回 (graph, video_label, audio_label)。"""
     W = int(width or doc.width or 1920) // 2 * 2
     H = int(height or doc.height or 1080) // 2 * 2
     fps = float(fps or doc.fps or 30)
     dur = max(0.1, doc.duration())
     parts = [f"color=c=black:s={W}x{H}:r={fps:g}:d={dur:.3f},setsar=1,format=yuva420p[bg]"]
-    split_parts, vpool, apool = _split_inputs(doc, index)
+    split_parts, vpool, apool = _split_inputs(doc, index, baked)
     parts += split_parts
     vlabel = "bg"
 
@@ -352,17 +397,31 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path=""):
         seg = None          # 当前段：{label, start, dur, idx}
         for i, c in enumerate(doc.clips_on(t["id"])):
             src = doc.assets.get(c.get("assetId") or "") or {}
-            path = src.get("path")
+            path = _src_path(doc, c, baked)
             if path not in index or not vpool.get(path):
                 continue
             src_lab = vpool[path].pop(0)
-            speed = max(0.05, float(c.get("speed") or 1.0))
-            w, h = _scale_box(W, H, c)
+            is_baked = bool((baked or {}).get(c["id"]))
+            speed = 1.0 if is_baked else max(0.05, float(c.get("speed") or 1.0))
+            # 导出这一路只吃静态几何：视频轨在 ffmpeg 里不做逐帧变换，
+            # 预览也必须按同一套常量摆（见 compose.layer_rect 的说明）。
+            rect = compose.layer_rect(doc, c, 0.0, allow_kf=False)
+            # compose 的几何是「工程画幅」坐标（比如 1280×720）；
+            # 导出可以降分辨率（640×360），这里要按同一比例缩，
+            # 否则 pad 的目标比输入还小，ffmpeg 直接报错。
+            doc_w = max(1, int(doc.width or W))
+            doc_h = max(1, int(doc.height or H))
+            kx = W / doc_w
+            ky = H / doc_h
+            w, h = ((max(2, int(round(rect["w"] * kx))),
+                     max(2, int(round(rect["h"] * ky))))
+                    if not is_baked else (W, H))
             a = c["start"]
             clip_dur = clip_duration(c)
-            x = int((W - w) * float(c.get("x", 0.5)))
-            y = int((H - h) * float(c.get("y", 0.5)))
-            op = float(c.get("opacity", 1.0))
+            x = 0 if is_baked else max(0, int(round(rect["x"] * kx)))
+            y = 0 if is_baked else max(0, int(round(rect["y"] * ky)))
+            # 烘过的层已经逐帧乘过透明度，不能再乘一次
+            op = 1.0 if is_baked else rect["opacity"]
             lab = f"cv{ti}_{i}"
 
             trans = _lib.transition_of(c.get("transitionIn"))
@@ -379,20 +438,34 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path=""):
 
             # 有转场时 B 要先垫 tsec 秒：优先用 srcStart 之前的真实素材，
             # 不够就冻结首帧补，这样交叉发生在切口之前，时间线长度不变。
-            trim_from = float(c["srcStart"])
+            trim_from = 0.0 if is_baked else float(c["srcStart"])
             pad_head = 0.0
             if use_x:
                 need_src = tsec * speed
                 head = min(trim_from, need_src)
                 trim_from -= head
                 pad_head = max(0.0, tsec - head / speed)
-            chain = (f"[{src_lab}]trim=start={trim_from:.3f}:end={c['srcEnd']:.3f},"
-                     f"setpts=(PTS-STARTPTS)/{speed:g},fps={fps:g}")
-            if pad_head > 0.01:
-                chain += f",tpad=start_duration={pad_head:.3f}:start_mode=clone"
-            chain += (f",scale={w}:{h}:force_original_aspect_ratio=decrease,"
-                      f"pad={W}:{H}:{x}:{y}:{PAD_ALPHA},"
-                      f"setsar=1,format=yuva420p")
+            if is_baked:
+                chain = (f"[{src_lab}]trim=start=0:end={clip_dur:.3f},"
+                         f"setpts=PTS-STARTPTS,fps={fps:g},"
+                         f"scale={W}:{H},setsar=1,format=yuva420p")
+            else:
+                chain = (f"[{src_lab}]trim=start={trim_from:.3f}:end={c['srcEnd']:.3f},"
+                         f"setpts=(PTS-STARTPTS)/{speed:g},fps={fps:g}")
+                if pad_head > 0.01:
+                    chain += f",tpad=start_duration={pad_head:.3f}:start_mode=clone"
+                # contain 之后素材比框小的话，要在框里居中——预览用
+                # object-fit: contain 就是居中，两边必须同一个摆法。
+                aw = float(src.get("width") or 0) or float(w)
+                ah = float(src.get("height") or 0) or float(h)
+                fit = min(w / aw, h / ah)
+                iw = max(2, int(round(aw * fit)))
+                ih = max(2, int(round(ah * fit)))
+                px = x + max(0, (w - iw) // 2)
+                py = y + max(0, (h - ih) // 2)
+                chain += (f",scale={w}:{h}:force_original_aspect_ratio=decrease,"
+                          f"pad={W}:{H}:{px}:{py}:{PAD_ALPHA},"
+                          f"setsar=1,format=yuva420p")
             parts.append(chain + f"[{lab}in]")
 
             # 没调色没特效就别插 null，几百段工程能省一半节点
@@ -477,45 +550,45 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path=""):
 
     # 音频
     audio_parts, alabels = [], []
-    audio_tracks = [x for x in doc.tracks if x.get("kind") in ("video", "audio")]
-    for ti, t in enumerate(audio_tracks):
-        if t.get("muted"):
+    # 每条声音从哪来、多大声，全由 compose.audio_plan 给：
+    # 视频自带的声音和独立音频轨走同一张表，预览按同一份数调音量。
+    for k, item in enumerate(compose.audio_plan(doc)):
+        path = item.get("path")
+        if path not in index or not apool.get(path):
             continue
-        for i, c in enumerate(doc.clips_on(t["id"])):
-            src = doc.assets.get(c.get("assetId") or "") or {}
-            path = src.get("path")
-            if path not in index or not src.get("hasAudio", True):
-                continue
-            if not apool.get(path):
-                continue
-            src_lab = apool[path].pop(0)
-            speed = max(0.05, float(c.get("speed") or 1.0))
-            vol = max(0.0, float(c.get("volume", 1.0))) * \
-                float(t.get("volume", 1.0) or 1.0)
-            lab = f"a{ti}_{i}"
-            delay = int(round(c["start"] * 1000))
-            chain = (f"[{src_lab}]atrim=start={c['srcStart']:.3f}:"
-                     f"end={c['srcEnd']:.3f},asetpts=PTS-STARTPTS")
-            if abs(speed - 1.0) > 1e-3:
-                chain += f",{_atempo(speed)}"
+        src_lab = apool[path].pop(0)
+        speed = float(item.get("speed") or 1.0)
+        vol = float(item.get("gain") or 1.0)
+        dur_c = float(item.get("duration") or 0.0)
+        lab = f"a{k}"
+        delay = int(round(float(item.get("start") or 0.0) * 1000))
+        chain = (f"[{src_lab}]atrim=start={item['srcStart']:.3f}:"
+                 f"end={item['srcEnd']:.3f},asetpts=PTS-STARTPTS")
+        if abs(speed - 1.0) > 1e-3:
+            chain += f",{_atempo(speed)}"
 
-            # 配乐轨（非视频自带声音）要淡入淡出，避免硬切
-            if t.get("kind") == "audio":
-                fade_in = float(c.get("fadeIn") or 0.0)
-                fade_out = float(c.get("fadeOut") or 0.0)
-                dur_c = clip_duration(c)
-                if fade_in > 0:
-                    chain += f",afade=t=in:st=0:d={min(fade_in, dur_c / 3):.3f}"
-                if fade_out > 0:
-                    st = max(0.0, dur_c - fade_out)
-                    chain += f",afade=t=out:st={st:.3f}:d={min(fade_out, dur_c / 3):.3f}"
+        # 淡入淡出：独立音频轨和视频自带的音都认 fadeIn / fadeOut
+        fade_in = float(item.get("fadeIn") or 0.0)
+        fade_out = float(item.get("fadeOut") or 0.0)
+        if fade_in > 0:
+            chain += f",afade=t=in:st=0:d={min(fade_in, dur_c / 3):.3f}"
+        if fade_out > 0:
+            st = max(0.0, dur_c - fade_out)
+            chain += f",afade=t=out:st={st:.3f}:d={min(fade_out, dur_c / 3):.3f}"
 
+        # 音量关键帧：预览按 kfAt 逐帧乘，导出就用同一条曲线，
+        # 不再只认一个常量 gain。
+        vkeys = (item.get("kf") or {}).get("volume") or []
+        expr = _kf_expr(vkeys, float(item.get("trackVolume") or 1.0)) if vkeys else ""
+        if expr:
+            chain += f",volume='{expr}':eval=frame"
+        else:
             chain += f",volume={vol:g}"
-            if delay:
-                chain += f",adelay={delay}|{delay}"
-            chain += f"[{lab}]"
-            audio_parts.append(chain)
-            alabels.append(f"[{lab}]")
+        if delay:
+            chain += f",adelay={delay}|{delay}"
+        chain += f"[{lab}]"
+        audio_parts.append(chain)
+        alabels.append(f"[{lab}]")
 
     if alabels:
         if len(alabels) == 1:
@@ -623,13 +696,22 @@ def render(doc, out_path, crf=None, preset=None, width=None, height=None,
     # 页面片段先渲染成视频
     _bake_pages(doc, int(fps or doc.fps or 30), width, height, progress)
 
-    index, inputs = _inputs_for(doc)
+    # 带关键帧 / 旋转的图片层先逐帧烘成透明视频：缩放和旋转没有时间表达式，
+    # 只能按 compose 的插值画好再叠。没这类片段的工程不会走这一步。
+    baked = {}
+    if any(compose.needs_bake(doc, c) for c in doc.clips):
+        if progress:
+            progress("准备动效层……")
+        baked = compose.bake_layers(doc, fps=int(fps or doc.fps or 30),
+                                    progress=progress)
+    index, inputs = _inputs_for(doc, baked)
     if not index:
         raise RuntimeError("素材文件都找不到了")
     tmp = Path(tempfile.gettempdir()) / "refcut-frames"
     tmp.mkdir(parents=True, exist_ok=True)
     ass = build_ass(doc, tmp / "texts.ass") if any(c.get("text") for c in doc.clips) else ""
-    graph, vlabel, alabel = build_filter(doc, index, width, height, fps, ass)
+    graph, vlabel, alabel = build_filter(doc, index, width, height, fps, ass,
+                                         baked)
     out_path = str(out_path)
     # 长工程（几百上千段）的 filter_complex 会超过 Windows 的 32k 命令行上限，
     # 直接 FileNotFoundError: [WinError 206]。超过 24k 就落成脚本文件走

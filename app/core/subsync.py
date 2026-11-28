@@ -170,15 +170,18 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
     if t.get("locked"):
         return {"ok": False, "count": 0, "error": "字幕轨锁住了"}
 
-    old = [c for c in doc.clips_on(tid) if (c.get("text") or "").strip()]
-    if not old:
+    old_all = [c for c in doc.clips_on(tid) if (c.get("text") or "").strip()]
+    if not old_all:
         return {"ok": True, "count": 0, "track": tid, "skipped": "没有字幕条"}
+    # 用户手动拖过 / 裁过 / 改过的字幕条：不动，重新对齐时绕开
+    manual = [c for c in old_all if c.get("manual")]
+    old = [c for c in old_all if not c.get("manual")]
 
     aid, words = _words_of(doc, asset_id)
     if not words:
         return {"ok": False, "count": 0, "error": "没有文字稿，无法对齐"}
 
-    if not force and _looks_manual(old, words):
+    if old and not force and _looks_manual(old, words):
         return {"ok": True, "count": 0, "track": tid,
                 "skipped": "字幕里有人工改过的字，没动"}
 
@@ -202,15 +205,26 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
                        "seg": w["seg"], "clip": slot})
 
     cues = _cues(mapped, max_chars=max_chars)
+    if manual:
+        # 手动那一块不许被自动生成的字幕压住：时间上有交集的自动字幕丢掉
+        def _clash(cue):
+            for m in manual:
+                m0 = _num(m.get("start"))
+                m1 = m0 + clip_duration(m)
+                if cue["start"] < m1 - 0.02 and cue["end"] > m0 + 0.02:
+                    return True
+            return False
+        manual_texts = {_plain(m.get("text")) for m in manual if _plain(m.get("text"))}
+        cues = [c for c in cues
+                if not _clash(c) and _plain(c["text"]) not in manual_texts]
     if not cues:
         return {"ok": True, "count": 0, "track": tid, "skipped": "没有可对齐的字"}
 
     if push_undo:
         doc._push_undo()
-    keep = [c for c in doc.clips if c["track"] != tid]
-    for c in old:
-        if c in keep:
-            keep.remove(c)
+    # 只换掉自动生成的那些；手动摆的那几条原样留在轨上
+    drop = {id(c) for c in old}
+    keep = [c for c in doc.clips if id(c) not in drop]
     doc.clips = keep
     added = []
     for cue in cues:

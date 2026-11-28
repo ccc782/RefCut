@@ -175,26 +175,6 @@
       </div>
     </div>
 
-    <!-- 首次引导 -->
-    <div id="welcome-modal" class="modal" hidden>
-      <div class="modal-card wide">
-        <div class="modal-title">欢迎使用 RefCut</div>
-        <div class="modal-body">三步就能剪一条片子。</div>
-        <div class="steps">
-          <div class="step"><span class="step-n">1</span>
-            <div><b>导入素材</b><p>把你的录播、访谈、口播视频拖进来</p></div></div>
-          <div class="step"><span class="step-n">2</span>
-            <div><b>智能剪</b><p>按说话的地方自动切，像剪映那样一镜到底</p></div></div>
-          <div class="step"><span class="step-n">3</span>
-            <div><b>边看边改</b><p>拖、裁、删都行，右边跟 AI 说话也能改</p></div></div>
-        </div>
-        <div class="modal-foot">
-          <label class="check"><input type="checkbox" id="welcome-dont"> 不再显示</label>
-          <button class="btn primary" id="welcome-ok">开始</button>
-        </div>
-      </div>
-    </div>
-
     <!-- 技能详情：一个技能 = 一个函数（名字 + 参数 + 动作） -->
     <div id="skill-modal" class="modal" hidden>
       <div class="modal-card skill-detail">
@@ -243,6 +223,34 @@
           <span class="fl-note" id="fl-note"></span>
           <button class="btn ghost sm" id="fl-all">全选 / 全不选</button>
           <button class="btn ghost sm" id="fl-cancel">取消</button>
+        </div>
+      </div>
+    </div>
+    <!-- 片段属性：位置 / 缩放 / 旋转 / 透明度 / 音量，以及关键帧 -->
+    <div id="props-modal" class="modal" hidden>
+      <div class="modal-card props-card">
+        <div class="props-head">
+          <div>
+            <div class="modal-title" id="pm-title">片段属性</div>
+            <div class="props-sub" id="pm-sub"></div>
+          </div>
+          <button class="icon-btn" id="pm-close" title="关闭">&times;</button>
+        </div>
+        <div class="props-grid">
+          <label class="props-row"><span>位置 X</span><input id="pm-x" type="range" min="0" max="1" step="0.005"><output id="pm-xv">0.50</output></label>
+          <label class="props-row"><span>位置 Y</span><input id="pm-y" type="range" min="0" max="1" step="0.005"><output id="pm-yv">0.50</output></label>
+          <label class="props-row"><span>缩放</span><input id="pm-scale" type="range" min="0.05" max="3" step="0.01"><output id="pm-scalev">1.00</output></label>
+          <label class="props-row"><span>旋转</span><input id="pm-rotate" type="range" min="-180" max="180" step="1"><output id="pm-rotatev">0°</output></label>
+          <label class="props-row"><span>透明度</span><input id="pm-opacity" type="range" min="0" max="1" step="0.01"><output id="pm-opacityv">100%</output></label>
+          <label class="props-row"><span>音量</span><input id="pm-volume" type="range" min="0" max="1" step="0.01"><output id="pm-volumev">100%</output></label>
+        </div>
+        <div class="props-kf">
+          <div class="props-kf-head">关键帧<span id="pm-kf-at"></span></div>
+          <div class="props-kf-rows" id="pm-kf-rows"></div>
+        </div>
+        <div class="modal-foot">
+          <span class="props-tip">改完即时生效，关闭即算保存</span>
+          <button class="btn ghost" id="pm-done">完成</button>
         </div>
       </div>
     </div>
@@ -665,6 +673,7 @@
         <video id="previewvid" playsinline preload="auto" muted></video>
         <iframe id="player" allow="autoplay"></iframe>
         <div id="fx-overlay"></div>
+        <div id="img-overlay"></div>
         <div id="sub-overlay"><span id="sub-text"></span></div>
         <div id="clip-info"></div>
       </div>
