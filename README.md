@@ -14,6 +14,19 @@ AI Agent 直接坐在时间线上干活：读素材、转台词、剪口播、�
 - **导出**：mp4 渲染；工程可导出/导入剪映草稿，接着在剪映里改。
 - **全本地**：转录、模型、转码、渲染都在本机；播放预览默认静音。
 
+## 下载
+
+安装包、免安装包、源码包和验收材料都放在 [Releases](https://github.com/ccc782/RefCut/releases)，
+仓库里只放代码，不放二进制。
+
+| 文件 | 说明 |
+|---|---|
+| `RefCut-1.6.1-open-portable.zip` | 免安装完整包，自带嵌入式 Python、依赖、模型、ffmpeg，解压双击 `RefCut.bat` 即用 |
+| `RefCut-1.6.1-source.zip` | 源码快照 |
+| `RefCut-第二阶段-Agent.zip` | 第二阶段（外部 Codex Agent 接管时间线）审计报告、diff、验收日志、可复跑脚本 |
+| `RefCut-第一阶段验收包.zip` | 多轨合成 / 转场 / 关键帧 / 字幕一致性验收产物 |
+| `RefCut-验证包.zip` | 多轨演示工程与测试素材 |
+
 ## 从源码运行
 
 需要 Windows 10/11、Python 3.11。
