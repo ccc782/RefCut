@@ -21,11 +21,11 @@ AI Agent 直接坐在时间线上干活：读素材、转台词、剪口播、�
 
 | 文件 | 说明 |
 |---|---|
-| `RefCut-1.6.1-open-portable.zip` | 免安装完整包，自带嵌入式 Python、依赖、模型、ffmpeg，解压双击 `RefCut.bat` 即用 |
-| `RefCut-1.6.1-source.zip` | 源码快照 |
-| `RefCut-第二阶段-Agent.zip` | 第二阶段（外部 Codex Agent 接管时间线）审计报告、diff、验收日志、可复跑脚本 |
-| `RefCut-第一阶段验收包.zip` | 多轨合成 / 转场 / 关键帧 / 字幕一致性验收产物 |
-| `RefCut-验证包.zip` | 多轨演示工程与测试素材 |
+| [`RefCut-1.6.1-open-portable.zip`](https://github.com/ccc782/RefCut/releases/download/v1.6.1/RefCut-1.6.1-open-portable.zip) | 免安装完整包（约 812 MB），自带嵌入式 Python、依赖、模型、ffmpeg，解压双击 `RefCut.bat` 即用 |
+| [`RefCut-1.6.1-source.zip`](https://github.com/ccc782/RefCut/releases/download/v1.6.1/RefCut-1.6.1-source.zip) | 源码快照 |
+| [`RefCut-1.6.1-stage2-Agent.zip`](https://github.com/ccc782/RefCut/releases/download/v1.6.1/RefCut-1.6.1-stage2-Agent.zip) | 第二阶段（外部 Codex Agent 接管时间线）审计报告、diff、验收日志、可复跑脚本 |
+| [`RefCut-1.6.1-stage1-acceptance.zip`](https://github.com/ccc782/RefCut/releases/download/v1.6.1/RefCut-1.6.1-stage1-acceptance.zip) | 多轨合成 / 转场 / 关键帧 / 字幕一致性验收产物 |
+| [`RefCut-1.6.1-demo-pack.zip`](https://github.com/ccc782/RefCut/releases/download/v1.6.1/RefCut-1.6.1-demo-pack.zip) | 多轨演示工程与测试素材 |
 
 ## 从源码运行
 
