@@ -1985,3 +1985,155 @@ def _track_object(doc, args):
         r["keyframes"] = track.keyframes(r["points"], 0.0015)
         r["points"] = r["points"][::3]
     return r
+
+
+# ---------------------------------------------------------------- 素材理解
+
+def _understanding_inputs(doc, args):
+    """找素材路径和已转写台词。返回 (path, segments, error)。"""
+    args = args or {}
+    asset = None
+    aid = args.get("assetId")
+    if aid:
+        asset = doc.asset(aid)
+    if asset is None:
+        asset = _transcript_asset(doc)
+    path = str(args.get("source") or "")
+    if not path and asset:
+        path = str(asset.get("path") or "")
+    if not path:
+        path = _source_path(doc, args)
+    if not path:
+        return "", [], "没有可用素材。先导入视频，或传 source。"
+    segs = (asset or {}).get("transcript") or []
+    return path, segs, ""
+
+
+@register(
+    "understand_material",
+    "让 AI 真正理解一条素材：音视频同一根时间轴上的说话人、对话、情绪、事件、"
+    "画面变化，每条判断带时间戳、证据和置信度。长视频按 30 秒窗口分层跑，"
+    "支持断点续跑，只分析重点窗口。耗时较长，所以立即返回 jobId，用 "
+    "understand_status 查进度。",
+    _obj({
+        "source": _prop("string", "素材路径，默认取工程里已转写的素材"),
+        "assetId": _prop("string", "可选，指定素材 id"),
+        "tier": _prop("string", "auto=只跑重点窗口（默认）；all=每个窗口都跑"),
+        "maxWindows": _prop("integer", "本次最多分析几个窗口，控制花费"),
+        "deep": _prop("boolean", "是否对冲突/反转等事件做逐秒复核，默认 true"),
+        "link": _prop("boolean", "是否串跨窗口的事件线，默认 true"),
+        "force": _prop("boolean", "忽略缓存，全部重算，默认 false"),
+    }),
+    aliases=("understand_video", "analyze_material"),
+)
+def _understand_material(doc, args):
+    from core import understanding as U
+    path, segs, err = _understanding_inputs(doc, args)
+    if err:
+        return {"ok": False, "error": err}
+    job = U.start_job(
+        path, transcript=segs or None,
+        tier=str(args.get("tier") or "auto"),
+        max_windows=args.get("maxWindows"),
+        deep=bool(args.get("deep", True)),
+        link=bool(args.get("link", True)),
+        force=bool(args.get("force")),
+    )
+    return {
+        "ok": True,
+        "jobId": job["id"],
+        "windows": "后台分析中",
+        "note": ("没有找到转写台词，这次只做画面理解；先调 transcribe 再跑会更准"
+                 if not segs else "已开始，用 understand_status 查进度"),
+    }
+
+
+@register(
+    "understand_status",
+    "查素材理解任务的进度。不传 jobId 就查最近一个。",
+    _obj({"jobId": _prop("string", "understand_material 返回的 jobId")}),
+    read_only=True,
+    aliases=("understanding_status",),
+)
+def _understand_status(doc, args):
+    from core import understanding as U
+    jid = str(args.get("jobId") or "")
+    job = U.job_status(jid) if jid else U.latest_job()
+    if not job:
+        return {"ok": False, "error": "还没有理解任务"}
+    return {"ok": True, **job}
+
+
+@register(
+    "read_understanding",
+    "读素材理解结果。overview=概览与事件线；events=逐条事件带原话和画面证据；"
+    "timeline=逐句台词带声纹簇和情绪。可以按时间范围截取。",
+    _obj({
+        "source": _prop("string", "素材路径，默认取工程素材"),
+        "scope": _prop("string", "overview / events / timeline，默认 overview"),
+        "from": _prop("number", "起始秒，可选"),
+        "to": _prop("number", "结束秒，可选"),
+        "limit": _prop("integer", "timeline 最多返回几句，默认 60"),
+    }),
+    read_only=True,
+    aliases=("understanding",),
+)
+def _read_understanding(doc, args):
+    from core import understanding as U
+    path, _segs, err = _understanding_inputs(doc, args)
+    if err:
+        return {"ok": False, "error": err}
+    u = U.load(path)
+    if not u:
+        return {"ok": False,
+                "error": "这条素材还没做过理解。先调 understand_material。"}
+    scope = str(args.get("scope") or "overview")
+    text = U.brief(u, scope,
+                   start=args.get("from"), end=args.get("to"),
+                   limit=int(args.get("limit") or 60))
+    return {"ok": True, "text": text, "scope": scope,
+            "events": len(u.get("events") or []),
+            "speakers": len(u.get("speakers") or []),
+            "coverage": u.get("coverage")}
+
+
+@register(
+    "find_moments",
+    "按类型找值得剪的段落：冲突、笑点、反转、情绪爆发、调侃、质疑、回应等。"
+    "只返回带证据和置信度的事件，低置信默认过滤。",
+    _obj({
+        "source": _prop("string", "素材路径，默认取工程素材"),
+        "kinds": _prop("array", "事件类型列表，不传就全类型",
+                       items={"type": "string"}),
+        "minConfidence": _prop("number", "最低置信度，默认 0.5"),
+        "limit": _prop("integer", "最多几条，默认 12"),
+    }),
+    read_only=True,
+    aliases=("find_highlights",),
+)
+def _find_moments(doc, args):
+    from core import understanding as U
+    path, _segs, err = _understanding_inputs(doc, args)
+    if err:
+        return {"ok": False, "error": err}
+    u = U.load(path)
+    if not u:
+        return {"ok": False, "error": "还没有理解结果"}
+    kinds = args.get("kinds") or []
+    if isinstance(kinds, str):
+        kinds = [kinds]
+    rows = U.find_moments(u, kinds=kinds,
+                          min_conf=float(args.get("minConfidence") or 0.5),
+                          limit=int(args.get("limit") or 12))
+    return {
+        "ok": True,
+        "count": len(rows),
+        "items": [{
+            "id": e["id"], "type": e["type"],
+            "start": e["start"], "end": e["end"],
+            "summary": e.get("summary"),
+            "quotes": e.get("quotes") or [],
+            "confidence": e.get("confidence"),
+        } for e in rows],
+        "note": "时间已对齐原片；可以直接拿 start/end 去切轨",
+    }
