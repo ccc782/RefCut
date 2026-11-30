@@ -1271,6 +1271,73 @@ def correct_emotion_with_visual(e):
         e["emotionCorrectionBasis"] = "原判愤怒，但画面证据出现笑/乐，按画面改为带笑表达"
 
 
+def finalize_emotion_evidence(e):
+    """没有画面证据的情绪不能写成确定情绪。
+
+    台词能说明语气，但说不出表情；九宫格小窗、静帧、看不清脸的时候，
+    唯一诚实的做法是把情绪降为 unknown 并标明视觉证据不足。
+    """
+    vis = [v for v in (e.get("emotionEvidenceVisual") or [])
+           if evidence_is_visual("画面", v)]
+    e["emotionEvidenceVisual"] = vis
+    if vis:
+        e["visualEvidenceInsufficient"] = False
+        return
+    e["visualEvidenceInsufficient"] = True
+    e["emotionEvidenceNote"] = ("缺少可靠画面证据：本窗拼图无法把可判读表情"
+                                "对应到说话人，情绪类型降为 unknown")
+    if e.get("emotionType") not in (None, "", "unknown"):
+        e["emotionCandidate"] = e.get("emotionType")
+        e["emotionType"] = "unknown"
+        e["emotionIntensity"] = 0.0
+        e["emotionExpression"] = ""
+        e["emotionConfidence"] = round(min(
+            float(e.get("emotionConfidence") or 0.2), 0.2), 2)
+        e["emotionSource"] = "text-only"
+
+
+_VISUAL_BASIS_RE = re.compile(r"画面|视觉|镜头|visual|拼图", re.I)
+_TEXT_ONLY_BASIS_RE = re.compile(r"^(文本|文字|text)( ?only)?$|^文本内容$", re.I)
+
+
+def basis_has_visual(basis):
+    """窗口给的 evidence 是画面观察还是纯文本推断。"""
+    b = str(basis or "").strip()
+    if not b:
+        return False
+    if _VISUAL_BASIS_RE.search(b):
+        return True
+    if _TEXT_ONLY_BASIS_RE.match(b):
+        return False
+    return False
+
+
+_NONVISUAL_EVIDENCE_RE = re.compile(
+    r"^(文本|文字|text)|文本内容|无法|看不清|静态画面|"
+    r"未出镜|无真人|无实体人物|无对应人物|无人员|无人出镜|"
+    r"^unknown$|^无$", re.I)
+
+# 情绪证据必须是看得见的表情/神态线索；只描述动作、界面、字幕的条目
+# 说明不了情绪，不能拿来给 emotionType 背书。
+_EXPRESSION_CUE_RE = re.compile(
+    r"表情|神色|神情|脸色|面部|眉眼|眼神|嘴角|微笑|大笑|笑容|咧嘴|笑|"
+    r"皱眉|眉头|挑眉|瞪|怒|哭|流泪|抹泪|抿嘴|咬牙|张嘴|张大嘴|微张|嘴巴|口型|"
+    r"严肃|惊讶|尴尬|得意|委屈|无奈|激动|冷漠|兴奋|紧张|托腮|捂脸|"
+    r"抱头|低头|侧头|点头|摇头")
+
+
+def evidence_is_visual(basis, evid):
+    """一条 evidence 到底是画面观察，还是文本推断/“看不见”的说明。"""
+    s = str(evid or "").strip()
+    if len(s) < 4:
+        return False
+    if _NONVISUAL_EVIDENCE_RE.search(s):
+        return False
+    if not basis_has_visual(basis):
+        return False
+    return bool(_EXPRESSION_CUE_RE.search(s))
+
+
 _THIRD_PARTY_STRONG = re.compile(
     r"他说|她说|对方说|第二组打手|第三组打手|利米电竞|厘米电竞|"
     r"刘旭东的直播|辱骂你|老板说|店长说|转述|陈述者")
@@ -2297,6 +2364,7 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
         for e in events:
             enforce_type_consistency(e)
             correct_emotion_with_visual(e)
+            finalize_emotion_evidence(e)
             e["emotion"] = e.get("emotionType")
 
     event_groups = rebuild_groups_meta(events)
@@ -2347,20 +2415,45 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
             tgt = by_u.get(row.get("u"))
             if not tgt:
                 continue
+            basis = str(row.get("basis") or "")
+            evid = str(row.get("evidence") or "")
+            # basis 只说明来源类别，单条 evidence 可能是“文本内容带有质疑语气”
+            # 这种推断；这类不能当作画面观察写进 emotionEvidenceVisual。
+            has_visual = evidence_is_visual(basis, evid)
+            # 同一句可能跨两个窗口：别让后到的纯文本行覆盖已经拿到的画面证据。
+            if not has_visual and tgt.get("emotionEvidenceVisual"):
+                continue
             emo_holder = {}
             apply_emotion_fields(
                 emo_holder, row.get("emotion") or "",
                 evidence_text=[tgt["text"]],
-                evidence_visual=[row.get("evidence") or ""],
+                evidence_visual=[evid] if has_visual else [],
                 confidence=row.get("confidence") or 0,
-                source="window")
+                source="window" if has_visual else "text-only")
             tgt["emotion"] = emo_holder.get("emotionType") or ""
             for key in ("emotionType", "emotionIntensity", "emotionExpression",
                         "emotionEvidenceText", "emotionEvidenceVisual",
                         "emotionConfidence"):
                 tgt[key] = emo_holder.get(key)
-            tgt["emotionEvidence"] = row.get("evidence") or ""
-            tgt["basis"] = row.get("basis") or ""
+            tgt["emotionEvidence"] = evid
+            tgt["emotionEvidenceBasis"] = basis
+            tgt["basis"] = basis
+            # 纯文本推断不能写成画面证据；降为 unknown，保留候选供人工核对。
+            if not has_visual:
+                tgt["visualEvidenceInsufficient"] = True
+                if tgt.get("emotionType") not in (None, "", "unknown"):
+                    tgt["emotionCandidate"] = tgt.get("emotionType")
+                    tgt["emotionType"] = "unknown"
+                    tgt["emotionIntensity"] = 0.0
+                    tgt["emotionExpression"] = ""
+                    tgt["emotionConfidence"] = round(min(
+                        float(tgt.get("emotionConfidence") or 0.2), 0.2), 2)
+                    tgt["emotionSource"] = "text-only"
+            else:
+                tgt["visualEvidenceInsufficient"] = False
+                tgt["emotionSource"] = "window"
+                tgt.pop("emotionCandidate", None)
+                tgt.pop("emotionEvidenceNote", None)
 
     # 覆盖情况
     done = {w["index"] for w, _ in win_results}
