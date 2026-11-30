@@ -64,6 +64,22 @@ def main():
     if not ok:
         return summary(t0)
 
+    print("\n[2b] GPU")
+    try:
+        from core import gpu
+        st = gpu.status()
+        names = "、".join(g["name"] for g in st["gpus"]) or "未识别"
+        check("GPU 探测", bool(st["gpus"]), f"{st['vendor']} / {names}")
+        check("硬件编码器", bool(st["ffmpeg"]["hardwareEncoders"]) or not st["enabled"],
+              str(st["ffmpeg"]["hardwareEncoders"]))
+        check("导出编码策略", bool(st["policy"]["videoEncoder"]),
+              f"{st['policy']['videoEncoder']}（{st['policy']['videoEncoderReason']}）")
+        check("ASR 执行设备", bool(st["policy"]["asr"]["device"]),
+              f"{st['policy']['asr']['device']}/{st['policy']['asr']['computeType']}"
+              f"（{st['policy']['asr'].get('reason') or 'GPU'}）")
+    except Exception as exc:
+        check("GPU 模块", False, str(exc))
+
     # ---------------------------------------------------------- 素材
     video = args.video
     if not video:

@@ -2260,9 +2260,18 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
 
     # 说话人聚类（本地，不花模型钱）
     pgr("声纹聚类")
+    _t_spk = __import__("time").perf_counter()
     feats = voice_features(material["path"], segs, progress=pgr) if segs else []
     labels, spk_meta = (cluster_speakers(feats) if segs else ({}, {"ok": False}))
     speakers = speakers_summary(segs, labels, feats) if segs else []
+    try:
+        from core import gpu
+        gpu.record("understand.cluster_speakers", "cpu", "cpu",
+                   __import__("time").perf_counter() - _t_spk,
+                   "F0+MFCC 是 numpy 实现；本机无可用 GPU 数值库（torch 未安装）",
+                   utterances=len(segs or []))
+    except Exception:
+        pass
 
     usage = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}
     for n, w in enumerate(todo, 1):

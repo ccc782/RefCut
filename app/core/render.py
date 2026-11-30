@@ -22,6 +22,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent.parent
@@ -741,14 +742,33 @@ def render(doc, out_path, crf=None, preset=None, width=None, height=None,
         gpath = Path(tempfile.mkdtemp(prefix="refcut-graph-")) / "graph.txt"
         gpath.write_text(graph, encoding="utf-8")
         graph_arg = ["-/filter_complex", str(gpath)]
-    cmd = [engine.FFMPEG, "-y", "-v", "error"] + inputs + graph_arg + \
-          ["-map", f"[{vlabel}]", "-map", f"[{alabel}]",
-           "-c:v", "libx264", "-crf", str(crf), "-preset", preset,
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", abitrate,
-           "-movflags", "+faststart", out_path]
+    from core import gpu
+    vargs, codec, why = gpu.video_encode_args(
+        crf, preset, quality=q.get("quality") or quality, purpose="export")
+    requested = codec
+
+    def _cmd(codec_args):
+        return [engine.FFMPEG, "-y", "-v", "error"] + inputs + graph_arg + \
+            ["-map", f"[{vlabel}]", "-map", f"[{alabel}]"] + codec_args + \
+            ["-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", abitrate,
+             "-movflags", "+faststart", out_path]
+
     if progress:
         progress("渲染中……")
-    return _run_ffmpeg(cmd, doc.duration(), on_progress)
+    started = time.time()
+    try:
+        out = _run_ffmpeg(_cmd(vargs), doc.duration(), on_progress)
+    except RuntimeError as exc:
+        if codec == "libx264":
+            raise
+        # 硬件编码不可用：记录原因后退回软编，不把导出卡死
+        why = f"硬件编码 {codec} 失败，已退回 libx264：{str(exc)[-200:]}"
+        codec = "libx264"
+        vargs = ["-c:v", "libx264", "-crf", str(crf), "-preset", preset]
+        out = _run_ffmpeg(_cmd(vargs), doc.duration(), on_progress)
+    gpu.record_encode(codec, time.time() - started, out_path, why=why,
+                      task="render.export", requested=requested)
+    return out
 
 
 def preview(doc, out_path, on_progress=None, progress=None, max_width=1280):

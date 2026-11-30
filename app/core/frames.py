@@ -45,6 +45,7 @@ if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
 import engine  # noqa: E402  ffmpeg/ffprobe 路径与 run()
+from core import gpu  # noqa: E402  GPU 优先：解码决策与任务记录
 
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 CACHE = Path(os.environ.get("REFCUT_CACHE")
@@ -160,15 +161,18 @@ def ensure_1fps(video, long_edge=LONG_EDGE, force=False):
 
     width = info["width"] or long_edge
     target = int(long_edge) if width > int(long_edge) else (width // 2 * 2 or 2)
-    args = [
-        engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
-        "-i", str(video),
-        "-vf", f"fps=1,scale={target}:-2",
-        "-an", "-sn", "-dn",
-        "-q:v", "4", "-start_number", "0",
-        str(directory / "%05d.jpg"),
-    ]
-    res = engine.run(args, timeout=1800)
+    def _build(pre):
+        return [
+            engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
+            *pre, "-i", str(video),
+            "-vf", f"fps=1,scale={target}:-2",
+            "-an", "-sn", "-dn",
+            "-q:v", "4", "-start_number", "0",
+            str(directory / "%05d.jpg"),
+        ]
+
+    res = gpu.run_ffmpeg(_build, path=video, kind="stream",
+                         task="frames.ensure_1fps", timeout=1800)
     if res.returncode != 0:
         raise RuntimeError("抽帧失败: "
                            + res.stderr.decode("utf-8", "replace")[:400])
@@ -213,16 +217,19 @@ def grab(video, t, out=None, long_edge=1280):
     out = Path(out)
     width = probe(video)["width"] or long_edge
     target = int(long_edge) if width > int(long_edge) else width
-    args = [
-        engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
-        "-ss", f"{max(0.0, float(t)):.3f}",
-        "-i", str(video),
-        "-frames:v", "1",
-        "-vf", f"scale={target}:-2",
-        "-q:v", "2",
-        str(out),
-    ]
-    res = engine.run(args, timeout=120)
+    def _build(pre):
+        return [
+            engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
+            "-ss", f"{max(0.0, float(t)):.3f}",
+            *pre, "-i", str(video),
+            "-frames:v", "1",
+            "-vf", f"scale={target}:-2",
+            "-q:v", "2",
+            str(out),
+        ]
+
+    res = gpu.run_ffmpeg(_build, path=video, kind="seek",
+                         task="frames.grab", timeout=120)
     if res.returncode != 0 or not out.exists():
         raise RuntimeError("取帧失败: "
                            + res.stderr.decode("utf-8", "replace")[:300])
@@ -248,14 +255,17 @@ def grab_range(video, t0, t1, out_dir=None, long_edge=720):
             pass
     width = probe(video)["width"] or long_edge
     target = int(long_edge) if width > int(long_edge) else width
-    args = [
-        engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
-        "-ss", f"{t0:.3f}", "-i", str(video), "-t", f"{t1 - t0:.3f}",
-        "-vf", f"scale={target}:-2",
-        "-fps_mode", "passthrough", "-q:v", "3", "-start_number", "0",
-        str(out_dir / "%05d.jpg"),
-    ]
-    res = engine.run(args, timeout=600)
+    def _build(pre):
+        return [
+            engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
+            "-ss", f"{t0:.3f}", *pre, "-i", str(video), "-t", f"{t1 - t0:.3f}",
+            "-vf", f"scale={target}:-2",
+            "-fps_mode", "passthrough", "-q:v", "3", "-start_number", "0",
+            str(out_dir / "%05d.jpg"),
+        ]
+
+    res = gpu.run_ffmpeg(_build, path=video, kind="stream",
+                         task="frames.grab_range", timeout=600)
     if res.returncode != 0:
         raise RuntimeError("逐帧提取失败: "
                            + res.stderr.decode("utf-8", "replace")[:300])

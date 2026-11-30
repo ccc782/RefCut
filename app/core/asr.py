@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent.parent
@@ -129,24 +130,57 @@ def _local_model_dir(size="small"):
     return None
 
 
+def _asr_device():
+    """faster-whisper 的执行后端。ctranslate2 报不出 CUDA 设备就明确走 CPU。"""
+    try:
+        from core import gpu
+        return gpu.asr_device()
+    except Exception as exc:
+        return {"device": "cpu", "computeType": "int8",
+                "reason": f"GPU 模块不可用：{exc}"}
+
+
 def _model(size="small"):
     key = str(size)
     hit = _MODEL_CACHE.get(key)
     if hit is not None:
         return hit
     from faster_whisper import WhisperModel
+    dev = _asr_device()
+    device = dev.get("device") or "cpu"
+    compute = dev.get("computeType") or "int8"
     local = _local_model_dir(size)
+    target = str(local) if local is not None else size
     if local is not None:
         # 传本地目录：faster-whisper 不会再去 hub 探测，加载即用
         os.environ.setdefault("HF_HUB_OFFLINE", "1")
         os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
-        model = WhisperModel(str(local), device="cpu", compute_type="int8")
     else:
         # 兜底才联网：连不上时快速失败，不要卡在探测上
         os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "8")
         os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "15")
-        model = WhisperModel(size, device="cpu", compute_type="int8",
-                             download_root=str(CACHE / "models"))
+
+    kwargs = {}
+    if local is None:
+        kwargs["download_root"] = str(CACHE / "models")
+    t0 = time.perf_counter()
+    try:
+        model = WhisperModel(target, device=device, compute_type=compute, **kwargs)
+        fallback = dev.get("reason") or ""
+    except Exception as exc:
+        if device == "cpu":
+            raise
+        # CUDA 加载失败：记录原因再退回 CPU，不静默降级
+        fallback = f"{device}/{compute} 加载失败，已退回 cpu/int8：{exc}"[:400]
+        model = WhisperModel(target, device="cpu", compute_type="int8", **kwargs)
+        device, compute = "cpu", "int8"
+    try:
+        from core import gpu
+        gpu.record("asr.load_model", device, f"gpu:{device}" if device != "cpu" else "cpu",
+                   time.perf_counter() - t0, fallback,
+                   computeType=compute, modelSize=key)
+    except Exception:
+        pass
     _MODEL_CACHE[key] = model
     return model
 

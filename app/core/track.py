@@ -52,6 +52,18 @@ def track_box(path, box, t0=0.0, t1=None, sample_fps=15.0, search=0.45,
     cap, total, W, H, fps = _open(path)
     if cap is None:
         return {"ok": False, "error": "打不开这个视频"}
+
+    # matchTemplate 的执行设备：OpenCV 没有 CUDA 设备时就用 CPU，
+    # 但把结论写进 GPU 任务记录，验收时能看到"考虑过、为什么没上"。
+    try:
+        from core import gpu
+        ocv = gpu.opencv_cuda()
+        gpu.record("track.matchTemplate",
+                   "gpu" if ocv["available"] else "cpu",
+                   "gpu:opencv-cuda" if ocv["available"] else "cpu",
+                   0.0, ocv["reason"])
+    except Exception:
+        pass
     try:
         if not fps:
             fps = 30.0

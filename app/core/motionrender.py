@@ -28,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent.parent
@@ -225,19 +226,49 @@ def frames_to_video(frames, out_path, fps=30, audio=None, crf=20,
     tmp = Path(frames[0]).parent
     pattern = str(tmp / "f%06d.png")
 
+    try:
+        from core import gpu
+        vargs, codec, why = gpu.video_encode_args(
+            crf, preset, quality="standard", purpose="export")
+    except Exception:
+        gpu, codec, why = None, "libx264", ""
+        vargs = ["-c:v", "libx264", "-crf", str(crf), "-preset", preset]
+    requested = codec
+
     cmd = [engine.FFMPEG, "-y", "-v", "error",
            "-framerate", str(fps), "-i", pattern]
     if audio and Path(audio).exists():
         cmd += ["-i", str(audio)]
-    cmd += ["-c:v", "libx264", "-crf", str(crf), "-preset", preset,
-            "-pix_fmt", "yuv420p"]
+    cmd += vargs + ["-pix_fmt", "yuv420p"]
     if audio and Path(audio).exists():
         cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]
     cmd += ["-movflags", "+faststart", out_path]
 
+    started = time.perf_counter()
     p = subprocess.run(cmd, capture_output=True)
+    if p.returncode != 0 and codec != "libx264":
+        why = "硬件编码失败，已退回 libx264：" + \
+              (p.stderr or b"").decode("utf-8", "ignore")[-200:]
+        cmd = [engine.FFMPEG, "-y", "-v", "error",
+               "-framerate", str(fps), "-i", pattern]
+        if audio and Path(audio).exists():
+            cmd += ["-i", str(audio)]
+        cmd += ["-c:v", "libx264", "-crf", str(crf), "-preset", preset,
+                "-pix_fmt", "yuv420p"]
+        if audio and Path(audio).exists():
+            cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]
+        cmd += ["-movflags", "+faststart", out_path]
+        p = subprocess.run(cmd, capture_output=True)
+        codec = "libx264"
     if p.returncode != 0:
         raise RuntimeError((p.stderr or b"").decode("utf-8", "ignore")[-800:])
+    if gpu is not None:
+        try:
+            gpu.record_encode(codec, time.perf_counter() - started, out_path,
+                              why=why, task="motionrender.frames_to_video",
+                              requested=requested)
+        except Exception:
+            pass
     return out_path
 
 

@@ -59,9 +59,34 @@ def transcribe(path, model_size="small", progress=None):
                 "hint": "pip install faster-whisper", "segments": []}
 
     try:
-        model = WhisperModel(model_size, device="cpu", compute_type="int8")
+        from core import gpu
+        dev = gpu.asr_device()
     except Exception as exc:
-        return {"ok": False, "reason": f"模型加载失败：{exc}", "segments": []}
+        dev = {"device": "cpu", "computeType": "int8",
+               "reason": f"GPU 模块不可用：{exc}"}
+
+    t_load = __import__("time").perf_counter()
+    try:
+        model = WhisperModel(model_size, device=dev["device"],
+                             compute_type=dev["computeType"])
+        fallback = dev.get("reason") or ""
+    except Exception as exc:
+        if dev["device"] == "cpu":
+            return {"ok": False, "reason": f"模型加载失败：{exc}", "segments": []}
+        fallback = f"{dev['device']} 加载失败，已退回 cpu/int8：{exc}"[:400]
+        try:
+            model = WhisperModel(model_size, device="cpu", compute_type="int8")
+            dev = {"device": "cpu", "computeType": "int8"}
+        except Exception as exc2:
+            return {"ok": False, "reason": f"模型加载失败：{exc2}", "segments": []}
+    try:
+        from core import gpu
+        gpu.record("understand.transcribe", dev["device"],
+                   "gpu:" + dev["device"] if dev["device"] != "cpu" else "cpu",
+                   __import__("time").perf_counter() - t_load, fallback,
+                   modelSize=str(model_size))
+    except Exception:
+        pass
 
     if progress:
         progress("转写中……")
@@ -137,9 +162,16 @@ def contact_sheet(path, count=8, cols=4, start=None, dur=None, out=None,
     vf = (f"select='{expr}',scale={tile_w}:-2,"
           f"tile={cols}x{rows}:padding=4:margin=4:color=0x111111")
 
-    cmd = [engine.FFMPEG, "-y", "-v", "error", "-i", str(path),
-           "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out)]
-    p = engine.run(cmd)
+    try:
+        from core import gpu
+        p = gpu.run_ffmpeg(
+            lambda pre: [engine.FFMPEG, "-y", "-v", "error", *pre,
+                         "-i", str(path), "-vf", vf, "-frames:v", "1",
+                         "-q:v", "3", str(out)],
+            path=path, kind="stream", task="understand.contact_sheet")
+    except Exception:
+        p = engine.run([engine.FFMPEG, "-y", "-v", "error", "-i", str(path),
+                        "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out)])
 
     if p.returncode != 0 or not out.exists():
         # 退路：逐帧抽再拼
@@ -156,9 +188,18 @@ def _contact_sheet_slow(path, times, cols, rows, out, tile_w):
     files = []
     for i, t in enumerate(times):
         f = tmp / f"{i:02d}.jpg"
-        engine.run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{t:.3f}",
-                    "-i", str(path), "-frames:v", "1",
-                    "-vf", f"scale={tile_w}:-2", str(f)])
+        try:
+            from core import gpu
+            gpu.run_ffmpeg(
+                lambda pre, _t=t, _f=f: [
+                    engine.FFMPEG, "-y", "-v", "error", "-ss", f"{_t:.3f}",
+                    *pre, "-i", str(path), "-frames:v", "1",
+                    "-vf", f"scale={tile_w}:-2", str(_f)],
+                path=path, kind="seek", task="understand.contact_sheet_slow")
+        except Exception:
+            engine.run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{t:.3f}",
+                        "-i", str(path), "-frames:v", "1",
+                        "-vf", f"scale={tile_w}:-2", str(f)])
         if f.exists():
             files.append(f)
 

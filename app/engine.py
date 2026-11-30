@@ -17,6 +17,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from array import array
 from pathlib import Path
 
@@ -141,8 +142,15 @@ def scene_cuts(path, threshold=0.22, scale=480):
     不加 fps 限制：切点时间戳直接来自原始帧，比降帧更准。
     """
     vf = f"scale={scale}:-2,select='gt(scene,{threshold})',metadata=print"
-    p = run([FFMPEG, "-hide_banner", "-i", str(path), "-vf", vf,
-             "-an", "-f", "null", "-"])
+    try:
+        from core import gpu
+        p = gpu.run_ffmpeg(
+            lambda pre: [FFMPEG, "-hide_banner", *pre, "-i", str(path),
+                         "-vf", vf, "-an", "-f", "null", "-"],
+            path=path, kind="stream", task="engine.scene_cuts", timeout=1800)
+    except Exception:
+        p = run([FFMPEG, "-hide_banner", "-i", str(path), "-vf", vf,
+                 "-an", "-f", "null", "-"])
     text = (p.stderr or b"").decode("utf-8", "ignore")
 
     raw, pending = [], None
@@ -545,37 +553,59 @@ def render_timeline(timeline, out_path, crf=20, preset="veryfast",
         maps = ["-map", "[vout]"]
         acodec = ["-an"]
 
-    cmd = [FFMPEG, "-y", "-v", "error", "-i", src, "-filter_complex", graph] + \
-          maps + ["-c:v", "libx264", "-crf", str(crf), "-preset", preset,
-                  "-pix_fmt", "yuv420p"] + acodec + [str(out_path)]
+    try:
+        from core import gpu
+        vargs, codec, why = gpu.video_encode_args(
+            crf, preset, quality="standard", purpose="export")
+    except Exception:
+        gpu, codec, why = None, "libx264", ""
+        vargs = ["-c:v", "libx264", "-crf", str(crf), "-preset", preset]
+    requested = codec
 
     if progress:
         progress("渲染中……")
 
     total = sum(c["duration"] for c in clips)
 
-    # 用 -progress 拿实时进度，边渲边报
-    cmd = cmd[:-1] + ["-progress", "pipe:1", "-nostats", str(out_path)]
-    proc = subprocess.Popen(
-        cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        creationflags=CREATE_NO_WINDOW if sys.platform == "win32" else 0)
+    def _encode(codec_args):
+        cmd = [FFMPEG, "-y", "-v", "error", "-i", src,
+               "-filter_complex", graph] + maps + codec_args + \
+              ["-pix_fmt", "yuv420p"] + acodec + \
+              ["-progress", "pipe:1", "-nostats", str(out_path)]
+        proc = subprocess.Popen(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            creationflags=CREATE_NO_WINDOW if sys.platform == "win32" else 0)
+        last = 0.0
+        for raw in proc.stdout:
+            line = raw.decode("utf-8", "ignore").strip()
+            if line.startswith("out_time_ms=") and on_progress and total > 0:
+                try:
+                    sec = float(line.split("=", 1)[1]) / 1_000_000
+                    frac = max(0.0, min(1.0, sec / total))
+                    if frac - last >= 0.01:
+                        last = frac
+                        on_progress(frac)
+                except ValueError:
+                    pass
+        proc.wait()
+        return proc.returncode, (proc.stderr.read() or b"").decode("utf-8", "ignore")
 
-    last = 0.0
-    for raw in proc.stdout:
-        line = raw.decode("utf-8", "ignore").strip()
-        if line.startswith("out_time_ms=") and on_progress and total > 0:
-            try:
-                sec = float(line.split("=", 1)[1]) / 1_000_000
-                frac = max(0.0, min(1.0, sec / total))
-                if frac - last >= 0.01:
-                    last = frac
-                    on_progress(frac)
-            except ValueError:
-                pass
-
-    proc.wait()
-    err = (proc.stderr.read() or b"").decode("utf-8", "ignore")
-    if proc.returncode != 0:
+    started = time.time()
+    rc, err = _encode(vargs)
+    fallback = ""
+    if rc != 0 and codec != "libx264":
+        # 硬件编码器在这台机器上跑不动：记下原因，退回软编重渲一次
+        fallback = f"硬件编码 {codec} 失败，已退回 libx264：{err[-200:]}"
+        codec = "libx264"
+        vargs = ["-c:v", "libx264", "-crf", str(crf), "-preset", preset]
+        rc, err = _encode(vargs)
+    if gpu is not None:
+        try:
+            gpu.record_encode(codec, time.time() - started, out_path, why=fallback,
+                              task="engine.render_timeline", requested=requested)
+        except Exception:
+            pass
+    if rc != 0:
         raise RuntimeError(err[-800:])
     if on_progress:
         on_progress(1.0)

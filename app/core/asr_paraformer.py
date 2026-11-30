@@ -59,10 +59,30 @@ def _rec():
         return _recognizer
     _preload_ort()
     import sherpa_onnx
-    _recognizer = sherpa_onnx.OfflineRecognizer.from_paraformer(
-        paraformer=str(MODEL), tokens=str(TOKENS),
-        num_threads=max(2, min(8, (os.cpu_count() or 4) - 1)),
-        sample_rate=16000, feature_dim=80, decoding_method="greedy_search")
+    provider, why = "cpu", ""
+    try:
+        from core import gpu
+        provs, why = gpu.onnx_providers()
+        provider = "cuda" if "CUDAExecutionProvider" in provs else "cpu"
+    except Exception:
+        pass
+    kwargs = dict(paraformer=str(MODEL), tokens=str(TOKENS),
+                  num_threads=max(2, min(8, (os.cpu_count() or 4) - 1)),
+                  sample_rate=16000, feature_dim=80,
+                  decoding_method="greedy_search")
+    try:
+        _recognizer = sherpa_onnx.OfflineRecognizer.from_paraformer(
+            provider=provider, **kwargs)
+    except TypeError:
+        why = (why + "；" if why else "") + "sherpa 版本不支持 provider 参数"
+        _recognizer = sherpa_onnx.OfflineRecognizer.from_paraformer(**kwargs)
+        provider = "cpu"
+    try:
+        from core import gpu
+        gpu.record("asr.paraformer", "gpu" if provider != "cpu" else "cpu",
+                   "gpu:" + provider if provider != "cpu" else "cpu", 0.0, why)
+    except Exception:
+        pass
     return _recognizer
 
 

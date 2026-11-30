@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent.parent
@@ -84,23 +85,50 @@ def ensure(asset: dict, on_done=None):
     def job():
         tmp = out.with_suffix(".part.mp4")
         ok = False
+        codec, why = "libx264", ""
+        started = time.perf_counter()
         try:
-            cmd = [
-                engine.FFMPEG, "-y", "-v", "error",
-                "-i", str(src),
-                "-vf", f"scale=-2:{MAX_H}:flags=fast_bilinear",
-                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "26",
-                "-g", "30", "-keyint_min", "30", "-sc_threshold", "0",
-                "-c:a", "aac", "-b:a", "128k", "-ac", "2",
-                "-movflags", "+faststart",
-                str(tmp),
-            ]
+            try:
+                from core import gpu
+                vargs, codec, why = gpu.video_encode_args(
+                    26, "ultrafast", quality="standard", purpose="proxy")
+            except Exception:
+                gpu = None
+                vargs = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "26"]
+            requested = codec
+
+            def _cmd(codec_args):
+                return [
+                    engine.FFMPEG, "-y", "-v", "error",
+                    "-i", str(src),
+                    "-vf", f"scale=-2:{MAX_H}:flags=fast_bilinear",
+                ] + codec_args + [
+                    "-g", "30", "-keyint_min", "30", "-sc_threshold", "0",
+                    "-c:a", "aac", "-b:a", "128k", "-ac", "2",
+                    "-movflags", "+faststart",
+                    str(tmp),
+                ]
+
             with _sem:
-                subprocess.run(cmd, capture_output=True, timeout=3600,
-                               creationflags=CREATE_NO_WINDOW)
+                p = subprocess.run(_cmd(vargs), capture_output=True, timeout=3600,
+                                   creationflags=CREATE_NO_WINDOW)
+                if p.returncode != 0 and codec != "libx264":
+                    why = ("硬件编码失败，已退回 libx264：" +
+                           (p.stderr or b"").decode("utf-8", "ignore")[-200:])
+                    codec = "libx264"
+                    vargs = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "26"]
+                    p = subprocess.run(_cmd(vargs), capture_output=True, timeout=3600,
+                                       creationflags=CREATE_NO_WINDOW)
             ok = tmp.exists() and tmp.stat().st_size > 1024
             if ok:
                 tmp.replace(out)
+                if gpu is not None:
+                    try:
+                        gpu.record_encode(codec, time.perf_counter() - started,
+                                          out, why=why, task="proxy.ensure",
+                                          requested=requested)
+                    except Exception:
+                        pass
         except Exception:
             ok = False
         finally:

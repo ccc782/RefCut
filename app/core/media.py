@@ -75,6 +75,23 @@ def _run(args, timeout=None):
     return subprocess.run(args, **kwargs)
 
 
+def _decode_frame(path, t, width, out, task):
+    """取一帧并落盘。解码走 GPU 决策，失败退回 CPU。"""
+    try:
+        from core import gpu
+        gpu.run_ffmpeg(
+            lambda pre: [engine.FFMPEG, "-y", "-v", "error",
+                         "-ss", f"{float(t):.3f}", *pre, "-i", str(path),
+                         "-frames:v", "1", "-vf", f"scale={width}:-2",
+                         str(out)],
+            path=path, kind="seek", task=task, timeout=120)
+    except Exception:
+        _run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{float(t):.3f}",
+              "-i", str(path), "-frames:v", "1", "-vf", f"scale={width}:-2",
+              str(out)])
+    return out
+
+
 # ---------------------------------------------------------------- 探测
 
 def info(path, refresh=False):
@@ -133,9 +150,7 @@ def thumb(path, t=1.0, width=320):
         t = max(0.0, dur * 0.5)
     out = _cache_path(path, f"thumb_{int(t * 100)}_{width}", "jpg")
     if not out.exists():
-        _run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{t:.3f}",
-              "-i", path, "-frames:v", "1", "-vf", f"scale={width}:-2",
-              str(out)])
+        _decode_frame(path, t, width, out, "media.thumb")
     return _uri(out) if out.exists() else ""
 
 
@@ -203,10 +218,17 @@ def contact_sheet(path, count=9, width=240, refresh=False):
     path = str(path)
     out = _cache_path(path, f"sheet_{count}", "jpg")
     if refresh or not out.exists():
-        _run([engine.FFMPEG, "-y", "-v", "error", "-i", path,
-              "-vf", f"fps={count / max(1.0, float(info(path).get('duration') or 1)):.6f},"
-                     f"scale={width}:-2,tile=3x{max(1, count // 3)}",
-              "-frames:v", "1", str(out)], timeout=180)
+        vf = (f"fps={count / max(1.0, float(info(path).get('duration') or 1)):.6f},"
+              f"scale={width}:-2,tile=3x{max(1, count // 3)}")
+        try:
+            from core import gpu
+            gpu.run_ffmpeg(
+                lambda pre: [engine.FFMPEG, "-y", "-v", "error", *pre,
+                             "-i", path, "-vf", vf, "-frames:v", "1", str(out)],
+                path=path, kind="stream", task="media.contact_sheet", timeout=180)
+        except Exception:
+            _run([engine.FFMPEG, "-y", "-v", "error", "-i", path,
+                  "-vf", vf, "-frames:v", "1", str(out)], timeout=180)
     return _uri(out) if out.exists() else ""
 
 
@@ -216,9 +238,7 @@ def frame_at(path, t, width=960):
     key = f"f_{int(float(t) * 100)}_{width}"
     out = _cache_path(path, key, "jpg")
     if not out.exists():
-        _run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{float(t):.3f}",
-              "-i", path, "-frames:v", "1", "-vf", f"scale={width}:-2",
-              str(out)])
+        _decode_frame(path, float(t), width, out, "media.frame_at")
     return _uri(out) if out.exists() else ""
 
 
