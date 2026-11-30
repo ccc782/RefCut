@@ -2107,6 +2107,8 @@ def _read_understanding(doc, args):
                        items={"type": "string"}),
         "minConfidence": _prop("number", "最低置信度，默认 0.5"),
         "limit": _prop("integer", "最多几条，默认 12"),
+        "includeRelated": _prop(
+            "boolean", "同一实际事件的重复描述是否也返回，默认 false（只返回主事件）"),
     }),
     read_only=True,
     aliases=("find_highlights",),
@@ -2124,7 +2126,8 @@ def _find_moments(doc, args):
         kinds = [kinds]
     rows = U.find_moments(u, kinds=kinds,
                           min_conf=float(args.get("minConfidence") or 0.5),
-                          limit=int(args.get("limit") or 12))
+                          limit=int(args.get("limit") or 12),
+                          include_related=bool(args.get("includeRelated")))
     return {
         "ok": True,
         "count": len(rows),
@@ -2134,6 +2137,12 @@ def _find_moments(doc, args):
             "summary": e.get("summary"),
             "quotes": e.get("quotes") or [],
             "confidence": e.get("confidence"),
+            "eventForm": e.get("eventForm"),
+            "emotionType": e.get("emotionType"),
+            "emotionIntensity": e.get("emotionIntensity"),
+            "personIds": e.get("personIds") or [],
+            "groupId": e.get("groupId"),
+            "parentEventId": e.get("parentEventId"),
         } for e in rows],
         "note": "时间已对齐原片；可以直接拿 start/end 去切轨",
     }

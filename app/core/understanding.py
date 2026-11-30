@@ -28,7 +28,14 @@
 说话人
 ------
 不假装能认人。只做**声纹簇**：基频 + MFCC 音色聚类，输出 S1/S2…，附置信度，
-并明确标注「声纹簇，不是身份」。人物身份只来自画面描述，且不跨窗强行合并。
+并明确标注「声纹簇，不是身份」。人物身份只来自画面描述；跨窗口只按固定机位、
+座位和稳定特征（眼镜/发型/帽子/年龄等）关联，证据不足时保留 unknown，不强行合并。
+
+事件与情绪
+---------
+事件类型、事件形态（现场/转述/引用/玩笑/单方）、情绪类型、情绪强度、表达方式
+是五个独立字段。``情绪爆发`` 只表示强度，不自动等于 ``愤怒``；转述过去的冲突
+不能记成现场冲突。
 """
 
 from __future__ import annotations
@@ -57,6 +64,9 @@ from core import contact_sheet, frames  # noqa: E402
 
 SCHEMA = "refcut.understanding/1"
 PROMPT_VERSION = "u1"
+POST_VERSION = "p2"           # 后处理版本：人物关联/类型/情绪/归组/事件线
+DEEP_PROMPT_VERSION = "d3"
+LINK_PROMPT_VERSION = "l4"
 WINDOW = 30.0                 # 一个理解窗口多少秒
 WINDOW_FRAMES = 12            # 每窗取几格画面（30 秒 12 格 ≈ 2.5 秒一格）
 DEEP_SECONDS = 14.0           # 深入分析看多长
@@ -68,8 +78,16 @@ MODEL_FALLBACKS = ["group/never-stuck", "ag/agnes-2.5-flash",
                    "workbuddy/deepseek-v4.1-flash"]
 LINK_MODEL = os.environ.get("REFCUT_LINK_MODEL", MODEL)
 
-EVENT_TYPES = ["铺垫", "质疑", "回应", "争论", "冲突", "嘲讽", "调侃", "笑点",
-               "误解", "解释", "反转", "意外", "情绪爆发", "结果", "其他"]
+EVENT_TYPES = ["铺垫", "质疑", "互怼", "争论", "现场冲突", "转述冲突",
+               "嘲讽", "调侃", "笑点", "误解", "解释", "反转", "意外",
+               "情绪爆发", "回应", "结果", "其他"]
+# 旧缓存里可能还有泛化的「冲突」，读入时保留，输出前会被细化成现场/转述。
+LEGACY_EVENT_TYPES = ["冲突"]
+
+EVENT_FORMS = ["现场", "转述", "引用", "玩笑", "单方"]
+EMOTION_TYPES = ["愤怒", "不满", "嘲讽", "调侃", "开心", "尴尬", "惊讶",
+                 "委屈", "紧张", "平静", "其他", "unknown"]
+ARC_LABELS = ["铺垫", "提出问题", "回应", "冲突", "反转", "结果"]
 
 _NUM_LOCK = threading.Lock()
 
@@ -702,6 +720,832 @@ def _merge_people(people):
     return out[:8]
 
 
+# ---------------------------------------------------------------- 人物跨窗关联
+
+_TRAIT_WEIGHTS = {
+    "glasses": 2.0, "hair": 1.6, "hat": 1.4, "beard": 1.4,
+    "gender": 1.0, "age": 1.0, "phones": 1.1, "hairColor": 0.7,
+    "mask": 0.6,
+}
+
+
+def _seat_norm(seat):
+    s = str(seat or "")
+    if "左" in s:
+        return "左"
+    if "右" in s:
+        return "右"
+    if "中" in s:
+        return "中"
+    return ""
+
+
+def _person_traits(desc):
+    """只抽稳定的身份特征；衣服款式会换，不作为主依据。"""
+    s = str(desc or "")
+    t = {}
+    if re.search(r"不戴眼镜|没戴眼镜|无眼镜", s):
+        t["glasses"] = "无"
+    elif re.search(r"眼镜|镜框|墨镜", s):
+        t["glasses"] = "有"
+    if re.search(r"小辫|扎起|辫子", s):
+        t["hair"] = "辫子"
+    elif re.search(r"长发|中长发|披肩", s):
+        t["hair"] = "长发"
+    elif re.search(r"短.?卷发|短发|寸头", s):
+        t["hair"] = "短发"
+    if re.search(r"棒球帽|鸭舌帽|毛线帽|渔夫帽|帽子|戴着.{0,4}帽", s):
+        t["hat"] = "有"
+    if re.search(r"胡|络腮", s):
+        t["beard"] = "有"
+    if re.search(r"女|女生|女子|女士", s):
+        t["gender"] = "女"
+    elif re.search(r"男|男生|男子|男士", s):
+        t["gender"] = "男"
+    if re.search(r"年轻|少年|小伙", s):
+        t["age"] = "年轻"
+    elif re.search(r"中年|年长", s):
+        t["age"] = "中年"
+    elif re.search(r"老年|老人", s):
+        t["age"] = "老年"
+    if re.search(r"耳麦|耳机|头戴", s):
+        t["phones"] = "有"
+    if re.search(r"口罩", s):
+        t["mask"] = "有"
+    if re.search(r"黑发|黑色头发", s):
+        t["hairColor"] = "黑"
+    elif re.search(r"黄发|染黄", s):
+        t["hairColor"] = "黄"
+    elif re.search(r"白发|银发", s):
+        t["hairColor"] = "白"
+    return t
+
+
+def _trait_similarity(a, b):
+    """返回 (相似度, 是否冲突)。冲突时不合并，交给 unknown。"""
+    for key in ("gender",):
+        if key in a and key in b and a[key] != b[key]:
+            return 0.0, True
+    # 发型、年龄、眼镜、帽子、口罩都容易被模型描述错，只当弱证据，不硬拆人。
+
+    matched = 0.0
+    total = 0.0
+    for key, weight in _TRAIT_WEIGHTS.items():
+        if key not in a and key not in b:
+            continue
+        total += weight
+        if key in a and key in b:
+            if key == "hair" and {a[key], b[key]} <= {"辫子", "长发"}:
+                matched += weight * 0.85
+            else:
+                matched += weight
+    if total <= 0:
+        return 0.35, False
+    return matched / total, False
+
+
+def _desc_token_overlap(text, desc):
+    tokens = ["眼镜", "短发", "长发", "辫子", "帽", "胡", "耳麦", "耳机",
+              "卫衣", "羽绒", "短袖", "T恤", "西装", "年轻", "中年"]
+    return sum(1 for t in tokens if t in str(text or "") and t in str(desc or ""))
+
+
+def build_persons(win_results):
+    """按座位 + 稳定特征把各窗画面人物串成 personId；证据不足就新建，不硬并。"""
+    persons, window_map, skipped = [], [], []
+    fake_re = re.compile(
+        r"游戏角色|角色模型|游戏画面|第一人称|弹幕|未出镜|不露脸|未露面|"
+        r"游戏内队友|两名|两人|一男一女|画面下方小窗口|观众视角")
+    for w, r in sorted(win_results, key=lambda x: x[0]["index"]):
+        seat_counts = {}
+        for p in r.get("people") or []:
+            desc0 = str(p.get("desc") or "")
+            seat0 = _seat_norm(desc0) or _seat_norm(p.get("seat"))
+            if seat0:
+                seat_counts[seat0] = seat_counts.get(seat0, 0) + 1
+        for p in r.get("people") or []:
+            desc = str(p.get("desc") or "").strip()
+            if not desc or desc.lower() == "unknown":
+                skipped.append({"window": w["index"], "desc": desc or "unknown",
+                                "reason": "空描述，不是可关联的画面人物"})
+                continue
+            if fake_re.search(desc):
+                skipped.append({
+                    "window": w["index"], "desc": desc,
+                    "reason": "非画面人物（游戏画面/第一人称/多人合称/未出镜）"})
+                continue
+            if len(desc) < 3:
+                skipped.append({"window": w["index"], "desc": desc,
+                                "reason": "描述过短，无法建立稳定身份"})
+                continue
+            # 描述里明确写了左/右时以描述为准，模型偶尔把 seat 填成中。
+            seat = _seat_norm(desc) or _seat_norm(p.get("seat"))
+            traits = _person_traits(desc)
+            cands = [q for q in persons if q["seat"] == seat] if seat else []
+            best, best_sim = None, -1.0
+            for q in cands:
+                sim, conflict = _trait_similarity(q["traits"], traits)
+                if conflict:
+                    continue
+                if q["lastSeen"] is not None and 0 <= w["start"] - q["lastSeen"] <= 600:
+                    sim += 0.05
+                if sim > best_sim:
+                    best, best_sim = q, sim
+            only_one = bool(seat) and seat_counts.get(seat, 0) == 1
+            accept = best is not None and (
+                best_sim >= 0.50
+                or (only_one and best_sim >= 0.30)
+                or (len(cands) == 1 and best_sim >= 0.34))
+            if not accept:
+                pid = "P%d" % (len(persons) + 1)
+                person = {
+                    "personId": pid,
+                    "seat": seat,
+                    "descVariants": [desc],
+                    "windows": [w["index"]],
+                    "firstSeen": round(float(w["start"]), 2),
+                    "lastSeen": round(float(w["end"]), 2),
+                    "confidence": round(float(p.get("confidence") or 0.5), 2),
+                    "traits": traits,
+                    "basis": "",
+                    "linkUncertain": not bool(seat),
+                }
+                persons.append(person)
+            else:
+                person = best
+                if desc not in person["descVariants"]:
+                    person["descVariants"].append(desc)
+                person["windows"].append(w["index"])
+                person["firstSeen"] = min(person["firstSeen"], float(w["start"]))
+                person["lastSeen"] = max(person["lastSeen"], float(w["end"]))
+                person["confidence"] = round(
+                    0.7 * person["confidence"]
+                    + 0.3 * float(p.get("confidence") or 0.5), 2)
+                for k, v in traits.items():
+                    person["traits"].setdefault(k, v)
+                if best_sim < 0.50:
+                    person["linkUncertain"] = True
+            window_map.append({
+                "window": w["index"],
+                "personId": person["personId"],
+                "seat": seat,
+                "desc": desc,
+                "confidence": round(float(p.get("confidence") or 0.5), 2),
+                "match": "座位+稳定特征" if len(cands) and accept else "新建",
+            })
+
+    persons, window_map = _consolidate_persons(persons, window_map)
+
+    for person in persons:
+        traits = person["traits"]
+        labels = []
+        if traits.get("gender"):
+            labels.append(traits["gender"])
+        if traits.get("age"):
+            labels.append(traits["age"])
+        if traits.get("hair"):
+            labels.append(traits["hair"])
+        if traits.get("glasses"):
+            labels.append("戴眼镜" if traits["glasses"] == "有" else "不戴眼镜")
+        if traits.get("hat"):
+            labels.append("戴帽")
+        if traits.get("phones"):
+            labels.append("戴耳麦")
+        person["basis"] = "固定机位；座位=%s%s" % (
+            person["seat"] or "unknown",
+            ("；稳定特征：" + "/".join(labels)) if labels else "；稳定特征不足")
+        person["descVariants"] = person["descVariants"][:12]
+        person["windows"] = sorted(set(person["windows"]))
+        person["firstSeen"] = round(person["firstSeen"], 2)
+        person["lastSeen"] = round(person["lastSeen"], 2)
+
+    return persons, window_map, skipped
+
+
+def _annotate_person(p, window_index, window_map, skipped):
+    """把窗口原始人物条目补上 personId；明确不是画面人物的条目标 skipped。
+
+    关联不到时保留 personId=None，不拿声纹簇或座位猜一个身份。
+    """
+    desc = str(p.get("desc") or "").strip()
+    out = dict(p)
+    hit = next((m for m in window_map
+                if m["window"] == window_index and m["desc"] == desc), None)
+    if hit:
+        out["personId"] = hit.get("personId")
+        out["personConfidence"] = hit.get("confidence")
+        out["personBasis"] = hit.get("match")
+        return out
+    skip = next((s for s in skipped
+                 if s["window"] == window_index and s["desc"] == desc), None)
+    out["personId"] = None
+    out["personConfidence"] = 0.0
+    if skip:
+        out["skipped"] = True
+        out["skipReason"] = skip["reason"]
+        out["personBasis"] = skip["reason"]
+    else:
+        out["skipped"] = False
+        out["personBasis"] = "未关联：同窗证据不足"
+    return out
+
+
+def _merge_person_into(dst, src):
+    n_dst = max(1, len(dst.get("windows") or []))
+    n_src = max(1, len(src.get("windows") or []))
+    dst["confidence"] = round(
+        (float(dst.get("confidence") or 0) * n_dst
+         + float(src.get("confidence") or 0) * n_src) / (n_dst + n_src), 2)
+    dst["firstSeen"] = min(dst["firstSeen"], src["firstSeen"])
+    dst["lastSeen"] = max(dst["lastSeen"], src["lastSeen"])
+    dst["windows"] = sorted(set(dst["windows"]) | set(src["windows"]))
+    for desc in src.get("descVariants") or []:
+        if desc not in dst["descVariants"]:
+            dst["descVariants"].append(desc)
+    for k, v in (src.get("traits") or {}).items():
+        dst["traits"].setdefault(k, v)
+    dst["linkUncertain"] = bool(dst.get("linkUncertain") or src.get("linkUncertain"))
+
+
+def _consolidate_persons(persons, window_map):
+    """单遍关联会把同一人拆成多个 P；这里按座位做一次保守回收。"""
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(persons)):
+            for j in range(i + 1, len(persons)):
+                a, b = persons[i], persons[j]
+                if a["seat"] != b["seat"]:
+                    continue
+                sim, conflict = _trait_similarity(a["traits"], b["traits"])
+                if conflict:
+                    continue
+                a_weak = set(a["traits"]) <= {"gender", "age"}
+                b_weak = set(b["traits"]) <= {"gender", "age"}
+                same_seat_main = False
+                if a_weak or b_weak:
+                    same_seat_main = True
+                if sim >= 0.45 or same_seat_main:
+                    keep, drop = (a, b) if a["firstSeen"] <= b["firstSeen"] else (b, a)
+                    _merge_person_into(keep, drop)
+                    persons.remove(drop)
+                    changed = True
+                    break
+            if changed:
+                break
+    remap = {}
+    for p in persons:
+        for w in p["windows"]:
+            remap[(w, p["seat"])] = p["personId"]
+    # 同一座位只保留一个主 personId；多出来的（女嘉宾/口罩 guests）按原 id 保留。
+    for m in window_map:
+        owner = None
+        for p in persons:
+            if p["seat"] == m["seat"] and m["window"] in p["windows"]:
+                if m["desc"] in p["descVariants"]:
+                    owner = p["personId"]
+                    break
+        if owner:
+            m["personId"] = owner
+    return persons, window_map
+
+
+def map_speakers_to_persons(segs, labels, win_results, window_map):
+    """声纹簇 → 画面人物。只做证据映射；对不上就 null，不拿 S1 当身份。"""
+    by_u = {}
+    for w, r in win_results:
+        for row in r.get("utterances") or []:
+            try:
+                by_u[int(row.get("u"))] = (w, row)
+            except Exception:  # noqa: BLE001
+                continue
+    by_win_seat = {}
+    for m in window_map:
+        if m["seat"]:
+            by_win_seat.setdefault((m["window"], m["seat"]), []).append(m)
+
+    per_u = {}
+    counts = {}
+    for i in range(len(segs)):
+        hit = by_u.get(i)
+        sid = labels.get(i) or ""
+        if not hit:
+            per_u[i] = {"personId": None, "confidence": 0.0,
+                        "basis": "没有画面说话人信息"}
+            continue
+        w, row = hit
+        spk = str(row.get("speaker") or "")
+        seat = _seat_norm(spk) or _seat_norm(spk.replace("画面", ""))
+        if not sid or "unknown" in spk.lower() or not seat:
+            per_u[i] = {"personId": None, "confidence": 0.0,
+                        "basis": "画面说话人无法对应到座位"}
+            continue
+        cands = by_win_seat.get((w["index"], seat), [])
+        if len(cands) == 1:
+            pid = cands[0]["personId"]
+            overlap = _desc_token_overlap(spk, cands[0]["desc"])
+            conf = 0.82 if overlap else 0.62
+        elif len(cands) > 1:
+            cands = sorted(cands, key=lambda m: -_desc_token_overlap(spk, m["desc"]))
+            if _desc_token_overlap(spk, cands[0]["desc"]) > 0:
+                pid, conf = cands[0]["personId"], 0.7
+            else:
+                pid, conf = None, 0.0
+        else:
+            pid, conf = None, 0.0
+        per_u[i] = {"personId": pid, "confidence": round(conf, 2),
+                    "basis": "画面座位+特征" if pid else "同座位候选不唯一"}
+        if sid:
+            c = counts.setdefault(sid, {"total": 0, "mapped": 0, "by": {}})
+            c["total"] += 1
+            if pid:
+                c["mapped"] += 1
+                c["by"][pid] = c["by"].get(pid, 0) + 1
+
+    out = []
+    for sid in sorted(counts, key=lambda x: int(re.sub(r"\D", "", x) or 0)):
+        c = counts[sid]
+        by = sorted(c["by"].items(), key=lambda kv: -kv[1])
+        pid, n = (by[0] if by else (None, 0))
+        share = n / max(1, c["total"])
+        if pid and n >= 3 and share >= 0.6:
+            conf = round(min(0.9, share * 0.85), 2)
+            basis = "多数句画面说话人映射（%d/%d）；声纹簇不是身份" % (n, c["total"])
+        else:
+            pid, conf = None, 0.0
+            basis = "声纹簇无法与画面人物稳定对应（不是身份）"
+        out.append({
+            "speaker": sid, "personId": pid, "confidence": conf,
+            "basis": basis,
+            "counts": {"mapped": c["mapped"], "total": c["total"],
+                       "byPerson": c["by"]},
+        })
+
+    # 两个声纹簇同时落到同一个人身上：要么是同一人的声纹分裂，要么是
+    # 画面说话人判断有误。保留证据最强的一簇，其余显式降为不确定。
+    by_pid = {}
+    for m in out:
+        if m["personId"]:
+            by_pid.setdefault(m["personId"], []).append(m)
+    for pid, rows in by_pid.items():
+        if len(rows) < 2:
+            continue
+        rows.sort(key=lambda m: -m["counts"]["mapped"])
+        keep = rows[0]
+        for m in rows[1:]:
+            m["personId"] = None
+            m["confidence"] = 0.0
+            m["basis"] = ("与%s同时映射到%s（声纹分裂或画面说话人误判），"
+                          "保留不确定" % (keep["speaker"], pid))
+    return out, per_u
+
+
+def attach_event_persons(events, window_map):
+    by_win_seat = {}
+    for m in window_map:
+        if m["seat"]:
+            by_win_seat.setdefault((m["window"], m["seat"]), []).append(m)
+    for e in events:
+        pids, confs = [], []
+        for who in e.get("who") or []:
+            seat = _seat_norm(who)
+            if not seat:
+                continue
+            cands = by_win_seat.get((e.get("window"), seat), [])
+            if not cands:
+                continue
+            cands = sorted(cands, key=lambda m: -_desc_token_overlap(who, m["desc"]))
+            if len(cands) == 1 or _desc_token_overlap(who, cands[0]["desc"]) > 0:
+                pid = cands[0]["personId"]
+                if pid not in pids:
+                    pids.append(pid)
+                confs.append(0.82 if _desc_token_overlap(who, cands[0]["desc"]) else 0.62)
+        e["personIds"] = pids
+        e["whoConfidence"] = round(min(confs), 2) if confs else 0.0
+        # who 没写全时，用摘要/画面里明确提到的左/右补人，仍标低置信。
+        blob = " ".join([str(e.get("summary") or "")]
+                        + [str(x) for x in (e.get("visual") or [])])
+        for seat in ("左", "右"):
+            if seat + "侧" not in blob and "画面" + seat not in blob:
+                continue
+            cands = by_win_seat.get((e.get("window"), seat), [])
+            if len(cands) == 1 and cands[0]["personId"] not in pids:
+                pids.append(cands[0]["personId"])
+                e["whoConfidence"] = round(
+                    min(float(e.get("whoConfidence") or 0.6), 0.6), 2)
+        e["personIds"] = pids
+
+
+# ---------------------------------------------------------------- 类型 / 情绪
+
+_REPORTED_RE = re.compile(
+    r"转述|陈述者|他说|她说|说我|对方说|称|声称|自称|骂我|"
+    r"告诉我|跟我说|据.{0,8}说|当时.{0,4}说|曾经|原话|引用|传话|"
+    r"第三方|第二组打手|另一家|利米电竞|厘米电竞")
+_LAUGH_RE = re.compile(r"笑|乐|捂嘴|前仰后合|嘴角上扬|相视")
+_CONFRONT_RE = re.compile(r"对喷|争吵|互相指责|指着|拍桌|提高音量|对峙|打断|怒视")
+_CONFRONT_VISUAL_RE = re.compile(
+    r"对喷|争吵|互相指责|指责|反驳|拍桌|提高音量|对峙|打断|怒视|"
+    r"闭嘴|激动|身体前倾|前倾")
+_QUESTION_RE = re.compile(r"是不是|到底|问你|回答我|有没有|质问|追问|质疑")
+
+
+def _who_seats(who):
+    return {s for s in (_seat_norm(x) for x in (who or [])) if s}
+
+
+def _event_text(e):
+    return " ".join([str(e.get("summary") or ""), str(e.get("context") or "")]
+                    + [str(x) for x in (e.get("quotes") or [])]
+                    + [str(x) for x in (e.get("visual") or [])])
+
+
+def _norm_emotion(value):
+    s = str(value or "")
+    if not s:
+        return "unknown"
+    table = {
+        "愤怒": "愤怒", "生气": "愤怒", "恼火": "愤怒", "暴怒": "愤怒",
+        "发火": "愤怒", "火大": "愤怒", "怒": "愤怒",
+        "不满": "不满", "指责": "不满", "指控": "不满", "抱怨": "不满",
+        "控诉": "不满", "反驳": "不满", "不爽": "不满",
+        "嘲讽": "嘲讽", "讽刺": "嘲讽", "挖苦": "嘲讽", "阴阳": "嘲讽",
+        "调侃": "调侃", "玩笑": "调侃", "打趣": "调侃", "逗": "调侃",
+        "开心": "开心", "大笑": "开心", "笑": "开心", "欢乐": "开心",
+        "高兴": "开心", "轻松": "开心", "愉快": "开心",
+        "尴尬": "尴尬", "窘": "尴尬", "歉意": "尴尬",
+        "惊讶": "惊讶", "吃惊": "惊讶", "意外": "惊讶",
+        "委屈": "委屈", "紧张": "紧张", "平静": "平静", "冷静": "平静",
+        "激动": "其他", "无奈": "其他", "其他": "其他",
+        "unknown": "unknown", "未知": "unknown", "不明确": "unknown",
+    }
+    for token in re.split(r"[、,，/|;；\s]+", s):
+        token = token.strip()
+        if token in table:
+            return table[token]
+    for key, val in table.items():
+        if key in s:
+            return val
+    return "unknown"
+
+
+def _emotion_intensity(etype, raw):
+    if etype == "愤怒":
+        return 0.85
+    if etype in ("不满", "委屈", "紧张"):
+        return 0.65
+    if etype in ("调侃", "嘲讽"):
+        return 0.6
+    if etype == "开心":
+        return 0.7
+    if etype == "平静":
+        return 0.3
+    if etype == "unknown":
+        return 0.0
+    if re.search(r"!\s*$|！\s*$|他妈|娘的|滚|闭嘴", str(raw or "")):
+        return 0.75
+    return 0.45
+
+
+def _emotion_expression(etype, text):
+    s = str(text or "")
+    if etype in ("调侃", "嘲讽") and _LAUGH_RE.search(s):
+        return "带笑夸张吐槽"
+    if etype == "开心":
+        return "带笑回应"
+    if etype == "愤怒":
+        return "语速加快、表情激动"
+    if etype == "不满":
+        return "严肃陈述/抱怨"
+    if etype == "平静":
+        return "平静陈述"
+    if etype == "unknown":
+        return "证据不足"
+    return "语气与表情综合表达"
+
+
+def _expand_u_refs(text, segs):
+    """把模型写的 #u12 换成真实台词，避免证据只剩编号。"""
+    def repl(m):
+        try:
+            i = int(m.group(1))
+        except Exception:  # noqa: BLE001
+            return m.group(0)
+        if 0 <= i < len(segs):
+            return "「%s」" % str(segs[i].get("text") or "")[:80]
+        return m.group(0)
+    return re.sub(r"#u(\d+)", repl, str(text or ""))
+
+
+def apply_emotion_fields(e, raw_emotion=None, evidence_text=None,
+                         evidence_visual=None, confidence=None, source="window"):
+    if raw_emotion is None:
+        raw_emotion = e.get("emotionRaw") or e.get("emotion") or ""
+    etype = _norm_emotion(raw_emotion)
+    text = " ".join([str(e.get("summary") or "")]
+                    + [str(x) for x in (e.get("quotes") or [])]
+                    + [str(x) for x in (e.get("visual") or [])])
+    e["emotionRaw"] = str(raw_emotion or "")[:80]
+    e["emotionType"] = etype
+    e["emotionIntensity"] = round(_emotion_intensity(etype, raw_emotion), 2)
+    e["emotionExpression"] = _emotion_expression(etype, text)
+    e["emotionEvidenceText"] = list(evidence_text or [])[:6]
+    e["emotionEvidenceVisual"] = list(evidence_visual or [])[:6]
+    e["emotionConfidence"] = round(
+        float(confidence if confidence is not None else e.get("confidence") or 0), 2)
+    e["emotionSource"] = source
+
+
+def correct_emotion_with_visual(e):
+    """画面里在笑，就不能只凭脏话判愤怒。"""
+    blob = " ".join([str(e.get("summary") or "")]
+                    + [str(x) for x in (e.get("visual") or [])]
+                    + [str(x) for x in (e.get("emotionEvidenceVisual") or [])])
+    if e.get("emotionType") == "愤怒" and _LAUGH_RE.search(blob):
+        e["emotionType"] = "嘲讽" if re.search(r"嘲笑|冷笑|讥笑", blob) else "调侃"
+        e["emotionExpression"] = ("带笑夸张吐槽" if "吐槽" in blob
+                                   else "带笑回应")
+        e["emotionConfidence"] = round(
+            min(float(e.get("emotionConfidence") or 0.6), 0.72), 2)
+        e["emotionCorrected"] = True
+        e["emotionCorrectionBasis"] = "原判愤怒，但画面证据出现笑/乐，按画面改为带笑表达"
+
+
+_THIRD_PARTY_STRONG = re.compile(
+    r"他说|她说|对方说|第二组打手|第三组打手|利米电竞|厘米电竞|"
+    r"刘旭东的直播|辱骂你|老板说|店长说|转述|陈述者")
+_DIRECT_ADDRESS = re.compile(r"你刚|你别|你他妈|你插|你懂|你说|你这|闭嘴|别插")
+
+
+def enforce_type_consistency(e):
+    """deep 可能被画面带偏；用台词里的人称关系做最后一道一致性校验。"""
+    text = _event_text(e)
+    visual = " ".join(str(x) for x in (e.get("visual") or []))
+    if e.get("type") == "现场冲突":
+        third = bool(_THIRD_PARTY_STRONG.search(text)) or e.get("eventForm") == "转述"
+        direct = bool(_DIRECT_ADDRESS.search(text))
+        if third and not direct:
+            e["type"] = "转述冲突"
+            e["eventForm"] = "转述"
+            e["confidence"] = round(min(float(e.get("confidence") or 0.8), 0.82), 2)
+            e["typeBasis"] = (str(e.get("typeBasis") or "")
+                              + "；最终按第三人称转述纠正为转述冲突")
+            e["typeChangedByDeep"] = True
+    if (e.get("type") == "嘲讽"
+            and e.get("emotionType") in ("调侃", "开心")
+            and len(e.get("personIds") or []) >= 2
+            and _QUESTION_RE.search(text)
+            and _LAUGH_RE.search(visual)):
+        e["type"] = "互怼"
+        e["eventForm"] = "玩笑"
+        e["confidence"] = round(min(float(e.get("confidence") or 0.8), 0.8), 2)
+        e["typeBasis"] = (str(e.get("typeBasis") or "")
+                          + "；最终纠正：双方都在笑且互相追问，按互怼归型，"
+                            "deep 的“单方调侃”只作参考")
+        e["typeChangedByDeep"] = True
+
+
+def refine_event_type(e):
+    raw = str(e.get("type") or "其他")
+    if raw not in EVENT_TYPES and raw not in LEGACY_EVENT_TYPES:
+        raw = "其他"
+    text = _event_text(e)
+    visual = " ".join(str(x) for x in (e.get("visual") or []))
+    seats = _who_seats(e.get("who"))
+    new = raw
+    basis = ""
+    conf = float(e.get("confidence") or 0)
+
+    if raw == "冲突":
+        if len(seats) >= 2 and _CONFRONT_VISUAL_RE.search(visual):
+            new = "现场冲突"
+            basis = "双方都在场，画面有正面对峙/指责/打断"
+            conf = min(conf, 0.85)
+        elif _REPORTED_RE.search(text) or len(seats) == 0:
+            new = "转述冲突"
+            basis = "转述/指控第三方，不是现场双方对峙"
+            conf = min(conf, 0.82)
+        elif _CONFRONT_RE.search(text):
+            new = "现场冲突"
+            basis = "双方都在场，画面有正面对峙"
+            conf = min(conf, 0.85)
+        elif re.search(r"要求|提出|建议|解决|承诺|协调", text):
+            new = "回应"
+            basis = "双方在场但内容是提出/协调方案，不是冲突"
+            conf = min(conf, 0.75)
+        elif _QUESTION_RE.search(text):
+            new = "质疑"
+            basis = "只有一方发言且是追问"
+            conf = min(conf, 0.72)
+        else:
+            new = "其他"
+            basis = "既无现场对峙也无明确追问，降级为其他"
+            conf = min(conf, 0.55)
+    elif raw == "争论":
+        if _LAUGH_RE.search(visual) and len(seats) >= 2:
+            new = "互怼"
+            basis = "双方在场，画面有笑/缓和，不是认真吵架"
+            conf = min(conf, 0.8)
+        elif len(seats) <= 1:
+            new = "质疑"
+            basis = "只有一方发言，属于单方追问"
+            conf = min(conf, 0.75)
+        elif _QUESTION_RE.search(text) and re.search(r"反复|追问|质问", text):
+            new = "质疑"
+            basis = "连续追问，不是对等争论"
+            conf = min(conf, 0.78)
+    elif raw == "情绪爆发":
+        basis = "情绪爆发只描述强度，情绪类型单独判断"
+        e["intensityEvent"] = True
+
+    e["typeRaw"] = raw
+    e["type"] = new
+    e["typeConfidence"] = round(conf, 2)
+    e["typeBasis"] = basis or "原判断与证据一致"
+    e["typeUncertain"] = bool(new == "其他" or conf < 0.55)
+
+    blob = text
+    if new == "转述冲突":
+        form = "转述"
+    elif re.search(r"引用|原话|他说.{0,8}[「“]", blob):
+        form = "引用"
+    elif new in ("调侃", "互怼", "笑点") and _LAUGH_RE.search(visual):
+        form = "玩笑"
+    elif len(seats) >= 2:
+        form = "现场"
+    else:
+        form = "单方"
+    e["eventForm"] = form
+    if e["typeRaw"] != new:
+        e["typeChanged"] = True
+
+
+EVENT_PRIORITY = {
+    "现场冲突": 10.0, "转述冲突": 9.5, "情绪爆发": 9.0, "笑点": 8.5,
+    "互怼": 8.0, "争论": 7.5, "质疑": 7.0, "调侃": 6.5, "嘲讽": 6.4,
+    "回应": 6.0, "解释": 5.5, "铺垫": 5.0, "反转": 4.5, "误解": 4.4,
+    "结果": 4.0, "意外": 3.8, "其他": 3.0,
+}
+
+
+def _event_family(t):
+    if t in ("现场冲突", "转述冲突", "争论", "互怼", "质疑", "情绪爆发", "嘲讽"):
+        return "conflict"
+    if t in ("调侃", "笑点"):
+        return "play"
+    return "explain"
+
+
+def group_events(events):
+    """先同类型合并，再按真实时间重叠归组；不同类型保留，但标 parent。"""
+    events = _merge_events(events)
+    n = len(events)
+    parent = list(range(n))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            a, b = events[i], events[j]
+            inter = min(a["end"], b["end"]) - max(a["start"], b["start"])
+            if inter <= 0:
+                continue
+            base = min(a["end"] - a["start"], b["end"] - b["start"])
+            ratio = inter / base if base > 0 else 0
+            if ratio < 0.4:
+                continue
+            same_family = _event_family(a["type"]) == _event_family(b["type"])
+            # 同族（玩笑/冲突/解释）重叠 40% 就归组：同一段你来我往常被
+            # 不同窗口描述成两条，不能因为描述不同就算两个独立事件。
+            if not same_family and ratio < 0.6:
+                continue
+            if same_family and ratio < 0.4:
+                continue
+            if abs((a["start"] + a["end"]) / 2 - (b["start"] + b["end"]) / 2) > 180:
+                continue
+            union(i, j)
+
+    buckets = {}
+    for i, e in enumerate(events):
+        buckets.setdefault(find(i), []).append(e)
+    groups = list(buckets.values())
+    groups.sort(key=lambda g: (min(e["start"] for e in g),
+                               -max(e["end"] for e in g)))
+
+    for gi, members in enumerate(groups, 1):
+        span_a = min(e["start"] for e in members)
+        span_b = max(e["end"] for e in members)
+        contain = [e for e in members
+                   if e["start"] <= span_a + 0.01 and e["end"] >= span_b - 0.01]
+        longest = max(members, key=lambda e: e["end"] - e["start"])
+        if (contain and (longest["end"] - longest["start"])
+                >= 1.5 * max([e["end"] - e["start"] for e in members
+                              if e is not longest] or [0])):
+            primary = longest
+        else:
+            primary = max(members, key=lambda e: (
+                EVENT_PRIORITY.get(e["type"], 0),
+                float(e.get("confidence") or 0),
+                e["end"] - e["start"]))
+        for e in members:
+            e["_group"] = gi
+            e["_primary"] = primary is e
+
+    events.sort(key=lambda e: (e["start"], -e["end"], not e.get("_primary")))
+    for i, e in enumerate(events, 1):
+        e["id"] = "e%d" % i
+    for e in events:
+        gi = e["_group"]
+        members = groups[gi - 1]
+        primary = next(x for x in members if x.get("_primary"))
+        e["groupId"] = "g%d" % gi
+        e["parentEventId"] = None if e is primary else primary["id"]
+        e["relatedEventIds"] = [x["id"] for x in members if x is not e]
+
+    event_groups = []
+    for gi, members in enumerate(groups, 1):
+        primary = next(x for x in members if x.get("_primary"))
+        event_groups.append({
+            "groupId": "g%d" % gi,
+            "primaryEventId": primary["id"],
+            "eventIds": [x["id"] for x in sorted(
+                members, key=lambda y: (0 if y is primary else 1, y["start"]))],
+            "types": [x["type"] for x in sorted(
+                members, key=lambda y: (0 if y is primary else 1, y["start"]))],
+            "start": round(min(x["start"] for x in members), 2),
+            "end": round(max(x["end"] for x in members), 2),
+            "summary": primary.get("summary") or "",
+        })
+    event_groups.sort(key=lambda g: g["start"])
+    for e in events:
+        e.pop("_group", None)
+        e.pop("_primary", None)
+    return events, event_groups
+
+
+def rebuild_groups_meta(events):
+    """deep 复核可能改类型，组关系不变，但组摘要要按最终字段重算。"""
+    buckets = {}
+    for e in events:
+        buckets.setdefault(e.get("groupId") or "g0", []).append(e)
+    out = []
+    for gid, members in buckets.items():
+        primary = next((e for e in members if not e.get("parentEventId")),
+                       members[0])
+        ordered = sorted(members, key=lambda e: (
+            0 if e is primary else 1, e["start"], -e["end"]))
+        out.append({
+            "groupId": gid,
+            "primaryEventId": primary["id"],
+            "eventIds": [e["id"] for e in ordered],
+            "types": [e["type"] for e in ordered],
+            "start": round(min(e["start"] for e in members), 2),
+            "end": round(max(e["end"] for e in members), 2),
+            "summary": primary.get("summary") or "",
+        })
+    out.sort(key=lambda g: g["start"])
+    return out
+
+
+def thread_coverage(events, threads):
+    """事件线覆盖率：只统计组代表；子事件随组代表一起算覆盖。"""
+    prim_by_group = {}
+    for e in events:
+        if not e.get("parentEventId"):
+            prim_by_group[e.get("groupId")] = e.get("id")
+    covered = set()
+    for t in threads or []:
+        for n in t.get("events") or []:
+            eid = "e%s" % n
+            covered.add(eid)
+            hit = next((e for e in events if e.get("id") == eid), None)
+            if hit:
+                covered.add(prim_by_group.get(hit.get("groupId")))
+    covered_prim = [pid for pid in prim_by_group.values() if pid in covered]
+    key_types = ("互怼", "现场冲突", "转述冲突", "情绪爆发", "反转")
+    key = [e for e in events if e.get("type") in key_types]
+    miss_key = [e["id"] for e in key
+                if prim_by_group.get(e.get("groupId")) not in covered]
+    return {
+        "primaries": len(prim_by_group),
+        "coveredPrimaries": len(covered_prim),
+        "coveredGroups": [g for g, pid in prim_by_group.items()
+                          if pid in covered],
+        "keyEvents": [e["id"] for e in key],
+        "uncoveredKeyEvents": miss_key,
+        "note": "只按可说明的回应/反转/结果串线，不为覆盖率硬串主题",
+    }
+
+
 def analyze_window(material, segs, w, out_dir, force=False, on_event=None):
     """分析一个 30 秒窗。命中缓存直接返回。"""
     cache = Path(out_dir) / "windows" / ("w%04d.json" % w["index"])
@@ -824,7 +1668,8 @@ def analyze_window(material, segs, w, out_dir, force=False, on_event=None):
 # ---------------------------------------------------------------- 第三层 深入
 
 DEEP_PROMPT = """这是一段 {sec:.0f} 秒的逐秒拼图（每秒 1 格，格子底部烧了秒数），
-外加这一段的台词和一条待核实的事件判断。
+外加这一段的台词和一条待核实的事件判断。请对照画面和台词，判断是否成立，
+并给出更准确的类型、事件形态和情绪。
 
 待核实事件：
 类型：{etype}
@@ -832,21 +1677,36 @@ DEEP_PROMPT = """这是一段 {sec:.0f} 秒的逐秒拼图（每秒 1 格，格�
 当前判断：{summary}
 已有证据：{evidence}
 
-请对照画面和台词，判断这条事件是否成立，并给出更准确的版本。
+必须区分这五个东西：
+1. 事件类型：铺垫/质疑/互怼/争论/现场冲突/转述冲突/嘲讽/调侃/笑点/误解/
+   解释/反转/意外/情绪爆发/回应/结果/其他。
+2. 事件形态：现场 / 转述 / 引用 / 玩笑 / 单方。
+3. 情绪类型：愤怒/不满/嘲讽/调侃/开心/尴尬/惊讶/委屈/紧张/平静/其他/unknown。
+4. 情绪强度：0~1 的数字。
+5. 表达方式：例如「带笑夸张吐槽」「平静陈述」「语速加快」「无奈苦笑」。
 
-规则：
-- 只依据你看到的画面和给到的台词；看不出来就 verdict="unclear"。
+判断规则（逐条执行，不要只看关键词）：
+- 如果画面里有人在笑、嘴角上扬、捂嘴笑，不能判「愤怒」；应按笑的性质判
+  「调侃」「嘲讽」或「开心」。
+- 「情绪爆发」只表示表达强度高，不等于愤怒；必须单独判断情绪类型。
+- 一个人在讲述过去发生的冲突、引用别人的话、转述第三方指责时，
+  事件形态应为「转述」或「引用」，事件类型用「转述冲突」，不能记成「现场冲突」。
+- 双方带笑互相追问、互相拆台，用「互怼」；单方面连续追问用「质疑」；
+  「争论」只留给双方认真对立、气氛没有缓和的情况。
+- 画面和台词都看不出来时，情绪类型填 unknown，不要猜。
 - 台词只能引用给你编号的 #u 行，不许编时间。
-- 证据必须具体：画面证据描述动作/表情/镜头；文字证据引用原话。
-- 只输出 JSON，不要解释。
+- 证据必须具体：文字证据引用原话，画面证据描述动作/表情/镜头。
+- 只输出 JSON，不要解释，不要 markdown。
 
 输出：
 {{"verdict": "confirm|refine|refute|unclear",
-  "type": "{etype}",
+  "type": "上面事件类型里的一个",
+  "event_form": "现场|转述|引用|玩笑|单方",
   "u": [编号...],
   "summary": "更准确的一句话",
-  "emotion": "情绪词或空",
-  "emotion_evidence": "证据",
+  "emotion": {{"type": "情绪类型", "intensity": 0.0,
+    "expression": "表达方式", "evidence_text": ["原话或 #u 编号"],
+    "evidence_visual": ["画面证据"], "confidence": 0.0}},
   "visual": ["画面证据"],
   "confidence": 0.0,
   "why": "为什么这样判断"}}
@@ -867,7 +1727,8 @@ def deep_dive(material, segs, event, out_dir, force=False, on_event=None):
             old = json.loads(cache.read_text(encoding="utf-8"))
             # 事件 id 会随新增窗口重排；用「类型+起止+摘要」指纹确认还是同一条事件，
             # 否则 e13 可能已经变成另一条，旧复核结果不能复用。
-            if (old.get("meta") or {}).get("event") == ev_sig:
+            if ((old.get("meta") or {}).get("event") == ev_sig
+                    and (old.get("meta") or {}).get("prompt") == DEEP_PROMPT_VERSION):
                 old["cached"] = True
                 return old
         except Exception:  # noqa: BLE001
@@ -935,23 +1796,40 @@ def deep_dive(material, segs, event, out_dir, force=False, on_event=None):
         end = max(segs[i]["end"] for i in ids)
     else:
         start, end = event["start"], event["end"]
+    emotion_obj = obj.get("emotion")
+    if not isinstance(emotion_obj, dict):
+        emotion_obj = {
+            "type": obj.get("emotion") or "",
+            "intensity": None,
+            "expression": obj.get("emotion_expression") or "",
+            "evidence_text": [obj.get("emotion_evidence")] if obj.get("emotion_evidence") else [],
+            "evidence_visual": [],
+            "confidence": None,
+        }
     out = {
         "ok": True,
         "id": idx,
         "verdict": str(obj.get("verdict") or "unclear"),
         "type": str(obj.get("type") or event.get("type")),
+        "eventForm": str(obj.get("event_form") or ""),
         "start": round(start, 2),
         "end": round(end, 2),
         "u": ids,
         "summary": str(obj.get("summary") or event.get("summary") or "")[:300],
-        "emotion": str(obj.get("emotion") or "")[:12],
-        "emotionEvidence": str(obj.get("emotion_evidence") or "")[:300],
+        "emotion": str(emotion_obj.get("type") or "")[:20],
+        "emotionIntensity": emotion_obj.get("intensity"),
+        "emotionExpression": str(emotion_obj.get("expression") or "")[:60],
+        "emotionEvidence": " / ".join(
+            str(x)[:200] for x in (emotion_obj.get("evidence_text") or []))[:500],
+        "emotionEvidenceVisual": [
+            str(x)[:160] for x in (emotion_obj.get("evidence_visual") or [])][:4],
+        "emotionConfidence": emotion_obj.get("confidence"),
         "visual": [str(x)[:160] for x in (obj.get("visual") or [])][:4],
         "confidence": round(float(obj.get("confidence") or 0.5), 2),
-        "emotionVerdict": str(obj.get("emotion") or "")[:12],
+        "emotionVerdict": str(emotion_obj.get("type") or "")[:20],
         "why": str(obj.get("why") or "")[:300],
         "meta": {"model": r.get("model"), "usage": r.get("usage") or {},
-                 "seconds": r.get("seconds"), "prompt": PROMPT_VERSION,
+                 "seconds": r.get("seconds"), "prompt": DEEP_PROMPT_VERSION,
                  "sheet": str(page), "event": ev_sig},
     }
     _atomic_write(cache, json.dumps(out, ensure_ascii=False, indent=1))
@@ -960,23 +1838,25 @@ def deep_dive(material, segs, event, out_dir, force=False, on_event=None):
 
 # ---------------------------------------------------------------- 第四层 关联
 
-LINK_PROMPT = """下面是同一条直播里按时间排好的事件清单（编号 e1..eN）。
-请找出跨时间段的关联：前后铺垫、同一话题的重复、先质疑后回应、先冲突后反转。
+LINK_PROMPT = """下面是同一条直播里的事件组代表（每组只给主事件，已去掉同段的重复描述），
+按真实时间排好。请找出跨时间段的真实关联：前后铺垫、同一话题的回应、先质疑后回应、
+先冲突后反转/结果。
 
-逐条过一遍，重点找三类：
-1. 有人物/称呼反复出现（同一外号、同一件事）；
-2. 后面的某条在回答、反驳或收尾前面的某条；
-3. 语气从玩笑转认真、或从冲突转和解。
-一条线至少两个事件；如果有多个话题就输出多条线，最多 5 条，不要只挑一条。
-
-规则：
-- 只能引用给你的事件编号，不许编造事件。
-- 看不出关系就少写，不许硬凑。
+硬性规则：
+- 只能引用给你的编号，不许编造事件。
+- 一条线至少两个事件。不能只因为「主题相似」就硬串；必须能说出后一条如何
+  回应、反驳、收尾或反转前一条。
+- 类型是 互怼 / 现场冲突 / 转述冲突 / 情绪爆发 / 反转 的事件是重点，
+  每个这样的重点事件都要出现在某条线里（可以并进最相关的那条）。
+- 事件必须按真实发生时间排列；arc 与 events 一一对应。
+- arc 只能从这六个词里选：{arcs}。
+- 如果没有明确的回应/反转/结果，就少写一条线，不要凑数。
+- 最多 5 条线；多个话题就分开写。
 - 只输出 JSON，不要解释。
 
 输出：
 {{"threads": [{{"topic": "话题一句话", "events": ["e3","e7"], "arc": ["铺垫","冲突","结果"],
-  "note": "为什么把它们串起来", "confidence": 0.7}}],
+  "note": "为什么把它们串起来（必须写后一条如何回应前一条）", "confidence": 0.7}}],
  "repeats": [{{"phrase": "反复出现的说法", "events": ["e1","e9"], "note": "含义变化"}}],
  "uncertain": ["拿不准的关系"]}}
 
@@ -986,29 +1866,38 @@ LINK_PROMPT = """下面是同一条直播里按时间排好的事件清单（编
 
 
 def link_events(events, out_dir, force=False, on_event=None):
+    primaries = [e for e in events if not e.get("parentEventId")]
     cache = Path(out_dir) / "global.json"
     ev_fp = hashlib.sha1(json.dumps(
-        [[e.get("id"), e.get("type"), round(float(e.get("start") or 0), 2),
-          round(float(e.get("end") or 0), 2), e.get("summary")]
-         for e in events], ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+        [LINK_PROMPT_VERSION,
+         [[e.get("id"), e.get("type"), round(float(e.get("start") or 0), 2),
+           round(float(e.get("end") or 0), 2), e.get("summary")]
+          for e in primaries]], ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
     if cache.exists() and not force:
         try:
             old = json.loads(cache.read_text(encoding="utf-8"))
-            if (old.get("meta") or {}).get("events") == ev_fp:
+            if ((old.get("meta") or {}).get("events") == ev_fp
+                    and (old.get("meta") or {}).get("prompt") == LINK_PROMPT_VERSION):
                 old["cached"] = True
                 return old
         except Exception:  # noqa: BLE001
             pass
-    if len(events) < 2:
+    if len(primaries) < 2:
         return {"ok": False, "error": "事件太少"}
+    by_num = {}
+    for e in primaries:
+        m = re.match(r"e(\d+)$", str(e.get("id") or ""))
+        if m:
+            by_num[int(m.group(1))] = e
     lines = []
-    for i, e in enumerate(events, 1):
+    for num in sorted(by_num):
+        e = by_num[num]
         quote = ("  「%s」" % e["quotes"][0][:40]) if e.get("quotes") else ""
         lines.append("e%d  %s–%s  [%s]  %s%s  (置信 %.2f)"
-                     % (i, _mmss(e["start"]), _mmss(e["end"]), e["type"],
+                     % (num, _mmss(e["start"]), _mmss(e["end"]), e["type"],
                         e.get("summary", ""), quote,
                         float(e.get("confidence") or 0)))
-    prompt = LINK_PROMPT.format(list="\n".join(lines))
+    prompt = LINK_PROMPT.format(list="\n".join(lines), arcs=" / ".join(ARC_LABELS))
     r = _post_with_fallback(prompt, None, models=[LINK_MODEL],
                             timeout=300, max_tokens=3000, on_event=on_event)
     obj = _parse_obj(r.get("text")) if r.get("ok") else None
@@ -1018,25 +1907,69 @@ def link_events(events, out_dir, force=False, on_event=None):
     def to_event_ids(refs):
         out = []
         for ref in refs or []:
-            m = re.match(r"e(\d+)$", str(ref).strip())
-            if m and 1 <= int(m.group(1)) <= len(events):
-                out.append(int(m.group(1)))
+            m = re.match(r"e?(\d+)$", str(ref).strip())
+            if m and int(m.group(1)) in by_num:
+                n = int(m.group(1))
+                if n not in out:
+                    out.append(n)
         return out
+
+    def arc_for(etype):
+        if etype == "铺垫":
+            return "铺垫"
+        if etype in ("质疑",):
+            return "提出问题"
+        if etype in ("回应", "解释", "调侃", "笑点"):
+            return "回应"
+        if etype in ("现场冲突", "转述冲突", "争论", "互怼", "情绪爆发", "嘲讽"):
+            return "冲突"
+        if etype == "反转":
+            return "反转"
+        if etype == "结果":
+            return "结果"
+        return "回应"
+
+    def norm_arc(label):
+        s = str(label or "")
+        if "铺垫" in s:
+            return "铺垫"
+        if "提出" in s or "质疑" in s:
+            return "提出问题"
+        if "回应" in s or "解释" in s or "澄清" in s:
+            return "回应"
+        if "冲突" in s or "争吵" in s or "争执" in s or "对抗" in s:
+            return "冲突"
+        if "反转" in s:
+            return "反转"
+        if "结果" in s or "结局" in s or "收尾" in s:
+            return "结果"
+        return ""
 
     out = {"ok": True, "threads": [], "repeats": [],
            "uncertain": [str(x)[:200] for x in (obj.get("uncertain") or [])][:10],
            "meta": {"model": r.get("model"), "usage": r.get("usage") or {},
                     "seconds": r.get("seconds"),
-                    "events": ev_fp,
+                    "events": ev_fp, "prompt": LINK_PROMPT_VERSION,
                     "at": time.strftime("%Y-%m-%d %H:%M:%S")}}
     for t in obj.get("threads") or []:
         ids = to_event_ids(t.get("events"))
-        if not ids:
+        if len(ids) < 2:
             continue
+        pairs = [(n, by_num[n]["start"], by_num[n]["end"]) for n in ids]
+        sorted_pairs = sorted(pairs, key=lambda x: (x[1], x[2]))
+        fixed = [p[0] for p in sorted_pairs]
+        raw_arc = [str(x)[:20] for x in (t.get("arc") or [])]
+        if len(raw_arc) != len(ids):
+            arcs = [arc_for(by_num[n]["type"]) for n in fixed]
+        else:
+            by_id = {n: raw_arc[i] for i, n in enumerate(ids)}
+            arcs = [norm_arc(by_id[n]) or arc_for(by_num[n]["type"]) for n in fixed]
         out["threads"].append({
             "topic": str(t.get("topic") or "")[:120],
-            "events": ids,
-            "arc": [str(x)[:20] for x in (t.get("arc") or [])][:8],
+            "events": fixed,
+            "arc": arcs,
+            "eventTypes": [by_num[n]["type"] for n in fixed],
+            "timeOrderFixed": fixed != ids,
             "note": str(t.get("note") or "")[:300],
             "confidence": round(float(t.get("confidence") or 0.5), 2),
         })
@@ -1047,6 +1980,14 @@ def link_events(events, out_dir, force=False, on_event=None):
         out["repeats"].append({"phrase": str(t.get("phrase") or "")[:60],
                                "events": ids,
                                "note": str(t.get("note") or "")[:300]})
+    # 一条线只讲一个故事：后写出的线如果和已有线共用事件，保留置信更高的那条。
+    kept = []
+    for t in sorted(out["threads"], key=lambda x: -float(x.get("confidence") or 0)):
+        if any(set(t["events"]) & set(k["events"]) for k in kept):
+            continue
+        kept.append(t)
+    kept.sort(key=lambda t: min(by_num[n]["start"] for n in t["events"]))
+    out["threads"] = kept
     _atomic_write(cache, json.dumps(out, ensure_ascii=False, indent=1))
     return out
 
@@ -1205,27 +2146,72 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
 
     # 合并事件
     win_results.sort(key=lambda x: x[0]["index"])
+    persons, window_map, skipped_people = build_persons(win_results)
+    speaker_person_map, per_u_person = map_speakers_to_persons(
+        segs, labels, win_results, window_map)
+
     events = []
     for w, r in win_results:
         for e in r.get("events") or []:
             e = dict(e)
             e["window"] = w["index"]
             events.append(e)
-    events = _merge_events(events)
-    events.sort(key=lambda e: e["start"])
-    for i, e in enumerate(events, 1):
-        e["id"] = "e%d" % i
 
-    # 第三层：挑值得复核的
+    # 事件类型细化 + 情绪拆分（先用画面/台词能看到的证据，不猜）
+    for e in events:
+        refine_event_type(e)
+        inferred = ""
+        if e["type"] in ("调侃", "互怼", "笑点"):
+            inferred = "调侃"
+        elif e["type"] in ("现场冲突", "转述冲突", "争论", "质疑", "嘲讽"):
+            inferred = "不满"
+        elif e["type"] in ("解释", "回应", "铺垫", "结果"):
+            inferred = "平静"
+        apply_emotion_fields(
+            e, inferred,
+            evidence_text=list(e.get("quotes") or [])[:4],
+            evidence_visual=list(e.get("visual") or [])[:4],
+            confidence=round(min(0.55, float(e.get("confidence") or 0.5) * 0.6), 2),
+            source="inferred")
+        e["emotion"] = e.get("emotionType")
+
+    events, event_groups = group_events(events)
+    for e in events:
+        attach_event_persons([e], window_map)
+
+    # 第三层：挑值得复核的。新引入/易混淆的形态优先各保一条，再按分数补。
     deep_results = []
     if deep and events:
         def worth(e):
-            if e["type"] in ("冲突", "争论", "反转", "情绪爆发", "笑点", "误解"):
+            if e["type"] in ("现场冲突", "转述冲突", "争论", "互怼", "质疑",
+                             "反转", "情绪爆发", "笑点", "误解", "嘲讽"):
                 return True
-            return float(e.get("confidence") or 0) < 0.55
-        picks = [e for e in events if worth(e)]
-        picks.sort(key=lambda e: (e["type"] not in ("冲突", "反转"), -e["start"]))
-        for e in picks[:6]:
+            return bool(e.get("typeChanged")) or float(e.get("confidence") or 0) < 0.55
+
+        def score(e):
+            return (EVENT_PRIORITY.get(e["type"], 3.0)
+                    + (1.2 if e.get("typeChanged") else 0)
+                    + (0.5 if e.get("needsContext") else 0)
+                    + (0.8 if float(e.get("confidence") or 0) < 0.55 else 0))
+
+        candidates = [e for e in events if worth(e)]
+        picks, seen = [], set()
+        for must in ("互怼", "转述冲突", "现场冲突", "情绪爆发"):
+            bucket = [e for e in candidates if e["type"] == must]
+            if bucket:
+                e = max(bucket, key=score)
+                picks.append(e)
+                seen.add(e["id"])
+        for e in sorted(candidates, key=score, reverse=True):
+            if len(picks) >= 10:
+                break
+            if e["id"] in seen:
+                continue
+            picks.append(e)
+            seen.add(e["id"])
+        picks.sort(key=lambda e: e["start"])
+
+        for e in picks:
             pgr("复核事件 %s" % e["id"])
             d = deep_dive(material, segs, e, out_dir, force=force, on_event=ev)
             if d.get("ok"):
@@ -1237,19 +2223,89 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
                     usage["prompt_tokens"] += int(u.get("prompt_tokens") or 0)
                     usage["completion_tokens"] += int(u.get("completion_tokens") or 0)
                     usage["calls"] += 1
-                if d["verdict"] in ("refine", "refute") and d.get("u"):
-                    e["deep"] = {"verdict": d["verdict"], "summary": d["summary"],
-                                 "confidence": d["confidence"],
-                                 "start": d["start"], "end": d["end"]}
-                    if d["verdict"] == "refine":
-                        e["summary"] = d["summary"]
-                        e["confidence"] = d["confidence"]
-                    if d["verdict"] == "refute":
-                        e["confidence"] = min(0.3, d["confidence"])
-                        e["rejected"] = True
-                        e["rejectedReason"] = d.get("summary", "")[:200]
 
-    # 第四层：全局关联
+                verdict = d.get("verdict")
+                if verdict in ("confirm", "refine", "refute", "unclear"):
+                    e["deep"] = {
+                        "verdict": verdict, "summary": d.get("summary"),
+                        "confidence": d.get("confidence"),
+                        "start": d.get("start"), "end": d.get("end"),
+                        "type": d.get("type"),
+                        "emotionType": _norm_emotion(d.get("emotion")),
+                        "emotionExpression": d.get("emotionExpression"),
+                        "emotionEvidence": d.get("emotionEvidence"),
+                    }
+                if verdict in ("confirm", "refine"):
+                    if d.get("type") in EVENT_TYPES:
+                        old_type = e["type"]
+                        if old_type == "情绪爆发":
+                            e["intensityEvent"] = True
+                            if d["type"] != "情绪爆发":
+                                e["secondaryTypes"] = sorted(set(
+                                    (e.get("secondaryTypes") or []) + ["情绪爆发"]))
+                        if d["type"] == "情绪爆发":
+                            e["intensityEvent"] = True
+                        if d["type"] != e["type"]:
+                            e["typeChangedByDeep"] = True
+                        e["type"] = d["type"]
+                        e["typeBasis"] = ("逐秒复核：" +
+                                          str(d.get("why") or "")[:200])
+                        e["typeConfidence"] = d.get("confidence")
+                        e["typeUncertain"] = False
+                    if d.get("eventForm") in EVENT_FORMS:
+                        e["eventForm"] = d["eventForm"]
+                    if d.get("summary"):
+                        e["summary"] = d["summary"]
+                    if d.get("confidence") is not None:
+                        e["confidence"] = d["confidence"]
+                    if d.get("u"):
+                        e["u"] = d["u"]
+                        e["start"] = d["start"]
+                        e["end"] = d["end"]
+                    if d.get("visual"):
+                        merged = list(dict.fromkeys(
+                            (e.get("visual") or []) + d["visual"]))
+                        e["visual"] = merged[:6]
+                    if d.get("emotion"):
+                        apply_emotion_fields(
+                            e, d["emotion"],
+                            evidence_text=[d.get("emotionEvidence") or ""],
+                            evidence_visual=(d.get("emotionEvidenceVisual") or [])
+                                             + (d.get("visual") or []),
+                            confidence=(d.get("emotionConfidence")
+                                        if d.get("emotionConfidence") is not None
+                                        else d.get("confidence")),
+                            source="deep")
+                        if isinstance(d.get("emotionIntensity"), (int, float)):
+                            e["emotionIntensity"] = round(
+                                max(0.0, min(1.0, float(d["emotionIntensity"]))), 2)
+                        if d.get("emotionExpression"):
+                            e["emotionExpression"] = d["emotionExpression"]
+                        e["emotionEvidenceText"] = [
+                            _expand_u_refs(x, segs)
+                            for x in (e.get("emotionEvidenceText") or [])][:6]
+                        if e.get("deep"):
+                            e["deep"]["emotionEvidence"] = _expand_u_refs(
+                                d.get("emotionEvidence") or "", segs)[:300]
+                elif verdict == "refute":
+                    e["confidence"] = min(0.3, float(d.get("confidence") or 0.3))
+                    e["rejected"] = True
+                    e["rejectedReason"] = str(d.get("summary") or "")[:200]
+                    if d.get("emotion"):
+                        e["deepEmotion"] = _norm_emotion(d.get("emotion"))
+
+        for e in events:
+            enforce_type_consistency(e)
+            correct_emotion_with_visual(e)
+            e["emotion"] = e.get("emotionType")
+
+    event_groups = rebuild_groups_meta(events)
+
+    # 事件类型在 deep 后可能变化，事件线和人物归属按最终结果重算一次
+    for e in events:
+        attach_event_persons([e], window_map)
+
+    # 第四层：全局关联（只喂每个事件组的代表，避免同段重复）
     global_info = {"ok": False, "reason": "跳过"}
     if link and len(events) >= 2:
         pgr("串事件线")
@@ -1263,6 +2319,7 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
     # 把说话人分配写回每句（局部）
     utt_rows = []
     for i, s in enumerate(segs):
+        pm = per_u_person.get(i) or {}
         utt_rows.append({
             "i": i,
             "start": s["start"],
@@ -1270,9 +2327,17 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
             "text": s["text"],
             "gender": s.get("gender") or "",
             "speaker": labels.get(i, ""),
+            "personId": pm.get("personId"),
+            "personConfidence": pm.get("confidence", 0.0),
+            "personBasis": pm.get("basis", ""),
             "f0": (feats[i] or {}).get("f0", 0) if feats else 0,
             "emotion": "",
+            "emotionType": "unknown",
+            "emotionIntensity": 0.0,
+            "emotionExpression": "",
             "emotionEvidence": "",
+            "emotionEvidenceText": [],
+            "emotionEvidenceVisual": [],
             "emotionConfidence": 0,
             "basis": "",
         })
@@ -1282,9 +2347,19 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
             tgt = by_u.get(row.get("u"))
             if not tgt:
                 continue
-            tgt["emotion"] = row.get("emotion") or tgt["emotion"]
+            emo_holder = {}
+            apply_emotion_fields(
+                emo_holder, row.get("emotion") or "",
+                evidence_text=[tgt["text"]],
+                evidence_visual=[row.get("evidence") or ""],
+                confidence=row.get("confidence") or 0,
+                source="window")
+            tgt["emotion"] = emo_holder.get("emotionType") or ""
+            for key in ("emotionType", "emotionIntensity", "emotionExpression",
+                        "emotionEvidenceText", "emotionEvidenceVisual",
+                        "emotionConfidence"):
+                tgt[key] = emo_holder.get(key)
             tgt["emotionEvidence"] = row.get("evidence") or ""
-            tgt["emotionConfidence"] = row.get("confidence") or 0
             tgt["basis"] = row.get("basis") or ""
 
     # 覆盖情况
@@ -1301,6 +2376,9 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
         "material": material,
         "version": {
             "prompt": PROMPT_VERSION,
+            "post": POST_VERSION,
+            "deepPrompt": DEEP_PROMPT_VERSION,
+            "linkPrompt": LINK_PROMPT_VERSION,
             "created": time.strftime("%Y-%m-%d %H:%M:%S"),
             "models": {"window": MODEL, "link": LINK_MODEL},
             "transcript": transcript_fingerprint(segs),
@@ -1309,14 +2387,24 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
         "windows": [w for w in windows],
         "speakers": speakers,
         "speakerMethod": spk_meta,
+        "speakerPersonMap": speaker_person_map,
+        "persons": persons,
+        "windowPersonMap": window_map,
         "utterances": utt_rows,
         "events": events,
+        "eventGroups": event_groups,
         "deep": deep_results,
         "threads": (global_info.get("threads") or []),
+        "threadCoverage": thread_coverage(events,
+                                          global_info.get("threads") or []),
         "repeats": (global_info.get("repeats") or []),
         "people": [{"window": w["index"], "start": w["start"], "end": w["end"],
-                    "people": r.get("people") or []}
+                    "people": [
+                        _annotate_person(
+                            p, w["index"], window_map, skipped_people)
+                        for p in (r.get("people") or [])]}
                    for w, r in win_results],
+        "peopleSkipped": skipped_people,
         "shots": [{"window": w["index"], "items": r.get("shots") or []}
                   for w, r in win_results if r.get("shots")],
         "uncertain": [{"window": w["index"], "items": r.get("uncertain") or []}
@@ -1390,6 +2478,26 @@ def brief(u, scope="overview", start=None, end=None, limit=40):
             L.append("  （聚类轮廓系数 %.2f，越低越不可靠）"
                      % float(u["speakerMethod"]["silhouette"]))
 
+    persons = u.get("persons") or []
+    if persons:
+        L.append("")
+        L.append("## 画面人物（跨窗关联，声纹簇不等于身份）")
+        for p in persons:
+            L.append("- %s · %s · %s–%s · %d 窗 · 置信 %.2f%s"
+                     % (p["personId"], p.get("seat") or "unknown",
+                        _mmss(p.get("firstSeen") or 0),
+                        _mmss(p.get("lastSeen") or 0),
+                        len(p.get("windows") or []),
+                        float(p.get("confidence") or 0),
+                        "（关联不确定）" if p.get("linkUncertain") else ""))
+            L.append("  特征：%s" % (p.get("basis") or ""))
+            if p.get("descVariants"):
+                L.append("  描述：%s" % " / ".join(p["descVariants"][:4]))
+        for m in u.get("speakerPersonMap") or []:
+            L.append("- 声纹 %s → %s（%.2f）：%s"
+                     % (m["speaker"], m.get("personId") or "未知",
+                        float(m.get("confidence") or 0), m.get("basis") or ""))
+
     if scope == "events":
         L.append("")
         L.append("## 事件（带证据）")
@@ -1402,6 +2510,21 @@ def brief(u, scope="overview", start=None, end=None, limit=40):
             L.append("[%s] %s–%s  %s  置信 %.2f"
                      % (e["id"], _mmss(e["start"]), _mmss(e["end"]),
                         e["type"], float(e.get("confidence") or 0)))
+            L.append("  形态：%s · 情绪：%s（强度 %.2f，%s）"
+                     % (e.get("eventForm") or "unknown",
+                        e.get("emotionType") or "unknown",
+                        float(e.get("emotionIntensity") or 0),
+                        e.get("emotionExpression") or "证据不足"))
+            if e.get("personIds"):
+                L.append("  人物：%s（%s）"
+                         % (", ".join(e["personIds"]),
+                            " / ".join(e.get("who") or [])))
+            if e.get("parentEventId"):
+                L.append("  归组：%s 的子事件，主事件 %s；同类描述：%s"
+                         % (e.get("groupId"), e["parentEventId"],
+                            "、".join(e.get("relatedEventIds") or [])))
+            elif e.get("groupId"):
+                L.append("  归组：%s 的主事件" % e["groupId"])
             L.append("  发生：%s" % (e.get("summary") or ""))
             if e.get("context") and e["context"] != "unknown":
                 L.append("  前因：%s" % e["context"])
@@ -1409,6 +2532,14 @@ def brief(u, scope="overview", start=None, end=None, limit=40):
                 L.append("  原话：%s" % " / ".join(e["quotes"]))
             if e.get("visual"):
                 L.append("  画面：%s" % " / ".join(e["visual"]))
+            if e.get("emotionEvidenceText"):
+                L.append("  情绪文字证据：%s"
+                         % " / ".join(e["emotionEvidenceText"]))
+            if e.get("emotionEvidenceVisual"):
+                L.append("  情绪画面证据：%s"
+                         % " / ".join(e["emotionEvidenceVisual"]))
+            if e.get("typeBasis"):
+                L.append("  类型依据：%s" % e["typeBasis"])
             if e.get("deep"):
                 L.append("  复核：%s（%s）" % (e["deep"]["verdict"],
                                              _mmss(e["deep"]["start"])))
@@ -1430,8 +2561,10 @@ def brief(u, scope="overview", start=None, end=None, limit=40):
             tag = []
             if r.get("speaker"):
                 tag.append(r["speaker"])
-            if r.get("emotion"):
-                tag.append(r["emotion"])
+            if r.get("personId"):
+                tag.append(r["personId"])
+            if r.get("emotionType"):
+                tag.append(r["emotionType"])
             L.append("[%s–%s] %s%s"
                      % (_mmss(r["start"]), _mmss(r["end"]),
                         ("（%s）" % "·".join(tag)) if tag else "",
@@ -1439,11 +2572,23 @@ def brief(u, scope="overview", start=None, end=None, limit=40):
         return "\n".join(L)
 
     L.append("")
-    L.append("## 重点事件")
-    for e in (u.get("events") or [])[:12]:
+    L.append("## 重点事件（每组只列主事件）")
+    shown = [e for e in (u.get("events") or [])
+             if not e.get("parentEventId")][:12]
+    for e in shown:
         L.append("- [%s] %s–%s %s：%s"
                  % (e["id"], _mmss(e["start"]), _mmss(e["end"]),
                     e["type"], e.get("summary") or ""))
+    groups = u.get("eventGroups") or []
+    if groups:
+        L.append("")
+        L.append("## 事件组（同段不同描述只算一个实际事件）")
+        for g in groups:
+            if len(g.get("eventIds") or []) > 1:
+                L.append("- %s %s–%s 主 %s ← %s（%s）"
+                         % (g["groupId"], _mmss(g["start"]), _mmss(g["end"]),
+                            g["primaryEventId"], ", ".join(g["eventIds"]),
+                            "、".join(g["types"])))
     if u.get("threads"):
         L.append("")
         L.append("## 事件线")
@@ -1461,11 +2606,13 @@ def brief(u, scope="overview", start=None, end=None, limit=40):
     return "\n".join(L)
 
 
-def find_moments(u, kinds=None, min_conf=0.5, limit=20):
+def find_moments(u, kinds=None, min_conf=0.5, limit=20, include_related=False):
     kinds = set(kinds or [])
     out = []
     for e in (u.get("events") or []):
         if kinds and e["type"] not in kinds:
+            continue
+        if e.get("parentEventId") and not include_related and not kinds:
             continue
         if float(e.get("confidence") or 0) < min_conf:
             continue
