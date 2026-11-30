@@ -1280,20 +1280,27 @@ def finalize_emotion_evidence(e):
     vis = [v for v in (e.get("emotionEvidenceVisual") or [])
            if evidence_is_visual("画面", v)]
     e["emotionEvidenceVisual"] = vis
-    if vis:
-        e["visualEvidenceInsufficient"] = False
+    if not vis:
+        e["visualEvidenceInsufficient"] = True
+        note = ("缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，"
+                "情绪类型降为 unknown")
+        if e.get("emotionType") in (None, "", "unknown"):
+            e["emotionEvidenceNote"] = note
+        else:
+            _demote_emotion(e, note)
         return
-    e["visualEvidenceInsufficient"] = True
-    e["emotionEvidenceNote"] = ("缺少可靠画面证据：本窗拼图无法把可判读表情"
-                                "对应到说话人，情绪类型降为 unknown")
-    if e.get("emotionType") not in (None, "", "unknown"):
-        e["emotionCandidate"] = e.get("emotionType")
-        e["emotionType"] = "unknown"
-        e["emotionIntensity"] = 0.0
-        e["emotionExpression"] = ""
-        e["emotionConfidence"] = round(min(
-            float(e.get("emotionConfidence") or 0.2), 0.2), 2)
-        e["emotionSource"] = "text-only"
+    if not _visual_supports_emotion(e.get("emotionType"), vis):
+        e["visualEvidenceInsufficient"] = True
+        e["emotionEvidenceVisualUnsupported"] = list(vis)
+        e["emotionEvidenceVisual"] = []
+        note = ("画面证据不支持原情绪判断（例如笑容不能证明平静），"
+                "情绪类型降为 unknown")
+        if e.get("emotionType") in (None, "", "unknown"):
+            e["emotionEvidenceNote"] = note
+        else:
+            _demote_emotion(e, note)
+        return
+    e["visualEvidenceInsufficient"] = False
 
 
 _VISUAL_BASIS_RE = re.compile(r"画面|视觉|镜头|visual|拼图", re.I)
@@ -1313,17 +1320,88 @@ def basis_has_visual(basis):
 
 
 _NONVISUAL_EVIDENCE_RE = re.compile(
-    r"^(文本|文字|text)|文本内容|无法|看不清|静态画面|"
+    r"^(文本|文字|text)|文本|无法|看不清|静态画面|"
     r"未出镜|无真人|无实体人物|无对应人物|无人员|无人出镜|"
+    r"字幕|界面|封面|标题|主页|列表页|游戏画面|终端|文档|录屏|"
+    r"台词|上下文|语气|推断|未见|无具体|无夸张|无明显|没有明显|"
+    r"仅通过|画面保持|账号|网页|后台|口型|似乎在说话|说话状态|"
+    r"正在说话|继续说话|讲述状态|陈述状态|"
     r"^unknown$|^无$", re.I)
 
-# 情绪证据必须是看得见的表情/神态线索；只描述动作、界面、字幕的条目
-# 说明不了情绪，不能拿来给 emotionType 背书。
+# 只认可以直接观察的表情或明确的情绪性肢体动作。
+# “表情严肃 / 表情自然 / 神情认真 / 表情平静”这类笼统描述不在其中；
+# 只描述说话、口型、点头、托腮、低头、字幕、界面的条目也不在其中。
 _EXPRESSION_CUE_RE = re.compile(
-    r"表情|神色|神情|脸色|面部|眉眼|眼神|嘴角|微笑|大笑|笑容|咧嘴|笑|"
-    r"皱眉|眉头|挑眉|瞪|怒|哭|流泪|抹泪|抿嘴|咬牙|张嘴|张大嘴|微张|嘴巴|口型|"
-    r"严肃|惊讶|尴尬|得意|委屈|无奈|激动|冷漠|兴奋|紧张|托腮|捂脸|"
-    r"抱头|低头|侧头|点头|摇头")
+    r"微笑|浅笑|大笑|笑容|笑意|含笑|笑着|笑了笑|笑了|笑起来|笑出声|笑称|"
+    r"咧嘴|咧开|龇牙|憋笑|笑场|笑到|"
+    r"开怀大笑|嘴角上扬|皱眉|眉头|怒视|瞪|惊讶|吃惊|哭|流泪|抹泪|"
+    r"捂脸|捂嘴|抱头|扶额|摊手|拍桌|前仰后合|后仰|微张")
+
+_NEGATION_RE = re.compile(r"没有|没|无|未|毫无|缺乏|不带")
+
+
+def _match_positive(s, pattern):
+    """表情线索前面带否定词就不算，例如“无明显笑容”。"""
+    for m in pattern.finditer(s):
+        prefix = s[max(0, m.start() - 6):m.start()]
+        if not _NEGATION_RE.search(prefix):
+            return True
+    return False
+
+
+def _has_positive_cue(s):
+    return _match_positive(s, _EXPRESSION_CUE_RE)
+
+
+_JOY_RE = re.compile(
+    r"微笑|浅笑|大笑|笑容|笑意|含笑|笑着|笑了笑|笑了|笑起来|笑出声|笑称|"
+    r"咧嘴|咧开|龇牙|憋笑|笑场|笑到|"
+    r"开怀大笑|嘴角上扬")
+_ANGER_RE = re.compile(r"皱眉|眉头|怒视|瞪")
+_SAD_RE = re.compile(r"哭|流泪|抹泪")
+_SURPRISE_RE = re.compile(r"惊讶|吃惊|微张|瞪")
+_EMBARRASS_RE = re.compile(r"捂脸|捂嘴")
+
+
+def _visual_supports_emotion(emotion_type, vis):
+    """画面里有表情，不等于能证明这个情绪。
+
+    笑不能证明“平静”，抱头大笑也不能证明“不满”。
+    平静必须靠可判读的细节，而本轮规则不接受“表情平静”这种笼统描述，
+    所以没有可支持的画面时宁可降 unknown。
+    """
+    blob = " ".join(str(v) for v in vis)
+    et = str(emotion_type or "")
+    if et in ("", "unknown", "其他"):
+        return True
+    if et == "平静":
+        return False
+    if et in ("开心", "调侃", "嘲讽"):
+        return _match_positive(blob, _JOY_RE)
+    if et in ("不满", "愤怒"):
+        return _match_positive(blob, _ANGER_RE)
+    if et == "惊讶":
+        return _match_positive(blob, _SURPRISE_RE)
+    if et == "委屈":
+        return _match_positive(blob, _SAD_RE)
+    if et == "尴尬":
+        return _match_positive(blob, _EMBARRASS_RE) or _match_positive(blob, _SAD_RE)
+    if et == "紧张":
+        return _match_positive(blob, _ANGER_RE)
+    return True
+
+
+def _demote_emotion(e, note):
+    if e.get("emotionType") in (None, "", "unknown"):
+        return
+    e["emotionCandidate"] = e.get("emotionType")
+    e["emotionType"] = "unknown"
+    e["emotionIntensity"] = 0.0
+    e["emotionExpression"] = ""
+    e["emotionConfidence"] = round(min(
+        float(e.get("emotionConfidence") or 0.2), 0.2), 2)
+    e["emotionSource"] = "text-only"
+    e["emotionEvidenceNote"] = note
 
 
 def evidence_is_visual(basis, evid):
@@ -1335,7 +1413,7 @@ def evidence_is_visual(basis, evid):
         return False
     if not basis_has_visual(basis):
         return False
-    return bool(_EXPRESSION_CUE_RE.search(s))
+    return _has_positive_cue(s)
 
 
 _THIRD_PARTY_STRONG = re.compile(
@@ -2454,6 +2532,8 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
                 tgt["emotionSource"] = "window"
                 tgt.pop("emotionCandidate", None)
                 tgt.pop("emotionEvidenceNote", None)
+            # 同一套“表情是否能证明这个情绪”的规则也用到台词层。
+            finalize_emotion_evidence(tgt)
 
     # 覆盖情况
     done = {w["index"] for w, _ in win_results}
