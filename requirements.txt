@@ -6,3 +6,8 @@ faster-whisper>=1.0   # 本地语音转录（可选，没有就不转写）
 
 Pillow>=10.0         # 缩略图拼图（首页卡片/素材缩略）
 sherpa-onnx>=1.10     # SenseVoice 中文/口音转录（CPU 快）
+
+# AMD / Intel 显卡上的 ONNX 推理（YuNet 人脸检测等）。
+# 它自带 onnxruntime 运行时，会替代同版本的 onnxruntime 包；
+# NVIDIA 机器装 onnxruntime-gpu 时不要同时装这个。
+onnxruntime-directml>=1.24; sys_platform == "win32"

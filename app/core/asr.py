@@ -61,7 +61,8 @@ def default_size():
     except OSError:
         pass
     size = (size or "auto").strip().lower()
-    ok = ("auto", "sensevoice", "tiny", "base", "small", "medium", "large-v3")
+    ok = ("auto", "sensevoice", "tiny", "base", "small", "medium", "large-v3",
+          "whisper-gpu")
     return size if size in ok else "auto"
 
 
@@ -220,6 +221,32 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
     _sense = _mod("asr_sense")
     _para = _mod("asr_paraformer")
 
+    # Whisper on AMD GPU（DirectCompute）。显式选 whisper-gpu，或
+    # REFCUT_ASR_GPU=1 时把 auto 提到 GPU；不可用就退回原路径并留记录。
+    gpu_model = (os.environ.get("REFCUT_ASR_GPU_MODEL") or "medium").strip().lower()
+    want_gpu = size in ("whisper-gpu", "whisper_gpu", "gpu")
+    env_gpu = (str(os.environ.get("REFCUT_ASR_GPU", "")).strip().lower()
+               in ("1", "on", "true", "yes"))
+    if not want_gpu and env_gpu and size == "auto":
+        want_gpu = True
+        size = "whisper-gpu"
+    _gpu_asr = None
+    if want_gpu:
+        _gpu_asr = _mod("asr_gpu")
+        ok_gpu, why_gpu = (False, "asr_gpu 模块缺失")
+        if _gpu_asr is not None:
+            ok_gpu, why_gpu = _gpu_asr.available(gpu_model)
+        if not ok_gpu:
+            if size in ("whisper-gpu", "whisper_gpu", "gpu"):
+                return {"ok": False, "error": why_gpu, "segments": []}
+            try:
+                from core import gpu as _gpumod
+                _gpumod.record("asr.whisper-gpu", "gpu:directcompute", "cpu",
+                               0.0, why_gpu)
+            except Exception:
+                pass
+            want_gpu, _gpu_asr, size = False, None, "auto"
+
     if size in ("auto", "sensevoice", "paraformer"):
         # auto 仍然走 SenseVoice：实测 20 秒切段下 Paraformer 会偶发叠词，
         # 只有用户明确选「准」才用 Paraformer。
@@ -255,7 +282,8 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
     if size == "whisper-turbo":
         size = "large-v3-turbo"
 
-    cache_key = f"{size}_{engine}"
+    cache_key = (f"whisper-gpu-{gpu_model}_gpu" if want_gpu
+                 else f"{size}_{engine}")
     cached = _cache_path(path, cache_key)
     if cached.exists() and not force:
         try:
@@ -283,6 +311,48 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
             return data
         except Exception:
             pass
+
+    if want_gpu and _gpu_asr is not None:
+        if progress:
+            progress(f"Whisper {gpu_model} · GPU 转写中……")
+        data = _gpu_asr.transcribe(path, size=gpu_model, progress=progress,
+                                   cancel=cancel)
+        if not data.get("ok"):
+            if size in ("whisper-gpu", "whisper_gpu", "gpu"):
+                return data
+            # 自动模式：GPU 失败不挡住出稿，退回默认引擎并把原因写进记录
+            try:
+                from core import gpu as _gpumod
+                _gpumod.record("asr.whisper-gpu", "gpu:directcompute", "cpu",
+                               0.0, str(data.get("error") or "")[:300])
+            except Exception:
+                pass
+            size, engine, want_gpu = "auto", "whisper", False
+            if _sense is not None and _sense.available():
+                engine = "sensevoice"
+            else:
+                size = "small"
+            cached = _cache_path(path, f"{size}_{engine}")
+        else:
+            data["genderV"] = 5
+            try:
+                from . import gender as _gender
+            except Exception:
+                try:
+                    import gender as _gender  # type: ignore
+                except Exception:
+                    _gender = None
+            if _gender is not None:
+                try:
+                    _gender.tag_file(path, data.get("segments") or [])
+                except Exception:
+                    pass
+            try:
+                cached.write_text(json.dumps(data, ensure_ascii=False),
+                                  encoding="utf-8")
+            except Exception:
+                pass
+            return data
 
     if engine in ("sensevoice", "paraformer"):
         if progress:

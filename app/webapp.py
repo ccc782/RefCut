@@ -1847,7 +1847,8 @@ class Bridge:
     def set_asr_engine(self, name):
         """写进 RefCut\\AsrModel.txt，下次转写就用它。"""
         name = str(name or "auto").strip().lower()
-        if name not in ("auto", "sensevoice", "paraformer", "whisper-turbo"):
+        if name not in ("auto", "sensevoice", "paraformer", "whisper-turbo",
+                        "whisper-gpu"):
             return {"ok": False, "error": "不认识的引擎"}
         d = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "RefCut"
         try:

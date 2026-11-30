@@ -359,15 +359,19 @@ def has_vram(need_mb):
 # ---------------------------------------------------------------- 任务记录
 
 def record(task_name, requested="auto", actual="cpu", execution=0.0,
-           fallback="", **extra):
+           fallback="", vram_mb=None, vram_source=None, **extra):
     """写一行任务记录。失败不影响主流程。"""
+    used = gpu_memory_used_mb() if vram_mb is None else int(vram_mb)
+    source = vram_source or ("backend" if vram_mb is not None else
+                             "nvidia-smi" if used >= 0 else "unreadable")
     row = {
         "ts": round(time.time(), 3),
         "taskName": str(task_name),
         "requestedDevice": str(requested),
         "actualDevice": str(actual),
         "gpuName": gpu_name(),
-        "gpuMemoryUsed": gpu_memory_used_mb(),
+        "gpuMemoryUsed": used,
+        "gpuMemorySource": source,
         "gpuMemoryTotal": _gpu_total_mb(),
         "executionTime": round(float(execution), 3),
         "fallbackReason": str(fallback or ""),
@@ -391,6 +395,37 @@ def _gpu_total_mb():
         if int(g.get("vramBytes") or 0) > 0 and "virtual" not in g["name"].lower():
             return int(g["vramBytes"] // (1024 * 1024))
     return -1
+
+
+_PS_VRAM = (
+    "$p=%d;"
+    "try { $s=(Get-Counter '\\GPU Process Memory(*)\\Dedicated Usage' "
+    "-ErrorAction Stop).CounterSamples | "
+    "Where-Object { $_.InstanceName -like ('*pid_' + $p + '_*') } | "
+    "Measure-Object -Property CookedValue -Sum; "
+    "[math]::Round($s.Sum/1MB,1) } catch { -1 }"
+)
+
+
+def process_memory_mb(pid=None):
+    """本进程（或指定进程）的专用显存占用，单位 MB。
+
+    AMD 没有 nvidia-smi 那样的全局接口，但 Windows 性能计数器按 pid
+    给出了每个进程的 Dedicated Usage，这是 AMD 机器上唯一能拿到
+    "这个模型到底吃了多少显存"的口径。读不到返回 -1，不猜。
+    """
+    if sys.platform != "win32":
+        return -1
+    pid = int(pid or os.getpid())
+    res = _run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
+                _PS_VRAM % pid], 20)
+    if not res or res.returncode != 0:
+        return -1
+    try:
+        value = float(_text(res.stdout).strip().replace(",", "."))
+    except Exception:
+        return -1
+    return int(round(value)) if value >= 0 else -1
 
 
 def recent_tasks(limit=200):
@@ -637,6 +672,85 @@ def onnx_providers():
             return [p, "CPUExecutionProvider"], ""
     return ["CPUExecutionProvider"], "onnxruntime 只有 CPU provider：" + \
         (",".join(have) or "未安装")
+
+
+def _ort_module():
+    try:
+        import onnxruntime as ort  # noqa: F401
+        return ort
+    except Exception:
+        return None
+
+
+_PROVIDER_NAMES = {
+    "dml": "DmlExecutionProvider",
+    "directml": "DmlExecutionProvider",
+    "cuda": "CUDAExecutionProvider",
+    "cpu": "CPUExecutionProvider",
+}
+
+
+def onnx_available(prefer="dml"):
+    """这个 prefer 在本机能不能真的建会话（不是只看装了没有）。"""
+    ort = _ort_module()
+    if ort is None:
+        return False, "onnxruntime 未安装"
+    want = _PROVIDER_NAMES.get(str(prefer).lower(), "DmlExecutionProvider")
+    have = list(ort.get_available_providers())
+    if want not in have:
+        return False, f"onnxruntime {ort.__version__} 没有 {want}（现有：" + \
+            ",".join(have) + "）"
+    return True, ""
+
+
+def make_onnx_session(model_path, prefer="dml", task="onnx.load",
+                      sess_options=None):
+    """创建 ONNX 会话，DirectML 优先，失败明确降级并记录。
+
+    返回 dict：session / requested / actual / fallback / providers
+    actual 是"会话注册的首选 provider"，不是"每个算子都在 GPU 上"。
+    真实的 GPU 活动由调用方的基准脚本用 GPU 计数器复核。
+    """
+    ort = _ort_module()
+    if ort is None:
+        raise RuntimeError("onnxruntime 未安装")
+    prefer = str(prefer or "dml").lower()
+    requested = "gpu:" + ("dml" if prefer in ("dml", "directml", "gpu", "auto")
+                          else prefer)
+    have = list(ort.get_available_providers())
+    want = _PROVIDER_NAMES.get(prefer)
+    if prefer in ("gpu", "auto"):
+        want = ("DmlExecutionProvider" if "DmlExecutionProvider" in have else
+                "CUDAExecutionProvider" if "CUDAExecutionProvider" in have else
+                "CPUExecutionProvider")
+    if want not in have:
+        want = "CPUExecutionProvider"
+    providers = [want] + (["CPUExecutionProvider"] if want != "CPUExecutionProvider"
+                          else [])
+    so = sess_options or ort.SessionOptions()
+    try:
+        so.log_severity_level = 3
+    except Exception:
+        pass
+    t0 = time.perf_counter()
+    fallback = ""
+    try:
+        session = ort.InferenceSession(str(model_path), so, providers=providers)
+    except Exception as exc:
+        if want == "CPUExecutionProvider":
+            raise
+        fallback = f"{want} 建立会话失败，已退回 CPU：{exc}"[:400]
+        session = ort.InferenceSession(str(model_path), so,
+                                       providers=["CPUExecutionProvider"])
+        want = "CPUExecutionProvider"
+    actual = ("gpu:dml" if want == "DmlExecutionProvider" else
+              "gpu:cuda" if want == "CUDAExecutionProvider" else "cpu")
+    if actual == "cpu" and not fallback:
+        fallback = "没有可用的 GPU provider，按 CPU 执行"
+    record(task, requested, actual, time.perf_counter() - t0, fallback,
+           model=Path(model_path).name, providers=list(session.get_providers()))
+    return {"session": session, "requested": requested, "actual": actual,
+            "fallback": fallback, "providers": list(session.get_providers())}
 
 
 def opencv_cuda():
