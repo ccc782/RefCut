@@ -1,0 +1,45 @@
+{
+ "name": "20min",
+ "video": "v20.mp4",
+ "wallSeconds": 24.062,
+ "hashSeconds": 0.025,
+ "hashMB": 38.4,
+ "device": "cpu",
+ "aligned": 141,
+ "partial": 2,
+ "failed": 1,
+ "cacheHits": 0,
+ "mode": "cold",
+ "cache": {
+  "hits": 0,
+  "misses": 0,
+  "reasons": {}
+ },
+ "issues": {
+  "warning": 175,
+  "invalid": 0
+ },
+ "audioFingerprint": "wav:16000Hz/1ch/16bit:c3932030e54d29b1",
+ "audioSha256": "c3932030e54d29b14ac89facd8d86cb11572d7e78d97f101c09321444a2ff190",
+ "algo": "ctc-align-3",
+ "chars": {
+  "chars": 8897,
+  "missingMeta": 0,
+  "methods": {
+   "ctc": 8111,
+   "whitespace": 765,
+   "pseudo": 21
+  },
+  "statuses": {
+   "aligned": 8111,
+   "whitespace": 765,
+   "pseudo": 21
+  },
+  "estimated": 21,
+  "unsupported": 0,
+  "reasons": {
+   "no_acoustic_coverage": 6,
+   "legacy_no_metadata": 15
+  }
+ }
+}

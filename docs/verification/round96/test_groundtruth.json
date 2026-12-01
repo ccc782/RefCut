@@ -1,0 +1,67 @@
+{
+ "ok": true,
+ "cases": [
+  {
+   "case": "validate_good_zero",
+   "ok": true,
+   "detail": {
+    "rc": 0
+   }
+  },
+  {
+   "case": "validate_bad_reports_all",
+   "ok": true,
+   "detail": {
+    "reasons": [
+     "char_index_out_of_order",
+     "duplicate_row",
+     "empty_text",
+     "human_end_le_start",
+     "human_half_filled",
+     "human_not_number",
+     "human_out_of_audio",
+     "human_outside_clip",
+     "model_missing"
+    ]
+   }
+  },
+  {
+   "case": "score_mae_and_thresholds",
+   "ok": true,
+   "detail": {
+    "n": 4,
+    "mae": 0.095,
+    "median": 0.09,
+    "p90": 0.18,
+    "p95": 0.18,
+    "max": 0.18,
+    "le50": 0.25,
+    "le100": 0.5,
+    "le150": 0.75,
+    "le200": 1.0
+   }
+  },
+  {
+   "case": "score_no_annotation_exit2",
+   "ok": true,
+   "detail": {
+    "rc": 2
+   }
+  },
+  {
+   "case": "compare_two_annotators",
+   "ok": true,
+   "detail": {
+    "paired": 4,
+    "over80": 3
+   }
+  },
+  {
+   "case": "compare_self_identical",
+   "ok": true,
+   "detail": {
+    "over80": 0
+   }
+  }
+ ]
+}

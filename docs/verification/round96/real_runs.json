@@ -1,0 +1,142 @@
+{
+ "measuredAt": "2026-12-01 14:24:10",
+ "runs": [
+  {
+   "name": "4min",
+   "video": "clip_talk_4min.mp4",
+   "wallSeconds": 7.215,
+   "hashSeconds": 0.005,
+   "hashMB": 7.9,
+   "device": "cpu",
+   "aligned": 24,
+   "partial": 1,
+   "failed": 1,
+   "cacheHits": 0,
+   "mode": "cold",
+   "cache": {
+    "hits": 0,
+    "misses": 0,
+    "reasons": {}
+   },
+   "issues": {
+    "warning": 23,
+    "invalid": 0
+   },
+   "audioFingerprint": "wav:16000Hz/1ch/16bit:7933a1e91d39b0dd",
+   "audioSha256": "7933a1e91d39b0dd2ab59cd9596b5ee5473a1a598828e9243d898bd8f216ae85",
+   "algo": "ctc-align-3",
+   "chars": {
+    "chars": 1859,
+    "missingMeta": 0,
+    "methods": {
+     "ctc": 1692,
+     "whitespace": 162,
+     "pseudo": 5
+    },
+    "statuses": {
+     "aligned": 1692,
+     "whitespace": 162,
+     "pseudo": 3,
+     "failed": 2
+    },
+    "estimated": 5,
+    "unsupported": 0,
+    "reasons": {
+     "legacy_no_metadata": 3,
+     "no_acoustic_coverage": 2
+    }
+   }
+  },
+  {
+   "name": "20min",
+   "video": "v20.mp4",
+   "wallSeconds": 24.062,
+   "hashSeconds": 0.025,
+   "hashMB": 38.4,
+   "device": "cpu",
+   "aligned": 141,
+   "partial": 2,
+   "failed": 1,
+   "cacheHits": 0,
+   "mode": "cold",
+   "cache": {
+    "hits": 0,
+    "misses": 0,
+    "reasons": {}
+   },
+   "issues": {
+    "warning": 175,
+    "invalid": 0
+   },
+   "audioFingerprint": "wav:16000Hz/1ch/16bit:c3932030e54d29b1",
+   "audioSha256": "c3932030e54d29b14ac89facd8d86cb11572d7e78d97f101c09321444a2ff190",
+   "algo": "ctc-align-3",
+   "chars": {
+    "chars": 8897,
+    "missingMeta": 0,
+    "methods": {
+     "ctc": 8111,
+     "whitespace": 765,
+     "pseudo": 21
+    },
+    "statuses": {
+     "aligned": 8111,
+     "whitespace": 765,
+     "pseudo": 21
+    },
+    "estimated": 21,
+    "unsupported": 0,
+    "reasons": {
+     "no_acoustic_coverage": 6,
+     "legacy_no_metadata": 15
+    }
+   }
+  },
+  {
+   "name": "60min",
+   "video": "v60.mp4",
+   "wallSeconds": 67.009,
+   "hashSeconds": 0.073,
+   "hashMB": 115.2,
+   "device": "cpu",
+   "aligned": 486,
+   "partial": 112,
+   "failed": 42,
+   "cacheHits": 0,
+   "mode": "cold",
+   "cache": {
+    "hits": 0,
+    "misses": 0,
+    "reasons": {}
+   },
+   "issues": {
+    "warning": 379,
+    "invalid": 0
+   },
+   "audioFingerprint": "wav:16000Hz/1ch/16bit:4bd08e2760c79951",
+   "audioSha256": "4bd08e2760c7995129601aa32f2e27a83742890cd7a2c9f26b0f6d4a6188865d",
+   "algo": "ctc-align-3",
+   "chars": {
+    "chars": 12998,
+    "missingMeta": 0,
+    "methods": {
+     "ctc": 11561,
+     "whitespace": 953,
+     "pseudo": 484
+    },
+    "statuses": {
+     "aligned": 11561,
+     "whitespace": 953,
+     "pseudo": 292,
+     "failed": 192
+    },
+    "estimated": 484,
+    "unsupported": 0,
+    "reasons": {
+     "no_acoustic_coverage": 324,
+     "legacy_no_metadata": 160
+    }
+   }
+  }
+ ]
+}

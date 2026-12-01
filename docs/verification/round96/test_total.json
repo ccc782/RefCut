@@ -1,0 +1,85 @@
+{
+ "ok": true,
+ "total": {
+  "pass": 88,
+  "fail": 0,
+  "skip": 1
+ },
+ "suites": [
+  {
+   "suite": "selftest_core",
+   "rc": 0,
+   "pass": 30,
+   "total": 30,
+   "fail": 0
+  },
+  {
+   "suite": "test_cache_fp(96)",
+   "rc": 0,
+   "total": 12,
+   "pass": 12,
+   "fail": 0
+  },
+  {
+   "suite": "test_meta_chain(96)",
+   "rc": 0,
+   "total": 8,
+   "pass": 8,
+   "fail": 0
+  },
+  {
+   "suite": "test_validate_time(96)",
+   "rc": 0,
+   "total": 15,
+   "pass": 15,
+   "fail": 0
+  },
+  {
+   "suite": "test_groundtruth(96)",
+   "rc": 0,
+   "total": 6,
+   "pass": 6,
+   "fail": 0
+  },
+  {
+   "suite": "verify_export(96)",
+   "rc": 0,
+   "pass": 1,
+   "fail": 0
+  },
+  {
+   "suite": "test_align_pipeline(95)",
+   "rc": 0,
+   "total": 7,
+   "pass": 7,
+   "fail": 0
+  },
+  {
+   "suite": "test_cache(95)",
+   "rc": 0,
+   "total": 7,
+   "pass": 7,
+   "fail": 0
+  },
+  {
+   "suite": "test_compat(94)",
+   "rc": 0,
+   "pass": 1,
+   "fail": 0
+  },
+  {
+   "suite": "test_cancel(94)",
+   "rc": 0,
+   "pass": 1,
+   "fail": 0
+  },
+  {
+   "suite": "ground_truth(人工标注)",
+   "rc": 3,
+   "pass": 0,
+   "fail": 0,
+   "skip": 1,
+   "note": "template judged=0, levels={'unfilled': 83}；人工未标注，不计分"
+  }
+ ]
+}

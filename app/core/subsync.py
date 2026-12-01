@@ -18,6 +18,13 @@ from __future__ import annotations
 
 from core.doc import clip_duration
 
+try:
+    from core.alignmeta import (norm_words as _norm_words, cue_status,
+                                PUNCT as _PUNCT)
+except ImportError:
+    from alignmeta import (norm_words as _norm_words, cue_status,
+                           PUNCT as _PUNCT)
+
 MAX_GAP = 0.55        # 两行字幕之间超过这个停顿就断行
 MAX_CHARS = 16        # 一行最多几个字（和剪映默认一致）
 MAX_DUR = 3.6         # 一行最长几秒
@@ -90,20 +97,22 @@ def _words_of(doc, asset_id=None):
             items = [{"word": ch, "start": s0 + i * step, "end": s0 + (i + 1) * step}
                      for i, ch in enumerate(chars)]
         for w in items:
-            text = w.get("word") or ""
+            nw = _norm_words([w], si)[0]
+            text = nw["text"]
             if not text.strip():
                 continue
-            s = _num(w.get("start"))
-            e = _num(w.get("end"), s)
+            s = _num(nw.get("start"))
+            e = _num(nw.get("end"), s)
             if e <= s:
                 e = s + 0.05
             words.append({"text": text, "s": s, "e": e, "seg": len(words),
                           "segIndex": si,
-                          "method": w.get("alignmentMethod") or
-                          ("" if raw else "pseudo"),
-                          "status": w.get("alignmentStatus") or
-                          ("" if raw else "pseudo"),
-                          "conf": w.get("confidence")})
+                          "method": nw["alignmentMethod"],
+                          "status": nw["alignmentStatus"],
+                          "conf": nw["alignmentConfidence"],
+                          "estimatedTime": nw["estimatedTime"],
+                          "reason": nw["reason"],
+                          "alignmentReason": nw["alignmentReason"]})
     words.sort(key=lambda w: w["s"])
     return a.get("id") or "", words
 
@@ -115,21 +124,21 @@ def _cue_words(buf):
     ctc = [w for w in chars if w.get("method") == "ctc"]
     pseudo = [w for w in chars if w.get("method") == "pseudo"]
     unsupported = [w for w in chars if w.get("method") == "unsupported"]
-    if chars and len(ctc) == len(chars):
-        status = "aligned"
-    elif ctc:
-        status = "partial"
-    else:
-        status = "pseudo"
+    status, method = cue_status([{"alignmentMethod": w.get("method"),
+                                  "alignmentStatus": w.get("status")}
+                                 for w in buf])
     if unsupported:
         status = "partial"
     confs = [w.get("conf") for w in ctc if w.get("conf") is not None]
     return {
         "text": text,
         "alignmentStatus": status,
-        "alignmentMethod": ("ctc" if chars and len(ctc) == len(chars)
-                            else "mixed" if ctc else "pseudo"),
+        "alignmentMethod": method,
         "alignmentConfidence": round(sum(confs) / len(confs), 4) if confs else None,
+        "estimatedTime": any(w.get("estimatedTime") for w in chars),
+        "reason": ",".join(sorted({w.get("reason") for w in chars if w.get("reason")})),
+        "alignmentReason": ",".join(sorted({w.get("alignmentReason")
+                                            for w in chars if w.get("alignmentReason")})),
         "alignmentChars": {"ctc": len(ctc), "pseudo": len(pseudo),
                            "unsupported": len(unsupported), "total": len(chars)},
         "sourceSegments": sorted({w.get("segIndex") for w in buf
@@ -137,6 +146,9 @@ def _cue_words(buf):
         "words": [{"text": w["text"], "start": round(w["s"], 3),
                    "end": round(w["e"], 3), "method": w.get("method") or "",
                    "status": w.get("status") or "", "confidence": w.get("conf"),
+                   "estimatedTime": bool(w.get("estimatedTime")),
+                   "reason": w.get("reason") or "",
+                   "alignmentReason": w.get("alignmentReason") or "",
                    "segmentIndex": w.get("segIndex")} for w in buf],
     }
 
@@ -248,7 +260,10 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
                        "segIndex": w.get("segIndex"),
                        "method": w.get("method") or "",
                        "status": w.get("status") or "",
-                       "conf": w.get("conf")})
+                       "conf": w.get("conf"),
+                       "estimatedTime": bool(w.get("estimatedTime")),
+                       "reason": w.get("reason") or "",
+                       "alignmentReason": w.get("alignmentReason") or ""})
 
     cues = _cues(mapped, max_chars=max_chars)
     if manual:
@@ -288,6 +303,9 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
                 "status": cue.get("alignmentStatus"),
                 "method": cue.get("alignmentMethod"),
                 "confidence": cue.get("alignmentConfidence"),
+                "estimatedTime": bool(cue.get("estimatedTime")),
+                "reason": cue.get("reason") or "",
+                "alignmentReason": cue.get("alignmentReason") or "",
                 "chars": cue.get("alignmentChars") or {},
                 "sourceSegments": cue.get("sourceSegments") or [],
                 "words": cue.get("words") or [],

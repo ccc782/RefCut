@@ -34,6 +34,11 @@ import re
 import uuid
 from pathlib import Path
 
+try:
+    from core.alignmeta import norm_caption as _norm_caption_meta
+except ImportError:  # 直接跑 app/core/doc.py 时
+    from alignmeta import norm_caption as _norm_caption_meta
+
 VERSION = 2
 UNDO_LIMIT = 200
 
@@ -1273,35 +1278,12 @@ def clip_duration(c):
 
 
 def _norm_caption(cap):
-    """字幕条上的字符级对齐信息。旧工程没有它，读进来就是空。"""
-    if not isinstance(cap, dict) or not cap:
-        return None
-    words = []
-    for w in cap.get("words") or []:
-        if not isinstance(w, dict):
-            continue
-        words.append({
-            "text": str(w.get("text") or ""),
-            "start": round(_f(w.get("start")), 3),
-            "end": round(_f(w.get("end")), 3),
-            "method": str(w.get("method") or ""),
-            "status": str(w.get("status") or ""),
-            "confidence": w.get("confidence"),
-            "segmentIndex": w.get("segmentIndex"),
-        })
-    chars = {}
-    for k, v in (cap.get("chars") or {}).items():
-        if isinstance(v, (int, float)):
-            chars[str(k)] = int(v)
-    return {
-        "status": str(cap.get("status") or ""),
-        "method": str(cap.get("method") or ""),
-        "confidence": cap.get("confidence"),
-        "chars": chars,
-        "sourceSegments": [int(x) for x in (cap.get("sourceSegments") or [])
-                           if isinstance(x, (int, float))],
-        "words": words,
-    }
+    """字幕条上的字符级对齐信息。旧工程没有它，读进来就是空。
+
+    第 96 轮起统一走 alignmeta：status/method/confidence/estimatedTime/
+    reason/alignmentReason 全部保留，不再在存档这一步丢字段。
+    """
+    return _norm_caption_meta(cap)
 
 
 def _ids(ids):

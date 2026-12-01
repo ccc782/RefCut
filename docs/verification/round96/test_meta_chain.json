@@ -1,0 +1,65 @@
+{
+ "ok": true,
+ "cases": [
+  {
+   "case": "cue_keeps_all_fields",
+   "ok": true,
+   "detail": {
+    "cueWords": 6,
+    "estimated": true
+   }
+  },
+  {
+   "case": "no_char_loss",
+   "ok": true,
+   "detail": {
+    "text": "你好，世𠮷界"
+   }
+  },
+  {
+   "case": "unsupported_not_aligned",
+   "ok": true,
+   "detail": {
+    "status": "partial"
+   }
+  },
+  {
+   "case": "doc_save_load",
+   "ok": true,
+   "detail": {
+    "saved": true,
+    "words": 6
+   }
+  },
+  {
+   "case": "ass_export_no_mutation",
+   "ok": true,
+   "detail": {
+    "unchanged": true
+   }
+  },
+  {
+   "case": "subsync_keeps_meta",
+   "ok": true,
+   "detail": {
+    "clips": 1,
+    "words": 6
+   }
+  },
+  {
+   "case": "legacy_words_become_pseudo",
+   "ok": true,
+   "detail": {
+    "degraded": 2
+   }
+  },
+  {
+   "case": "duplicate_clip_keeps_meta",
+   "ok": true,
+   "detail": {
+    "duplicated": 1,
+    "words": 6
+   }
+  }
+ ]
+}

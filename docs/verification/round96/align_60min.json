@@ -1,0 +1,46 @@
+{
+ "name": "60min",
+ "video": "v60.mp4",
+ "wallSeconds": 67.009,
+ "hashSeconds": 0.073,
+ "hashMB": 115.2,
+ "device": "cpu",
+ "aligned": 486,
+ "partial": 112,
+ "failed": 42,
+ "cacheHits": 0,
+ "mode": "cold",
+ "cache": {
+  "hits": 0,
+  "misses": 0,
+  "reasons": {}
+ },
+ "issues": {
+  "warning": 379,
+  "invalid": 0
+ },
+ "audioFingerprint": "wav:16000Hz/1ch/16bit:4bd08e2760c79951",
+ "audioSha256": "4bd08e2760c7995129601aa32f2e27a83742890cd7a2c9f26b0f6d4a6188865d",
+ "algo": "ctc-align-3",
+ "chars": {
+  "chars": 12998,
+  "missingMeta": 0,
+  "methods": {
+   "ctc": 11561,
+   "whitespace": 953,
+   "pseudo": 484
+  },
+  "statuses": {
+   "aligned": 11561,
+   "whitespace": 953,
+   "pseudo": 292,
+   "failed": 192
+  },
+  "estimated": 484,
+  "unsupported": 0,
+  "reasons": {
+   "no_acoustic_coverage": 324,
+   "legacy_no_metadata": 160
+  }
+ }
+}

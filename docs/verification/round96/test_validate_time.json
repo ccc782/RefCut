@@ -1,0 +1,126 @@
+{
+ "ok": true,
+ "cases": [
+  {
+   "case": "nan_start",
+   "ok": true,
+   "issues": [
+    "non_finite_time"
+   ]
+  },
+  {
+   "case": "inf_end",
+   "ok": true,
+   "issues": [
+    "non_finite_time"
+   ]
+  },
+  {
+   "case": "end_before_start",
+   "ok": true,
+   "issues": [
+    "end_before_start",
+    "non_positive_duration",
+    "too_short"
+   ]
+  },
+  {
+   "case": "zero_duration",
+   "ok": true,
+   "issues": [
+    "non_positive_duration",
+    "too_short"
+   ]
+  },
+  {
+   "case": "negative_start",
+   "ok": true,
+   "issues": [
+    "mostly_at_segment_edges",
+    "negative_start",
+    "too_long"
+   ]
+  },
+  {
+   "case": "out_of_audio",
+   "ok": true,
+   "issues": [
+    "mostly_at_segment_edges",
+    "out_of_audio",
+    "out_of_segment",
+    "too_long"
+   ]
+  },
+  {
+   "case": "out_of_segment",
+   "ok": true,
+   "issues": [
+    "mostly_at_segment_edges",
+    "out_of_segment",
+    "too_long"
+   ]
+  },
+  {
+   "case": "start_regress",
+   "ok": true,
+   "issues": [
+    "overlap_large",
+    "overlap_prev",
+    "start_regress"
+   ]
+  },
+  {
+   "case": "duplicate_span",
+   "ok": true,
+   "issues": [
+    "duplicate_span",
+    "overlap_large",
+    "overlap_prev"
+   ]
+  },
+  {
+   "case": "count_mismatch",
+   "ok": true,
+   "issues": [
+    "mostly_at_segment_edges",
+    "word_count_mismatch"
+   ]
+  },
+  {
+   "case": "text_mismatch",
+   "ok": true,
+   "issues": [
+    "text_mismatch"
+   ]
+  },
+  {
+   "case": "punct_has_duration",
+   "ok": true,
+   "issues": [
+    "mostly_at_segment_edges",
+    "punct_has_duration"
+   ]
+  },
+  {
+   "case": "unsupported_not_marked",
+   "ok": true,
+   "issues": [
+    "aligned_with_non_ctc",
+    "unsupported_not_marked"
+   ]
+  },
+  {
+   "case": "aligned_with_pseudo",
+   "ok": true,
+   "issues": [
+    "aligned_with_non_ctc",
+    "mostly_at_segment_edges"
+   ]
+  },
+  {
+   "case": "valid_segment_clean",
+   "ok": true,
+   "issues": []
+  }
+ ]
+}

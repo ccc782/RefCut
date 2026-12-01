@@ -1,0 +1,46 @@
+{
+ "name": "4min",
+ "video": "clip_talk_4min.mp4",
+ "wallSeconds": 7.215,
+ "hashSeconds": 0.005,
+ "hashMB": 7.9,
+ "device": "cpu",
+ "aligned": 24,
+ "partial": 1,
+ "failed": 1,
+ "cacheHits": 0,
+ "mode": "cold",
+ "cache": {
+  "hits": 0,
+  "misses": 0,
+  "reasons": {}
+ },
+ "issues": {
+  "warning": 23,
+  "invalid": 0
+ },
+ "audioFingerprint": "wav:16000Hz/1ch/16bit:7933a1e91d39b0dd",
+ "audioSha256": "7933a1e91d39b0dd2ab59cd9596b5ee5473a1a598828e9243d898bd8f216ae85",
+ "algo": "ctc-align-3",
+ "chars": {
+  "chars": 1859,
+  "missingMeta": 0,
+  "methods": {
+   "ctc": 1692,
+   "whitespace": 162,
+   "pseudo": 5
+  },
+  "statuses": {
+   "aligned": 1692,
+   "whitespace": 162,
+   "pseudo": 3,
+   "failed": 2
+  },
+  "estimated": 5,
+  "unsupported": 0,
+  "reasons": {
+   "legacy_no_metadata": 3,
+   "no_acoustic_coverage": 2
+  }
+ }
+}

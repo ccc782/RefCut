@@ -111,9 +111,11 @@
     "reasons": [
      "aligned_with_non_ctc",
      "end_before_start",
+     "non_positive_duration",
      "out_of_audio",
      "out_of_segment",
      "pseudo_has_confidence",
+     "start_regress",
      "too_short"
     ]
    }

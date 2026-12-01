@@ -1,6 +1,6 @@
 {
  "ok": true,
- "cacheDir": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut95-cache-ckyhbccr\\cache",
+ "cacheDir": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut95-cache-bw08pobl\\cache",
  "cases": [
   {
    "case": "first_miss",
@@ -8,7 +8,7 @@
    "detail": {
     "cacheHits": 0,
     "status": "aligned",
-    "afp": "real.wav:7859986:9cbbe39eef2ca16380ac"
+    "afp": "wav:16000Hz/1ch/16bit:7933a1e91d39b0dd"
    }
   },
   {
@@ -24,7 +24,7 @@
    "detail": {
     "hit": 0,
     "size": 7859986,
-    "afp": "real.wav:7859986:82e7e9737545839424cc"
+    "afp": "wav:16000Hz/1ch/16bit:90af7c4b141c62a3"
    }
   },
   {
@@ -32,15 +32,15 @@
    "ok": true,
    "detail": {
     "hit": 0,
-    "tokensFingerprint": "tokens.txt:315912:37e26c76f52bb5961f40"
+    "tokensFingerprint": "tokens.txt:315912:44fb44448a253868c967"
    }
   },
   {
    "case": "model_fingerprint",
    "ok": true,
    "detail": {
-    "real": "model.int8.onnx:239233841:0060c1f39c2034cfd614",
-    "fake": "fake.onnx:65536:595622090c7368ee7c50"
+    "real": "model.int8.onnx:239233841:c71f0ce00bec95b07744",
+    "fake": "fake.onnx:65536:b00b45f6412bb51bc496"
    }
   },
   {

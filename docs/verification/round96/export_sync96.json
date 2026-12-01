@@ -1,0 +1,17 @@
+{
+ "ok": true,
+ "clips": 128,
+ "assEvents": 128,
+ "maxAssDrift": 0.0,
+ "captionsMissingWords": 0,
+ "docUnchanged": true,
+ "slice": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r96-export\\slice.mp4",
+ "sliceBytes": 49507,
+ "probeCaption": {
+  "text": "我要帮东哥澄清一下确确实实不用刷",
+  "start": 21.48
+ },
+ "bottomFrameDiff": 2.42,
+ "subtitleVisible": true,
+ "class": "B：时间线与导出同步，不是逐字精度"
+}

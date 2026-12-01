@@ -1,0 +1,26 @@
+{
+ "coldRun1": {
+  "aligned": 24,
+  "partial": 1,
+  "failed": 1,
+  "cacheHits": 0,
+  "seconds": 5.311
+ },
+ "coldRun2": {
+  "aligned": 24,
+  "partial": 1,
+  "failed": 1,
+  "cacheHits": 0,
+  "seconds": 4.258
+ },
+ "warmRun": {
+  "aligned": 24,
+  "partial": 1,
+  "failed": 1,
+  "cacheHits": 25,
+  "seconds": 0.077
+ },
+ "deterministic": true,
+ "warmEqualsCold": true,
+ "charsCompared": 1859
+}

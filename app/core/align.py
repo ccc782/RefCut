@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -33,6 +34,11 @@ import wave
 from pathlib import Path
 
 import numpy as np
+
+try:
+    from core.alignmeta import PUNCT as _PUNCT, norm_words
+except ImportError:  # 直接以脚本方式跑 core/align.py 时
+    from alignmeta import PUNCT as _PUNCT, norm_words
 
 APP_DIR = Path(__file__).resolve().parent.parent
 MODEL = APP_DIR / "models" / "sensevoice" / "model.int8.onnx"
@@ -60,8 +66,10 @@ CHAR_SUPPORTED = "supported"
 CHAR_UNSUPPORTED = "unsupported"
 
 # 改对齐算法、特征或阈值时必须动它，否则旧缓存会冒充新结果。
-ALGO_VERSION = "ctc-align-2"
-FP_VERSION = 2
+ALGO_VERSION = "ctc-align-3"
+# 音频预处理实现版本：fbank 参数、LFR、增益、CMVN 规则任何一处变了都要动。
+PREPROC_VERSION = "fbank80-lfr7x6-povey-20-400-nodither-gain32768-cmvn-sess-v1"
+FP_VERSION = 3
 FP_CHUNK = 1 << 20
 
 # 字符级异常检测阈值。只报警，不直接判失败。
@@ -74,6 +82,8 @@ DEFAULT_CHECKS = {
     "cluster_max": 6,         # 连续 >6 个字同起点判 invalid
     "edge_window": 0.10,      # 贴 segment 首尾 100 ms 视为贴边
     "edge_ratio": 0.50,       # 超过一半 CTC 字贴边判 warning
+    "overlap_ratio": 0.50,    # 重叠超过较短字的一半判 warning（连读允许小重叠）
+    "order_eps": 1e-3,        # 起点回退超过 1 ms 判时间乱序
 }
 
 def available():
@@ -298,9 +308,6 @@ def _viterbi(logp, targets):
     return spans, len(spans) == len(targets)
 
 
-_PUNCT = set("，。！？、；：“”‘’（）《》…—,.!?;:\"'()[]{}<>~· \t\n\r")
-
-
 def _cancelled(cancel):
     """兼容 threading.Event、Event.is_set 和普通无参回调。"""
     if cancel is None:
@@ -317,11 +324,7 @@ def _cancelled(cancel):
 
 def _label_pseudo(seg):
     """失败段的旧均分时间必须自报 pseudo，不能混进 ctc。"""
-    for w in seg.get("words") or []:
-        if not w.get("alignmentMethod"):
-            w["alignmentMethod"] = "pseudo"
-        if not w.get("alignmentStatus"):
-            w["alignmentStatus"] = "pseudo"
+    seg["words"] = [norm_words([w])[0] for w in seg.get("words") or []]
 
 
 def _mark_failed(seg, reason, n_supported=0, n_unsupported=0,
@@ -365,35 +368,66 @@ def _frame_time(i):
     return max(0.0, (i * LFR_N - (LFR_M - 1) // 2) * FRAME_SHIFT)
 
 
-def _file_fp(path, full=False):
-    """内容指纹：小文件全量，大文件头/中/尾各 1 MB。
+def _sha256_stream(path, chunk=FP_CHUNK):
+    """整文件流式 SHA256。不把文件读进内存，3 小时素材也只占一个块。"""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for blk in iter(lambda: f.read(chunk), b""):
+            h.update(blk)
+    return h.hexdigest()
 
-    不用 mtime：同大小、同 mtime 的内容替换也必须让缓存失效。
-    分块指纹的碰撞风险是"改动恰好全部落在三个采样块之外"，对音视频
-    转码/替换这种整文件级变化不成立；文件大小和块哈希会一起变。
+
+def _file_fp(path, full=True):
+    """整文件内容指纹（全量 SHA256）。
+
+    第 95 轮是"头/中/尾各 1 MB"抽样，改动落在采样块之间就会误命中。
+    第 96 轮起模型、词表这类小文件一律全量；``full`` 参数保留只为兼容
+    老调用点，传 False 也仍然是全量。
     """
     try:
         p = Path(path)
-        st = p.stat()
-        h = hashlib.sha1()
-        h.update(f"{FP_VERSION}:{st.st_size}".encode())
-        with p.open("rb") as f:
-            if full or st.st_size <= 2 * FP_CHUNK:
-                for blk in iter(lambda: f.read(FP_CHUNK), b""):
-                    h.update(blk)
-            else:
-                h.update(f.read(FP_CHUNK))
-                f.seek(max(0, st.st_size // 2 - FP_CHUNK // 2))
-                h.update(f.read(FP_CHUNK))
-                f.seek(max(0, st.st_size - FP_CHUNK))
-                h.update(f.read(FP_CHUNK))
-        return f"{p.name}:{st.st_size}:{h.hexdigest()[:20]}"
+        size = p.stat().st_size
+        return f"{p.name}:{size}:{_sha256_stream(p)[:20]}"
     except OSError:
         return str(path)
 
 
-# 兼容第 94 轮调用点；语义已从 stat 指纹换成内容指纹。
-_audio_fp = _file_fp
+def _wav_fingerprint(path):
+    """对真正送进 CTC 的 WAV 做完整指纹。
+
+    只哈希 PCM 采样（wave.readframes 流式读），不哈希 RIFF 头：同一段
+    音频换封装不该让缓存失效；采样率、声道、位深单独进 key。
+    """
+    p = Path(path)
+    with wave.open(str(p), "rb") as w:
+        sr = w.getframerate()
+        channels = w.getnchannels()
+        width = w.getsampwidth()
+        frames = w.getnframes()
+        h = hashlib.sha256()
+        while True:
+            blk = w.readframes(FP_CHUNK)
+            if not blk:
+                break
+            h.update(blk)
+    return {"sha256": h.hexdigest(), "sr": sr, "channels": channels,
+            "sampleWidth": width, "frames": frames,
+            "gain": "int16/32768", "preprocess": PREPROC_VERSION,
+            "version": FP_VERSION}
+
+
+def _fp_id(fp):
+    """指纹 → 便于人看的一行（前 16 位 + 采样参数）。"""
+    return (f"wav:{fp['sr']}Hz/{fp['channels']}ch/"
+            f"{fp['sampleWidth'] * 8}bit:{fp['sha256'][:16]}")
+
+
+def _audio_fp(path):
+    """兼容第 94/95 轮调用点：返回实际 WAV 的内容指纹字符串。"""
+    try:
+        return _fp_id(_wav_fingerprint(path))
+    except (OSError, wave.Error):
+        return str(path)
 
 
 def _cache_path(key):
@@ -401,11 +435,17 @@ def _cache_path(key):
     return CACHE / f"align_{h}.json"
 
 
-def _load_cache(cp, text):
-    """读缓存前先验结构；坏了就当没命中，不能把转写拖挂。"""
+def _load_cache(cp, text, key=None):
+    """读缓存前先验结构；坏了就当没命中，不能把转写拖挂。
+
+    ``key`` 是完整缓存键（含音频 SHA256 / 模型 / 词表 / 预处理 / 算法
+    版本）。第 96 轮起不再只比文本：任何一项变了都必须失效。
+    """
     try:
         c = json.loads(cp.read_text(encoding="utf-8"))
         if c.get("v") != ALGO_VERSION or c.get("text") != text:
+            return None
+        if key is not None and c.get("key") != key:
             return None
         raw = c.get("spans")
         if not isinstance(raw, list) or not raw:
@@ -464,8 +504,15 @@ def check_words(seg, audio_duration=None, thresholds=None):
         except (TypeError, ValueError):
             add(i, ch, "invalid", "bad_time_type")
             continue
+        if not (math.isfinite(s) and math.isfinite(e)):
+            add(i, ch, "invalid", "non_finite_time", start=str(s), end=str(e))
+            continue
         if e < s - 1e-6:
             add(i, ch, "invalid", "end_before_start", start=s, end=e)
+        zero_ok = (method == "pseudo" and w.get("alignmentStatus") == "failed")
+        if (method not in (CHAR_PUNCT, CHAR_SPACE, "unsupported")
+                and not zero_ok and e <= s + 1e-9):
+            add(i, ch, "invalid", "non_positive_duration", start=s, end=e)
         if s < -0.05:
             add(i, ch, "invalid", "negative_start", start=s, end=e)
         if audio_duration is not None and e > float(audio_duration) + 0.1:
@@ -474,6 +521,22 @@ def check_words(seg, audio_duration=None, thresholds=None):
         if s < seg_start - th["seg_slack"] or e > seg_end + th["seg_slack"]:
             add(i, ch, "invalid", "out_of_segment", start=s, end=e,
                 segment=[round(seg_start, 3), round(seg_end, 3)])
+        if prev_start is not None and s < prev_start - th["order_eps"]:
+            add(i, ch, "invalid", "start_regress", start=s,
+                prev_start=round(prev_start, 3))
+        # 同一字符同一时间重复出现：多半是拼接/重排时复制了一份。
+        prev_w = words[i - 1] if i > 0 else None
+        if isinstance(prev_w, dict):
+            try:
+                ps, pe = float(prev_w["start"]), float(prev_w["end"])
+            except (KeyError, TypeError, ValueError):
+                ps = pe = None
+            # 只有两个都有真实时长、又落在同一帧区间时才算异常；
+            # "APP" 这种文本本身就重复的字 + 10 ms 帧量化是正常现象，报 warning。
+            if (ps is not None and (prev_w.get("text") or prev_w.get("word")) == ch
+                    and abs(ps - s) < 1e-6 and abs(pe - e) < 1e-6
+                    and e > s + 1e-9):
+                add(i, ch, "warning", "duplicate_span", start=s, end=e)
 
         if method in (CHAR_PUNCT, CHAR_SPACE):
             if e - s > 1e-6:
@@ -505,6 +568,11 @@ def check_words(seg, audio_duration=None, thresholds=None):
             if prev_ctc_end is not None and s < prev_ctc_end - th["overlap"]:
                 add(i, ch, "warning", "overlap_prev",
                     start=s, prev_end=round(prev_ctc_end, 3))
+            if prev_ctc_end is not None and s < prev_ctc_end - th["overlap"]:
+                ov = prev_ctc_end - s
+                if ov > th["overlap_ratio"] * max(1e-3, dur):
+                    add(i, ch, "warning", "overlap_large",
+                        start=s, overlap=round(ov, 3), duration=round(dur, 3))
             if s <= seg_start + th["edge_window"] or e >= seg_end - th["edge_window"]:
                 ctc_edge += 1
             prev_ctc_end = e
@@ -528,6 +596,17 @@ def check_words(seg, audio_duration=None, thresholds=None):
             continue
         add(i, ch, "invalid", "unknown_method", method=method)
 
+    # 文本 ↔ 字符一一对应：缺字/多字/错位都要报出来，不能只看时间。
+    src = "".join(ch for ch in str(seg.get("text") or "") if not ch.isspace())
+    got = "".join((w.get("text") or w.get("word") or "")
+                  for w in words if not (w.get("text") or w.get("word") or "").isspace())
+    if src and got != src:
+        if len(got) != len(src):
+            add(-1, "", "invalid", "word_count_mismatch",
+                text_chars=len(src), word_chars=len(got))
+        else:
+            add(-1, "", "invalid", "text_mismatch",
+                text=src[:40], words=got[:40])
     if seg_status == "aligned":
         bad = [w for w in words if w.get("alignmentMethod") in
                ("pseudo", "unsupported")]
@@ -576,14 +655,31 @@ def align_segments(audio_path, segments, cancel=None, source=None,
     samples = raw.astype(np.float32) * 32768.0
     dur = len(samples) / float(sr)
     meta["duration"] = round(dur, 2)
-    # 内容指纹只算一次：源视频可能 6 GB，不能每段都读一遍。
-    afp = _audio_fp(source or audio_path)
+    # 指纹必须来自真正送进 CTC 的 WAV，不是 source 视频。流式 SHA256，
+    # 每次调用只做一遍；6 GB 源视频完全不读。
+    try:
+        wavfp = _wav_fingerprint(audio_path)
+    except (OSError, wave.Error) as exc:
+        for s in segments or []:
+            s["alignmentStatus"] = "unavailable"
+            s["alignmentMethod"] = "pseudo"
+        meta.update({"error": f"读音频指纹失败：{exc}", "status": "unavailable"})
+        _LAST = meta
+        return meta
+    afp = _fp_id(wavfp)
     mfp = _file_fp(MODEL)
-    tfp = _file_fp(TOKENS, full=True)
+    tfp = _file_fp(TOKENS)
     meta["audioFingerprint"] = afp
+    meta["audioSha256"] = wavfp["sha256"]
+    meta["audioFormat"] = {"sr": wavfp["sr"], "channels": wavfp["channels"],
+                           "sampleWidth": wavfp["sampleWidth"],
+                           "frames": wavfp["frames"],
+                           "preprocess": wavfp["preprocess"]}
     meta["modelFingerprint"] = mfp
     meta["tokensFingerprint"] = tfp
     meta["algo"] = ALGO_VERSION
+    meta["preprocess"] = PREPROC_VERSION
+    meta["cache"] = {"hits": 0, "misses": 0, "reasons": {}}
     meta["issues"] = {"warning": 0, "invalid": 0}
     meta["unsupportedChars"] = 0
     device = ""
@@ -615,7 +711,13 @@ def align_segments(audio_path, segments, cancel=None, source=None,
             meta["failed"] += 1
             continue
         key = json.dumps({
-            "v": ALGO_VERSION, "audio": afp,
+            "v": ALGO_VERSION,
+            # 第 96 轮：缓存键 = 实际 WAV 的完整 SHA256 + 采样参数 +
+            # 预处理实现版本 + 模型全量指纹 + 词表全量指纹 + 算法版本。
+            "audio": wavfp["sha256"],
+            "sr": wavfp["sr"], "ch": wavfp["channels"],
+            "sw": wavfp["sampleWidth"], "frames": wavfp["frames"],
+            "preproc": PREPROC_VERSION, "fpver": FP_VERSION,
             "model": mfp, "tokens": tfp,
             "pad": PAD, "minConf": MIN_CONF,
             "a": round(a, 3), "b": round(b, 3), "text": text,
@@ -623,10 +725,20 @@ def align_segments(audio_path, segments, cancel=None, source=None,
         cp = _cache_path(key)
         spans, confs = None, None
         if use_cache and cp.exists():
-            got = _load_cache(cp, text)
+            got = _load_cache(cp, text, key)
             if got:
                 spans, confs = got
                 meta["cacheHits"] += 1
+                meta["cache"]["hits"] += 1
+            else:
+                meta["cacheMisses"] = meta.get("cacheMisses", 0) + 1
+                meta["cache"]["misses"] += 1
+                meta["cache"]["reasons"]["stale_or_corrupt"] = (
+                    meta["cache"]["reasons"].get("stale_or_corrupt", 0) + 1)
+        elif use_cache:
+            meta["cache"]["misses"] += 1
+            meta["cache"]["reasons"]["absent"] = (
+                meta["cache"]["reasons"].get("absent", 0) + 1)
         if spans is None:
             chunk = samples[int(a * sr): int(b * sr)]
             logp, device = _emissions(chunk, sr)
@@ -649,7 +761,7 @@ def align_segments(audio_path, segments, cancel=None, source=None,
                 CACHE.mkdir(parents=True, exist_ok=True)
                 cp.write_text(json.dumps({"v": ALGO_VERSION, "spans": spans,
                                           "conf": confs, "a": a, "b": b,
-                                          "text": text},
+                                          "text": text, "key": key},
                                          ensure_ascii=False), encoding="utf-8")
             except OSError:
                 pass
@@ -694,10 +806,15 @@ def align_segments(audio_path, segments, cancel=None, source=None,
                 s0 = tail_start + tail_i * tail_step
                 s1 = s0 + tail_step
                 tail_i += 1
+                # 段落尾部已经没有音频可分了（tail_step≈0）：这个字没有任何
+                # 声学支持，标 failed 而不是伪造成一个 0.01 s 的"时间"。
+                no_tail = tail_step <= 0.001
                 out.append({"word": ch, "text": ch,
                             "start": round(s0, 3), "end": round(s1, 3),
                             "confidence": None, "alignmentMethod": "pseudo",
-                            "alignmentStatus": "pseudo", "estimatedTime": True})
+                            "alignmentStatus": "failed" if no_tail else "pseudo",
+                            "estimatedTime": True,
+                            "reason": "no_acoustic_coverage"})
                 prev_end = s1
                 continue
             s0, s1 = times[ki]
@@ -711,7 +828,7 @@ def align_segments(audio_path, segments, cancel=None, source=None,
                         "alignmentStatus": "aligned"})
             ki += 1
             used += 1
-        seg["words"] = out
+        seg["words"] = norm_words(out, n)
         # 短语级：中文没有空格，这里按标点和 ≥350ms 停顿分组。
         # 不是语言学分词，但对字幕断行 / Agent 定位够用。
         phrases = []

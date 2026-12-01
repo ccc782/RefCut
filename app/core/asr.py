@@ -33,6 +33,13 @@ if str(APP_DIR) not in sys.path:
 CACHE = Path(os.environ.get("TEMP", "/tmp")) / "refcut-asr"
 CACHE.mkdir(parents=True, exist_ok=True)
 
+try:
+    from core.alignmeta import (norm_words, norm_caption, cue_status,
+                                METHOD_PUNCT, METHOD_SPACE)
+except ImportError:  # 直接跑 app/core/asr.py 时
+    from alignmeta import (norm_words, norm_caption, cue_status,
+                           METHOD_PUNCT, METHOD_SPACE)
+
 # 国内访问 HF 经常断，默认走镜像；用户设了 HF_ENDPOINT 就用他的
 if not os.environ.get("HF_ENDPOINT"):
     os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
@@ -653,45 +660,43 @@ def _wtext(w):
 
 
 def _cue_from_words(buf, seg_index):
-    """一组词 → 字幕条，并把字符级对齐状态一起带上。"""
-    text = "".join(_wtext(w) for w in buf).strip()
+    """一组词 → 字幕条，并把字符级对齐状态一起带上。
+
+    第 96 轮：走 alignmeta.norm_words，逐字的 estimatedTime / reason /
+    alignmentReason / alignmentConfidence 不再在这里被丢掉。
+    """
+    words = norm_words(buf, seg_index)
+    text = "".join(_wtext(w) for w in words).strip()
     if not text:
         return None
-    chars = [w for w in buf
-             if (w.get("alignmentMethod") or "") not in ("punctuation", "whitespace")]
-    ctc = [w for w in chars if w.get("alignmentMethod") == "ctc"]
-    pseudo = [w for w in chars if w.get("alignmentMethod") == "pseudo"]
-    unsupported = [w for w in chars if w.get("alignmentMethod") == "unsupported"]
-    if chars and len(ctc) == len(chars):
-        status = "aligned"
-    elif ctc:
-        status = "partial"
-    else:
-        status = "pseudo"
+    chars = [w for w in words
+             if w["alignmentMethod"] not in (METHOD_PUNCT, METHOD_SPACE)]
+    ctc = [w for w in chars if w["alignmentMethod"] == "ctc"]
+    pseudo = [w for w in chars if w["alignmentMethod"] == "pseudo"]
+    unsupported = [w for w in chars if w["alignmentMethod"] == "unsupported"]
+    status, method = cue_status(words)
     if unsupported:
         # 有词表外的字就不算完整对齐，哪怕其余字全是 CTC。
         status = "partial"
-    method = ("ctc" if chars and len(ctc) == len(chars)
-              else "mixed" if ctc else "pseudo")
     confs = [w.get("confidence") for w in ctc if w.get("confidence") is not None]
     conf = round(sum(confs) / len(confs), 4) if confs else None
+    estimated = any(w.get("estimatedTime") for w in chars)
+    reasons = sorted({w.get("reason") for w in chars if w.get("reason")})
     return {
-        "start": round(float(buf[0]["start"]), 3),
-        "end": round(float(buf[-1]["end"]), 3),
+        "start": round(float(words[0]["start"]), 3),
+        "end": round(float(words[-1]["end"]), 3),
         "text": text,
         "alignmentStatus": status,
         "alignmentMethod": method,
         "alignmentConfidence": conf,
+        "estimatedTime": estimated,
+        "reason": ",".join(reasons),
+        "alignmentReason": ",".join(sorted({w.get("alignmentReason") or ""
+                                            for w in chars})).strip(","),
         "alignmentChars": {"ctc": len(ctc), "pseudo": len(pseudo),
                            "unsupported": len(unsupported), "total": len(chars)},
         "sourceSegments": [seg_index],
-        "words": [{"text": _wtext(w),
-                   "start": round(float(w["start"]), 3),
-                   "end": round(float(w["end"]), 3),
-                   "method": w.get("alignmentMethod") or "",
-                   "status": w.get("alignmentStatus") or "",
-                   "confidence": w.get("confidence"),
-                   "segmentIndex": seg_index} for w in buf],
+        "words": words,
     }
 
 
@@ -707,7 +712,7 @@ def to_captions(segments, max_chars=16, max_dur=4.0, min_dur=0.6):
         text = (s.get("text") or "").strip()
         if not text:
             continue
-        words = s.get("words") or []
+        words = norm_words(s.get("words") or [], si)
         if words:
             buf = []
             for w in words:
@@ -736,6 +741,9 @@ def to_captions(segments, max_chars=16, max_dur=4.0, min_dur=0.6):
                                  "alignmentStatus": "pseudo",
                                  "alignmentMethod": "pseudo",
                                  "alignmentConfidence": None,
+                                 "estimatedTime": True,
+                                 "reason": "no_word_timestamps",
+                                 "alignmentReason": "no_word_timestamps",
                                  "alignmentChars": {"ctc": 0, "pseudo": len(piece),
                                                     "unsupported": 0,
                                                     "total": len(piece)},
@@ -773,6 +781,9 @@ def captions_to_clips(cues, track="T1", limit=None):
                 "status": c.get("alignmentStatus"),
                 "method": c.get("alignmentMethod"),
                 "confidence": c.get("alignmentConfidence"),
+                "estimatedTime": bool(c.get("estimatedTime")),
+                "reason": c.get("reason") or "",
+                "alignmentReason": c.get("alignmentReason") or "",
                 "chars": c.get("alignmentChars") or {},
                 "sourceSegments": c.get("sourceSegments") or [],
                 "words": c.get("words") or [],

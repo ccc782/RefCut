@@ -1,0 +1,99 @@
+{
+ "ok": true,
+ "cacheDir": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut96-cache-oob9oosm\\cache",
+ "cases": [
+  {
+   "case": "first_miss_absent",
+   "ok": true,
+   "detail": {
+    "reason": "absent",
+    "sha": "7bf26780838b4528",
+    "fp": "wav:16000Hz/1ch/16bit:7bf26780838b4528"
+   }
+  },
+  {
+   "case": "second_hit",
+   "ok": true,
+   "detail": {
+    "hits": 1,
+    "status": "partial"
+   }
+  },
+  {
+   "case": "middle_byte_same_size_mtime",
+   "ok": true,
+   "detail": {
+    "hit": 0,
+    "shaChanged": true
+   }
+  },
+  {
+   "case": "tail_byte",
+   "ok": true,
+   "detail": {
+    "hit": 0
+   }
+  },
+  {
+   "case": "resample_8k",
+   "ok": true,
+   "detail": {
+    "sr": 8000,
+    "hit": 0
+   }
+  },
+  {
+   "case": "preprocess_version",
+   "ok": true,
+   "detail": {
+    "hit": 0
+   }
+  },
+  {
+   "case": "model_changed",
+   "ok": true,
+   "detail": {
+    "hit": 0,
+    "model": "fake.onnx:18:288c41fe2f8d30443b9c"
+   }
+  },
+  {
+   "case": "tokens_changed",
+   "ok": true,
+   "detail": {
+    "hit": 0,
+    "tokens": "tokens.txt:28:e71da492fb0eb9ec1551"
+   }
+  },
+  {
+   "case": "source_arg_not_in_key",
+   "ok": true,
+   "detail": {
+    "hitWithOtherSource": 1
+   }
+  },
+  {
+   "case": "cache_hit_same_result",
+   "ok": true,
+   "detail": {
+    "identicalWords": 4
+   }
+  },
+  {
+   "case": "corrupt_cache_recovery",
+   "ok": true,
+   "detail": {
+    "hit": 0,
+    "reason": "stale_or_corrupt"
+   }
+  },
+  {
+   "case": "stream_sha256_full_file",
+   "ok": true,
+   "detail": {
+    "differs": true,
+    "copyIdentical": true
+   }
+  }
+ ]
+}
