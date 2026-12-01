@@ -1,0 +1,135 @@
+{
+ "ok": true,
+ "cases": [
+  {
+   "case": "all_real_aligned",
+   "ok": true,
+   "detail": {
+    "status": "aligned"
+   }
+  },
+  {
+   "case": "estimated_ctc_partial",
+   "ok": true,
+   "detail": {
+    "status": "partial",
+    "real": 1
+   }
+  },
+  {
+   "case": "ctc_status_partial_not_real",
+   "ok": true,
+   "detail": {
+    "status": "pseudo"
+   }
+  },
+  {
+   "case": "zero_duration_not_real",
+   "ok": true,
+   "detail": {
+    "end_eq_start": true
+   }
+  },
+  {
+   "case": "reversed_time_not_real",
+   "ok": true,
+   "detail": {
+    "end_lt_start": true
+   }
+  },
+  {
+   "case": "nan_time_not_real",
+   "ok": true,
+   "detail": {
+    "nan": true
+   }
+  },
+  {
+   "case": "inf_time_not_real",
+   "ok": true,
+   "detail": {
+    "inf": true
+   }
+  },
+  {
+   "case": "pseudo_only",
+   "ok": true,
+   "detail": {
+    "status": "pseudo"
+   }
+  },
+  {
+   "case": "unsupported_only",
+   "ok": true,
+   "detail": {
+    "status": "partial",
+    "method": "unsupported"
+   }
+  },
+  {
+   "case": "mixed_real_unsupported",
+   "ok": true,
+   "detail": {
+    "status": "partial"
+   }
+  },
+  {
+   "case": "all_failed",
+   "ok": true,
+   "detail": {
+    "status": "failed"
+   }
+  },
+  {
+   "case": "norm_caption_downgrades",
+   "ok": true,
+   "detail": {
+    "status": "pseudo",
+    "recorded": "aligned"
+   }
+  },
+  {
+   "case": "norm_caption_idempotent",
+   "ok": true,
+   "detail": {
+    "status": "aligned"
+   }
+  },
+  {
+   "case": "norm_caption_est_flag",
+   "ok": true,
+   "detail": {
+    "status": "partial"
+   }
+  },
+  {
+   "case": "norm_caption_legacy_no_words",
+   "ok": true,
+   "detail": {
+    "legacy": true
+   }
+  },
+  {
+   "case": "cue_estimated_not_aligned",
+   "ok": true,
+   "detail": {
+    "status": "partial"
+   }
+  },
+  {
+   "case": "subsync_cue_status",
+   "ok": true,
+   "detail": {
+    "status": "aligned"
+   }
+  },
+  {
+   "case": "doc_stale_status_corrected",
+   "ok": true,
+   "detail": {
+    "status": "pseudo",
+    "recorded": "aligned"
+   }
+  }
+ ]
+}

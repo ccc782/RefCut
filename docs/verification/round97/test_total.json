@@ -1,0 +1,31 @@
+{
+ "ok": true,
+ "total": {
+  "pass": 115,
+  "fail": 0,
+  "skip": 0
+ },
+ "suites": [
+  {
+   "suite": "test_cue_status(97)",
+   "rc": 0,
+   "total": 18,
+   "pass": 18,
+   "fail": 0
+  },
+  {
+   "suite": "test_cache_full_sha(97)",
+   "rc": 0,
+   "total": 9,
+   "pass": 9,
+   "fail": 0
+  },
+  {
+   "suite": "round96_regression",
+   "rc": 0,
+   "pass": 88,
+   "fail": 0,
+   "total": 88
+  }
+ ]
+}

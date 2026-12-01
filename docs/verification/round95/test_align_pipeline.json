@@ -86,7 +86,9 @@
      "ctc": 2,
      "pseudo": 2,
      "unsupported": 0,
-     "total": 4
+     "total": 4,
+     "real": 2,
+     "failed": 0
     }
    }
   },

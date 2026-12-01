@@ -20,6 +20,7 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 ALIGNED = "aligned"
@@ -137,33 +138,65 @@ def norm_words(words, seg_index: int | None = None,
 
 
 def cue_status(words) -> tuple[str, str]:
-    """字符状态集合 → (字幕状态, 字幕方法)。"""
+    """字符状态集合 → (字幕状态, 字幕方法)。
+
+    第 97 轮起不再"看到 ctc 就算对齐"。只有 :func:`word_is_real`
+    为真的字符才计入真实对齐：
+
+        method == ctc
+        status == aligned
+        estimatedTime 为假
+        start/end 均为有限数值且 end > start
+
+    全真 → aligned；有真但不全 → partial；全假 → pseudo / failed。
+    词表外字符（unsupported）单独成 partial —— 它们本来就不该被
+    算进"完整对齐"，但也不能整体判成 pseudo。
+    """
     chars = [w for w in (words or [])
-             if (w.get("alignmentMethod") or "") not in (METHOD_PUNCT, METHOD_SPACE)]
+             if isinstance(w, dict)
+             and (w.get("alignmentMethod") or w.get("method") or "")
+             not in (METHOD_PUNCT, METHOD_SPACE)]
     if not chars:
         return PSEUDO, METHOD_PSEUDO
-    ctc = [w for w in chars if w.get("alignmentMethod") == METHOD_CTC]
-    unsup = [w for w in chars if w.get("alignmentMethod") == METHOD_UNSUPPORTED]
-    if len(ctc) == len(chars):
+    real = sum(1 for w in chars if word_is_real(w))
+    if real == len(chars):
         return ALIGNED, METHOD_CTC
-    if ctc:
+    if real:
         return PARTIAL, "mixed"
+    failed = sum(1 for w in chars
+                 if (w.get("alignmentStatus") or w.get("status"))
+                 in (FAILED, UNAVAILABLE))
+    if failed == len(chars):
+        return FAILED, FAILED
+    unsup = [w for w in chars
+             if (w.get("alignmentMethod") or w.get("method"))
+             == METHOD_UNSUPPORTED]
     if unsup:
         return PARTIAL, METHOD_UNSUPPORTED
     return PSEUDO, METHOD_PSEUDO
 
 
 def norm_caption(cap: dict | None, *, default_status: str | None = None) -> dict | None:
-    """字幕条 caption 子对象 → 规范结构；words 逐个走 norm_word。"""
+    """字幕条 caption 子对象 → 规范结构；words 逐个走 norm_word。
+
+    第 97 轮：字幕级状态必须服从字符级真实状态。只要带 words，
+    顶层 status/method 一律由 :func:`cue_status` 重算；读进来的旧值
+    留在 ``statusRecorded`` 里备查，不再覆盖真实结论。
+    """
     if not isinstance(cap, dict) or not cap:
         return None
     words = norm_words(cap.get("words") or [])
-    status = str(cap.get("status") or cap.get("alignmentStatus") or
-                 default_status or "")
-    method = str(cap.get("method") or cap.get("alignmentMethod") or "")
-    if not status:
-        status, calc = cue_status(words)
-        method = method or calc
+    # 原始记录：优先保留第一次写下的值，二次规范化不会把它覆盖成降级结果。
+    recorded = str(cap.get("statusRecorded") or
+                   cap.get("status") or cap.get("alignmentStatus") or
+                   default_status or "")
+    calc_status, calc_method = cue_status(words)
+    old_method = str(cap.get("method") or cap.get("alignmentMethod") or "")
+    if words:
+        status, method = calc_status, calc_method
+    else:
+        status = recorded or calc_status
+        method = old_method or calc_method
     conf = cap.get("confidence")
     if conf is None:
         conf = cap.get("alignmentConfidence")
@@ -177,6 +210,9 @@ def norm_caption(cap: dict | None, *, default_status: str | None = None) -> dict
             chars[str(k)] = int(v)
         except (TypeError, ValueError):
             continue
+    if words:
+        # 计数以真实字符为准重算；旧存档里额外的键保留，不删。
+        chars.update(_char_counts(words))
     segs = []
     for x in cap.get("sourceSegments") or []:
         try:
@@ -184,7 +220,10 @@ def norm_caption(cap: dict | None, *, default_status: str | None = None) -> dict
         except (TypeError, ValueError):
             continue
     est = bool(cap.get("estimatedTime")) or any(w["estimatedTime"] for w in words)
-    return {
+    if est and status == ALIGNED:
+        # aligned 的前提是 estimatedTime 为假；旧字幕条上残留的会在这里降级。
+        status = PARTIAL
+    out = {
         "status": status,
         "alignmentStatus": status,
         "method": method,
@@ -197,10 +236,44 @@ def norm_caption(cap: dict | None, *, default_status: str | None = None) -> dict
         "sourceSegments": segs,
         "words": words,
     }
+    if recorded:
+        out["statusRecorded"] = recorded
+    return out
 
 
 def word_is_real(w: dict) -> bool:
-    """只有 CTC 且非估算才算真实语音时间。"""
-    return (w.get("alignmentMethod") == METHOD_CTC
-            and not w.get("estimatedTime")
-            and w.get("alignmentStatus") in (ALIGNED, PARTIAL))
+    """严格判定：只有 CTC + aligned + 非估算 + 有效时间才算真实语音时间。
+
+    第 96 轮的旧口径把 ``partial`` 也算真，并且不检查时间本身是否
+    可信；结果是"ctc 但按字数均分/时间倒挂"的字符也能撑起 aligned
+    字幕。第 97 轮起这些一律不算。
+    """
+    if (w.get("alignmentMethod") or w.get("method")) != METHOD_CTC:
+        return False
+    if (w.get("alignmentStatus") or w.get("status")) != ALIGNED:
+        return False
+    if w.get("estimatedTime"):
+        return False
+    s = _num(w.get("start"))
+    e = _num(w.get("end"))
+    if s is None or e is None:
+        return False
+    if not (math.isfinite(s) and math.isfinite(e)):
+        return False
+    return e > s
+
+
+def _char_counts(words) -> dict:
+    """按真实口径统计字符分布；供字幕条 chars 字段重算。"""
+    chars = [w for w in (words or [])
+             if (w.get("alignmentMethod") or "") not in (METHOD_PUNCT, METHOD_SPACE)]
+    ctc = sum(1 for w in chars if w.get("alignmentMethod") == METHOD_CTC)
+    pseudo = sum(1 for w in chars if w.get("alignmentMethod") == METHOD_PSEUDO)
+    uns = sum(1 for w in chars
+              if w.get("alignmentMethod") == METHOD_UNSUPPORTED)
+    failed = sum(1 for w in chars
+                 if w.get("alignmentStatus") in (FAILED, UNAVAILABLE))
+    return {"ctc": ctc, "pseudo": pseudo, "unsupported": uns,
+            "total": len(chars), "real": sum(1 for w in chars
+                                             if word_is_real(w)),
+            "failed": failed}

@@ -66,10 +66,12 @@ CHAR_SUPPORTED = "supported"
 CHAR_UNSUPPORTED = "unsupported"
 
 # 改对齐算法、特征或阈值时必须动它，否则旧缓存会冒充新结果。
-ALGO_VERSION = "ctc-align-3"
+# 第 97 轮：缓存键里的模型/词表指纹从 20 位截断改为完整 SHA256，
+# 键语义变了，版本必须跟着走，旧缓存自然失效。
+ALGO_VERSION = "ctc-align-4"
 # 音频预处理实现版本：fbank 参数、LFR、增益、CMVN 规则任何一处变了都要动。
 PREPROC_VERSION = "fbank80-lfr7x6-povey-20-400-nodither-gain32768-cmvn-sess-v1"
-FP_VERSION = 3
+FP_VERSION = 4
 FP_CHUNK = 1 << 20
 
 # 字符级异常检测阈值。只报警，不直接判失败。
@@ -383,11 +385,15 @@ def _file_fp(path, full=True):
     第 95 轮是"头/中/尾各 1 MB"抽样，改动落在采样块之间就会误命中。
     第 96 轮起模型、词表这类小文件一律全量；``full`` 参数保留只为兼容
     老调用点，传 False 也仍然是全量。
+
+    第 97 轮：返回 **完整 64 位十六进制** SHA256。此前截断到前 20 位，
+    模型/词表后段字节变化在缓存键上无法区分。截断只保留在给人看的
+    ``_fp_id`` 一行里（前 16 位），缓存键与 meta 里一律用完整值。
     """
     try:
         p = Path(path)
         size = p.stat().st_size
-        return f"{p.name}:{size}:{_sha256_stream(p)[:20]}"
+        return f"{p.name}:{size}:{_sha256_stream(p)}"
     except OSError:
         return str(path)
 

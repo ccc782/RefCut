@@ -1,6 +1,6 @@
 {
  "ok": true,
- "cacheDir": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut96-cache-oob9oosm\\cache",
+ "cacheDir": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut96-cache-_ntyu3b4\\cache",
  "cases": [
   {
    "case": "first_miss_absent",
@@ -54,7 +54,7 @@
    "ok": true,
    "detail": {
     "hit": 0,
-    "model": "fake.onnx:18:288c41fe2f8d30443b9c"
+    "model": "fake.onnx:18:288c41fe2f8d30443b9cea689d5021908a575889c2a806ca3b9e4703798efbd4"
    }
   },
   {
@@ -62,7 +62,7 @@
    "ok": true,
    "detail": {
     "hit": 0,
-    "tokens": "tokens.txt:28:e71da492fb0eb9ec1551"
+    "tokens": "tokens.txt:28:e71da492fb0eb9ec1551c3bfe941f8e3d0d0d57a13b42cc651478695a960f165"
    }
   },
   {

@@ -1,6 +1,6 @@
 {
  "ok": true,
- "cacheDir": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut95-cache-bw08pobl\\cache",
+ "cacheDir": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut95-cache-qkwfunr3\\cache",
  "cases": [
   {
    "case": "first_miss",
@@ -32,15 +32,15 @@
    "ok": true,
    "detail": {
     "hit": 0,
-    "tokensFingerprint": "tokens.txt:315912:44fb44448a253868c967"
+    "tokensFingerprint": "tokens.txt:315912:44fb44448a253868c967763d7170a9186ad97748fd267e20249212b8c7049819"
    }
   },
   {
    "case": "model_fingerprint",
    "ok": true,
    "detail": {
-    "real": "model.int8.onnx:239233841:c71f0ce00bec95b07744",
-    "fake": "fake.onnx:65536:b00b45f6412bb51bc496"
+    "real": "model.int8.onnx:239233841:c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+    "fake": "fake.onnx:65536:b00b45f6412bb51bc496d629be1f6dc38b416419c9c80f771a4e79f9721de5f6"
    }
   },
   {

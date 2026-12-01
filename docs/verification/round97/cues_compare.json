@@ -1,0 +1,112 @@
+{
+ "beforeFile": "cues_before.json",
+ "afterFile": "cues_after.json",
+ "assets": [
+  {
+   "asset": "4min",
+   "before": {
+    "cues": 128,
+    "status": {
+     "aligned": 126,
+     "pseudo": 1,
+     "partial": 1
+    },
+    "cueChars": 1697,
+    "realChars": 1692,
+    "realRatio": 0.9971,
+    "cuesAllReal": 126,
+    "cuesZeroReal": 1,
+    "statusAlignedAndAllReal": 126,
+    "statusAlignedButNotAllReal": 0
+   },
+   "after": {
+    "cues": 128,
+    "status": {
+     "aligned": 126,
+     "pseudo": 1,
+     "partial": 1
+    },
+    "cueChars": 1697,
+    "realChars": 1692,
+    "realRatio": 0.9971,
+    "cuesAllReal": 126,
+    "cuesZeroReal": 1,
+    "statusAlignedAndAllReal": 126,
+    "statusAlignedButNotAllReal": 0
+   },
+   "statusDelta": {}
+  },
+  {
+   "asset": "20min",
+   "before": {
+    "cues": 625,
+    "status": {
+     "aligned": 621,
+     "partial": 2,
+     "pseudo": 2
+    },
+    "cueChars": 8132,
+    "realChars": 8111,
+    "realRatio": 0.9974,
+    "cuesAllReal": 621,
+    "cuesZeroReal": 2,
+    "statusAlignedAndAllReal": 621,
+    "statusAlignedButNotAllReal": 0
+   },
+   "after": {
+    "cues": 625,
+    "status": {
+     "aligned": 621,
+     "partial": 2,
+     "pseudo": 2
+    },
+    "cueChars": 8132,
+    "realChars": 8111,
+    "realRatio": 0.9974,
+    "cuesAllReal": 621,
+    "cuesZeroReal": 2,
+    "statusAlignedAndAllReal": 621,
+    "statusAlignedButNotAllReal": 0
+   },
+   "statusDelta": {}
+  },
+  {
+   "asset": "60min",
+   "before": {
+    "cues": 1152,
+    "status": {
+     "aligned": 1038,
+     "partial": 67,
+     "pseudo": 47
+    },
+    "cueChars": 12045,
+    "realChars": 11561,
+    "realRatio": 0.9598,
+    "cuesAllReal": 1038,
+    "cuesZeroReal": 47,
+    "statusAlignedAndAllReal": 1038,
+    "statusAlignedButNotAllReal": 0
+   },
+   "after": {
+    "cues": 1152,
+    "status": {
+     "aligned": 1038,
+     "partial": 67,
+     "failed": 10,
+     "pseudo": 37
+    },
+    "cueChars": 12045,
+    "realChars": 11561,
+    "realRatio": 0.9598,
+    "cuesAllReal": 1038,
+    "cuesZeroReal": 47,
+    "statusAlignedAndAllReal": 1038,
+    "statusAlignedButNotAllReal": 0
+   },
+   "statusDelta": {
+    "failed": 10,
+    "pseudo": -10
+   }
+  }
+ ]
+}

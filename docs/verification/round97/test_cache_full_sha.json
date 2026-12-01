@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "cacheDir": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut97-fp-vevfm5nu\\cache",
+ "cases": [
+  {
+   "case": "file_fp_64_hex",
+   "ok": true,
+   "detail": {
+    "modelFp": "model.onnx:4096:016e1ecb51650bef2394f52662bd7706375306efb5fba76b97983df9ee3568f9",
+    "hexLen": 64
+   }
+  },
+  {
+   "case": "algo_version",
+   "ok": true,
+   "detail": {
+    "algo": "ctc-align-4",
+    "fpver": 4
+   }
+  },
+  {
+   "case": "baseline_miss_fp64",
+   "ok": true,
+   "detail": {
+    "modelHex": 64,
+    "tokensHex": 64
+   }
+  },
+  {
+   "case": "second_hit",
+   "ok": true,
+   "detail": {
+    "hits": 1
+   }
+  },
+  {
+   "case": "cache_key_full_fp",
+   "ok": true,
+   "detail": {
+    "keyModelHex": 64
+   }
+  },
+  {
+   "case": "model_tail_byte_invalidates",
+   "ok": true,
+   "detail": {
+    "hit": 0,
+    "changed": true
+   }
+  },
+  {
+   "case": "tokens_middle_byte_invalidates",
+   "ok": true,
+   "detail": {
+    "hit": 0
+   }
+  },
+  {
+   "case": "restore_content_hits",
+   "ok": true,
+   "detail": {
+    "hits": 1,
+    "restored": true
+   }
+  },
+  {
+   "case": "file_name_part_of_fp",
+   "ok": true,
+   "detail": {
+    "namePartOfFp": true
+   }
+  }
+ ]
+}

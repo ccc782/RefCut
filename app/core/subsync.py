@@ -124,8 +124,12 @@ def _cue_words(buf):
     ctc = [w for w in chars if w.get("method") == "ctc"]
     pseudo = [w for w in chars if w.get("method") == "pseudo"]
     unsupported = [w for w in chars if w.get("method") == "unsupported"]
+    # 第 97 轮：状态由真实字符判定，必须把时间与估算标记一起交给
+    # cue_status，否则只凭 method 会把"ctc 但时间不可信"算成 aligned。
     status, method = cue_status([{"alignmentMethod": w.get("method"),
-                                  "alignmentStatus": w.get("status")}
+                                  "alignmentStatus": w.get("status"),
+                                  "start": w.get("s"), "end": w.get("e"),
+                                  "estimatedTime": w.get("estimatedTime")}
                                  for w in buf])
     if unsupported:
         status = "partial"
