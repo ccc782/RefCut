@@ -1,0 +1,49 @@
+{
+ "name": "20min",
+ "video": "v20.mp4",
+ "asr": {
+  "segments": 144,
+  "duration": 1200.19
+ },
+ "alignment": {
+  "engine": "sensevoice-ctc",
+  "model": "model.int8.onnx",
+  "device": "cpu",
+  "segments": 144,
+  "aligned": 141,
+  "partial": 2,
+  "failed": 1,
+  "duration": 1200.19,
+  "cacheHits": 143,
+  "error": "",
+  "audioFingerprint": "v20.mp4:280085567:1796097720245247200",
+  "seconds": 2.201,
+  "status": "partial"
+ },
+ "wallSeconds": 4.239,
+ "stats": {
+  "chars": 8132,
+  "ctcChars": 8111,
+  "pseudoChars": 21,
+  "deltaVsPseudo": {
+   "mean": 0.485,
+   "p50": 0.338,
+   "p90": 0.901,
+   "max": 11.147
+  },
+  "alignedGapsOver250ms": 182,
+  "pseudoGapsOver250ms": 147
+ },
+ "vram": {
+  "known": false,
+  "state": "unknown",
+  "gpu": "AMD Radeon RX 7650 GRE",
+  "totalMB": 4095,
+  "usedMB": -1,
+  "freeMB": -1,
+  "processMB": 0,
+  "source": "process-counter",
+  "reason": "AMD/Intel 无全局已用显存接口；只能读进程专用占用（gpuMemorySource=process）"
+ },
+ "device": "cpu"
+}

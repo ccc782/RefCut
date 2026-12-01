@@ -1,0 +1,1490 @@
+{
+ "total": 106,
+ "voiced": 101,
+ "rows": [
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "不",
+   "start": 178.96,
+   "end": 179.02,
+   "confidence": 0.9984,
+   "rmsDB": -18.7,
+   "preRmsDB": -14.8,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "是",
+   "start": 179.02,
+   "end": 179.08,
+   "confidence": 0.9987,
+   "rmsDB": -19.1,
+   "preRmsDB": -15.9,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "我",
+   "start": 179.2,
+   "end": 179.26,
+   "confidence": 0.9994,
+   "rmsDB": -18.6,
+   "preRmsDB": -15.3,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "原",
+   "start": 179.38,
+   "end": 179.44,
+   "confidence": 0.9993,
+   "rmsDB": -22.0,
+   "preRmsDB": -14.7,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "本",
+   "start": 179.44,
+   "end": 179.5,
+   "confidence": 0.9996,
+   "rmsDB": -36.7,
+   "preRmsDB": -18.9,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "原",
+   "start": 179.74,
+   "end": 179.8,
+   "confidence": 0.9991,
+   "rmsDB": -13.6,
+   "preRmsDB": -20.0,
+   "onsetLike": true
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "本",
+   "start": 179.86,
+   "end": 179.92,
+   "confidence": 0.9999,
+   "rmsDB": -28.6,
+   "preRmsDB": -20.9,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "不",
+   "start": 180.04,
+   "end": 180.1,
+   "confidence": 0.9999,
+   "rmsDB": -19.5,
+   "preRmsDB": -14.2,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "叫",
+   "start": 180.16,
+   "end": 180.22,
+   "confidence": 0.9926,
+   "rmsDB": -23.3,
+   "preRmsDB": -21.5,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "这",
+   "start": 180.28,
+   "end": 180.34,
+   "confidence": 0.9975,
+   "rmsDB": -28.1,
+   "preRmsDB": -25.4,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "个",
+   "start": 180.34,
+   "end": 180.4,
+   "confidence": 0.9991,
+   "rmsDB": -33.0,
+   "preRmsDB": -27.6,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "名",
+   "start": 180.46,
+   "end": 180.52,
+   "confidence": 0.9999,
+   "rmsDB": -15.9,
+   "preRmsDB": -18.8,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "字",
+   "start": 180.52,
+   "end": 180.64,
+   "confidence": 0.8863,
+   "rmsDB": -23.6,
+   "preRmsDB": -15.3,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "然",
+   "start": 180.76,
+   "end": 180.82,
+   "confidence": 0.9963,
+   "rmsDB": -16.7,
+   "preRmsDB": -17.0,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "后",
+   "start": 180.82,
+   "end": 180.94,
+   "confidence": 0.9283,
+   "rmsDB": -21.4,
+   "preRmsDB": -17.4,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "我",
+   "start": 180.94,
+   "end": 181.0,
+   "confidence": 0.9881,
+   "rmsDB": -14.8,
+   "preRmsDB": -20.1,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "收",
+   "start": 181.06,
+   "end": 181.12,
+   "confidence": 0.0274,
+   "rmsDB": -15.3,
+   "preRmsDB": -17.9,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "后",
+   "start": 181.18,
+   "end": 181.24,
+   "confidence": 0.9904,
+   "rmsDB": -22.8,
+   "preRmsDB": -20.0,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "了",
+   "start": 181.3,
+   "end": 181.36,
+   "confidence": 0.9788,
+   "rmsDB": -19.3,
+   "preRmsDB": -22.8,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "我",
+   "start": 181.42,
+   "end": 181.48,
+   "confidence": 0.9878,
+   "rmsDB": -18.7,
+   "preRmsDB": -18.6,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "才",
+   "start": 181.48,
+   "end": 181.54,
+   "confidence": 0.9935,
+   "rmsDB": -22.3,
+   "preRmsDB": -17.6,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "改",
+   "start": 181.6,
+   "end": 181.66,
+   "confidence": 0.9995,
+   "rmsDB": -18.9,
+   "preRmsDB": -21.6,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "了",
+   "start": 181.66,
+   "end": 181.72,
+   "confidence": 0.6151,
+   "rmsDB": -20.0,
+   "preRmsDB": -19.4,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "个",
+   "start": 181.84,
+   "end": 181.9,
+   "confidence": 0.9983,
+   "rmsDB": -29.2,
+   "preRmsDB": -26.6,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "名",
+   "start": 181.96,
+   "end": 181.98,
+   "confidence": 0.9995,
+   "rmsDB": -46.0,
+   "preRmsDB": -26.1,
+   "onsetLike": false
+  },
+  {
+   "group": "正常语速",
+   "seg": [
+    176.92,
+    181.96
+   ],
+   "char": "字",
+   "start": 181.96,
+   "end": 181.98,
+   "confidence": 0.9988,
+   "rmsDB": -46.0,
+   "preRmsDB": -26.1,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "然",
+   "start": 41.5,
+   "end": 41.56,
+   "confidence": 0.3066,
+   "rmsDB": -18.9,
+   "preRmsDB": -15.3,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "后",
+   "start": 41.56,
+   "end": 41.68,
+   "confidence": 0.7588,
+   "rmsDB": -19.9,
+   "preRmsDB": -16.3,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "把",
+   "start": 41.68,
+   "end": 41.74,
+   "confidence": 0.9966,
+   "rmsDB": -16.4,
+   "preRmsDB": -21.6,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "我",
+   "start": 41.74,
+   "end": 41.8,
+   "confidence": 0.9979,
+   "rmsDB": -18.8,
+   "preRmsDB": -17.7,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "的",
+   "start": 41.8,
+   "end": 41.92,
+   "confidence": 0.8158,
+   "rmsDB": -21.8,
+   "preRmsDB": -17.2,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "订",
+   "start": 41.92,
+   "end": 41.98,
+   "confidence": 0.9998,
+   "rmsDB": -26.0,
+   "preRmsDB": -34.1,
+   "onsetLike": true
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "单",
+   "start": 41.98,
+   "end": 42.1,
+   "confidence": 0.75,
+   "rmsDB": -15.8,
+   "preRmsDB": -27.0,
+   "onsetLike": true
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "取",
+   "start": 42.1,
+   "end": 42.16,
+   "confidence": 1.0,
+   "rmsDB": -16.8,
+   "preRmsDB": -14.1,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "消",
+   "start": 42.22,
+   "end": 42.28,
+   "confidence": 0.9999,
+   "rmsDB": -15.8,
+   "preRmsDB": -23.0,
+   "onsetLike": true
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "了",
+   "start": 42.28,
+   "end": 42.34,
+   "confidence": 0.9976,
+   "rmsDB": -13.7,
+   "preRmsDB": -16.7,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "本",
+   "start": 42.46,
+   "end": 42.52,
+   "confidence": 0.9992,
+   "rmsDB": -16.3,
+   "preRmsDB": -17.2,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "来",
+   "start": 42.52,
+   "end": 42.58,
+   "confidence": 0.9995,
+   "rmsDB": -18.4,
+   "preRmsDB": -17.2,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "我",
+   "start": 42.64,
+   "end": 42.7,
+   "confidence": 0.9991,
+   "rmsDB": -26.5,
+   "preRmsDB": -24.4,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "还",
+   "start": 42.7,
+   "end": 42.76,
+   "confidence": 0.9996,
+   "rmsDB": -16.0,
+   "preRmsDB": -26.0,
+   "onsetLike": true
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "有",
+   "start": 42.76,
+   "end": 42.82,
+   "confidence": 0.9993,
+   "rmsDB": -23.0,
+   "preRmsDB": -17.1,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "1",
+   "start": 42.82,
+   "end": 42.88,
+   "confidence": 0.0001,
+   "rmsDB": -27.5,
+   "preRmsDB": -22.1,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "5",
+   "start": 42.94,
+   "end": 43.0,
+   "confidence": 0.0001,
+   "rmsDB": -19.8,
+   "preRmsDB": -18.3,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "滴",
+   "start": 43.06,
+   "end": 43.12,
+   "confidence": 0.9994,
+   "rmsDB": -15.3,
+   "preRmsDB": -22.3,
+   "onsetLike": true
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "血",
+   "start": 43.18,
+   "end": 43.24,
+   "confidence": 0.9937,
+   "rmsDB": -51.6,
+   "preRmsDB": -21.1,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "直",
+   "start": 43.42,
+   "end": 43.48,
+   "confidence": 0.9991,
+   "rmsDB": -16.8,
+   "preRmsDB": -14.8,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "接",
+   "start": 43.48,
+   "end": 43.54,
+   "confidence": 0.9979,
+   "rmsDB": -19.9,
+   "preRmsDB": -15.4,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "把",
+   "start": 43.6,
+   "end": 43.66,
+   "confidence": 0.9997,
+   "rmsDB": -17.8,
+   "preRmsDB": -22.5,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "我",
+   "start": 43.66,
+   "end": 43.72,
+   "confidence": 0.999,
+   "rmsDB": -16.2,
+   "preRmsDB": -18.1,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "订",
+   "start": 43.78,
+   "end": 43.84,
+   "confidence": 0.9999,
+   "rmsDB": -27.5,
+   "preRmsDB": -30.0,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "单",
+   "start": 43.9,
+   "end": 43.96,
+   "confidence": 0.9998,
+   "rmsDB": -13.8,
+   "preRmsDB": -27.3,
+   "onsetLike": true
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "取",
+   "start": 44.02,
+   "end": 44.08,
+   "confidence": 1.0,
+   "rmsDB": -15.9,
+   "preRmsDB": -16.9,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "消",
+   "start": 44.08,
+   "end": 44.14,
+   "confidence": 1.0,
+   "rmsDB": -20.0,
+   "preRmsDB": -16.7,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "了",
+   "start": 44.2,
+   "end": 44.26,
+   "confidence": 0.998,
+   "rmsDB": -15.2,
+   "preRmsDB": -17.1,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "我",
+   "start": 44.32,
+   "end": 44.38,
+   "confidence": 0.9997,
+   "rmsDB": -16.2,
+   "preRmsDB": -15.3,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "就",
+   "start": 44.38,
+   "end": 44.44,
+   "confidence": 0.9995,
+   "rmsDB": -23.0,
+   "preRmsDB": -16.7,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "问",
+   "start": 44.44,
+   "end": 44.5,
+   "confidence": 0.9999,
+   "rmsDB": -22.9,
+   "preRmsDB": -18.9,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "他",
+   "start": 44.56,
+   "end": 44.62,
+   "confidence": 0.9609,
+   "rmsDB": -17.6,
+   "preRmsDB": -21.0,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "什",
+   "start": 44.68,
+   "end": 44.74,
+   "confidence": 0.9998,
+   "rmsDB": -20.3,
+   "preRmsDB": -22.9,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "么",
+   "start": 44.8,
+   "end": 44.86,
+   "confidence": 1.0,
+   "rmsDB": -12.6,
+   "preRmsDB": -19.0,
+   "onsetLike": true
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "情",
+   "start": 44.92,
+   "end": 44.98,
+   "confidence": 1.0,
+   "rmsDB": -34.9,
+   "preRmsDB": -18.1,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "况",
+   "start": 44.98,
+   "end": 45.04,
+   "confidence": 0.9999,
+   "rmsDB": -23.5,
+   "preRmsDB": -35.4,
+   "onsetLike": true
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "结",
+   "start": 45.28,
+   "end": 45.34,
+   "confidence": 0.9997,
+   "rmsDB": -22.5,
+   "preRmsDB": -14.9,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "果",
+   "start": 45.4,
+   "end": 45.46,
+   "confidence": 0.9991,
+   "rmsDB": -16.7,
+   "preRmsDB": -15.1,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "发",
+   "start": 45.52,
+   "end": 45.58,
+   "confidence": 0.9999,
+   "rmsDB": -26.1,
+   "preRmsDB": -16.3,
+   "onsetLike": false
+  },
+  {
+   "group": "快速语速",
+   "seg": [
+    41.2,
+    48.92
+   ],
+   "char": "过",
+   "start": 45.64,
+   "end": 45.7,
+   "confidence": 0.9998,
+   "rmsDB": -16.2,
+   "preRmsDB": -21.2,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "o",
+   "start": 223.38,
+   "end": 223.44,
+   "confidence": 0.3711,
+   "rmsDB": -55.7,
+   "preRmsDB": -34.9,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "k",
+   "start": 223.5,
+   "end": 223.56,
+   "confidence": 0.0025,
+   "rmsDB": -55.9,
+   "preRmsDB": -59.4,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "行",
+   "start": 225.6,
+   "end": 225.66,
+   "confidence": 0.9832,
+   "rmsDB": -15.1,
+   "preRmsDB": -24.2,
+   "onsetLike": true
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "来",
+   "start": 225.78,
+   "end": 225.84,
+   "confidence": 0.9748,
+   "rmsDB": -31.9,
+   "preRmsDB": -33.5,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "水",
+   "start": 225.96,
+   "end": 226.02,
+   "confidence": 0.9971,
+   "rmsDB": -34.6,
+   "preRmsDB": -23.2,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "虎",
+   "start": 226.14,
+   "end": 226.2,
+   "confidence": 0.1298,
+   "rmsDB": -22.7,
+   "preRmsDB": -24.2,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "店",
+   "start": 226.26,
+   "end": 226.32,
+   "confidence": 0.6107,
+   "rmsDB": -26.9,
+   "preRmsDB": -28.9,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "就",
+   "start": 226.44,
+   "end": 226.5,
+   "confidence": 0.9609,
+   "rmsDB": -27.2,
+   "preRmsDB": -30.8,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "你",
+   "start": 226.56,
+   "end": 226.62,
+   "confidence": 0.9936,
+   "rmsDB": -28.6,
+   "preRmsDB": -22.3,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "这",
+   "start": 226.62,
+   "end": 226.68,
+   "confidence": 0.9975,
+   "rmsDB": -21.8,
+   "preRmsDB": -27.8,
+   "onsetLike": true
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "边",
+   "start": 226.68,
+   "end": 226.74,
+   "confidence": 0.9985,
+   "rmsDB": -31.1,
+   "preRmsDB": -22.3,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "说",
+   "start": 226.8,
+   "end": 226.86,
+   "confidence": 0.997,
+   "rmsDB": -33.1,
+   "preRmsDB": -34.9,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "什",
+   "start": 226.92,
+   "end": 227.04,
+   "confidence": 0.8326,
+   "rmsDB": -31.2,
+   "preRmsDB": -34.8,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "么",
+   "start": 227.04,
+   "end": 227.1,
+   "confidence": 0.9993,
+   "rmsDB": -38.0,
+   "preRmsDB": -31.4,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "情",
+   "start": 227.1,
+   "end": 227.16,
+   "confidence": 0.9999,
+   "rmsDB": -21.8,
+   "preRmsDB": -39.3,
+   "onsetLike": true
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "况",
+   "start": 227.16,
+   "end": 227.22,
+   "confidence": 0.9996,
+   "rmsDB": -19.5,
+   "preRmsDB": -22.9,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "我",
+   "start": 227.4,
+   "end": 227.52,
+   "confidence": 0.8365,
+   "rmsDB": -21.5,
+   "preRmsDB": -20.7,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "这",
+   "start": 227.52,
+   "end": 227.58,
+   "confidence": 0.9988,
+   "rmsDB": -22.3,
+   "preRmsDB": -21.5,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "边",
+   "start": 227.58,
+   "end": 227.64,
+   "confidence": 0.993,
+   "rmsDB": -19.9,
+   "preRmsDB": -21.1,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "简",
+   "start": 227.82,
+   "end": 227.88,
+   "confidence": 0.9995,
+   "rmsDB": -24.1,
+   "preRmsDB": -19.4,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "单",
+   "start": 227.88,
+   "end": 227.94,
+   "confidence": 0.9998,
+   "rmsDB": -15.0,
+   "preRmsDB": -22.8,
+   "onsetLike": true
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "说",
+   "start": 228.06,
+   "end": 228.12,
+   "confidence": 0.9997,
+   "rmsDB": -19.5,
+   "preRmsDB": -24.1,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "一",
+   "start": 228.12,
+   "end": 228.24,
+   "confidence": 0.9709,
+   "rmsDB": -24.1,
+   "preRmsDB": -20.6,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "下",
+   "start": 228.24,
+   "end": 228.3,
+   "confidence": 0.9995,
+   "rmsDB": -24.3,
+   "preRmsDB": -23.1,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "首",
+   "start": 228.36,
+   "end": 228.42,
+   "confidence": 0.9884,
+   "rmsDB": -25.4,
+   "preRmsDB": -21.4,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "先",
+   "start": 228.42,
+   "end": 228.48,
+   "confidence": 0.9986,
+   "rmsDB": -15.1,
+   "preRmsDB": -24.1,
+   "onsetLike": true
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "不",
+   "start": 228.54,
+   "end": 228.66,
+   "confidence": 0.9843,
+   "rmsDB": -26.1,
+   "preRmsDB": -20.3,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "好",
+   "start": 228.66,
+   "end": 228.72,
+   "confidence": 0.9989,
+   "rmsDB": -24.2,
+   "preRmsDB": -32.5,
+   "onsetLike": true
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "意",
+   "start": 228.72,
+   "end": 228.78,
+   "confidence": 0.9984,
+   "rmsDB": -32.2,
+   "preRmsDB": -25.3,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "思",
+   "start": 228.78,
+   "end": 228.9,
+   "confidence": 0.9563,
+   "rmsDB": -23.7,
+   "preRmsDB": -28.3,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "跟",
+   "start": 228.96,
+   "end": 229.02,
+   "confidence": 0.9944,
+   "rmsDB": -22.6,
+   "preRmsDB": -22.2,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "老",
+   "start": 229.08,
+   "end": 229.14,
+   "confidence": 0.9994,
+   "rmsDB": -25.1,
+   "preRmsDB": -24.3,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "板",
+   "start": 229.2,
+   "end": 229.26,
+   "confidence": 0.9781,
+   "rmsDB": -21.0,
+   "preRmsDB": -24.6,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "先",
+   "start": 229.26,
+   "end": 229.32,
+   "confidence": 0.9626,
+   "rmsDB": -21.9,
+   "preRmsDB": -21.6,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "说",
+   "start": 229.38,
+   "end": 229.44,
+   "confidence": 0.9938,
+   "rmsDB": -17.5,
+   "preRmsDB": -21.7,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "就",
+   "start": 229.5,
+   "end": 229.56,
+   "confidence": 0.0834,
+   "rmsDB": -37.2,
+   "preRmsDB": -20.2,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "不",
+   "start": 229.56,
+   "end": 229.62,
+   "confidence": 0.9972,
+   "rmsDB": -21.4,
+   "preRmsDB": -31.3,
+   "onsetLike": true
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "好",
+   "start": 229.62,
+   "end": 229.68,
+   "confidence": 0.9968,
+   "rmsDB": -19.6,
+   "preRmsDB": -22.6,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "意",
+   "start": 229.68,
+   "end": 229.74,
+   "confidence": 0.9963,
+   "rmsDB": -18.3,
+   "preRmsDB": -19.7,
+   "onsetLike": false
+  },
+  {
+   "group": "段内长停顿",
+   "seg": [
+    223.32,
+    232.2
+   ],
+   "char": "思",
+   "start": 229.74,
+   "end": 229.86,
+   "confidence": 0.9305,
+   "rmsDB": -18.7,
+   "preRmsDB": -18.6,
+   "onsetLike": false
+  }
+ ]
+}

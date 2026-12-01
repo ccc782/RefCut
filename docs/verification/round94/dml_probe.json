@@ -1,0 +1,9 @@
+{
+ "returncode": 3221225477,
+ "stdout": "",
+ "stderr": "",
+ "device": "cpu",
+ "crash": true,
+ "note": "DML 子进程崩溃（0xC0000005），对齐默认走 CPU",
+ "exitAsHex": "0xC0000005"
+}

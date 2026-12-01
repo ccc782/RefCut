@@ -403,6 +403,20 @@ def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
             seg["text"] = _fix_hotwords(seg["text"], words)
             seg["words"] = _pseudo_words(seg["text"], seg["start"], seg["end"])
 
+        # 第 94 轮：逐字时间从"按字数均分"换成 CTC 强制对齐。
+        # 对齐失败只降级，不阻挡出稿，也不重跑转写。
+        align_meta = {}
+        try:
+            from core import align as _align
+            align_meta = _align.align_segments(
+                wav, segments, cancel=cancel, source=path, progress=progress)
+        except Exception as exc:
+            align_meta = {"status": "unavailable", "engine": "none",
+                          "error": f"{type(exc).__name__}: {exc}"}
+            for seg in segments:
+                seg["alignmentStatus"] = "unavailable"
+                seg["alignmentMethod"] = "pseudo"
+
         vram_mb = None
         m = re.search(r"Loaded\s+\d+\s+GPU tensors,\s*([0-9.]+)\s*MB VRAM", text_err)
         if m:
@@ -447,6 +461,7 @@ def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
         return {"ok": True, "engine": "whisper-gpu", "size": size,
                 "language": language, "duration": round(duration, 2),
                 "segments": segments, "text": text,
+                "alignment": align_meta,
                 "gpu": gpu_line, "vramMB": vram_mb,
                 "vramPeakMB": max(int(vram_mb or 0), int(peak_mb or 0)),
                 "runSeconds": round(run_s, 3) if run_s else None,

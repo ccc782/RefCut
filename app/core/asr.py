@@ -277,6 +277,20 @@ def auto_gpu_plan(progress=None):
     return None
 
 
+def mark_alignment(data, status="unavailable"):
+    """给没有做声学对齐的结果补状态，避免下游把均分时间当成精确时间。"""
+    try:
+        for s in data.get("segments") or []:
+            if not s.get("alignmentStatus"):
+                s["alignmentStatus"] = status
+                s["alignmentMethod"] = s.get("alignmentMethod") or "pseudo"
+        data.setdefault("alignment", {"engine": "none", "status": status,
+                                      "words": "pseudo"})
+    except Exception:
+        pass
+    return data
+
+
 def transcribe(path, size=None, progress=None, force=False, cancel=None):
     """转写一条素材。返回 {ok, segments, text, ...}。"""
     path = str(path)
@@ -454,7 +468,8 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
             ver = f"{_st.st_size}_{_st.st_mtime_ns}"
         except Exception:
             ver = "na"
-    cache_key = (f"whisper-gpu-{gpu_model}-{ver}_gpu" if want_gpu
+    # al2 = 第 94 轮强制对齐；键里带版本，避免复用旧的均分时间缓存
+    cache_key = (f"whisper-gpu-{gpu_model}-{ver}-al2_gpu" if want_gpu
                  else f"{size}_{engine}")
     cached = _cache_path(path, cache_key)
     if cached.exists() and not force:
@@ -480,7 +495,7 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
                     except Exception:
                         pass
             data["cached"] = True
-            return data
+            return mark_alignment(data)
         except Exception:
             pass
 
@@ -549,7 +564,7 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
                 cached.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
             except Exception:
                 pass
-        return data
+        return mark_alignment(data)
 
     if progress:
         progress("加载语音模型……")
@@ -614,7 +629,7 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
         cached.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     except Exception:
         pass
-    return data
+    return mark_alignment(data)
 
 
 # ---------------------------------------------------------------- 输出格式

@@ -6,6 +6,7 @@ faster-whisper>=1.0   # 本地语音转录（可选，没有就不转写）
 
 Pillow>=10.0         # 缩略图拼图（首页卡片/素材缩略）
 sherpa-onnx>=1.10     # SenseVoice 中文/口音转录（CPU 快）
+kaldi-native-fbank>=1.20   # 第94轮：CTC 强制对齐的 fbank 特征（CPU，Python 3.12 有 wheel）
 
 # AMD / Intel 显卡上的 ONNX 推理（YuNet 人脸检测等）。
 # 它自带 onnxruntime 运行时，会替代同版本的 onnxruntime 包；

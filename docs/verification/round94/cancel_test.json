@@ -1,0 +1,22 @@
+{
+ "cancel": {
+  "seconds": 1.558,
+  "error": "已取消",
+  "status": "partial",
+  "ok": true,
+  "processedBeforeCancel": 0,
+  "total": 144
+ },
+ "vram": {
+  "beforeProcessMB": 0,
+  "afterProcessMB": 0,
+  "state": "unknown"
+ },
+ "cache": {
+  "firstHits": 1,
+  "secondHits": 1,
+  "changedTextHits": 0,
+  "ok": true
+ },
+ "ok": true
+}

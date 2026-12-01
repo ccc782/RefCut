@@ -1,0 +1,41 @@
+{
+ "cases": [
+  {
+   "case": "old_segments_without_words",
+   "ok": true,
+   "cues": 2,
+   "first": {
+    "start": 1.0,
+    "end": 3.0,
+    "text": "这是一段没有词级"
+   }
+  },
+  {
+   "case": "old_caption_project_roundtrip",
+   "ok": true,
+   "version": 2,
+   "clips": 2
+  },
+  {
+   "case": "aligned_text_to_cues",
+   "ok": true,
+   "cues": [
+    {
+     "start": 0.1,
+     "end": 0.8,
+     "text": "你好，世界"
+    }
+   ]
+  },
+  {
+   "case": "aligned_project_roundtrip",
+   "ok": true,
+   "clips": 1
+  },
+  {
+   "case": "mark_alignment_old_payload",
+   "ok": true
+  }
+ ],
+ "ok": true
+}
