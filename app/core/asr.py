@@ -199,6 +199,84 @@ def _cache_path(path, size):
     return CACHE / f"asr_{h}.json"
 
 
+def _mod(name):
+    try:
+        return __import__("core." + name, fromlist=[name])
+    except Exception:
+        try:
+            return __import__(name)
+        except Exception:
+            return None
+
+
+def auto_gpu_plan(progress=None):
+    """auto 引擎的真实决策：能验证的 Whisper DirectCompute 优先。
+
+    顺序是 medium → small：
+      - medium 已安装且 SHA256 通过、4GB 预算放得下，就用 medium；
+      - medium 没装/校验失败，用随包的 small；
+      - 显存不可读时不算“无限可用”，进 heavy 串行槽，单模型驻留。
+    返回 None 表示继续走原来的 SenseVoice / faster-whisper。
+    """
+    env = str(os.environ.get("REFCUT_ASR_AUTO_GPU", "1")).strip().lower()
+    if env in ("0", "off", "false", "no"):
+        return None
+    try:
+        from core import gpu as _gpu
+        if _gpu.disabled():
+            return None
+    except Exception:
+        return None
+    _ag = _mod("asr_gpu")
+    if _ag is None or _ag.exe_path() is None:
+        return None
+    _models = _mod("models")
+
+    for size, mid, need in (("medium", "whisper-gpu-medium", 2300),
+                            ("small", "whisper-gpu-small", 1100)):
+        path = _ag.model_path(size)
+        if path is None:
+            continue
+        verified, why = True, "未做校验（models 模块缺失）"
+        if _models is not None:
+            try:
+                v = _models.verify_cached(mid)
+                verified = bool(v.get("ok"))
+                why = ("SHA256 通过（缓存）" if v.get("cached")
+                       else "SHA256 通过") if verified else (v.get("error") or "校验失败")
+                if not verified:
+                    moved = _models._quarantine(mid, v)
+                    try:
+                        _gpu.record("asr.model_verify", "auto", "cpu", 0.0,
+                                    why, modelSize=size,
+                                    quarantined=moved)
+                    except Exception:
+                        pass
+                    continue
+            except Exception as exc:
+                verified, why = False, f"校验异常：{exc}"
+                continue
+        if not verified:
+            continue
+        try:
+            plan = _gpu.vram_plan(need, task=f"asr.{size}", budget_mb=3000)
+        except Exception:
+            plan = {"ok": True, "state": "unknown", "reason": "显存探测异常"}
+        if not plan.get("ok"):
+            try:
+                _gpu.record("asr.decide", "auto", "cpu", 0.0,
+                            f"{size} 不可用：" + (plan.get("reason") or ""),
+                            modelSize=size)
+            except Exception:
+                pass
+            continue
+        return {"model": size, "modelId": mid, "needMB": need,
+                "path": str(path), "verify": why,
+                "vramState": plan.get("state"),
+                "vramReason": plan.get("reason") or ""}
+    return None
+
+
 def transcribe(path, size=None, progress=None, force=False, cancel=None):
     """转写一条素材。返回 {ok, segments, text, ...}。"""
     path = str(path)
@@ -233,14 +311,53 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
     if not want_gpu and env_gpu and size == "auto":
         want_gpu = True
         size = "whisper-gpu"
+    # auto 的默认策略（第 93 轮）：AMD / DirectCompute 可用且有通过校验的
+    # ggml 权重时，优先 Whisper GPU；medium 放不下才 small。
+    # 用户把 AsrModel.txt 明确写成 sensevoice / paraformer / whisper-gpu 时
+    # size 不是 auto，这个分支不会覆盖他的选择。
+    auto_choice = None
+    if not want_gpu and size == "auto":
+        auto_choice = auto_gpu_plan(progress)
+        if auto_choice:
+            gpu_model = auto_choice["model"]
+            want_gpu = True
+            size = "whisper-gpu"
     _gpu_asr = None
     if want_gpu:
         _gpu_asr = _mod("asr_gpu")
         explicit = explicit_gpu
+        mid = ("whisper-gpu-medium" if gpu_model == "medium"
+               else "whisper-gpu-small")
+        # 已装模型也要校验：坏文件隔离后，显式选择才允许重下。
+        _models_mod = _mod("models")
+        if (_models_mod is not None and _gpu_asr is not None
+                and _gpu_asr.model_path(gpu_model) is not None):
+            try:
+                v = _models_mod.verify_cached(mid)
+            except Exception:
+                v = {"ok": True, "error": ""}
+            if not v.get("ok"):
+                moved = _models_mod._quarantine(mid, v)
+                if progress:
+                    progress("Whisper 模型校验失败，已隔离：" + ", ".join(moved))
+                if not explicit:
+                    try:
+                        from core import gpu as _gpumod
+                        _gpumod.record("asr.model_verify", "auto", "cpu", 0.0,
+                                       v.get("error") or "校验失败",
+                                       modelSize=gpu_model, quarantined=moved)
+                    except Exception:
+                        pass
+                    want_gpu, _gpu_asr, size, auto_choice = False, None, "auto", None
+                else:
+                    r_fix = _models_mod.ensure(mid, progress=progress)
+                    if not r_fix.get("ok"):
+                        return {"ok": False,
+                                "error": "Whisper 模型损坏且修复失败：" +
+                                         (r_fix.get("error") or ""),
+                                "segments": []}
         # 显式选 GPU 但模型还没装：先按需下载（断点续传，装完校验 SHA256）
         if explicit and _gpu_asr is not None and _gpu_asr.model_path(gpu_model) is None:
-            mid = ("whisper-gpu-medium" if gpu_model == "medium"
-                   else "whisper-gpu-small")
             try:
                 from . import models as _models
             except Exception:  # noqa: BLE001
@@ -329,7 +446,15 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
     if size == "whisper-turbo":
         size = "large-v3-turbo"
 
-    cache_key = (f"whisper-gpu-{gpu_model}_gpu" if want_gpu
+    ver = "na"
+    if want_gpu and _gpu_asr is not None:
+        try:
+            _mp = _gpu_asr.model_path(gpu_model)
+            _st = _mp.stat()
+            ver = f"{_st.st_size}_{_st.st_mtime_ns}"
+        except Exception:
+            ver = "na"
+    cache_key = (f"whisper-gpu-{gpu_model}-{ver}_gpu" if want_gpu
                  else f"{size}_{engine}")
     cached = _cache_path(path, cache_key)
     if cached.exists() and not force:
@@ -360,6 +485,17 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
             pass
 
     if want_gpu and _gpu_asr is not None:
+        try:
+            from core import gpu as _gpumod
+            _gpumod.record("asr.decide", "auto", "gpu:directcompute", 0.0, "",
+                           engine="whisper-gpu", modelSize=gpu_model,
+                           userExplicit=bool(explicit_gpu),
+                           verify=(auto_choice or {}).get("verify"),
+                           vramState=(auto_choice or {}).get("vramState"),
+                           vramUnknown=((auto_choice or {}).get("vramState")
+                                        == "unknown"))
+        except Exception:
+            pass
         if progress:
             progress(f"Whisper {gpu_model} · GPU 转写中……")
         data = _gpu_asr.transcribe(path, size=gpu_model, progress=progress,

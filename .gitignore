@@ -38,6 +38,10 @@ app/bin_trash_2/
 dist/*.zip
 dist/*.exe
 
+# ── 第 93 轮引入的本地权重与 DirectCompute 运行时：走 Release 附件 ──
+models/
+vendor/
+
 # ── 工程存档 / 导出的片子 ──────────────────────────────────────
 *.refcut
 *.chatcutproject

@@ -1,0 +1,44 @@
+{
+ "clip": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "first": {
+  "label": "first",
+  "seconds": 109.75,
+  "ok": true,
+  "windows": 9,
+  "cachedWindows": 0,
+  "analyzed": null,
+  "failed": null,
+  "faces": {
+   "provider": "DmlExecutionProvider",
+   "actualDevice": "gpu:dml",
+   "peakFaces": null,
+   "meanMs": null,
+   "frames": null
+  },
+  "people": 2,
+  "events": 3,
+  "threads": 1,
+  "dir": ""
+ },
+ "second": {
+  "label": "second",
+  "seconds": 11.03,
+  "ok": true,
+  "windows": 9,
+  "cachedWindows": 0,
+  "analyzed": null,
+  "failed": null,
+  "faces": {
+   "provider": "DmlExecutionProvider",
+   "actualDevice": "gpu:dml",
+   "peakFaces": null,
+   "meanMs": null,
+   "frames": null
+  },
+  "people": 2,
+  "events": 3,
+  "threads": 1,
+  "dir": ""
+ },
+ "cacheHit": true
+}

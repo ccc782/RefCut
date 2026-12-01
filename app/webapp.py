@@ -587,13 +587,35 @@ class Bridge:
             p = str(p)
             if not coremedia.is_media(p):
                 continue
+            t_probe = time.perf_counter()
             try:
                 info = coremedia.info(p)
             except Exception as exc:
                 self._err("读不了这个文件", exc)
                 continue
+            try:
+                from core import gpu as _gpu
+                _gpu.record("media.probe", "cpu", "cpu:ffprobe",
+                            time.perf_counter() - t_probe,
+                            inputBytes=os.path.getsize(p) if os.path.exists(p) else 0)
+            except Exception:
+                pass
             asset = self.doc.add_asset(p, info)
+            t_thumb = time.perf_counter()
             asset["thumb"] = coremedia.thumb(p, 1.0)
+            try:
+                from core import gpu as _gpu
+                d = _gpu.decode_decision(p, "seek")
+                _gpu.record("media.thumb", "auto",
+                            "gpu:" + d.get("hwaccel", "") if d.get("mode") == "hw"
+                            else "cpu:ffmpeg",
+                            time.perf_counter() - t_thumb,
+                            d.get("reason") or "",
+                            decodeMode=d.get("mode"),
+                            cpuSeconds=d.get("cpuSeconds"),
+                            hwSeconds=d.get("hwSeconds"))
+            except Exception:
+                pass
             # 素材池里先看一眼“有没有人、几个人”：只抽 3 帧，走 YuNet
             # （DirectML 可用即 GPU）。失败不阻塞导入，原因写进 GPU 任务记录。
             try:
@@ -767,8 +789,18 @@ class Bridge:
     # ---------------------------------------------------------- 合成口径
     def compose_plan(self):
         """整份时间线的合成计划：界面的摆位 / 关键帧插值都按它来。"""
+        t0 = time.perf_counter()
         try:
-            return corecompose.plan(self.doc)
+            out = corecompose.plan(self.doc)
+            try:
+                from core import gpu as _gpu
+                _gpu.record("timeline.compose_plan", "cpu", "cpu:compose",
+                            time.perf_counter() - t0, "",
+                            clips=len(out.get("clips") or []),
+                            tracks=len(out.get("tracks") or []))
+            except Exception:
+                pass
+            return out
         except Exception as exc:
             self._err("合成计划出错", exc)
             return {"ok": False, "error": str(exc)}
@@ -781,6 +813,7 @@ class Bridge:
         """
         try:
             t = max(0.0, float(t))
+            t_start = time.perf_counter()
             snap = corecompose.snapshot(self.doc, t)
             audio = []
             for item in corecompose.audio_plan(self.doc):
@@ -797,6 +830,18 @@ class Bridge:
                 })
             snap["audio"] = audio
             snap["ok"] = True
+            try:
+                now = time.time()
+                if now - float(getattr(self, "_last_compose_rec", 0)) > 10:
+                    self._last_compose_rec = now
+                    from core import gpu as _gpu
+                    _gpu.record("timeline.preview", "cpu", "cpu:compose",
+                                time.perf_counter() - t_start, "",
+                                atSeconds=round(t, 3),
+                                layers=len(snap.get("layers") or []),
+                                audioClips=len(audio))
+            except Exception:
+                pass
             return snap
         except Exception as exc:
             self._err("合成口径出错", exc)
@@ -2574,6 +2619,10 @@ class Bridge:
                      # cached 以前在这里被吃掉：后端 asr 明明标了命中缓存，
                      # 界面却当普通结果处理，秒出看着像造假。现在原样透传。
                      "cached": bool(r.get("cached")),
+                     "engine": r.get("engine") or r.get("size") or "",
+                     "modelSize": r.get("size") or "",
+                     "vramMB": r.get("vramMB"),
+                     "fallbackReason": r.get("fallbackReason") or "",
                      "name": a.get("name", ""),
                      "error": r.get("error", "")}, ensure_ascii=False) + ")")
             except Exception as exc:

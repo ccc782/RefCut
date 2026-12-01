@@ -1,0 +1,47 @@
+{
+ "medium_ensure": {
+  "ok": true,
+  "downloaded": 0,
+  "verified": true,
+  "sha256Checked": false,
+  "cached": true
+ },
+ "medium_ensure_seconds": 0.0,
+ "medium_verify_cached": {
+  "ok": true,
+  "cached": true,
+  "error": ""
+ },
+ "medium_verify_seconds": 0.0002,
+ "small_ensure": {
+  "ok": true,
+  "downloaded": 0,
+  "verified": true,
+  "sha256Checked": true,
+  "cached": false
+ },
+ "plan": {
+  "model": "medium",
+  "modelId": "whisper-gpu-medium",
+  "needMB": 2300,
+  "path": "C:\\CLuda\\RefCut\\models\\whisper\\ggml-medium.bin",
+  "verify": "SHA256 通过（缓存）",
+  "vramState": "unknown",
+  "vramReason": "显存不可读，按单模型串行 + 进程占用监控执行"
+ },
+ "auto_default": {
+  "engine": "whisper-gpu",
+  "size": "medium",
+  "cached": true
+ },
+ "user_sensevoice": {
+  "engine": "sensevoice",
+  "size": "sensevoice",
+  "cached": null
+ },
+ "auto_gpu_off": {
+  "engine": "sensevoice",
+  "size": "sensevoice",
+  "cached": null
+ }
+}

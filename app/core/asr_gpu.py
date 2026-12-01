@@ -31,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import wave
 from pathlib import Path
@@ -63,6 +64,35 @@ _MODEL_DIRS = (
 
 _TS = re.compile(
     r"(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)")
+
+# 失败冷却：同模型短时间内反复拉起只会烧显存、拖慢整机。
+_FAILS = {}
+_FAIL_LOCK = threading.Lock()
+COOLDOWN_SECONDS = 180
+
+
+def note_failure(size, reason):
+    with _FAIL_LOCK:
+        _FAILS[str(size)] = {"ts": time.time(), "reason": str(reason)[:300]}
+
+
+def recent_failure(size):
+    with _FAIL_LOCK:
+        row = _FAILS.get(str(size))
+    if not row:
+        return None
+    age = time.time() - float(row.get("ts") or 0)
+    if age > COOLDOWN_SECONDS:
+        return None
+    return {"age": round(age, 1), "reason": row.get("reason") or ""}
+
+
+def clear_failure(size=None):
+    with _FAIL_LOCK:
+        if size is None:
+            _FAILS.clear()
+        else:
+            _FAILS.pop(str(size), None)
 
 
 def exe_path():
@@ -204,29 +234,61 @@ def _fix_hotwords(text, words):
         return text
 
 
-def _run(exe, args, tmp, cancel=None):
+def _run(exe, args, tmp, cancel=None, timeout=None):
     """跑 CLI，stdout/stderr 落盘（管道不读会堵），支持取消。"""
     out_log = tmp / "stdout.log"
     err_log = tmp / "stderr.log"
     t0 = time.perf_counter()
+    peak = 0
+    killed = None
+    timed_out = False
+    started_wall = time.time()
     with open(out_log, "wb") as fo, open(err_log, "wb") as fe:
         proc = subprocess.Popen([str(exe)] + args, stdout=fo, stderr=fe,
                                 creationflags=CREATE_NO_WINDOW)
+        last_sample = 0.0
         while proc.poll() is None:
             if cancel and cancel():
-                proc.terminate()
                 try:
-                    proc.wait(timeout=5)
+                    from core import gpu as _gpu
+                    killed = _gpu.process_tree_kill(proc.pid)
                 except Exception:
                     proc.kill()
-                return None, "已取消", time.perf_counter() - t0
+                return None, "已取消", time.perf_counter() - t0, peak, killed
+            now = time.time()
+            # 模型加载阶段采样密一点，加载完只看稀疏采样，避免 powershell
+            # 和转写抢 CPU。
+            gap = 5.0 if (now - started_wall) < 40 else 60.0
+            if now - last_sample >= gap:
+                try:
+                    from core import gpu as _gpu
+                    mb = _gpu.process_memory_mb(proc.pid)
+                    if mb > peak:
+                        peak = mb
+                except Exception:
+                    pass
+                last_sample = now
+            if timeout and (time.perf_counter() - t0) > timeout:
+                timed_out = True
+                try:
+                    from core import gpu as _gpu
+                    killed = _gpu.process_tree_kill(proc.pid)
+                except Exception:
+                    proc.kill()
+                break
             time.sleep(0.25)
+        try:
+            proc.wait(timeout=10)
+        except Exception:
+            pass
     wall = time.perf_counter() - t0
     try:
         err = err_log.read_bytes().decode("utf-8", "replace")
     except OSError:
         err = ""
-    return proc.returncode, err, wall
+    if timed_out:
+        err = (err + "\n[refcut] 超时结束：%ss" % int(timeout)).strip()
+    return proc.returncode, err, wall, peak, killed
 
 
 def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
@@ -239,6 +301,12 @@ def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
     model = model_path(size)
     if exe is None or model is None:
         return {"ok": False, "error": available(size)[1], "segments": []}
+    fail = recent_failure(size)
+    if fail and not os.environ.get("REFCUT_ASR_GPU_FORCE"):
+        return {"ok": False, "cooldown": True,
+                "error": f"Whisper {size} 最近失败，{int(fail['age'])}s 内不重复拉起："
+                         + fail["reason"],
+                "segments": []}
 
     tmp = Path(tempfile.mkdtemp(prefix="refcut-asr-gpu-"))
     wav = tmp / "audio.wav"
@@ -257,44 +325,75 @@ def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
                 "-p", "1"]
         if progress:
             progress(f"加载 Whisper {size}（GPU）……")
-        rc, text_err, wall = _run(exe, base + ["-gpu", "0"], tmp, cancel)
-        if rc is None:
-            return {"ok": False, "cancelled": True, "error": "已取消",
-                    "segments": []}
-
-        srt = wav.with_suffix(".srt")
+        audio_s = _wav_seconds(wav)
+        # 2 倍实时 + 10 分钟加载余量；超时就收进程树，不留孤儿占显存。
+        timeout = 600 + max(300.0, audio_s * 2.0)
+        need_mb = {"small": 1100, "medium": 2300}.get(str(size).lower(), 1400)
+        rc, text_err, wall, peak_mb, killed = (None, "", 0.0, 0, None)
         fallback = ""
-        if rc != 0 or not srt.exists():
-            tail = [x for x in text_err.strip().splitlines() if x.strip()][-1:]
-            low = text_err[-4000:].lower()
-            # 只有“-gpu 参数不被接受 / 初始化不了设备”才值得再跑一次默认后端。
-            # 进程被外部杀掉、崩溃、磁盘满这类错误重试只会把整条素材再算一遍。
-            gpu_related = any(k in low for k in (
-                "error", "failed", "cannot", "unsupported", "not supported",
-                "unable", "invalid", "exception", "0x800"))
-            if not gpu_related:
-                msg = "Whisper 进程异常退出（rc=%s）：%s" % (
-                    rc, tail[0][:300] if tail else "无错误输出")
-                try:
-                    from core import gpu as _gpu
-                    _gpu.record("asr.whisper-gpu", "gpu:directcompute", "cpu",
-                                time.perf_counter() - t_all, msg,
-                                model=f"ggml-{size}.bin", modelSize=size,
-                                exitCode=rc)
-                except Exception:
-                    pass
-                return {"ok": False, "error": msg, "segments": [],
-                        "exitCode": rc}
-            fallback = "-gpu 0 执行失败，尝试默认后端：" + (tail[0][:200] if tail
-                                                          else "无错误输出")
-            rc, text_err, wall = _run(exe, base, tmp, cancel)
+        srt = wav.with_suffix(".srt")
+        try:
+            from contextlib import nullcontext
+            from core import gpu as _gpu
+            slot = _gpu.heavy_slot(f"asr.whisper-gpu-{size}", need_mb=need_mb,
+                                   budget_mb=3000)
+        except Exception:
+            slot = nullcontext(None)
+        with slot as _plan:
+            rc, text_err, wall, peak_mb, killed = _run(
+                exe, base + ["-gpu", "0"], tmp, cancel, timeout)
+            try:
+                _gpu.note_heavy_peak(peak_mb)
+            except Exception:
+                pass
             if rc is None:
                 return {"ok": False, "cancelled": True, "error": "已取消",
                         "segments": []}
+
             if rc != 0 or not srt.exists():
-                return {"ok": False,
-                        "error": "Whisper GPU 转写失败：" + text_err[-400:],
-                        "segments": []}
+                tail = [x for x in text_err.strip().splitlines() if x.strip()][-1:]
+                low = text_err[-4000:].lower()
+                # 只有“-gpu 参数不被接受 / 初始化不了设备”才值得再跑一次默认后端。
+                # 进程被外部杀掉、崩溃、超时重试只会把整条素材再算一遍。
+                gpu_related = any(k in low for k in (
+                    "error", "failed", "cannot", "unsupported", "not supported",
+                    "unable", "invalid", "exception", "0x800"))
+                retry_ok = (gpu_related and wall < 90 and not srt.exists()
+                            and not (killed or {}).get("killed"))
+                if not retry_ok:
+                    msg = "Whisper 进程异常退出（rc=%s）：%s" % (
+                        rc, tail[0][:300] if tail else "无错误输出")
+                    note_failure(size, msg)
+                    try:
+                        _gpu.record("asr.whisper-gpu", "gpu:directcompute", "cpu",
+                                    time.perf_counter() - t_all, msg,
+                                    vram_mb=peak_mb or None, vram_source="process",
+                                    model=f"ggml-{size}.bin", modelSize=size,
+                                    exitCode=rc, vramPeak=peak_mb,
+                                    processKilled=bool(killed),
+                                    timedOut=bool(timeout and wall >= timeout - 1))
+                    except Exception:
+                        pass
+                    return {"ok": False, "error": msg, "segments": [],
+                            "exitCode": rc, "vramPeakMB": peak_mb}
+                fallback = "-gpu 0 执行失败，尝试默认后端：" + (
+                    tail[0][:200] if tail else "无错误输出")
+                rc, text_err, wall2, peak2, killed = _run(
+                    exe, base, tmp, cancel, timeout)
+                wall += wall2
+                peak_mb = max(peak_mb or 0, peak2 or 0)
+                try:
+                    _gpu.note_heavy_peak(peak_mb)
+                except Exception:
+                    pass
+                if rc is None:
+                    return {"ok": False, "cancelled": True, "error": "已取消",
+                            "segments": []}
+                if rc != 0 or not srt.exists():
+                    msg = "Whisper GPU 转写失败：" + text_err[-400:]
+                    note_failure(size, msg)
+                    return {"ok": False, "error": msg, "segments": [],
+                            "vramPeakMB": peak_mb}
 
         if progress:
             progress("整理分段与时间码……")
@@ -327,6 +426,7 @@ def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
 
         run_s = _secs(r"RunComplete")
         load_s = _secs(r"LoadModel")
+        clear_failure(size)
 
         try:
             from core import gpu as _gpu
@@ -334,6 +434,8 @@ def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
                         "gpu:directcompute", time.perf_counter() - t_all,
                         fallback, vram_mb=vram_mb, model=f"ggml-{size}.bin",
                         modelSize=size, backendGpu=gpu_line,
+                        vramPeak=max(int(vram_mb or 0), int(peak_mb or 0)),
+                        vramBefore=None, vramSource="backend+process",
                         runSeconds=round(run_s, 3) if run_s else None,
                         loadSeconds=round(load_s, 3) if load_s else None,
                         segments=len(segments), audioSeconds=round(_wav_seconds(wav), 2))
@@ -346,6 +448,7 @@ def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
                 "language": language, "duration": round(duration, 2),
                 "segments": segments, "text": text,
                 "gpu": gpu_line, "vramMB": vram_mb,
+                "vramPeakMB": max(int(vram_mb or 0), int(peak_mb or 0)),
                 "runSeconds": round(run_s, 3) if run_s else None,
                 "loadSeconds": round(load_s, 3) if load_s else None,
                 "wallSeconds": round(time.perf_counter() - t_all, 3),

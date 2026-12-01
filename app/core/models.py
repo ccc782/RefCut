@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import time
@@ -17,6 +18,7 @@ APP_DIR = Path(__file__).resolve().parent.parent
 MODELS_DIR = APP_DIR / "models"
 USER_DIR = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "RefCut" / "models"
 MIRROR = os.environ.get("REFCUT_MODEL_MIRROR", "https://hf-mirror.com")
+VERIFY_DIR = USER_DIR / ".verify"
 
 CATALOG = [
     {
@@ -170,6 +172,83 @@ def _sha256(path, chunk=1 << 22):
     return h.hexdigest()
 
 
+def _fingerprint(m):
+    """大小 + mtime_ns 就是文件身份；任一变化都要求重新算 SHA256。"""
+    d = _dir(m)
+    files = {}
+    for name in m["files"]:
+        p = d / name
+        try:
+            st = p.stat()
+            files[name] = {"size": st.st_size, "mtimeNs": st.st_mtime_ns}
+        except OSError:
+            files[name] = {"missing": True}
+    return {"dir": str(d), "files": files}
+
+
+def _quarantine(mid, result=None):
+    """把坏文件改名隔离，返回新路径。绝不拿坏权重去推理。"""
+    m = _spec(mid)
+    if not m:
+        return []
+    v = result or verify(mid)
+    d = _dir(m)
+    moved = []
+    stamp = time.strftime("%Y%m%d%H%M%S")
+    for row in v.get("files") or []:
+        if row.get("ok"):
+            continue
+        p = d / row["file"]
+        if not p.exists():
+            continue
+        dst = p.with_name(p.name + ".bad-" + stamp)
+        try:
+            p.replace(dst)
+            moved.append(str(dst))
+        except OSError as exc:
+            moved.append(f"{p} (隔离失败: {exc})")
+    try:
+        (VERIFY_DIR / f"{mid}.json").unlink()
+    except OSError:
+        pass
+    return moved
+
+
+def verify_cached(mid, force=False):
+    """带指纹缓存的完整性校验。
+
+    同一份文件（大小与 mtime_ns 都没变）只算一次 SHA256；转写前调用
+    它是常数时间。文件被替换/截断会立即触发重算。
+    """
+    m = _spec(mid)
+    if not m:
+        return {"ok": False, "error": f"没有这个模型：{mid}"}
+    fp = _fingerprint(m)
+    cache = VERIFY_DIR / f"{mid}.json"
+    data = None
+    if cache.exists() and not force:
+        try:
+            data = json.loads(cache.read_text(encoding="utf-8"))
+        except Exception:
+            data = None
+    if data and data.get("fingerprint") == fp and isinstance(data.get("result"), dict):
+        out = dict(data["result"])
+        out["cached"] = True
+        out["checkedAt"] = data.get("ts")
+        return out
+    v = verify(mid)
+    out = dict(v)
+    out["cached"] = False
+    try:
+        VERIFY_DIR.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps({"fingerprint": fp, "result": v,
+                                     "ts": round(time.time(), 3)},
+                                    ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
+    return out
+
+
 def verify(mid):
     """校验模型文件：大小 + 目录里登记的 SHA256。读不到 / 对不上都算失败。"""
     m = _spec(mid)
@@ -250,18 +329,55 @@ def ensure(mid, progress=None):
                     shutil.copy2(src, d / name)
             miss = _missing(m)
         ok = not miss
-        out = {"ok": ok, "error": "" if ok else "模型文件缺失，请重装"}
-        if ok:
-            v = verify(mid)
-            out["verified"] = bool(v.get("ok"))
+        if not ok:
+            return {"ok": False, "error": "模型文件缺失，请重装"}
+        v = verify_cached(mid)
+        if not v.get("ok"):
+            # 随包模型坏了：先隔离，再试一次仓库根的同版权重
+            moved = _quarantine(mid, v)
+            legacy = APP_DIR.parent / "models" / m["dir"]
+            d = _dir(m)
+            d.mkdir(parents=True, exist_ok=True)
+            for name in m["files"]:
+                src = legacy / name
+                if src.exists() and src.stat().st_size >= 1024:
+                    try:
+                        shutil.copy2(src, d / name)
+                    except OSError:
+                        pass
+            v = verify_cached(mid, force=True)
             if not v.get("ok"):
-                out.update({"ok": False, "error": v.get("error")})
-        return out
+                return {"ok": False, "verified": False,
+                        "error": "随包模型校验失败，已隔离：" + ", ".join(moved)}
+            return {"ok": True, "downloaded": 0, "verified": True,
+                    "repaired": True, "quarantined": moved}
+        return {"ok": True, "downloaded": 0, "verified": True,
+                "sha256Checked": not v.get("cached"), "cached": bool(v.get("cached"))}
     miss = _missing(m)
     if not miss:
-        return {"ok": True, "downloaded": 0}
+        v = verify_cached(mid)
+        if v.get("ok"):
+            return {"ok": True, "downloaded": 0, "verified": True,
+                    "sha256Checked": not v.get("cached"),
+                    "cached": bool(v.get("cached"))}
+        # 已装但坏了：隔离后重下，不加载坏权重
+        moved = _quarantine(mid, v)
+        if progress:
+            progress("模型校验失败，已隔离损坏文件，重新下载……")
+        miss = _missing(m)
+        if not miss:
+            return {"ok": False, "error": "模型损坏但无法隔离：" + ", ".join(moved)}
     d = _dir(m)
     d.mkdir(parents=True, exist_ok=True)
+    # 目标文件存在但不足 1KB（截断 / 空占位）先隔离留证，再从头下。
+    stamp = time.strftime("%Y%m%d%H%M%S")
+    for name in list(miss):
+        p = d / name
+        if p.exists():
+            try:
+                p.replace(p.with_name(p.name + ".bad-" + stamp))
+            except OSError:
+                pass
     try:
         for name in miss:
             url = f"{MIRROR}/{m['repo']}/resolve/main/{name}"
@@ -275,15 +391,9 @@ def ensure(mid, progress=None):
     if left:
         return {"ok": False, "downloaded": len(miss) - len(left),
                 "error": "文件不完整：" + ", ".join(left)}
-    v = verify(mid)
+    v = verify_cached(mid, force=True)
     if not v.get("ok"):
-        # 校验失败的文件改名留证，下次 Range 会从头下，不拿坏权重去推理。
-        for row in v.get("files") or []:
-            if not row.get("ok") and row.get("error", "").startswith("SHA256"):
-                p = d / row["file"]
-                try:
-                    p.replace(p.with_suffix(p.suffix + ".bad"))
-                except OSError:
-                    pass
-        return {"ok": False, "downloaded": len(miss), "error": v.get("error")}
+        moved = _quarantine(mid, v)
+        return {"ok": False, "downloaded": len(miss), "verified": False,
+                "error": v.get("error"), "quarantined": moved}
     return {"ok": True, "downloaded": len(miss), "verified": True}

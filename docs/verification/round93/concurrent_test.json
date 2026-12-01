@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "asrOk": true,
+ "asrSeconds": 49.39,
+ "asrSegments": 26,
+ "asrVramPeakMB": 2323,
+ "encodeCodec": "h264_amf",
+ "encodeSeconds": 2.247,
+ "encodeReturn": 0,
+ "encodeBytes": 8215017,
+ "encodeReason": "GPU 优先（实测编码速度约 3 倍）",
+ "encoderError": ""
+}

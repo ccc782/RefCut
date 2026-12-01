@@ -1,0 +1,37 @@
+{
+ "cases": [
+  {
+   "case": "unknown-vram",
+   "plan": {
+    "needMB": 2300,
+    "task": "asr.medium",
+    "vram": {
+     "known": false,
+     "state": "unknown",
+     "gpu": "AMD Radeon RX 7650 GRE",
+     "totalMB": 4095,
+     "usedMB": -1,
+     "freeMB": -1,
+     "processMB": 0,
+     "source": "process-counter",
+     "reason": "AMD/Intel 无全局已用显存接口；只能读进程专用占用（gpuMemorySource=process）"
+    },
+    "ok": true,
+    "state": "unknown",
+    "reason": "显存不可读，按单模型串行 + 进程占用监控执行"
+   }
+  },
+  {
+   "case": "cancel",
+   "before": 1,
+   "after": 0,
+   "result": "已取消"
+  },
+  {
+   "case": "kill",
+   "error": "Whisper 进程异常退出（rc=1）：Created source reader from the file \"C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut-asr-gpu-yn1azu_e\\audio.wav\"",
+   "cooldown": true
+  }
+ ],
+ "ok": true
+}

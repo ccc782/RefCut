@@ -347,10 +347,12 @@ def _pitch_median(x, sr):
 def voice_features(video, segs, sr=8000, chunk=600.0, progress=None):
     """按 10 分钟一块解码，给每句算基频 + MFCC 均值。返回 [feat|None]。"""
     import numpy as np
+    import time as _time
 
     feats = [None] * len(segs)
     if not segs:
         return feats
+    _t0 = _time.perf_counter()
     total = float(segs[-1]["end"]) or 1.0
     t0 = 0.0
     chunk_index = 0
@@ -391,6 +393,16 @@ def voice_features(video, segs, sr=8000, chunk=600.0, progress=None):
                 "rms": round(float(energy), 5),
             }
         t0 = t1
+    try:
+        from core import gpu as _gpu
+        _gpu.record("understand.voice_features", "cpu", "cpu:numpy",
+                    _time.perf_counter() - _t0, "",
+                    audioSeconds=round(total, 2), chunks=chunk_index,
+                    segments=len(segs),
+                    features=sum(1 for x in feats if x),
+                    method="f0+mfcc")
+    except Exception:
+        pass
     return feats
 
 

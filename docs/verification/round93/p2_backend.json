@@ -1,0 +1,41 @@
+{
+ "decode_stream": {
+  "mode": "hw",
+  "hwaccel": "d3d11va",
+  "cpuSeconds": 0.433,
+  "hwSeconds": 0.3,
+  "reason": ""
+ },
+ "decode_seek": {
+  "mode": "hw",
+  "hwaccel": "d3d11va",
+  "cpuSeconds": 0.242,
+  "hwSeconds": 0.205,
+  "reason": ""
+ },
+ "track_cpu": {
+  "seconds": 3.639,
+  "frames": 51,
+  "ok": true,
+  "device": "cpu"
+ },
+ "track_ocl": {
+  "seconds": 4.685,
+  "frames": 51,
+  "ok": true,
+  "device": "gpu:opencl"
+ },
+ "opencv": {
+  "version": "5.0.0",
+  "cudaDevices": 0
+ },
+ "hwaccels": [
+  "cuda",
+  "vaapi",
+  "dxva2",
+  "qsv",
+  "d3d11va",
+  "d3d12va",
+  "amf"
+ ]
+}

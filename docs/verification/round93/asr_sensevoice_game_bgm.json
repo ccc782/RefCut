@@ -1,0 +1,1444 @@
+{
+ "label": "sensevoice_cpu_game_bgm",
+ "ok": true,
+ "wallSeconds": 7.795,
+ "audioSeconds": 0.0,
+ "segments": 74,
+ "chars": 121,
+ "dotOnlySegments": 64,
+ "text": "。。。。。。。。。。。。。。。。。。。。。。。不看。。。。。。。。。最后一个人呢。没事吗？。。。。我听棍了。。。。。。。。开车。。。。。。。嗯。。。。别狱你吗到车离等待撤离人还不出来。。。。。。。。。对。对。。。。。。啊，最后一次的那个感觉。",
+ "segmentList": [
+  {
+   "start": 0.0,
+   "end": 4.88,
+   "text": "。",
+   "words": [
+    {
+     "start": 0.0,
+     "end": 4.88,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 154,
+   "genderConf": 1.0
+  },
+  {
+   "start": 5.28,
+   "end": 5.55,
+   "text": "。",
+   "words": [
+    {
+     "start": 5.28,
+     "end": 5.55,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 6.13,
+   "end": 7.88,
+   "text": "。",
+   "words": [
+    {
+     "start": 6.13,
+     "end": 7.88,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 123,
+   "genderConf": 0.67
+  },
+  {
+   "start": 8.36,
+   "end": 10.63,
+   "text": "。",
+   "words": [
+    {
+     "start": 8.36,
+     "end": 10.63,
+     "word": "。"
+    }
+   ],
+   "gender": "混",
+   "f0": 176,
+   "genderConf": 0.5
+  },
+  {
+   "start": 11.06,
+   "end": 11.7,
+   "text": "。",
+   "words": [
+    {
+     "start": 11.06,
+     "end": 11.7,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 12.57,
+   "end": 12.97,
+   "text": "。",
+   "words": [
+    {
+     "start": 12.57,
+     "end": 12.97,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 117,
+   "genderConf": 1.0
+  },
+  {
+   "start": 13.48,
+   "end": 15.32,
+   "text": "。",
+   "words": [
+    {
+     "start": 13.48,
+     "end": 15.32,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 178,
+   "genderConf": 1.0
+  },
+  {
+   "start": 15.88,
+   "end": 17.04,
+   "text": "。",
+   "words": [
+    {
+     "start": 15.88,
+     "end": 17.04,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 164,
+   "genderConf": 1.0
+  },
+  {
+   "start": 17.39,
+   "end": 17.75,
+   "text": "。",
+   "words": [
+    {
+     "start": 17.39,
+     "end": 17.75,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 139,
+   "genderConf": 1.0
+  },
+  {
+   "start": 18.64,
+   "end": 19.27,
+   "text": "。",
+   "words": [
+    {
+     "start": 18.64,
+     "end": 19.27,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 107,
+   "genderConf": 1.0
+  },
+  {
+   "start": 19.89,
+   "end": 20.25,
+   "text": "。",
+   "words": [
+    {
+     "start": 19.89,
+     "end": 20.25,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 88,
+   "genderConf": 1.0
+  },
+  {
+   "start": 21.4,
+   "end": 23.25,
+   "text": "。",
+   "words": [
+    {
+     "start": 21.4,
+     "end": 23.25,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 124,
+   "genderConf": 1.0
+  },
+  {
+   "start": 23.93,
+   "end": 24.34,
+   "text": "。",
+   "words": [
+    {
+     "start": 23.93,
+     "end": 24.34,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 105,
+   "genderConf": 1.0
+  },
+  {
+   "start": 24.82,
+   "end": 26.5,
+   "text": "。",
+   "words": [
+    {
+     "start": 24.82,
+     "end": 26.5,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 119,
+   "genderConf": 1.0
+  },
+  {
+   "start": 27.73,
+   "end": 28.84,
+   "text": "。",
+   "words": [
+    {
+     "start": 27.73,
+     "end": 28.84,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 213,
+   "genderConf": 1.0
+  },
+  {
+   "start": 29.41,
+   "end": 31.72,
+   "text": "。",
+   "words": [
+    {
+     "start": 29.41,
+     "end": 31.72,
+     "word": "。"
+    }
+   ],
+   "gender": "混",
+   "f0": 152,
+   "genderConf": 0.5
+  },
+  {
+   "start": 32.15,
+   "end": 33.26,
+   "text": "。",
+   "words": [
+    {
+     "start": 32.15,
+     "end": 33.26,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 130,
+   "genderConf": 1.0
+  },
+  {
+   "start": 34.34,
+   "end": 35.01,
+   "text": "。",
+   "words": [
+    {
+     "start": 34.34,
+     "end": 35.01,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 220,
+   "genderConf": 1.0
+  },
+  {
+   "start": 35.91,
+   "end": 36.27,
+   "text": "。",
+   "words": [
+    {
+     "start": 35.91,
+     "end": 36.27,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 93,
+   "genderConf": 1.0
+  },
+  {
+   "start": 37.93,
+   "end": 39.02,
+   "text": "。",
+   "words": [
+    {
+     "start": 37.93,
+     "end": 39.02,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 199,
+   "genderConf": 1.0
+  },
+  {
+   "start": 39.41,
+   "end": 41.35,
+   "text": "。",
+   "words": [
+    {
+     "start": 39.41,
+     "end": 41.35,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 227,
+   "genderConf": 1.0
+  },
+  {
+   "start": 41.83,
+   "end": 42.18,
+   "text": "。",
+   "words": [
+    {
+     "start": 41.83,
+     "end": 42.18,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 147,
+   "genderConf": 1.0
+  },
+  {
+   "start": 43.03,
+   "end": 43.47,
+   "text": "。",
+   "words": [
+    {
+     "start": 43.03,
+     "end": 43.47,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 109,
+   "genderConf": 1.0
+  },
+  {
+   "start": 43.93,
+   "end": 44.39,
+   "text": "不看。",
+   "words": [
+    {
+     "start": 43.93,
+     "end": 44.08,
+     "word": "不"
+    },
+    {
+     "start": 44.08,
+     "end": 44.24,
+     "word": "看"
+    },
+    {
+     "start": 44.24,
+     "end": 44.39,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 192,
+   "genderConf": 1.0
+  },
+  {
+   "start": 50.25,
+   "end": 50.79,
+   "text": "。",
+   "words": [
+    {
+     "start": 50.25,
+     "end": 50.79,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 53.52,
+   "end": 55.45,
+   "text": "。",
+   "words": [
+    {
+     "start": 53.52,
+     "end": 55.45,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 95,
+   "genderConf": 1.0
+  },
+  {
+   "start": 56.7,
+   "end": 58.31,
+   "text": "。",
+   "words": [
+    {
+     "start": 56.7,
+     "end": 58.31,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 199,
+   "genderConf": 1.0
+  },
+  {
+   "start": 58.9,
+   "end": 59.52,
+   "text": "。",
+   "words": [
+    {
+     "start": 58.9,
+     "end": 59.52,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 117,
+   "genderConf": 1.0
+  },
+  {
+   "start": 78.49,
+   "end": 78.78,
+   "text": "。",
+   "words": [
+    {
+     "start": 78.49,
+     "end": 78.78,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 79.18,
+   "end": 89.38,
+   "text": "。",
+   "words": [
+    {
+     "start": 79.18,
+     "end": 89.38,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 117,
+   "genderConf": 0.66,
+   "genderSpans": [
+    {
+     "start": 79.18,
+     "end": 82.68,
+     "gender": "男"
+    },
+    {
+     "start": 82.68,
+     "end": 85.68,
+     "gender": "女"
+    },
+    {
+     "start": 85.68,
+     "end": 89.38,
+     "gender": "男"
+    }
+   ]
+  },
+  {
+   "start": 89.8,
+   "end": 90.09,
+   "text": "。",
+   "words": [
+    {
+     "start": 89.8,
+     "end": 90.09,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 90.68,
+   "end": 93.7,
+   "text": "。",
+   "words": [
+    {
+     "start": 90.68,
+     "end": 93.7,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 118,
+   "genderConf": 0.78
+  },
+  {
+   "start": 94.07,
+   "end": 95.45,
+   "text": "最后一个人呢。",
+   "words": [
+    {
+     "start": 94.07,
+     "end": 94.27,
+     "word": "最"
+    },
+    {
+     "start": 94.27,
+     "end": 94.46,
+     "word": "后"
+    },
+    {
+     "start": 94.46,
+     "end": 94.66,
+     "word": "一"
+    },
+    {
+     "start": 94.66,
+     "end": 94.86,
+     "word": "个"
+    },
+    {
+     "start": 94.86,
+     "end": 95.05,
+     "word": "人"
+    },
+    {
+     "start": 95.05,
+     "end": 95.25,
+     "word": "呢"
+    },
+    {
+     "start": 95.25,
+     "end": 95.45,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 143,
+   "genderConf": 1.0
+  },
+  {
+   "start": 97.14,
+   "end": 97.79,
+   "text": "没事吗？",
+   "words": [
+    {
+     "start": 97.14,
+     "end": 97.3,
+     "word": "没"
+    },
+    {
+     "start": 97.3,
+     "end": 97.47,
+     "word": "事"
+    },
+    {
+     "start": 97.47,
+     "end": 97.63,
+     "word": "吗"
+    },
+    {
+     "start": 97.63,
+     "end": 97.79,
+     "word": "？"
+    }
+   ],
+   "gender": "男",
+   "f0": 136,
+   "genderConf": 1.0
+  },
+  {
+   "start": 101.68,
+   "end": 102.7,
+   "text": "。",
+   "words": [
+    {
+     "start": 101.68,
+     "end": 102.7,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 116,
+   "genderConf": 1.0
+  },
+  {
+   "start": 104.07,
+   "end": 106.61,
+   "text": "。",
+   "words": [
+    {
+     "start": 104.07,
+     "end": 106.61,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 87,
+   "genderConf": 1.0
+  },
+  {
+   "start": 107.08,
+   "end": 110.51,
+   "text": "。",
+   "words": [
+    {
+     "start": 107.08,
+     "end": 110.51,
+     "word": "。"
+    }
+   ],
+   "gender": "混",
+   "f0": 154,
+   "genderConf": 0.5,
+   "genderSpans": [
+    {
+     "start": 107.08,
+     "end": 108.58,
+     "gender": "男"
+    },
+    {
+     "start": 108.58,
+     "end": 110.51,
+     "gender": "女"
+    }
+   ]
+  },
+  {
+   "start": 110.99,
+   "end": 114.23,
+   "text": "。",
+   "words": [
+    {
+     "start": 110.99,
+     "end": 114.23,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 204,
+   "genderConf": 1.0
+  },
+  {
+   "start": 117.0,
+   "end": 121.6,
+   "text": "我听棍了。",
+   "words": [
+    {
+     "start": 117.0,
+     "end": 117.92,
+     "word": "我"
+    },
+    {
+     "start": 117.92,
+     "end": 118.84,
+     "word": "听"
+    },
+    {
+     "start": 118.84,
+     "end": 119.76,
+     "word": "棍"
+    },
+    {
+     "start": 119.76,
+     "end": 120.68,
+     "word": "了"
+    },
+    {
+     "start": 120.68,
+     "end": 121.6,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 149,
+   "genderConf": 0.7
+  },
+  {
+   "start": 122.49,
+   "end": 125.76,
+   "text": "。",
+   "words": [
+    {
+     "start": 122.49,
+     "end": 125.76,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 86,
+   "genderConf": 1.0
+  },
+  {
+   "start": 126.18,
+   "end": 134.29,
+   "text": "。",
+   "words": [
+    {
+     "start": 126.18,
+     "end": 134.29,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 87,
+   "genderConf": 1.0
+  },
+  {
+   "start": 134.73,
+   "end": 140.07,
+   "text": "。",
+   "words": [
+    {
+     "start": 134.73,
+     "end": 140.07,
+     "word": "。"
+    }
+   ],
+   "gender": "混",
+   "f0": 149,
+   "genderConf": 0.5,
+   "genderSpans": [
+    {
+     "start": 134.73,
+     "end": 136.23,
+     "gender": "女"
+    },
+    {
+     "start": 136.23,
+     "end": 138.23,
+     "gender": "男"
+    },
+    {
+     "start": 138.23,
+     "end": 140.07,
+     "gender": "女"
+    }
+   ]
+  },
+  {
+   "start": 140.53,
+   "end": 140.98,
+   "text": "。",
+   "words": [
+    {
+     "start": 140.53,
+     "end": 140.98,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 141.45,
+   "end": 141.9,
+   "text": "。",
+   "words": [
+    {
+     "start": 141.45,
+     "end": 141.9,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 142.36,
+   "end": 142.78,
+   "text": "。",
+   "words": [
+    {
+     "start": 142.36,
+     "end": 142.78,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 143.22,
+   "end": 143.55,
+   "text": "。",
+   "words": [
+    {
+     "start": 143.22,
+     "end": 143.55,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 145.82,
+   "end": 146.28,
+   "text": "开车。",
+   "words": [
+    {
+     "start": 145.82,
+     "end": 145.97,
+     "word": "开"
+    },
+    {
+     "start": 145.97,
+     "end": 146.13,
+     "word": "车"
+    },
+    {
+     "start": 146.13,
+     "end": 146.28,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 344,
+   "genderConf": 1.0
+  },
+  {
+   "start": 147.1,
+   "end": 147.9,
+   "text": "。",
+   "words": [
+    {
+     "start": 147.1,
+     "end": 147.9,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 156,
+   "genderConf": 1.0
+  },
+  {
+   "start": 148.3,
+   "end": 154.43,
+   "text": "。",
+   "words": [
+    {
+     "start": 148.3,
+     "end": 154.43,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 87,
+   "genderConf": 0.69,
+   "genderSpans": [
+    {
+     "start": 148.3,
+     "end": 152.8,
+     "gender": "男"
+    },
+    {
+     "start": 152.8,
+     "end": 154.43,
+     "gender": "女"
+    }
+   ]
+  },
+  {
+   "start": 155.64,
+   "end": 157.18,
+   "text": "。",
+   "words": [
+    {
+     "start": 155.64,
+     "end": 157.18,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 175,
+   "genderConf": 1.0
+  },
+  {
+   "start": 158.35,
+   "end": 159.0,
+   "text": "。",
+   "words": [
+    {
+     "start": 158.35,
+     "end": 159.0,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 184,
+   "genderConf": 1.0
+  },
+  {
+   "start": 159.41,
+   "end": 160.08,
+   "text": "。",
+   "words": [
+    {
+     "start": 159.41,
+     "end": 160.08,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 161.29,
+   "end": 163.02,
+   "text": "。",
+   "words": [
+    {
+     "start": 161.29,
+     "end": 163.02,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 185,
+   "genderConf": 0.67
+  },
+  {
+   "start": 163.42,
+   "end": 164.32,
+   "text": "嗯。",
+   "words": [
+    {
+     "start": 163.42,
+     "end": 163.87,
+     "word": "嗯"
+    },
+    {
+     "start": 163.87,
+     "end": 164.32,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 166.13,
+   "end": 169.6,
+   "text": "。",
+   "words": [
+    {
+     "start": 166.13,
+     "end": 169.6,
+     "word": "。"
+    }
+   ],
+   "gender": "混",
+   "f0": 128,
+   "genderConf": 0.5
+  },
+  {
+   "start": 170.1,
+   "end": 175.43,
+   "text": "。",
+   "words": [
+    {
+     "start": 170.1,
+     "end": 175.43,
+     "word": "。"
+    }
+   ],
+   "gender": "混",
+   "f0": 130,
+   "genderConf": 0.5,
+   "genderSpans": [
+    {
+     "start": 170.1,
+     "end": 171.6,
+     "gender": "男"
+    },
+    {
+     "start": 171.6,
+     "end": 173.6,
+     "gender": "女"
+    },
+    {
+     "start": 173.6,
+     "end": 175.43,
+     "gender": "男"
+    }
+   ]
+  },
+  {
+   "start": 175.91,
+   "end": 178.5,
+   "text": "。",
+   "words": [
+    {
+     "start": 175.91,
+     "end": 178.5,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 81,
+   "genderConf": 1.0
+  },
+  {
+   "start": 179.69,
+   "end": 189.13,
+   "text": "别狱你吗到车离等待撤离人还不出来。",
+   "words": [
+    {
+     "start": 179.69,
+     "end": 180.24,
+     "word": "别"
+    },
+    {
+     "start": 180.24,
+     "end": 180.8,
+     "word": "狱"
+    },
+    {
+     "start": 180.8,
+     "end": 181.36,
+     "word": "你"
+    },
+    {
+     "start": 181.36,
+     "end": 181.91,
+     "word": "吗"
+    },
+    {
+     "start": 181.91,
+     "end": 182.47,
+     "word": "到"
+    },
+    {
+     "start": 182.47,
+     "end": 183.02,
+     "word": "车"
+    },
+    {
+     "start": 183.02,
+     "end": 183.58,
+     "word": "离"
+    },
+    {
+     "start": 183.58,
+     "end": 184.13,
+     "word": "等"
+    },
+    {
+     "start": 184.13,
+     "end": 184.69,
+     "word": "待"
+    },
+    {
+     "start": 184.69,
+     "end": 185.24,
+     "word": "撤"
+    },
+    {
+     "start": 185.24,
+     "end": 185.8,
+     "word": "离"
+    },
+    {
+     "start": 185.8,
+     "end": 186.35,
+     "word": "人"
+    },
+    {
+     "start": 186.35,
+     "end": 186.91,
+     "word": "还"
+    },
+    {
+     "start": 186.91,
+     "end": 187.46,
+     "word": "不"
+    },
+    {
+     "start": 187.46,
+     "end": 188.02,
+     "word": "出"
+    },
+    {
+     "start": 188.02,
+     "end": 188.57,
+     "word": "来"
+    },
+    {
+     "start": 188.57,
+     "end": 189.13,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 89,
+   "genderConf": 1.0
+  },
+  {
+   "start": 189.96,
+   "end": 190.5,
+   "text": "。",
+   "words": [
+    {
+     "start": 189.96,
+     "end": 190.5,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 191.45,
+   "end": 191.78,
+   "text": "。",
+   "words": [
+    {
+     "start": 191.45,
+     "end": 191.78,
+     "word": "。"
+    }
+   ],
+   "gender": "",
+   "f0": 0,
+   "genderConf": 0.0
+  },
+  {
+   "start": 192.29,
+   "end": 193.34,
+   "text": "。",
+   "words": [
+    {
+     "start": 192.29,
+     "end": 193.34,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 170,
+   "genderConf": 1.0
+  },
+  {
+   "start": 193.77,
+   "end": 195.72,
+   "text": "。",
+   "words": [
+    {
+     "start": 193.77,
+     "end": 195.72,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 129,
+   "genderConf": 0.64
+  },
+  {
+   "start": 196.8,
+   "end": 197.2,
+   "text": "。",
+   "words": [
+    {
+     "start": 196.8,
+     "end": 197.2,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 117,
+   "genderConf": 1.0
+  },
+  {
+   "start": 197.66,
+   "end": 198.19,
+   "text": "。",
+   "words": [
+    {
+     "start": 197.66,
+     "end": 198.19,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 63,
+   "genderConf": 1.0
+  },
+  {
+   "start": 198.7,
+   "end": 199.05,
+   "text": "。",
+   "words": [
+    {
+     "start": 198.7,
+     "end": 199.05,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 100,
+   "genderConf": 1.0
+  },
+  {
+   "start": 199.44,
+   "end": 200.56,
+   "text": "。",
+   "words": [
+    {
+     "start": 199.44,
+     "end": 200.56,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 201,
+   "genderConf": 1.0
+  },
+  {
+   "start": 201.65,
+   "end": 202.26,
+   "text": "对。",
+   "words": [
+    {
+     "start": 201.65,
+     "end": 201.95,
+     "word": "对"
+    },
+    {
+     "start": 201.95,
+     "end": 202.26,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 117,
+   "genderConf": 1.0
+  },
+  {
+   "start": 202.65,
+   "end": 203.75,
+   "text": "对。",
+   "words": [
+    {
+     "start": 202.65,
+     "end": 203.2,
+     "word": "对"
+    },
+    {
+     "start": 203.2,
+     "end": 203.75,
+     "word": "。"
+    }
+   ],
+   "gender": "女",
+   "f0": 193,
+   "genderConf": 1.0
+  },
+  {
+   "start": 205.16,
+   "end": 208.6,
+   "text": "。",
+   "words": [
+    {
+     "start": 205.16,
+     "end": 208.6,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 115,
+   "genderConf": 0.71
+  },
+  {
+   "start": 209.07,
+   "end": 219.27,
+   "text": "。",
+   "words": [
+    {
+     "start": 209.07,
+     "end": 219.27,
+     "word": "。"
+    }
+   ],
+   "gender": "混",
+   "f0": 141,
+   "genderConf": 0.5,
+   "genderSpans": [
+    {
+     "start": 209.07,
+     "end": 213.57,
+     "gender": "男"
+    },
+    {
+     "start": 213.57,
+     "end": 219.27,
+     "gender": "女"
+    }
+   ]
+  },
+  {
+   "start": 219.74,
+   "end": 220.58,
+   "text": "。",
+   "words": [
+    {
+     "start": 219.74,
+     "end": 220.58,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 105,
+   "genderConf": 1.0
+  },
+  {
+   "start": 221.01,
+   "end": 223.87,
+   "text": "。",
+   "words": [
+    {
+     "start": 221.01,
+     "end": 223.87,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 95,
+   "genderConf": 1.0
+  },
+  {
+   "start": 224.34,
+   "end": 226.35,
+   "text": "。",
+   "words": [
+    {
+     "start": 224.34,
+     "end": 226.35,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 121,
+   "genderConf": 1.0
+  },
+  {
+   "start": 226.72,
+   "end": 240.62,
+   "text": "啊，最后一次的那个感觉。",
+   "words": [
+    {
+     "start": 226.72,
+     "end": 227.87,
+     "word": "啊"
+    },
+    {
+     "start": 227.87,
+     "end": 229.03,
+     "word": "，"
+    },
+    {
+     "start": 229.03,
+     "end": 230.19,
+     "word": "最"
+    },
+    {
+     "start": 230.19,
+     "end": 231.35,
+     "word": "后"
+    },
+    {
+     "start": 231.35,
+     "end": 232.51,
+     "word": "一"
+    },
+    {
+     "start": 232.51,
+     "end": 233.67,
+     "word": "次"
+    },
+    {
+     "start": 233.67,
+     "end": 234.83,
+     "word": "的"
+    },
+    {
+     "start": 234.83,
+     "end": 235.99,
+     "word": "那"
+    },
+    {
+     "start": 235.99,
+     "end": 237.14,
+     "word": "个"
+    },
+    {
+     "start": 237.14,
+     "end": 238.3,
+     "word": "感"
+    },
+    {
+     "start": 238.3,
+     "end": 239.46,
+     "word": "觉"
+    },
+    {
+     "start": 239.46,
+     "end": 240.62,
+     "word": "。"
+    }
+   ],
+   "gender": "男",
+   "f0": 119,
+   "genderConf": 1.0
+  }
+ ]
+}

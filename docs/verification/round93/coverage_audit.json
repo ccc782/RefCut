@@ -1,0 +1,261 @@
+{
+ "clip": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "rows": 16,
+ "groups": {
+  "media.probe": {
+   "count": 1,
+   "devices": {
+    "cpu:ffprobe": 1
+   },
+   "vram": [],
+   "time": 0.001,
+   "fallback": ""
+  },
+  "media.thumb": {
+   "count": 1,
+   "devices": {
+    "cpu:ffmpeg": 1
+   },
+   "vram": [],
+   "time": 0.052,
+   "fallback": ""
+  },
+  "face.model": {
+   "count": 1,
+   "devices": {
+    "gpu:dml": 1
+   },
+   "vram": [
+    8
+   ],
+   "time": 0.199,
+   "fallback": ""
+  },
+  "frames.grab": {
+   "count": 3,
+   "devices": {
+    "cpu": 3
+   },
+   "vram": [
+    52,
+    52,
+    52
+   ],
+   "time": 0.45499999999999996,
+   "fallback": "硬件解码更慢（0.31s vs CPU 0.19s），按实测走 CPU"
+  },
+  "asset.face": {
+   "count": 1,
+   "devices": {
+    "gpu:dml": 1
+   },
+   "vram": [
+    52
+   ],
+   "time": 5.136,
+   "fallback": ""
+  },
+  "asr.decide": {
+   "count": 1,
+   "devices": {
+    "gpu:directcompute": 1
+   },
+   "vram": [
+    52
+   ],
+   "time": 0.0,
+   "fallback": ""
+  },
+  "gpu.heavy_slot": {
+   "count": 1,
+   "devices": {
+    "gpu": 1
+   },
+   "vram": [
+    2323
+   ],
+   "time": 43.149,
+   "fallback": "显存不可读，按单模型串行 + 进程占用监控执行"
+  },
+  "asr.whisper-gpu": {
+   "count": 1,
+   "devices": {
+    "gpu:directcompute": 1
+   },
+   "vram": [
+    1462
+   ],
+   "time": 43.494,
+   "fallback": ""
+  },
+  "asr.gender": {
+   "count": 1,
+   "devices": {
+    "cpu:numpy": 1
+   },
+   "vram": [
+    52
+   ],
+   "time": 1.222,
+   "fallback": ""
+  },
+  "audit.asr_total": {
+   "count": 1,
+   "devices": {
+    "gpu:directcompute": 1
+   },
+   "vram": [
+    52
+   ],
+   "time": 49.259,
+   "fallback": ""
+  },
+  "timeline.compose_plan": {
+   "count": 1,
+   "devices": {
+    "cpu:compose": 1
+   },
+   "vram": [
+    52
+   ],
+   "time": 0.001,
+   "fallback": ""
+  },
+  "timeline.preview": {
+   "count": 1,
+   "devices": {
+    "cpu:compose": 1
+   },
+   "vram": [
+    52
+   ],
+   "time": 0.0,
+   "fallback": ""
+  },
+  "render.export": {
+   "count": 1,
+   "devices": {
+    "gpu:h264_amf": 1
+   },
+   "vram": [
+    52
+   ],
+   "time": 1.357,
+   "fallback": "GPU 优先（实测编码速度约 3 倍）"
+  },
+  "audit.render_total": {
+   "count": 1,
+   "devices": {
+    "gpu:amf": 1
+   },
+   "vram": [
+    52
+   ],
+   "time": 2.846,
+   "fallback": ""
+  }
+ },
+ "coverage": [
+  {
+   "task": "media.probe",
+   "inWorkflow": true,
+   "count": 1,
+   "devices": {
+    "cpu:ffprobe": 1
+   },
+   "maxVramMB": null,
+   "seconds": 0.001,
+   "fallback": ""
+  },
+  {
+   "task": "media.thumb",
+   "inWorkflow": true,
+   "count": 1,
+   "devices": {
+    "cpu:ffmpeg": 1
+   },
+   "maxVramMB": null,
+   "seconds": 0.052,
+   "fallback": ""
+  },
+  {
+   "task": "asset.face",
+   "inWorkflow": true,
+   "count": 1,
+   "devices": {
+    "gpu:dml": 1
+   },
+   "maxVramMB": 52,
+   "seconds": 5.136,
+   "fallback": ""
+  },
+  {
+   "task": "asr.decide",
+   "inWorkflow": true,
+   "count": 1,
+   "devices": {
+    "gpu:directcompute": 1
+   },
+   "maxVramMB": 52,
+   "seconds": 0.0,
+   "fallback": ""
+  },
+  {
+   "task": "asr.whisper-gpu",
+   "inWorkflow": true,
+   "count": 1,
+   "devices": {
+    "gpu:directcompute": 1
+   },
+   "maxVramMB": 1462,
+   "seconds": 43.494,
+   "fallback": ""
+  },
+  {
+   "task": "asr.gender",
+   "inWorkflow": true,
+   "count": 1,
+   "devices": {
+    "cpu:numpy": 1
+   },
+   "maxVramMB": 52,
+   "seconds": 1.222,
+   "fallback": ""
+  },
+  {
+   "task": "timeline.compose_plan",
+   "inWorkflow": true,
+   "count": 1,
+   "devices": {
+    "cpu:compose": 1
+   },
+   "maxVramMB": 52,
+   "seconds": 0.001,
+   "fallback": ""
+  },
+  {
+   "task": "timeline.preview",
+   "inWorkflow": true,
+   "count": 1,
+   "devices": {
+    "cpu:compose": 1
+   },
+   "maxVramMB": 52,
+   "seconds": 0.0,
+   "fallback": ""
+  },
+  {
+   "task": "render.export",
+   "inWorkflow": true,
+   "count": 1,
+   "devices": {
+    "gpu:h264_amf": 1
+   },
+   "maxVramMB": 52,
+   "seconds": 1.357,
+   "fallback": "GPU 优先（实测编码速度约 3 倍）"
+  }
+ ],
+ "output": "C:\\RefCutTest\\audit_coverage.mp4",
+ "outputBytes": 12372929
+}

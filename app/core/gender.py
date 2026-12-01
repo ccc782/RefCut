@@ -259,6 +259,8 @@ def tag_file(path, segments):
     """Whisper 路线用：整条素材转一次 16k wav，再按句切片。失败就原样返回。"""
     if not segments:
         return segments
+    import time as _time
+    _t0 = _time.perf_counter()
     try:
         from . import asr_sense
     except Exception:
@@ -284,6 +286,13 @@ def tag_file(path, segments):
             wav.unlink()
         except OSError:
             pass
+    except Exception:
+        pass
+    try:
+        from core import gpu as _gpu
+        _gpu.record("asr.gender", "cpu", "cpu:numpy",
+                    _time.perf_counter() - _t0, "",
+                    segments=len(segments), method="f0+mfcc")
     except Exception:
         pass
     return segments

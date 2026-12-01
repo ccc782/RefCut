@@ -35,6 +35,7 @@ import subprocess
 import sys
 import threading
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent.parent
@@ -327,33 +328,134 @@ def gpu_name():
 
 
 def gpu_memory_used_mb():
-    """有 nvidia-smi 就给真实数字；AMD 走 WMI 没有已用显存口径，返回 -1。"""
+    """当前进程的显存占用。
+
+    NVIDIA 有 nvidia-smi 的全局口径；AMD 只能用 Windows 性能计数器读
+    “本进程专用占用”。读不到就 -1，绝不用 0 冒充。
+    """
     nv = detect().get("nvidia") or {}
     if nv.get("available") and nv.get("gpus"):
         return int(nv["gpus"][0].get("usedMB") or 0)
-    return -1
+    return process_memory_mb()
 
 
 def vram():
-    """显存预算。只有 nvidia-smi 能给出"已用/空闲"；AMD/Intel 返回 unknown。"""
+    """显存全景：全局 / 本进程 / 后端报告，三者分开。
+
+    AMD 没有 nvidia-smi 那样的“全局已用/空闲”接口，state 必须是
+    unknown，而不是“无限可用”。
+    """
     nv = detect().get("nvidia") or {}
-    if not nv.get("available") or not nv.get("gpus"):
-        return {"known": False, "reason": "无 nvidia-smi（AMD/Intel 无法读出已用显存）"}
-    g = nv["gpus"][0]
-    total = int(g.get("totalMB") or 0)
-    used = int(g.get("usedMB") or 0)
-    return {"known": True, "gpu": g.get("name"), "totalMB": total,
-            "usedMB": used, "freeMB": max(0, total - used)}
+    proc = process_memory_mb()
+    total = _gpu_total_mb()
+    if nv.get("available") and nv.get("gpus"):
+        g = nv["gpus"][0]
+        t = int(g.get("totalMB") or 0)
+        used = int(g.get("usedMB") or 0)
+        return {"known": True, "state": "known", "gpu": g.get("name"),
+                "totalMB": t, "usedMB": used, "freeMB": max(0, t - used),
+                "processMB": proc, "source": "nvidia-smi",
+                "reason": ""}
+    return {"known": False, "state": "unknown", "gpu": gpu_name(),
+            "totalMB": total, "usedMB": -1, "freeMB": -1,
+            "processMB": proc,
+            "source": "process-counter" if proc >= 0 else "unreadable",
+            "reason": "AMD/Intel 无全局已用显存接口；"
+                      "只能读进程专用占用（gpuMemorySource=process）"}
+
+
+def vram_plan(need_mb, task="", budget_mb=None):
+    """跑一个模型前的显存决策：known / low / unknown。
+
+    unknown 不等于安全：仍然要进 heavy 队列串行执行，并且只允许
+    单模型驻留；调用方必须记录 vramUnknown=True。
+    """
+    need = int(need_mb or 0)
+    v = vram()
+    plan = {"needMB": need, "task": str(task), "vram": v}
+    if v["known"]:
+        if v["freeMB"] < need:
+            plan.update({"ok": False, "state": "low",
+                         "reason": f"显存不足：需要 {need}MB，空闲 {v['freeMB']}MB"})
+        else:
+            plan.update({"ok": True, "state": "known", "reason": ""})
+        return plan
+    total = int(v.get("totalMB") or 0)
+    budget = int(budget_mb or 0)
+    if budget and total > 0 and need > budget:
+        plan.update({"ok": False, "state": "over-budget",
+                     "reason": f"单模型预算 {budget}MB < 需要 {need}MB（显存不可读）"})
+        return plan
+    plan.update({"ok": True, "state": "unknown",
+                 "reason": "显存不可读，按单模型串行 + 进程占用监控执行"})
+    return plan
 
 
 def has_vram(need_mb):
-    """够不够放一个模型/批次。读不到显存时不拦（交给后端自己报错）。"""
-    v = vram()
-    if not v.get("known"):
-        return True, v.get("reason") or ""
-    ok = v["freeMB"] >= int(need_mb)
-    return ok, "" if ok else (
-        f"显存不足：需要 {int(need_mb)}MB，空闲 {v['freeMB']}MB")
+    """兼容旧调用：够了返回 True；读不到时返回 True 但带上 unknown 原因。"""
+    p = vram_plan(need_mb)
+    return bool(p["ok"]), (p.get("reason") or "")
+
+
+# 4GB 卡上只允许一个“大模型”同时驻留。YuNet / AMF 体积小，不进这个锁。
+_HEAVY_LOCK = threading.Lock()
+_HEAVY = {"active": "", "since": 0.0, "waited": 0.0, "peakMB": 0}
+
+
+@contextmanager
+def heavy_slot(task, need_mb=0, budget_mb=None, timeout=None):
+    """大模型互斥槽。等待原因、等待时长、峰值显存都写任务记录。"""
+    t0 = time.perf_counter()
+    acquired = _HEAVY_LOCK.acquire(timeout=timeout) if timeout else _HEAVY_LOCK.acquire()
+    waited = time.perf_counter() - t0
+    if not acquired:
+        record("gpu.heavy_slot", "auto", "cpu", waited,
+               f"等待 {task} 超时，未执行", heavyTask=task)
+        raise TimeoutError(f"等待 GPU 大模型槽超时：{task}")
+    plan = vram_plan(need_mb, task, budget_mb)
+    before = vram()
+    _HEAVY.update({"active": task, "since": time.time(), "waited": waited,
+                   "peakMB": before.get("processMB") or 0})
+    if waited > 0.5:
+        record("gpu.queue_wait", "auto", "cpu", waited,
+               f"等待大模型槽：{task}", heavyTask=task)
+    try:
+        yield plan
+    finally:
+        after = vram()
+        peak = max(int(_HEAVY.get("peakMB") or 0),
+                   int(after.get("processMB") or 0))
+        record("gpu.heavy_slot", "auto",
+               "gpu" if plan.get("state") != "low" else "cpu",
+               time.perf_counter() - t0,
+               plan.get("reason") or "",
+               vram_mb=(peak if peak > 0 else None),
+               vram_source=("process" if peak > 0 else None),
+               heavyTask=task,
+               vramBefore=before.get("processMB"),
+               vramAfter=after.get("processMB"),
+               vramPeak=peak, vramState=plan.get("state"),
+               vramUnknown=plan.get("state") == "unknown")
+        _HEAVY.update({"active": "", "since": 0.0, "waited": 0.0, "peakMB": 0})
+        _HEAVY_LOCK.release()
+
+
+def heavy_peak(pid=None):
+    """采样一次进程显存，更新 heavy 槽的峰值。"""
+    mb = process_memory_mb(pid)
+    if mb >= 0:
+        _HEAVY["peakMB"] = max(int(_HEAVY.get("peakMB") or 0), int(mb))
+    return mb
+
+
+def note_heavy_peak(mb):
+    """子进程自己报的显存峰值（Whisper 的 CLI 读不到时由采样线程给）。"""
+    try:
+        mb = int(mb or 0)
+    except Exception:
+        return
+    if mb > 0:
+        _HEAVY["peakMB"] = max(int(_HEAVY.get("peakMB") or 0), mb)
 
 
 # ---------------------------------------------------------------- 任务记录
@@ -361,9 +463,16 @@ def has_vram(need_mb):
 def record(task_name, requested="auto", actual="cpu", execution=0.0,
            fallback="", vram_mb=None, vram_source=None, **extra):
     """写一行任务记录。失败不影响主流程。"""
-    used = gpu_memory_used_mb() if vram_mb is None else int(vram_mb)
-    source = vram_source or ("backend" if vram_mb is not None else
-                             "nvidia-smi" if used >= 0 else "unreadable")
+    if vram_mb is None:
+        v = vram()
+        if v.get("known"):
+            used, source = int(v.get("usedMB") or 0), "nvidia-smi"
+        elif (v.get("processMB") or -1) >= 0:
+            used, source = int(v["processMB"]), "process"
+        else:
+            used, source = -1, "unreadable"
+    else:
+        used, source = int(vram_mb), vram_source or "backend"
     row = {
         "ts": round(time.time(), 3),
         "taskName": str(task_name),
@@ -426,6 +535,55 @@ def process_memory_mb(pid=None):
     except Exception:
         return -1
     return int(round(value)) if value >= 0 else -1
+
+
+def pid_alive(pid):
+    try:
+        import psutil
+        return bool(psutil.pid_exists(int(pid)))
+    except Exception:
+        if sys.platform == "win32":
+            r = _run(["tasklist", "/FI", f"PID eq {int(pid)}", "/NH"], 10)
+            return bool(r and str(int(pid)) in _text(r.stdout))
+        try:
+            os.kill(int(pid), 0)
+            return True
+        except Exception:
+            return False
+
+
+def process_tree_kill(pid, timeout=8.0):
+    """结束一个子进程及其整棵进程树，并确认真的没了。
+
+    whisper 的 main.exe 会带子进程；只 terminate 父进程会留下占着显存的
+    孤儿。AMD 上没有 nvidia-smi 可以清理，必须自己收干净。
+    """
+    pid = int(pid or 0)
+    if pid <= 0:
+        return {"ok": True, "killed": False, "reason": "无 pid"}
+    t0 = time.perf_counter()
+    if sys.platform == "win32":
+        _run(["taskkill", "/PID", str(pid), "/T", "/F"], 20)
+    else:
+        try:
+            os.kill(pid, 15)
+        except Exception:
+            pass
+    deadline = time.time() + float(timeout)
+    while time.time() < deadline:
+        if not pid_alive(pid):
+            return {"ok": True, "killed": True,
+                    "seconds": round(time.perf_counter() - t0, 3)}
+        time.sleep(0.2)
+    if sys.platform == "win32":
+        _run(["taskkill", "/PID", str(pid), "/T", "/F"], 20)
+    try:
+        os.kill(pid, 9)
+    except Exception:
+        pass
+    alive = pid_alive(pid)
+    return {"ok": not alive, "killed": True, "aliveAfter": alive,
+            "seconds": round(time.perf_counter() - t0, 3)}
 
 
 def recent_tasks(limit=200):

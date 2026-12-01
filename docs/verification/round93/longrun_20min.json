@@ -1,0 +1,36 @@
+{
+ "name": "20min",
+ "path": "C:\\RefCutTest\\v20.mp4",
+ "ok": true,
+ "error": "",
+ "engine": "whisper-gpu",
+ "size": "medium",
+ "duration": 1200.19,
+ "wallSeconds": 208.91,
+ "rtf": 0.1741,
+ "segments": 144,
+ "chars": 8898,
+ "vramMB": 1462,
+ "vramPeakMB": 2323,
+ "fallbackReason": "",
+ "cached": false,
+ "preview": [
+  "最重要的一个问题是什么 第二组打手他鲁曼宁还有利米电竞",
+  "他说刘旭东的直播全是剧本 不要去利米电竞下单",
+  "因为看你的直播 我觉得咱们丢东电竞服务好 我才来下单的",
+  "相当于你是我的偶像吗 他就这样侮辱我的偶像",
+  "利米电竞的老板说跟你有特殊的关系 懂得都懂"
+ ],
+ "cacheWallSeconds": 1.517,
+ "cacheHit": true,
+ "cacheSegments": 144,
+ "face": {
+  "ok": true,
+  "provider": "DmlExecutionProvider",
+  "sampleFrames": 40,
+  "faceCount": 76,
+  "peakFaces": 3,
+  "seconds": 69.187,
+  "error": null
+ }
+}
