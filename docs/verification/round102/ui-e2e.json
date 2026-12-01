@@ -1,0 +1,524 @@
+{
+ "video": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "target": 100,
+ "steps": [
+  {
+   "step": "launch",
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\01-launch.png"
+  },
+  {
+   "step": "new_project",
+   "name": "新项目 12-01 22-45",
+   "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\projects\\新项目 12-01 22-45.refcut",
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\02-new-project.png"
+  },
+  {
+   "step": "import",
+   "assetId": "a1",
+   "addPathsResult": true,
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\03-media.png"
+  },
+  {
+   "step": "ai_plan",
+   "hint": "4 段 · 112 秒 · 超预算丢弃 1 段",
+   "progress": [
+    "读理解结果…",
+    "让模型做取舍（7 个候选，目标 100 秒）…",
+    "4 段 · 112 秒 · 超预算丢弃 1 段"
+   ],
+   "planId": "p_4a66a7d6fd4c",
+   "rows": 4,
+   "seconds": 3.0,
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\04-plan.png"
+  },
+  {
+   "step": "apply",
+   "hint": "已落时间线：4 段 · 推拉 2 · 花字 4 · 112 秒",
+   "tracks": {
+    "V1": "video",
+    "V2": "video",
+    "A1": "audio",
+    "T1": "text"
+   },
+   "clipsPerTrack": {
+    "V1": 4,
+    "V2": 2,
+    "T1": 4
+   },
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\05-timeline.png"
+  },
+  {
+   "step": "play",
+   "playheadLeft": "36.578px",
+   "composeKeys": [
+    "t",
+    "width",
+    "height",
+    "duration",
+    "layers",
+    "audio",
+    "ok"
+   ],
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\06-playing.png"
+  },
+  {
+   "step": "trim",
+   "clipId": "c2",
+   "before": 46.16,
+   "after": 42.433,
+   "previewChanged": true,
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\07-trimmed.png"
+  },
+  {
+   "step": "save",
+   "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\projects\\新项目 12-01 22-45.refcut",
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\08-saved.png"
+  },
+  {
+   "step": "project_thumbs",
+   "detail": {
+    "imgs": 17,
+    "loaded": 17,
+    "savedCardLoaded": true,
+    "w": 420,
+    "src": "http://127.0.0.1:54141/m/thumb_100_420.jpg?t=Xw5ru6mhh2-uK55ovHlctA"
+   },
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\08b-project-thumbs.png"
+  },
+  {
+   "step": "reopen",
+   "before": {
+    "tracks": [
+     [
+      "V1",
+      "video",
+      "V1"
+     ],
+     [
+      "V2",
+      "video",
+      "V2 · AI推拉"
+     ],
+     [
+      "A1",
+      "audio",
+      "A1"
+     ],
+     [
+      "T1",
+      "text",
+      "T1"
+     ]
+    ],
+    "clips": [
+     [
+      "c8",
+      "T1",
+      0.0,
+      4.0,
+      0.0,
+      "a1"
+     ],
+     [
+      "c9",
+      "T1",
+      46.16,
+      4.0,
+      0.0,
+      "a1"
+     ],
+     [
+      "c10",
+      "T1",
+      51.92,
+      4.0,
+      0.0,
+      "a1"
+     ],
+     [
+      "c11",
+      "T1",
+      94.08,
+      4.0,
+      0.0,
+      "a1"
+     ],
+     [
+      "c2",
+      "V1",
+      0.0,
+      42.433,
+      50.0,
+      "a1"
+     ],
+     [
+      "c3",
+      "V1",
+      42.433,
+      5.76,
+      25.36,
+      "a1"
+     ],
+     [
+      "c4",
+      "V1",
+      48.193,
+      42.16,
+      119.68,
+      "a1"
+     ],
+     [
+      "c5",
+      "V1",
+      90.353,
+      18.2,
+      170.56,
+      "a1"
+     ],
+     [
+      "c6",
+      "V2",
+      0.0,
+      46.16,
+      50.0,
+      "a1"
+     ],
+     [
+      "c7",
+      "V2",
+      51.92,
+      42.16,
+      119.68,
+      "a1"
+     ]
+    ],
+    "assets": [
+     [
+      "a1",
+      "clip_talk_4min.mp4",
+      245.659
+     ]
+    ]
+   },
+   "after": {
+    "tracks": [
+     [
+      "V1",
+      "video",
+      "V1"
+     ],
+     [
+      "V2",
+      "video",
+      "V2 · AI推拉"
+     ],
+     [
+      "A1",
+      "audio",
+      "A1"
+     ],
+     [
+      "T1",
+      "text",
+      "T1"
+     ]
+    ],
+    "clips": [
+     [
+      "c8",
+      "T1",
+      0.0,
+      4.0,
+      0.0,
+      "a1"
+     ],
+     [
+      "c9",
+      "T1",
+      46.16,
+      4.0,
+      0.0,
+      "a1"
+     ],
+     [
+      "c10",
+      "T1",
+      51.92,
+      4.0,
+      0.0,
+      "a1"
+     ],
+     [
+      "c11",
+      "T1",
+      94.08,
+      4.0,
+      0.0,
+      "a1"
+     ],
+     [
+      "c2",
+      "V1",
+      0.0,
+      42.433,
+      50.0,
+      "a1"
+     ],
+     [
+      "c3",
+      "V1",
+      42.433,
+      5.76,
+      25.36,
+      "a1"
+     ],
+     [
+      "c4",
+      "V1",
+      48.193,
+      42.16,
+      119.68,
+      "a1"
+     ],
+     [
+      "c5",
+      "V1",
+      90.353,
+      18.2,
+      170.56,
+      "a1"
+     ],
+     [
+      "c6",
+      "V2",
+      0.0,
+      46.16,
+      50.0,
+      "a1"
+     ],
+     [
+      "c7",
+      "V2",
+      51.92,
+      42.16,
+      119.68,
+      "a1"
+     ]
+    ],
+    "assets": [
+     [
+      "a1",
+      "clip_talk_4min.mp4",
+      245.659
+     ]
+    ]
+   },
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\09-reopened.png"
+  },
+  {
+   "step": "export",
+   "file": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui-export.mp4",
+   "size": 109415096,
+   "probe": {
+    "duration": 108.567,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "video": {
+     "codec": "h264",
+     "width": 1920,
+     "height": 1080,
+     "fps": 30.0
+    },
+    "audio": {
+     "present": true
+    },
+    "size": 109415096
+   },
+   "shot": "C:\\CLuda\\RefCut\\docs\\verification\\round102\\ui\\10-exported.png"
+  }
+ ],
+ "console": [],
+ "pageErrors": [],
+ "ok": 35,
+ "total": 35,
+ "cases": [
+  {
+   "name": "页面已加载 RefCut",
+   "ok": true,
+   "detail": "RefCut file:///C:/CLuda/RefCut/app/web/index.html"
+  },
+  {
+   "name": "新建项目并落盘",
+   "ok": true,
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\projects\\新项目 12-01 22-45.refcut"
+  },
+  {
+   "name": "素材进入素材池",
+   "ok": true,
+   "detail": "{'a1': 'clip_talk_4min.mp4'}"
+  },
+  {
+   "name": "素材池显示真实时长",
+   "ok": true,
+   "detail": "245.659"
+  },
+  {
+   "name": "界面显示素材卡",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "AI 剪辑入口可点",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "AI 剪辑有分段进度回显",
+   "ok": true,
+   "detail": "['读理解结果：15 个事件 / 9 个窗口', '让模型做取舍（7 个候选，目标 100 秒）…', '方案完成：4 段 / 112 秒 / p_4a66a7d6fd4c', '读理解结果…', '4 段 · 112 秒 · 超预算丢弃 1 段']"
+  },
+  {
+   "name": "方案生成后应用按钮解禁",
+   "ok": true,
+   "detail": "4 段 · 112 秒 · 超预算丢弃 1 段"
+  },
+  {
+   "name": "方案 id 已回传前端",
+   "ok": true,
+   "detail": "p_4a66a7d6fd4c"
+  },
+  {
+   "name": "方案列表渲染到界面",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "应用后有成功回显",
+   "ok": true,
+   "detail": "已落时间线：4 段 · 推拉 2 · 花字 4 · 112 秒"
+  },
+  {
+   "name": "视频轨有片段",
+   "ok": true,
+   "detail": "{'V1': 4, 'V2': 2}"
+  },
+  {
+   "name": "存在第二条视频轨（推拉层）",
+   "ok": true,
+   "detail": "['V1', 'V2']"
+  },
+  {
+   "name": "存在字幕/花字轨",
+   "ok": true,
+   "detail": "['T1']"
+  },
+  {
+   "name": "字幕轨有内容",
+   "ok": true,
+   "detail": "{'T1': 4}"
+  },
+  {
+   "name": "界面真的画出了轨道与片段",
+   "ok": true,
+   "detail": "{'lanes': 3, 'clips': 10}"
+  },
+  {
+   "name": "播放器真的在走时间（srcvid.currentTime 前进 > 0.5s）",
+   "ok": true,
+   "detail": "{'before': 50, 'after': 52.55483, 'paused': False, 'readyState': 4, 'src': '1b7409072e2.mp4?t=Xw5ru6mhh2-uK55ovHlctA'}"
+  },
+  {
+   "name": "预览合成计划可取",
+   "ok": true,
+   "detail": "{'t': 1, 'width': 1920, 'height': 1080, 'duration': 112.28, 'layers': [{'type': 'video', 'clipId': 'c2', 'track': 'V1', 'z': 0, 'start': 0, 'duration': 46.16, 'local': 1, 'assetId': 'a1', 'srcStart': "
+  },
+  {
+   "name": "拖拽裁剪改变了片段时长",
+   "ok": true,
+   "detail": "{'before': 46.16, 'after': 42.433}"
+  },
+  {
+   "name": "裁剪后片段仍在同一条轨道",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "裁剪后预览合成结果随之变化",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "撤销可回退裁剪",
+   "ok": true,
+   "detail": "{'afterUndo': 46.16, 'orig': 46.16}"
+  },
+  {
+   "name": "再次裁剪生效",
+   "ok": true,
+   "detail": "42.433"
+  },
+  {
+   "name": "保存工程返回路径",
+   "ok": true,
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\projects\\新项目 12-01 22-45.refcut"
+  },
+  {
+   "name": "项目页卡片缩略图真实解码（naturalWidth>0）",
+   "ok": true,
+   "detail": "{'imgs': 17, 'loaded': 17, 'savedCardLoaded': True, 'w': 420, 'src': 'http://127.0.0.1:54141/m/thumb_100_420.jpg?t=Xw5ru6mhh2-uK55ovHlctA'}"
+  },
+  {
+   "name": "刚保存的工程卡片拿到缩略图",
+   "ok": true,
+   "detail": "http://127.0.0.1:54141/m/thumb_100_420.jpg?t=Xw5ru6mhh2-uK55ovHlctA"
+  },
+  {
+   "name": "重开后工程路径一致",
+   "ok": true,
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\projects\\新项目 12-01 22-45.refcut"
+  },
+  {
+   "name": "重开后轨道结构一致",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "重开后片段数与时长一致",
+   "ok": true,
+   "detail": "{'before': [('c8', 'T1', 0.0, 4.0, 0.0, 'a1'), ('c9', 'T1', 46.16, 4.0, 0.0, 'a1'), ('c10', 'T1', 51.92, 4.0, 0.0, 'a1'), ('c11', 'T1', 94.08, 4.0, 0.0, 'a1'), ('c2', 'V1', 0.0, 42.433, 50.0, 'a1'), ('c3', 'V1', 42.433, 5.76, 25.36, 'a1'), ('c4', 'V1', 48.193, 42.16, 119.68, 'a1'), ('c5', 'V1', 90.353, 18.2, 170.56, 'a1'), ('c6', 'V2', 0.0, 46.16, 50.0, 'a1'), ('c7', 'V2', 51.92, 42.16, 119.68, 'a1')], 'after': [('c8', 'T1', 0.0, 4.0, 0.0, 'a1'), ('c9', 'T1', 46.16, 4.0, 0.0, 'a1'), ('c10', 'T1', 51.92, 4.0, 0.0, 'a1'), ('c11', 'T1', 94.08, 4.0, 0.0, 'a1'), ('c2', 'V1', 0.0, 42.433, 50.0, 'a1'"
+  },
+  {
+   "name": "重开后素材仍在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "导出调用返回",
+   "ok": true,
+   "detail": "{'ok': True, 'pending': True, 'path': 'C:\\\\CLuda\\\\RefCut\\\\docs\\\\verification\\\\round102\\\\ui-export.mp4'}"
+  },
+  {
+   "name": "导出文件生成且非空",
+   "ok": true,
+   "detail": "109415096"
+  },
+  {
+   "name": "导出文件可解码（有视频流）",
+   "ok": true,
+   "detail": "{'duration': 108.567, 'width': 1920, 'height': 1080, 'fps': 30.0, 'video': {'codec': 'h264', 'width': 1920, 'height': 1080, 'fps': 30.0}, 'audio': {'present': True}, 'size': 109415096}"
+  },
+  {
+   "name": "导出时长与时间线一致",
+   "ok": true,
+   "detail": "{'export': 108.567, 'timeline': 108.553}"
+  },
+  {
+   "name": "导出含音轨",
+   "ok": true,
+   "detail": "{'present': True}"
+  }
+ ],
+ "seconds": 54.3,
+ "createdAt": "2026-12-01 22:46:08"
+}

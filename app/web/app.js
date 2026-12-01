@@ -797,17 +797,40 @@ function renderProjectsPage() {
 }
 
 const _thumbCache = {};
+const _thumbFlight = {};
+
+/* 取一张工程缩略图。
+   坑在 2026-12 被发现：boot() 里 renderRecent()/renderHomeSections() 跑在
+   bridge.wait() 之前，这时 bridge.api 还是 null，call() 直接返回 null，
+   旧代码把 null 当成「这个工程没有缩略图」写进 _thumbCache，永不过期。
+   结果是整页项目卡永远是灰底空块，重启也一样 —— 看起来像缩略图功能坏了。
+
+   现在：桥没就绪就先等；失败不缓存（只缓存成功拿到的 uri）；同一个工程
+   并发请求只打一次后端。 */
+async function projectThumbUri(path) {
+  if (_thumbCache[path] !== undefined) return _thumbCache[path];
+  if (_thumbFlight[path]) return _thumbFlight[path];
+  _thumbFlight[path] = (async () => {
+    if (!bridge.ready) await bridge.wait(8000);
+    if (!bridge.ready) return '';
+    const r = await bridge.projectThumb(path);
+    const uri = r && r.ok && r.uri ? r.uri : '';
+    if (uri) _thumbCache[path] = uri;
+    return uri;
+  })();
+  try {
+    return await _thumbFlight[path];
+  } finally {
+    delete _thumbFlight[path];
+  }
+}
+
 async function fillProjectThumbs(root) {
   const cards = Array.from(root.querySelectorAll('.pj-card'));
   for (const card of cards) {
     const path = card.dataset.path;
     if (!path) continue;
-    let uri = _thumbCache[path];
-    if (uri === undefined) {
-      const r = await bridge.projectThumb(path);
-      uri = r && r.ok && r.uri ? r.uri : '';
-      _thumbCache[path] = uri;
-    }
+    const uri = await projectThumbUri(path);
     if (!uri) continue;
     const thumb = card.querySelector('.pj-thumb');
     if (thumb && !thumb.querySelector('img')) {
@@ -7626,6 +7649,9 @@ async function boot() {
     showHome();
     return;
   }
+  /* 桥刚连上：启动时那几屏是拿不到后端的（缩略图、磁盘工程列表都空）。
+     把启动期间的失败缓存清掉再画一遍，用户才不会看到一屏永远填不满的空卡。 */
+  refreshAfterBridge();
   await initAgents();
   bindModals();
   await checkRecovery();
@@ -7642,6 +7668,17 @@ async function boot() {
   // 上次的台词，直接恢复
   loadTranscript();
   showHome();
+}
+
+/* 桥就绪后的补画：只重画「依赖后端」的部分，不动用户已经打开的时间线。 */
+function refreshAfterBridge() {
+  for (const k of Object.keys(_thumbCache)) {
+    if (!_thumbCache[k]) delete _thumbCache[k];
+  }
+  try { syncDiskProjects(); } catch (e) {}
+  try { renderRecent(); } catch (e) {}
+  try { renderHomeSections(); } catch (e) {}
+  try { renderProjectsPage(); } catch (e) {}
 }
 
 /* Agent 通过 MCP 提交的操作，靠这个轮询落到界面上 */

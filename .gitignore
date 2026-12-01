@@ -38,6 +38,10 @@ app/bin_trash_2/
 dist/*.zip
 dist/*.exe
 
+# ── 第102轮：完整导出样片 109MB，超过 GitHub 单文件 100MB 硬上限 ──
+# 本地留档；仓库里放 12 秒摘录 ui-export-12s.mp4 + probe 结果 + 截图
+docs/verification/round102/ui-export.mp4
+
 # ── 第 93 轮引入的本地权重与 DirectCompute 运行时：走 Release 附件 ──
 models/
 vendor/

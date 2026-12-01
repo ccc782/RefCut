@@ -1,0 +1,1254 @@
+{
+ "schema": "refcut.round102.determinism/1",
+ "createdAt": "2026-12-01 22:39:55",
+ "video": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "tag": "4min",
+ "target": 100.0,
+ "style": "variety",
+ "params": {
+  "seed": 102,
+  "temperature": 0.0,
+  "topP": 1.0,
+  "orderPolicy": "chronological; variety/punchy: hook-first+ending-last"
+ },
+ "e2e": {
+  "runs": 5,
+  "ok": 5,
+  "variants": {
+   "[[\"ud9f1a4adc0\", \"u8ef3467aae\", \"u191e300c7c\", \"u05f794098f\", \"uefcb051849\", \"uab73ed48e9\", \"ubd0597bcc5\", \"uff9fc7a3ec\"], 96.25]": [
+    1
+   ],
+   "[[\"u191e300c7c\", \"ud9f1a4adc0\", \"u10bc207348\", \"uefcb051849\", \"ubd0597bcc5\", \"uff9fc7a3ec\"], 95.0]": [
+    2
+   ],
+   "[[\"u191e300c7c\", \"u05f794098f\", \"uefcb051849\", \"u445ac3e668\", \"u445ac3e668\", \"uff9fc7a3ec\", \"ubd0597bcc5\"], 111.25]": [
+    3
+   ],
+   "[[\"u191e300c7c\", \"ud9f1a4adc0\", \"u8ef3467aae\", \"u10bc207348\", \"u05f794098f\", \"uefcb051849\", \"ubd0597bcc5\", \"uff9fc7a3ec\", \"ud4591fd4ef\"], 108.75]": [
+    4
+   ],
+   "[[\"u710db5e160\", \"uefcb051849\", \"ubd0597bcc5\", \"u445ac3e668\", \"uff9fc7a3ec\"], 97.25]": [
+    5
+   ]
+  },
+  "identical": false,
+  "distinctOutcomes": 5,
+  "diffVsRun1": {
+   "2": {
+    "fields": [
+     "segments",
+     "duration",
+     "fingerprint"
+    ],
+    "duration": 95.0,
+    "fingerprint": "4a3bd0ae330d17a15f16847f3c22b7bfcfa00800",
+    "llmRawSha1": {
+     "single": "05038d21cc477fb3"
+    },
+    "baseRawSha1": {
+     "single": "616046b8ba8cd44a"
+    }
+   },
+   "3": {
+    "fields": [
+     "segments",
+     "duration",
+     "fingerprint"
+    ],
+    "duration": 111.25,
+    "fingerprint": "865c975b78050008098f064ef529ca8122ebcab2",
+    "llmRawSha1": {
+     "single": "6a74f9903d199219"
+    },
+    "baseRawSha1": {
+     "single": "616046b8ba8cd44a"
+    }
+   },
+   "4": {
+    "fields": [
+     "segments",
+     "duration",
+     "fingerprint"
+    ],
+    "duration": 108.75,
+    "fingerprint": "16eeaa11c36ba6cc0a4f9eaea090ff32512fed8d",
+    "llmRawSha1": {
+     "single": "254ab7f505ad2820"
+    },
+    "baseRawSha1": {
+     "single": "616046b8ba8cd44a"
+    }
+   },
+   "5": {
+    "fields": [
+     "segments",
+     "duration",
+     "fingerprint"
+    ],
+    "duration": 97.25,
+    "fingerprint": "1fca030ed7ba47d133353d08871608bc6b126ecc",
+    "llmRawSha1": {
+     "single": "ba5ad1768ea8a347"
+    },
+    "baseRawSha1": {
+     "single": "616046b8ba8cd44a"
+    }
+   }
+  }
+ },
+ "replay": {
+  "runs": 5,
+  "ok": 5,
+  "identicalRuns": 5,
+  "allIdentical": true,
+  "record": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_78152150fe50.decision.json",
+  "fingerprint": "787f2ade6216f95cdb3d7a7b740f55ef155c0b21"
+ },
+ "runs": [
+  {
+   "planId": "p_78152150fe50",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e1",
+     "groupId": "g1",
+     "sourceStart": 1.25,
+     "sourceEnd": 6.25,
+     "timelineStart": 0.0,
+     "timelineEnd": 5.0,
+     "role": "开场",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e2",
+     "groupId": "g2",
+     "sourceStart": 8.75,
+     "sourceEnd": 11.25,
+     "timelineStart": 5.0,
+     "timelineEnd": 7.5,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e4",
+     "groupId": "g4",
+     "sourceStart": 21.25,
+     "sourceEnd": 26.25,
+     "timelineStart": 7.5,
+     "timelineEnd": 12.5,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e5",
+     "groupId": "g5",
+     "sourceStart": 28.75,
+     "sourceEnd": 30.0,
+     "timelineStart": 12.5,
+     "timelineEnd": 13.75,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 13.75,
+     "timelineEnd": 30.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s6",
+     "eventId": "e8",
+     "groupId": "g8",
+     "sourceStart": 113.75,
+     "sourceEnd": 116.25,
+     "timelineStart": 30.0,
+     "timelineEnd": 32.5,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s7",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 32.5,
+     "timelineEnd": 60.0,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s8",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 60.0,
+     "timelineEnd": 96.25,
+     "role": "收尾",
+     "decision": "keep"
+    }
+   ],
+   "duration": 96.25,
+   "fingerprint": "787f2ade6216f95cdb3d7a7b740f55ef155c0b21",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "run": 1,
+   "ok": true,
+   "elapsed": 5.55,
+   "record": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_78152150fe50.decision.json",
+   "llmRawSha1": {
+    "single": "616046b8ba8cd44a"
+   },
+   "llmReplayed": {
+    "single": false
+   },
+   "chosenUnitIds": [
+    "ud9f1a4adc0",
+    "u8ef3467aae",
+    "u191e300c7c",
+    "u05f794098f",
+    "uefcb051849",
+    "uab73ed48e9",
+    "ubd0597bcc5",
+    "uff9fc7a3ec"
+   ],
+   "autoFilled": [],
+   "dropped": [],
+   "events": [
+    "读理解结果：13 个事件 / 9 个窗口",
+    "让模型做取舍（12 个候选，目标 100 秒）…",
+    "方案完成：8 段 / 96 秒 / p_78152150fe50"
+   ]
+  },
+  {
+   "planId": "p_efd6a18c773f",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e4",
+     "groupId": "g4",
+     "sourceStart": 21.25,
+     "sourceEnd": 26.25,
+     "timelineStart": 0.0,
+     "timelineEnd": 5.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e1",
+     "groupId": "g1",
+     "sourceStart": 1.25,
+     "sourceEnd": 6.25,
+     "timelineStart": 5.0,
+     "timelineEnd": 10.0,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e3",
+     "groupId": "g3",
+     "sourceStart": 13.75,
+     "sourceEnd": 18.75,
+     "timelineStart": 10.0,
+     "timelineEnd": 15.0,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 15.0,
+     "timelineEnd": 31.25,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 31.25,
+     "timelineEnd": 58.75,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s6",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 58.75,
+     "timelineEnd": 95.0,
+     "role": "笑点",
+     "decision": "keep"
+    }
+   ],
+   "duration": 95.0,
+   "fingerprint": "4a3bd0ae330d17a15f16847f3c22b7bfcfa00800",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "run": 2,
+   "ok": true,
+   "elapsed": 3.07,
+   "record": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_efd6a18c773f.decision.json",
+   "llmRawSha1": {
+    "single": "05038d21cc477fb3"
+   },
+   "llmReplayed": {
+    "single": false
+   },
+   "chosenUnitIds": [
+    "u191e300c7c",
+    "ud9f1a4adc0",
+    "u10bc207348",
+    "uefcb051849",
+    "ubd0597bcc5",
+    "uff9fc7a3ec"
+   ],
+   "autoFilled": [],
+   "dropped": [],
+   "events": [
+    "读理解结果：13 个事件 / 9 个窗口",
+    "让模型做取舍（12 个候选，目标 100 秒）…",
+    "方案完成：6 段 / 95 秒 / p_efd6a18c773f"
+   ]
+  },
+  {
+   "planId": "p_5c87bef627eb",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e4",
+     "groupId": "g4",
+     "sourceStart": 21.25,
+     "sourceEnd": 26.25,
+     "timelineStart": 0.0,
+     "timelineEnd": 5.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e5",
+     "groupId": "g5",
+     "sourceStart": 28.75,
+     "sourceEnd": 30.0,
+     "timelineStart": 5.0,
+     "timelineEnd": 6.25,
+     "role": "信息",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 6.25,
+     "timelineEnd": 22.5,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e10",
+     "groupId": "g10",
+     "sourceStart": 151.25,
+     "sourceEnd": 163.75,
+     "timelineStart": 22.5,
+     "timelineEnd": 35.0,
+     "role": "提出问题",
+     "decision": "auto-fill"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e10",
+     "groupId": "g10",
+     "sourceStart": 151.25,
+     "sourceEnd": 163.75,
+     "timelineStart": 35.0,
+     "timelineEnd": 47.5,
+     "role": "提出问题",
+     "decision": "auto-fill"
+    },
+    {
+     "segmentId": "s6",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 47.5,
+     "timelineEnd": 83.75,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s7",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 83.75,
+     "timelineEnd": 111.25,
+     "role": "笑点",
+     "decision": "keep"
+    }
+   ],
+   "duration": 111.25,
+   "fingerprint": "865c975b78050008098f064ef529ca8122ebcab2",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+   ],
+   "run": 3,
+   "ok": true,
+   "elapsed": 5.26,
+   "record": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_5c87bef627eb.decision.json",
+   "llmRawSha1": {
+    "single": "6a74f9903d199219"
+   },
+   "llmReplayed": {
+    "single": false
+   },
+   "chosenUnitIds": [
+    "u191e300c7c",
+    "u05f794098f",
+    "uefcb051849",
+    "u445ac3e668",
+    "u445ac3e668",
+    "uff9fc7a3ec",
+    "ubd0597bcc5"
+   ],
+   "autoFilled": [
+    "u445ac3e668"
+   ],
+   "dropped": [],
+   "events": [
+    "读理解结果：13 个事件 / 9 个窗口",
+    "让模型做取舍（12 个候选，目标 100 秒）…",
+    "模型少选，按时长补 1 段（autoFilled，可审计）",
+    "方案完成：7 段 / 111 秒 / p_5c87bef627eb"
+   ]
+  },
+  {
+   "planId": "p_ddef2eafaa27",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e4",
+     "groupId": "g4",
+     "sourceStart": 21.25,
+     "sourceEnd": 26.25,
+     "timelineStart": 0.0,
+     "timelineEnd": 5.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e1",
+     "groupId": "g1",
+     "sourceStart": 1.25,
+     "sourceEnd": 6.25,
+     "timelineStart": 5.0,
+     "timelineEnd": 10.0,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e2",
+     "groupId": "g2",
+     "sourceStart": 8.75,
+     "sourceEnd": 11.25,
+     "timelineStart": 10.0,
+     "timelineEnd": 12.5,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e3",
+     "groupId": "g3",
+     "sourceStart": 13.75,
+     "sourceEnd": 18.75,
+     "timelineStart": 12.5,
+     "timelineEnd": 17.5,
+     "role": "信息",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e5",
+     "groupId": "g5",
+     "sourceStart": 28.75,
+     "sourceEnd": 30.0,
+     "timelineStart": 17.5,
+     "timelineEnd": 18.75,
+     "role": "反转",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s6",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 18.75,
+     "timelineEnd": 35.0,
+     "role": "信息",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s7",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 35.0,
+     "timelineEnd": 62.5,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s8",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 62.5,
+     "timelineEnd": 98.75,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s9",
+     "eventId": "e13",
+     "groupId": "g12",
+     "sourceStart": 228.0,
+     "sourceEnd": 238.0,
+     "timelineStart": 98.75,
+     "timelineEnd": 108.75,
+     "role": "收尾",
+     "decision": "keep"
+    }
+   ],
+   "duration": 108.75,
+   "fingerprint": "16eeaa11c36ba6cc0a4f9eaea090ff32512fed8d",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9"
+   ],
+   "run": 4,
+   "ok": true,
+   "elapsed": 3.22,
+   "record": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_ddef2eafaa27.decision.json",
+   "llmRawSha1": {
+    "single": "254ab7f505ad2820"
+   },
+   "llmReplayed": {
+    "single": false
+   },
+   "chosenUnitIds": [
+    "u191e300c7c",
+    "ud9f1a4adc0",
+    "u8ef3467aae",
+    "u10bc207348",
+    "u05f794098f",
+    "uefcb051849",
+    "ubd0597bcc5",
+    "uff9fc7a3ec",
+    "ud4591fd4ef"
+   ],
+   "autoFilled": [],
+   "dropped": [],
+   "events": [
+    "读理解结果：13 个事件 / 9 个窗口",
+    "让模型做取舍（12 个候选，目标 100 秒）…",
+    "方案完成：9 段 / 109 秒 / p_ddef2eafaa27"
+   ]
+  },
+  {
+   "planId": "p_1bf47ba5a6f4",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e6",
+     "groupId": "g6",
+     "sourceStart": 85.25,
+     "sourceEnd": 90.0,
+     "timelineStart": 0.0,
+     "timelineEnd": 4.75,
+     "role": "开场",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 4.75,
+     "timelineEnd": 21.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 21.0,
+     "timelineEnd": 48.5,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e10",
+     "groupId": "g10",
+     "sourceStart": 151.25,
+     "sourceEnd": 163.75,
+     "timelineStart": 48.5,
+     "timelineEnd": 61.0,
+     "role": "信息",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 61.0,
+     "timelineEnd": 97.25,
+     "role": "笑点",
+     "decision": "keep"
+    }
+   ],
+   "duration": 97.25,
+   "fingerprint": "1fca030ed7ba47d133353d08871608bc6b126ecc",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ],
+   "run": 5,
+   "ok": true,
+   "elapsed": 11.54,
+   "record": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_1bf47ba5a6f4.decision.json",
+   "llmRawSha1": {
+    "single": "ba5ad1768ea8a347"
+   },
+   "llmReplayed": {
+    "single": false
+   },
+   "chosenUnitIds": [
+    "u710db5e160",
+    "uefcb051849",
+    "ubd0597bcc5",
+    "u445ac3e668",
+    "uff9fc7a3ec"
+   ],
+   "autoFilled": [],
+   "dropped": [],
+   "events": [
+    "读理解结果：13 个事件 / 9 个窗口",
+    "让模型做取舍（12 个候选，目标 100 秒）…",
+    "方案完成：5 段 / 97 秒 / p_1bf47ba5a6f4"
+   ]
+  }
+ ],
+ "replayRuns": [
+  {
+   "planId": "p_78152150fe50",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e1",
+     "groupId": "g1",
+     "sourceStart": 1.25,
+     "sourceEnd": 6.25,
+     "timelineStart": 0.0,
+     "timelineEnd": 5.0,
+     "role": "开场",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e2",
+     "groupId": "g2",
+     "sourceStart": 8.75,
+     "sourceEnd": 11.25,
+     "timelineStart": 5.0,
+     "timelineEnd": 7.5,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e4",
+     "groupId": "g4",
+     "sourceStart": 21.25,
+     "sourceEnd": 26.25,
+     "timelineStart": 7.5,
+     "timelineEnd": 12.5,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e5",
+     "groupId": "g5",
+     "sourceStart": 28.75,
+     "sourceEnd": 30.0,
+     "timelineStart": 12.5,
+     "timelineEnd": 13.75,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 13.75,
+     "timelineEnd": 30.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s6",
+     "eventId": "e8",
+     "groupId": "g8",
+     "sourceStart": 113.75,
+     "sourceEnd": 116.25,
+     "timelineStart": 30.0,
+     "timelineEnd": 32.5,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s7",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 32.5,
+     "timelineEnd": 60.0,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s8",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 60.0,
+     "timelineEnd": 96.25,
+     "role": "收尾",
+     "decision": "keep"
+    }
+   ],
+   "duration": 96.25,
+   "fingerprint": "787f2ade6216f95cdb3d7a7b740f55ef155c0b21",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "run": 1,
+   "ok": true,
+   "identicalToRecord": true,
+   "diffs": []
+  },
+  {
+   "planId": "p_78152150fe50",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e1",
+     "groupId": "g1",
+     "sourceStart": 1.25,
+     "sourceEnd": 6.25,
+     "timelineStart": 0.0,
+     "timelineEnd": 5.0,
+     "role": "开场",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e2",
+     "groupId": "g2",
+     "sourceStart": 8.75,
+     "sourceEnd": 11.25,
+     "timelineStart": 5.0,
+     "timelineEnd": 7.5,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e4",
+     "groupId": "g4",
+     "sourceStart": 21.25,
+     "sourceEnd": 26.25,
+     "timelineStart": 7.5,
+     "timelineEnd": 12.5,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e5",
+     "groupId": "g5",
+     "sourceStart": 28.75,
+     "sourceEnd": 30.0,
+     "timelineStart": 12.5,
+     "timelineEnd": 13.75,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 13.75,
+     "timelineEnd": 30.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s6",
+     "eventId": "e8",
+     "groupId": "g8",
+     "sourceStart": 113.75,
+     "sourceEnd": 116.25,
+     "timelineStart": 30.0,
+     "timelineEnd": 32.5,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s7",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 32.5,
+     "timelineEnd": 60.0,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s8",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 60.0,
+     "timelineEnd": 96.25,
+     "role": "收尾",
+     "decision": "keep"
+    }
+   ],
+   "duration": 96.25,
+   "fingerprint": "787f2ade6216f95cdb3d7a7b740f55ef155c0b21",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "run": 2,
+   "ok": true,
+   "identicalToRecord": true,
+   "diffs": []
+  },
+  {
+   "planId": "p_78152150fe50",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e1",
+     "groupId": "g1",
+     "sourceStart": 1.25,
+     "sourceEnd": 6.25,
+     "timelineStart": 0.0,
+     "timelineEnd": 5.0,
+     "role": "开场",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e2",
+     "groupId": "g2",
+     "sourceStart": 8.75,
+     "sourceEnd": 11.25,
+     "timelineStart": 5.0,
+     "timelineEnd": 7.5,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e4",
+     "groupId": "g4",
+     "sourceStart": 21.25,
+     "sourceEnd": 26.25,
+     "timelineStart": 7.5,
+     "timelineEnd": 12.5,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e5",
+     "groupId": "g5",
+     "sourceStart": 28.75,
+     "sourceEnd": 30.0,
+     "timelineStart": 12.5,
+     "timelineEnd": 13.75,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 13.75,
+     "timelineEnd": 30.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s6",
+     "eventId": "e8",
+     "groupId": "g8",
+     "sourceStart": 113.75,
+     "sourceEnd": 116.25,
+     "timelineStart": 30.0,
+     "timelineEnd": 32.5,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s7",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 32.5,
+     "timelineEnd": 60.0,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s8",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 60.0,
+     "timelineEnd": 96.25,
+     "role": "收尾",
+     "decision": "keep"
+    }
+   ],
+   "duration": 96.25,
+   "fingerprint": "787f2ade6216f95cdb3d7a7b740f55ef155c0b21",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "run": 3,
+   "ok": true,
+   "identicalToRecord": true,
+   "diffs": []
+  },
+  {
+   "planId": "p_78152150fe50",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e1",
+     "groupId": "g1",
+     "sourceStart": 1.25,
+     "sourceEnd": 6.25,
+     "timelineStart": 0.0,
+     "timelineEnd": 5.0,
+     "role": "开场",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e2",
+     "groupId": "g2",
+     "sourceStart": 8.75,
+     "sourceEnd": 11.25,
+     "timelineStart": 5.0,
+     "timelineEnd": 7.5,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e4",
+     "groupId": "g4",
+     "sourceStart": 21.25,
+     "sourceEnd": 26.25,
+     "timelineStart": 7.5,
+     "timelineEnd": 12.5,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e5",
+     "groupId": "g5",
+     "sourceStart": 28.75,
+     "sourceEnd": 30.0,
+     "timelineStart": 12.5,
+     "timelineEnd": 13.75,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 13.75,
+     "timelineEnd": 30.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s6",
+     "eventId": "e8",
+     "groupId": "g8",
+     "sourceStart": 113.75,
+     "sourceEnd": 116.25,
+     "timelineStart": 30.0,
+     "timelineEnd": 32.5,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s7",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 32.5,
+     "timelineEnd": 60.0,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s8",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 60.0,
+     "timelineEnd": 96.25,
+     "role": "收尾",
+     "decision": "keep"
+    }
+   ],
+   "duration": 96.25,
+   "fingerprint": "787f2ade6216f95cdb3d7a7b740f55ef155c0b21",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "run": 4,
+   "ok": true,
+   "identicalToRecord": true,
+   "diffs": []
+  },
+  {
+   "planId": "p_78152150fe50",
+   "segments": [
+    {
+     "segmentId": "s1",
+     "eventId": "e1",
+     "groupId": "g1",
+     "sourceStart": 1.25,
+     "sourceEnd": 6.25,
+     "timelineStart": 0.0,
+     "timelineEnd": 5.0,
+     "role": "开场",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s2",
+     "eventId": "e2",
+     "groupId": "g2",
+     "sourceStart": 8.75,
+     "sourceEnd": 11.25,
+     "timelineStart": 5.0,
+     "timelineEnd": 7.5,
+     "role": "铺垫",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s3",
+     "eventId": "e4",
+     "groupId": "g4",
+     "sourceStart": 21.25,
+     "sourceEnd": 26.25,
+     "timelineStart": 7.5,
+     "timelineEnd": 12.5,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s4",
+     "eventId": "e5",
+     "groupId": "g5",
+     "sourceStart": 28.75,
+     "sourceEnd": 30.0,
+     "timelineStart": 12.5,
+     "timelineEnd": 13.75,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s5",
+     "eventId": "e7",
+     "groupId": "g7",
+     "sourceStart": 90.0,
+     "sourceEnd": 106.25,
+     "timelineStart": 13.75,
+     "timelineEnd": 30.0,
+     "role": "冲突",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s6",
+     "eventId": "e8",
+     "groupId": "g8",
+     "sourceStart": 113.75,
+     "sourceEnd": 116.25,
+     "timelineStart": 30.0,
+     "timelineEnd": 32.5,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s7",
+     "eventId": "e9",
+     "groupId": "g9",
+     "sourceStart": 121.25,
+     "sourceEnd": 148.75,
+     "timelineStart": 32.5,
+     "timelineEnd": 60.0,
+     "role": "笑点",
+     "decision": "keep"
+    },
+    {
+     "segmentId": "s8",
+     "eventId": "e12",
+     "groupId": "g11",
+     "sourceStart": 188.75,
+     "sourceEnd": 225.0,
+     "timelineStart": 60.0,
+     "timelineEnd": 96.25,
+     "role": "收尾",
+     "decision": "keep"
+    }
+   ],
+   "duration": 96.25,
+   "fingerprint": "787f2ade6216f95cdb3d7a7b740f55ef155c0b21",
+   "chosenUnits": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "run": 5,
+   "ok": true,
+   "identicalToRecord": true,
+   "diffs": []
+  }
+ ]
+}

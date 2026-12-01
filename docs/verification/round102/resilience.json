@@ -1,0 +1,313 @@
+{
+ "ok": 24,
+ "total": 24,
+ "failed": 0,
+ "seconds": 257.3,
+ "cases": [
+  {
+   "name": "R1 任务进入窗口阶段后才取消",
+   "ok": true,
+   "detail": "窗口分析 9/9 并发（workers=4）"
+  },
+  {
+   "name": "R1 cancel_job 受理",
+   "ok": true,
+   "detail": "{'ok': True, 'jobId': 'b78cbdde15fa-1796136925'}"
+  },
+  {
+   "name": "R1 最终状态是 cancelled（不是 done）",
+   "ok": true,
+   "detail": "{'status': 'cancelled', 'text': '任务已取消', 'done': 0, 'total': 0}"
+  },
+  {
+   "name": "R1 取消不落 understanding.json（没有假完成）",
+   "ok": true,
+   "detail": "{'path': 'C:\\\\CLuda\\\\RefCut\\\\.git\\\\_tmp\\\\r102-cancel-1796136925676\\\\b78cbdde15fa\\\\understanding.json', 'exists': False}"
+  },
+  {
+   "name": "R1 progress.json 停在窗口阶段而非 done",
+   "ok": true,
+   "detail": "{'stage': 'window', 'done': 1, 'total': 9}"
+  },
+  {
+   "name": "R1 取消后没有残留窗口线程",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "R1 取消后理解线程已退出",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "R1 取消后可以重新执行",
+   "ok": true,
+   "detail": "窗口 4/9  01:30.00–02:00.00"
+  },
+  {
+   "name": "R2 失败窗口触发了重试事件",
+   "ok": true,
+   "detail": "[{'type': 'window_retry', 'index': 0, 'error': 'RuntimeError: injected: 模拟第一次窗口分析失败'}]"
+  },
+  {
+   "name": "R2 重试后窗口 0 被真实分析",
+   "ok": true,
+   "detail": "[0, 1]"
+  },
+  {
+   "name": "R2 重试后没有任何失败窗口",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "R3 失败窗口被记录（window 1）",
+   "ok": true,
+   "detail": "[{'window': 1, 'start': 30.0, 'end': 60.0, 'error': 'RuntimeError: injected: 这个窗口永远失败'}]"
+  },
+  {
+   "name": "R3 另一个窗口仍然成功",
+   "ok": true,
+   "detail": "[0]"
+  },
+  {
+   "name": "R3 明确标了 partial / 未处理区间",
+   "ok": true,
+   "detail": "{'reason': 'budget:maxWindows=2', 'unprocessed': [{'start': 30.0, 'end': 245.66, 'seconds': 215.66}]}"
+  },
+  {
+   "name": "R3 analysisComplete=False（不冒充完整）",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "R3 结果仍然落盘且事件未丢",
+   "ok": true,
+   "detail": "{'exists': True, 'events': 1, 'failed': [1]}"
+  },
+  {
+   "name": "R4 重跑只补缺失窗口（模型调用数=1）",
+   "ok": true,
+   "detail": "{'first': 3, 'second': 1}"
+  },
+  {
+   "name": "R4 已有窗口缓存未被重算",
+   "ok": true,
+   "detail": "{'kept': ['w0000.json', 'w0001.json'], 'unchanged': ['w0000.json', 'w0001.json']}"
+  },
+  {
+   "name": "R4 缺失窗口已重新生成",
+   "ok": true,
+   "detail": "C:\\CLuda\\RefCut\\.git\\_tmp\\r102-resume-1796137098781\\b78cbdde15fa\\windows\\w0002.json"
+  },
+  {
+   "name": "R4 恢复后已分析窗口回到首次的同一批",
+   "ok": true,
+   "detail": "{'analyzed': [0, 1, 2], 'ratio': 0.3664, 'pending': [3, 4, 5, 6, 7, 8]}"
+  },
+  {
+   "name": "R4 恢复后事件数不低于首次",
+   "ok": true,
+   "detail": "{'first': 9, 'second': 8}"
+  },
+  {
+   "name": "R5 串行完成顺序=提交顺序",
+   "ok": true,
+   "detail": "[0, 1, 2]"
+  },
+  {
+   "name": "R5 并发完成顺序被打乱（证明真的并发）",
+   "ok": true,
+   "detail": "[2, 1, 0]"
+  },
+  {
+   "name": "R5 两种并发度的事件序列完全一致",
+   "ok": true,
+   "detail": "{'serial': [('调侃', 1.0, 3.0), ('调侃', 31.0, 33.0), ('调侃', 61.0, 63.0)], 'parallel': [('调侃', 1.0, 3.0), ('调侃', 31.0, 33.0), ('调侃', 61.0, 63.0)]}"
+  }
+ ],
+ "logs": {
+  "R1": {
+   "jobId": "b78cbdde15fa-1796136925",
+   "startedText": "窗口分析 9/9 并发（workers=4）",
+   "cancelSeconds": 30.5,
+   "final": {
+    "status": "cancelled",
+    "text": "任务已取消"
+   },
+   "progress": {
+    "stage": "window",
+    "done": 1,
+    "total": 9,
+    "text": "窗口 3/9  01:00.00–01:30.00",
+    "job": "b78cbdde15fa-1796136925",
+    "started": 1796136925.7402089,
+    "workers": 4,
+    "coverage": {
+     "analyzedWindows": [
+      2
+     ],
+     "pendingWindows": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "failedWindows": [],
+     "windowsTotal": 9,
+     "windowsAnalyzed": 1,
+     "allWindows": 9,
+     "skippedSilentWindows": [],
+     "coverageRatio": 0.1221,
+     "coveredSeconds": 30.0,
+     "totalSeconds": 245.66,
+     "analyzedRanges": [
+      {
+       "start": 60.0,
+       "end": 90.0,
+       "seconds": 30.0
+      }
+     ],
+     "unprocessedRanges": [
+      {
+       "start": 0.0,
+       "end": 60.0,
+       "seconds": 60.0
+      },
+      {
+       "start": 90.0,
+       "end": 245.66,
+       "seconds": 155.66
+      }
+     ],
+     "partial": true,
+     "complete": false,
+     "reason": "partial:not_processed",
+     "budgetLimited": false,
+     "note": "还有未分析的内容窗口；先补齐再判断素材是否足够"
+    }
+   },
+   "totalSeconds": 95.1
+  },
+  "R2": {
+   "retries": [
+    {
+     "type": "window_retry",
+     "index": 0,
+     "error": "RuntimeError: injected: 模拟第一次窗口分析失败"
+    }
+   ],
+   "analyzed": [
+    0,
+    1
+   ],
+   "failed": [],
+   "calls": 2,
+   "seconds": 40.56
+  },
+  "R3": {
+   "coverage": {
+    "analyzedWindows": [
+     0
+    ],
+    "failedWindows": [
+     {
+      "window": 1,
+      "start": 30.0,
+      "end": 60.0,
+      "error": "RuntimeError: injected: 这个窗口永远失败"
+     }
+    ],
+    "partial": true,
+    "reason": "budget:maxWindows=2",
+    "unprocessedRanges": [
+     {
+      "start": 30.0,
+      "end": 245.66,
+      "seconds": 215.66
+     }
+    ]
+   },
+   "analysisComplete": false,
+   "events": 1
+  },
+  "R4": {
+   "files": [
+    "w0000.json",
+    "w0001.json",
+    "w0002.json"
+   ],
+   "filesAfter": [
+    "w0000.json",
+    "w0001.json",
+    "w0002.json"
+   ],
+   "unchanged": [
+    "w0000.json",
+    "w0001.json"
+   ],
+   "calls": [
+    3,
+    1
+   ],
+   "events": [
+    9,
+    8
+   ]
+  },
+  "R5": {
+   "serialOrder": [
+    0,
+    1,
+    2
+   ],
+   "parallelOrder": [
+    2,
+    1,
+    0
+   ],
+   "serialEvents": [
+    [
+     "调侃",
+     1.0,
+     3.0
+    ],
+    [
+     "调侃",
+     31.0,
+     33.0
+    ],
+    [
+     "调侃",
+     61.0,
+     63.0
+    ]
+   ],
+   "parallelEvents": [
+    [
+     "调侃",
+     1.0,
+     3.0
+    ],
+    [
+     "调侃",
+     31.0,
+     33.0
+    ],
+    [
+     "调侃",
+     61.0,
+     63.0
+    ]
+   ],
+   "workers": [
+    1,
+    4
+   ]
+  }
+ },
+ "createdAt": "2026-12-01 22:59:43"
+}

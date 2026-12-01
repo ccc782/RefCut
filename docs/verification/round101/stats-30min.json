@@ -1,0 +1,67 @@
+{
+ "tag": "30min",
+ "video": "C:\\RefCutTest\\v30.mp4",
+ "duration": 1800.228,
+ "wallSeconds": 934.9,
+ "windows": 60,
+ "analyzedWindows": 60,
+ "coverageRatio": 1.0,
+ "analysisComplete": true,
+ "unprocessedRanges": [],
+ "events": 112,
+ "eventTypes": {
+  "解释": 32,
+  "转述冲突": 18,
+  "回应": 15,
+  "质疑": 14,
+  "其他": 11,
+  "调侃": 9,
+  "互怼": 7,
+  "反转": 2,
+  "铺垫": 1,
+  "笑点": 1,
+  "结果": 1,
+  "意外": 1
+ },
+ "groups": 59,
+ "persons": 7,
+ "speakers": 4,
+ "recall": {
+  "ok": true,
+  "version": "r1",
+  "blocks": 20,
+  "blocksCached": 0,
+  "calls": 20,
+  "candidates": 111,
+  "lowConfidence": 3,
+  "errors": [],
+  "usage": {
+   "prompt_tokens": 29675,
+   "completion_tokens": 8921
+  },
+  "seconds": null,
+  "added": 33,
+  "confirmed": 78
+ },
+ "valueSummary": {
+  "events": 112,
+  "candidates": 33,
+  "lowConfidence": 0,
+  "crossWindowMerged": 4,
+  "recallConfirmed": 56,
+  "withValue": 112
+ },
+ "cost": {
+  "calls": 91,
+  "promptTokens": 172706,
+  "completionTokens": 73949,
+  "wallSeconds": 934.9,
+  "lifetime": {
+   "calls": 71,
+   "promptTokens": 143031,
+   "completionTokens": 65028,
+   "modelSeconds": 469.0
+  }
+ },
+ "path": "C:\\CLuda\\RefCut\\docs\\verification\\round101\\understanding-30min-after.json"
+}

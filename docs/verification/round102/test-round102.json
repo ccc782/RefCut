@@ -1,0 +1,221 @@
+{
+ "total": 43,
+ "passed": 43,
+ "cases": [
+  {
+   "name": "unitId 同输入稳定",
+   "ok": true,
+   "detail": "ud0d375deb2"
+  },
+  {
+   "name": "unitId 内容派生（改时间即变）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "unitId 形如 u+10hex",
+   "ok": true,
+   "detail": "ud0d375deb2"
+  },
+  {
+   "name": "并发数按环境变量收敛到 1..8",
+   "ok": true,
+   "detail": "{'0': 1, '-3': 1, '2': 2, '4': 4, '99': 8, 'abc': 4, '': 4}"
+  },
+  {
+   "name": "exact 解析",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "index0 解析",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "index1 解析",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "越界下标返回空",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "垃圾输入返回空",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "空值返回空",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "keep 去重保序",
+   "ok": true,
+   "detail": "['uBBB', 'uAAA', 'uCCC']"
+  },
+  {
+   "name": "角色白名单过滤",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cut 归一",
+   "ok": true,
+   "detail": "['uCCC', 'uAAA']"
+  },
+  {
+   "name": "hook 归一",
+   "ok": true,
+   "detail": "uBBB"
+  },
+  {
+   "name": "非法 ending 置空",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "记录 id 映射方式",
+   "ok": true,
+   "detail": "exact,index0"
+  },
+  {
+   "name": "keep 为空时不报错",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "排序对输入排列不变",
+   "ok": true,
+   "detail": "{('u1', 'u2', 'u3')}"
+  },
+  {
+   "name": "排序为原片时序",
+   "ok": true,
+   "detail": "('u1', 'u2', 'u3')"
+  },
+  {
+   "name": "hook 置首 / ending 置尾",
+   "ok": true,
+   "detail": "['u3', 'u2', 'u1']"
+  },
+  {
+   "name": "calm 风格不抢 hook 位置",
+   "ok": true,
+   "detail": "['u1', 'u2', 'u3']"
+  },
+  {
+   "name": "同起止时间用 unitId 兜底",
+   "ok": true,
+   "detail": "['uA', 'uB']"
+  },
+  {
+   "name": "裁剪后不低于目标 85%",
+   "ok": true,
+   "detail": "109.5"
+  },
+  {
+   "name": "裁剪不超过硬上限",
+   "ok": true,
+   "detail": "109.5"
+  },
+  {
+   "name": "hook/ending 不被丢",
+   "ok": true,
+   "detail": "['uA', 'uB', 'uC', 'uG']"
+  },
+  {
+   "name": "丢掉的段不是空集",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "裁剪对输入顺序不敏感",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "只超 2 秒时丢最小段",
+   "ok": true,
+   "detail": "['u3']"
+  },
+  {
+   "name": "未超预算不改动",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "指纹对同结构稳定",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "指纹对时间敏感",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "指纹对顺序敏感",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "同一模型响应 → 3 次方案指纹一致",
+   "ok": true,
+   "detail": "['b91351414d4fc39103bc8b104de8f627d7ea2e86', 'b91351414d4fc39103bc8b104de8f627d7ea2e86', 'b91351414d4fc39103bc8b104de8f627d7ea2e86']"
+  },
+  {
+   "name": "同一模型响应 → 3 次时间线逐段一致",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "成片时长不低于目标 85%",
+   "ok": true,
+   "detail": "109.499"
+  },
+  {
+   "name": "决策记录字段齐全",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "记录含候选顺序",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "记录含模型原始输出",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "记录含舍弃原因",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "重放可执行",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "重放与记录完全一致",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "重放未请求模型",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "对照能识别时间线差异",
+   "ok": true,
+   "detail": "[{'field': 's1[0].sourceStart', 'old': 26.36, 'new': 25.36}]"
+  }
+ ]
+}

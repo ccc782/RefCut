@@ -1,0 +1,102 @@
+{
+ "serial": {
+  "workers": 1,
+  "seconds": 108.17,
+  "windows": 9,
+  "events": 13,
+  "order": [
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "e11",
+   "e12",
+   "e13"
+  ],
+  "eventIds": [
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "e11",
+   "e12",
+   "e13"
+  ],
+  "perf": {
+   "scanSeconds": 6.61,
+   "faceSeconds": 1.77,
+   "workers": 1,
+   "windowSeconds": 50.42,
+   "windowCount": 7,
+   "totalSeconds": 108.16
+  },
+  "progress": [
+   "扫描整体结构",
+   "扫描场景切点",
+   "扫描音量",
+   "声纹聚类"
+  ]
+ },
+ "concurrent": {
+  "workers": 4,
+  "seconds": 76.91,
+  "windows": 9,
+  "events": 13,
+  "order": [
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "e11",
+   "e12",
+   "e13"
+  ],
+  "eventIds": [
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "e11",
+   "e12",
+   "e13"
+  ],
+  "perf": {
+   "scanSeconds": 5.81,
+   "faceSeconds": 0.0,
+   "workers": 4,
+   "windowSeconds": 16.75,
+   "windowCount": 7,
+   "totalSeconds": 76.9
+  },
+  "progress": [
+   "扫描整体结构",
+   "扫描场景切点",
+   "扫描音量",
+   "声纹聚类"
+  ]
+ }
+}

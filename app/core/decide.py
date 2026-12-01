@@ -22,6 +22,13 @@ BASE = os.environ.get("REFCUT_MAGPIE", "http://127.0.0.1:3425/v1").rstrip("/")
 MODEL = os.environ.get("REFCUT_DECIDE_MODEL", "ag/agnes-3.0-flash")
 
 SCHEMA = "refcut.edit-decision/1"
+# 第102轮：决策确定性。云端模型不保证逐字可复现（实测同一 prompt 会返回
+# 不同措辞/顺序），所以把「能固定的」全部固定下来：greedy 采样、固定种子、
+# 稳定 ID、规范排序、输出归一化，并且把原始响应写进决策记录，供重放比对。
+DECISION_SEED = int(os.environ.get("REFCUT_DECIDE_SEED", "102"))
+DECISION_TEMPERATURE = float(os.environ.get("REFCUT_DECIDE_TEMPERATURE", "0"))
+DECISION_TOP_P = float(os.environ.get("REFCUT_DECIDE_TOP_P", "1"))
+ORDER_POLICY = "chronological; variety/punchy: hook-first+ending-last"
 
 # 事件类型的基础价值（不是情绪分，是“值不值得留”的先验）
 TYPE_WEIGHT = {
@@ -187,6 +194,12 @@ def _snap(s, t, utterances, duration):
     return round(max(0.0, s), 3), round(max(0.0, min(t, duration)), 3)
 
 
+def _unit_id(gid, start, end):
+    """内容派生的稳定 ID：同一条事件在任何一次运行里都拿到同一个编号。"""
+    raw = "%s|%.3f|%.3f" % (gid, float(start), float(end))
+    return "u" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10]
+
+
 def _units(u, duration):
     """按 groupId 合并同一实际事件，贴句界，再拆超长段。"""
     events, bad = _valid_events(u, duration)
@@ -252,7 +265,10 @@ def _units(u, duration):
             continue
         seen.add(key)
         units.append({
-            "unitId": "u%d" % (len(units) + 1),
+            # 稳定 ID：由 (groupId, start, end) 决定，不随扫描顺序变化。
+            # 以前用 "u%d" % len(units)，并发/重跑时同一条事件可能拿到不同编号，
+            # 模型输出就无法和上一次对齐，重放也无从比对。
+            "unitId": _unit_id(gid, s, t),
             "eventId": str(primary.get("id")),
             "eventIds": list(dict.fromkeys(eids)),
             "groupId": gid,
@@ -307,10 +323,16 @@ def _units(u, duration):
             if b - a < 2:
                 continue
             d = dict(unit)
-            d.update({"unitId": "u%d_%d" % (len(out) + 1, i + 1),
+            d.update({"unitId": _unit_id(unit["groupId"], a, b),
                       "start": round(a, 3), "end": round(b, 3),
                       "splitIndex": i, "splitCount": len(cuts) - 1})
             out.append(d)
+    # 第102轮：候选顺序不能取决于 events[] 的排列或 group 的插入顺序。
+    # 一律按原片时序排，同一时刻用 unitId（内容派生）兜底，保证任何一次
+    # 运行的候选表逐行一致 —— 排序不稳，模型看到的上下文就不一样。
+    out.sort(key=lambda x: (round(float(x["start"]), 3),
+                            round(float(x["end"]), 3),
+                            x["unitId"]))
     return out, bad
 
 
@@ -352,18 +374,39 @@ def _score(unit, selected_units, style="variety"):
     return round(max(0.0, min(1.0, base - dup * 0.18)), 4)
 
 
-def _post(prompt, timeout=180):
+def _post(prompt, timeout=180, temperature=None, seed=None):
+    """一次 chat/completions 调用，返回带元信息的 dict（不再只返回字符串）。
+
+    第102轮把采样参数固定下来（greedy + 固定 seed），并把模型名、用量、
+    耗时一起返回，决策记录里要能复现“当时到底请求了什么”。
+    """
+    temperature = DECISION_TEMPERATURE if temperature is None else temperature
+    seed = DECISION_SEED if seed is None else seed
     body = {"model": MODEL,
             "messages": [{"role": "user", "content": prompt}],
-            "stream": False, "max_tokens": 4000, "temperature": 0.2}
-    req = urllib.request.Request(
-        BASE + "/chat/completions",
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        data = json.loads(r.read().decode("utf-8", "replace"))
-    return ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+            "stream": False, "max_tokens": 4000,
+            "temperature": temperature, "top_p": DECISION_TOP_P, "seed": seed}
+    params = {"temperature": temperature, "top_p": DECISION_TOP_P,
+              "seed": seed, "max_tokens": 4000, "model": MODEL}
+    t0 = time.time()
+    try:
+        req = urllib.request.Request(
+            BASE + "/chat/completions",
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST")
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "text": "",
+                "error": "%s: %s" % (type(exc).__name__, str(exc)[:200]),
+                "model": MODEL, "usage": {}, "params": params,
+                "seconds": round(time.time() - t0, 2)}
+    content = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+    return {"ok": True, "text": content, "error": "",
+            "model": data.get("model") or MODEL,
+            "usage": data.get("usage") or {}, "params": params,
+            "seconds": round(time.time() - t0, 2)}
 
 
 def _parse_json(text):
@@ -384,8 +427,79 @@ def _parse_json(text):
             return None
 
 
-def _llm_pick_once(units, target, style, extra, on_event, label=""):
-    """LLM 只做取舍：给它候选 id，不让它算时间。"""
+ROLE_SET = ("开场", "铺垫", "冲突", "笑点", "反转", "收尾", "信息", "高潮",
+            "结果", "其他")
+
+
+def _resolve_id(raw, units):
+    """把模型给的 id 归一成真实 unitId。
+
+    实测同一 prompt 会返回三种写法：'u1a2b3c'、数字下标 [0,3]、带空格的字符串。
+    这里统一解析并记录用了哪种映射，避免“同一份素材两次跑出不同方案”里有
+    一半其实是解析差异。
+    """
+    s = str(raw or "").strip().strip('"\'')
+    if not s:
+        return "", ""
+    known = [u["unitId"] for u in units]
+    if s in known:
+        return s, "exact"
+    if re.fullmatch(r"\d+", s):
+        i = int(s)
+        if 0 <= i < len(units):
+            return known[i], "index0"
+        if 1 <= i <= len(units):
+            return known[i - 1], "index1"
+    return "", ""
+
+
+def _normalize_pick(data, units):
+    """模型输出的确定性归一化：id 解析、去重、角色白名单、hook/ending 校验。"""
+    rows = (data.get("keep") or data.get("ids") or data.get("picks")
+            or data.get("selected") or [])
+    keep, modes = [], set()
+    for row in rows:
+        if isinstance(row, dict):
+            uid_raw = row.get("id") or row.get("unitId") or row.get("u")
+            role = str(row.get("role") or "")[:12]
+            reason = str(row.get("reason") or "")[:200]
+        else:
+            uid_raw, role, reason = row, "", ""
+        uid, mode = _resolve_id(uid_raw, units)
+        if mode:
+            modes.add(mode)
+        if not uid or uid in [k["id"] for k in keep]:
+            continue
+        keep.append({"id": uid,
+                     "role": role if role in ROLE_SET else "",
+                     "reason": reason})
+    cuts = []
+    for row in (data.get("cut") or data.get("drop") or []):
+        uid_raw = (row or {}).get("id") if isinstance(row, dict) else row
+        uid, mode = _resolve_id(uid_raw, units)
+        if mode:
+            modes.add(mode)
+        if uid:
+            cuts.append({"id": uid,
+                         "reason": str((row or {}).get("reason")
+                                       if isinstance(row, dict) else "")[:160]})
+    hook, hmode = _resolve_id(data.get("hook"), units)
+    ending, emode = _resolve_id(data.get("ending"), units)
+    for m in (hmode, emode):
+        if m:
+            modes.add(m)
+    return {"keep": keep, "cut": cuts, "hook": hook, "ending": ending,
+            "notes": str(data.get("notes") or "")[:400],
+            "idMapping": ",".join(sorted(modes)) or "exact"}
+
+
+def _llm_pick_once(units, target, style, extra, on_event, label="",
+                   key="single", sink=None, replay=None):
+    """LLM 只做取舍：给它候选 id，不让它算时间。
+
+    sink    : 收集每次调用的原始响应/参数/归一化结果（决策记录用）
+    replay  : {key: call} —— 重放时直接用记录里的原始响应，不再请求模型
+    """
     lines = []
     for u in units:
         quotes = " / ".join((u.get("quotes") or [])[:2])[:120]
@@ -407,7 +521,7 @@ def _llm_pick_once(units, target, style, extra, on_event, label=""):
         '"hook":"u1","ending":"u5","notes":"整体节奏说明"}\n'
         "规则：\n"
         "- 不许改时间，时间由程序算；你只给 id 和顺序。\n"
-        "- keep 的顺序就是播放顺序。\n"
+        "- 只负责选哪些；播放顺序由程序按原片时序 + hook/ending 排，不用你排序。\n"
         "- 必须保留冲突/反转/笑点的前因，不许只留情绪最高的一句。\n"
         "- 同一件事的重复描述只留一次。\n"
         "- 候选足够时，keep 总时长必须 ≥ 目标的 85%；不够算漏选。\n"
@@ -421,30 +535,43 @@ def _llm_pick_once(units, target, style, extra, on_event, label=""):
     if extra:
         prompt += "\n用户额外要求：" + str(extra)[:400]
     on_event("让模型做取舍（%d 个候选，目标 %d 秒）…" % (len(units), target))
-    raw = _post(prompt)
-    data = _parse_json(raw)
+    rec = {"key": key, "label": label, "candidates": len(units),
+           "target": target, "promptSha1":
+               hashlib.sha1(prompt.encode("utf-8")).hexdigest()[:16],
+           "promptChars": len(prompt)}
+    if replay is not None and key in replay:
+        item = replay[key] or {}
+        raw = item.get("raw") or ""
+        rec.update({"replayed": True, "model": item.get("model"),
+                    "usage": item.get("usage") or {},
+                    "params": item.get("params") or {},
+                    "seconds": item.get("seconds")})
+        ok = True
+    else:
+        r = _post(prompt)
+        ok = bool(r.get("ok"))
+        raw = r.get("text") or ""
+        rec.update({"replayed": False, "model": r.get("model"),
+                    "usage": r.get("usage") or {},
+                    "params": r.get("params") or {},
+                    "seconds": r.get("seconds"),
+                    "error": r.get("error") or ""})
+    rec["raw"] = raw
+    rec["rawSha1"] = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+    data = _parse_json(raw) if ok else None
+    rec["parsed"] = bool(data)
+    picked = _normalize_pick(data, units) if data else None
+    rec["normalized"] = picked
+    if sink is not None:
+        sink.append(rec)
     if not data:
         return None, "LLM 没给出可解析 JSON"
-    known = {u["unitId"]: u for u in units}
-    keep = []
-    for row in (data.get("keep") or []):
-        uid = str((row or {}).get("id") or "")
-        if uid in known and uid not in [k["id"] for k in keep]:
-            keep.append({"id": uid,
-                         "role": str((row or {}).get("role") or "")[:12],
-                         "reason": str((row or {}).get("reason") or "")[:200]})
-    if not keep:
+    if not picked["keep"]:
         return None, "LLM keep 为空"
-    return {"keep": keep,
-            "cut": [{"id": str((r or {}).get("id") or ""),
-                     "reason": str((r or {}).get("reason") or "")[:160]}
-                    for r in (data.get("cut") or [])],
-            "hook": str(data.get("hook") or ""),
-            "ending": str(data.get("ending") or ""),
-            "notes": str(data.get("notes") or "")[:400]}, ""
+    return picked, ""
 
 
-def _llm_pick(units, target, style, extra, on_event):
+def _llm_pick(units, target, style, extra, on_event, sink=None, replay=None):
     """候选多时分块取舍。
 
     以前写死 units[:120]，60 分钟素材第 121 条以后永远进不了决策，
@@ -452,7 +579,8 @@ def _llm_pick(units, target, style, extra, on_event):
     每块只花本块的预算，最后按时间合并；候选不再被静默截断。
     """
     if len(units) <= 90:
-        return _llm_pick_once(units, target, style, extra, on_event)
+        return _llm_pick_once(units, target, style, extra, on_event,
+                              key="single", sink=sink, replay=replay)
     chunks, cur = [], []
     for u in units:
         cur.append(u)
@@ -470,7 +598,8 @@ def _llm_pick(units, target, style, extra, on_event):
             "%d:%02d" % (int(ch[0]["start"]) // 60, int(ch[0]["start"]) % 60),
             "%d:%02d" % (int(ch[-1]["end"]) // 60, int(ch[-1]["end"]) % 60))
         r, err = _llm_pick_once(ch, int(share), style, extra,
-                                on_event, label=label)
+                                on_event, label=label,
+                                key="chunk%03d" % i, sink=sink, replay=replay)
         if not r:
             notes.append("%s失败：%s" % (label, err))
             continue
@@ -521,7 +650,9 @@ def _topup(chosen, pool, target, hook_id="", ending_id=""):
     cands = [u for u in pool
              if u["unitId"] not in used
              and float(u.get("importance") or 0) >= 0.35]
-    cands.sort(key=lambda u: -float(u.get("importance") or 0))
+    # 同重要度时必须按原片时序 + 稳定 ID 兜底，否则补进来的段会随池子顺序漂移
+    cands.sort(key=lambda u: (-float(u.get("importance") or 0),
+                              round(float(u["start"]), 3), u["unitId"]))
     added = []
     for u in cands:
         if total >= target * 0.98:
@@ -551,30 +682,96 @@ def _merge_order(chosen, added, hook_id="", ending_id=""):
 
 
 def _fit_budget(chosen, target, hook_id="", ending_id=""):
-    """超预算时按重要度丢；但 hook/ending 和它们的前因不动。"""
-    # 注意：这里不能重排 chosen。模型给的 keep 顺序就是播放顺序，
-    # 以前一进来就按时间排序，模型说的"先冲突再反转"直接被抹掉。
+    """超预算时做「最小超额裁剪」：只丢刚好够的段，绝不为了减 2 秒砍掉 42 秒。
+
+    第101轮的实现是一段一段往下丢，直到 total <= hard 为止。7 段共 193.5 秒、
+    目标 100 秒时，它为了减掉 2.8 秒把 42.2 秒的整段砍掉，成片直接掉到 78.6 秒
+    —— 这是实测复现到的真实回退，不是理论问题。
+
+    这里改成：在可丢弃段里找一个子集，其总时长 >= 超出量且尽量小；
+    平票依次比 段数 → 重要度总和 → unitId 序列，保证同一输入永远得到同一个裁剪集。
+    hook / ending 不参与丢弃。
+    """
     chosen = list(chosen)
     total = sum(_dur(u) for u in chosen)
     hard = max(target * 1.18, target + 8)
     if total <= hard:
         return chosen, []
-    protected = {hook_id, ending_id}
-    drop_order = sorted(chosen, key=lambda u: (u["unitId"] in protected, u["importance"]))
-    dropped = []
-    for u in drop_order:
-        if total <= hard:
+    excess = total - hard
+    removable = [u for u in chosen if u["unitId"] not in (hook_id, ending_id)]
+    if not removable:
+        return chosen, []
+    durs = {u["unitId"]: _dur(u) for u in chosen}
+    order = sorted(removable, key=lambda u: (round(durs[u["unitId"]], 3),
+                                            float(u.get("importance") or 0),
+                                            round(float(u["start"]), 3),
+                                            u["unitId"]))
+    options = []
+    # 单段
+    for u in order:
+        if durs[u["unitId"]] >= excess:
+            options.append([u])
+    # 最短的 8 段做全组合（256 种），处理"两小段刚好够"的情况
+    small = order[:8]
+    for mask in range(1, 1 << len(small)):
+        picks = [small[i] for i in range(len(small)) if mask >> i & 1]
+        if sum(durs[x["unitId"]] for x in picks) >= excess:
+            options.append(picks)
+    # 兜底：超出量很大时按最短优先前缀，保证一定收敛
+    acc, prefix = 0.0, []
+    for u in order:
+        prefix.append(u)
+        acc += durs[u["unitId"]]
+        if acc >= excess:
             break
-        if u["unitId"] in protected:
-            continue
-        dropped.append(u)
-        chosen.remove(u)
-        total -= _dur(u)
+    if prefix and acc >= excess:
+        options.append(prefix)
+    if not options:
+        picks = list(order)
+    else:
+        options.sort(key=lambda ps: (
+            round(sum(durs[x["unitId"]] for x in ps), 3),
+            len(ps),
+            round(sum(float(x.get("importance") or 0) for x in ps), 4),
+            [x["unitId"] for x in ps],
+        ))
+        picks = options[0]
+    drop_ids = {u["unitId"] for u in picks}
+    dropped = [u for u in chosen if u["unitId"] in drop_ids]
+    chosen = [u for u in chosen if u["unitId"] not in drop_ids]
     return chosen, dropped
 
 
 def _order(chosen, hook_id, ending_id, style):
     return _order_impl(chosen, hook_id, ending_id, style, respect_order=False)
+
+
+def _order_canonical(chosen, hook_id, ending_id, style="variety"):
+    """确定性排序：原片时序 + 模型指定的 hook/ending 位置。
+
+    第101轮是“模型给什么顺序就按什么顺序”，但实测同一次请求会返回
+    ["A","D"] / ["D","A"] 两种排列，成片顺序因此不稳定。取舍（选哪些）
+    仍然由模型决定，顺序改为确定性规则——这也是剪辑的常规叙事顺序。
+
+    hook 置首 / ending 置尾 只对 variety / punchy 生效；talk / calm 保持
+    纯时序，避免把长访谈硬拗成短视频节奏。
+    """
+    chosen = sorted(chosen, key=lambda u: (round(float(u["start"]), 3),
+                                          round(float(u["end"]), 3),
+                                          u["unitId"]))
+    if not chosen:
+        return chosen
+    if style not in ("variety", "punchy"):
+        return chosen
+    if hook_id:
+        hook = next((u for u in chosen if u["unitId"] == hook_id), None)
+        if hook:
+            chosen = [hook] + [u for u in chosen if u is not hook]
+    if ending_id:
+        end = next((u for u in chosen if u["unitId"] == ending_id), None)
+        if end and chosen[-1] is not end:
+            chosen = [u for u in chosen if u is not end] + [end]
+    return chosen
 
 
 def _order_impl(chosen, hook_id, ending_id, style, respect_order=False):
@@ -583,7 +780,9 @@ def _order_impl(chosen, hook_id, ending_id, style, respect_order=False):
         chosen = sorted(chosen, key=lambda u: (u["start"], u["end"]))
     if not chosen:
         return chosen
-    if style in ("variety", "punchy") and hook_id:
+    if style not in ("variety", "punchy"):
+        return chosen
+    if hook_id:
         hook = next((u for u in chosen if u["unitId"] == hook_id), None)
         if hook:
             chosen = [hook] + [u for u in chosen if u is not hook]
@@ -689,9 +888,30 @@ def _plan_id(source_id, target, style, segments, extra):
     return "p_" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
 
+def plan_fingerprint(plan):
+    """成片结构指纹：只看事件、原片区间、时间线区间和总时长。"""
+    segs = plan.get("segments") or []
+    raw = "|".join(
+        "%s:%.3f-%.3f:%.3f-%.3f" % (s.get("eventId"), float(s.get("sourceStart") or 0),
+                                    float(s.get("sourceEnd") or 0),
+                                    float(s.get("timelineStart") or 0),
+                                    float(s.get("timelineEnd") or 0))
+        for s in segs)
+    raw += "|dur=%.3f|n=%d" % (
+        float((plan.get("summary") or {}).get("duration") or 0), len(segs))
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()
+
+
 def build(source, transcript=None, target=180.0, style="variety", extra="",
-          use_llm=True, on_event=None):
-    """读 understanding → 产出 edit_decision。失败返回 {ok:False,error}。"""
+          use_llm=True, on_event=None, record=True, replay=None):
+    """读 understanding → 产出 edit_decision。失败返回 {ok:False,error}。
+
+    replay: 决策记录里的 llm.calls（{key: call}）。给了就按记录里的原始响应
+            重算，不再请求模型——用来证明“同样的模型响应 → 同样的方案”。
+    record: 是否落一份 <planId>.decision.json（模型原始输出、候选顺序、
+            取舍理由、时间线、指纹）。
+    """
+    t_begin = time.time()
     ev = on_event or (lambda m: None)
     target = max(10.0, min(3600.0, _num(target, 180.0)))
     style = str(style or "variety").strip().lower()
@@ -729,7 +949,9 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
                 "invalidEvents": bad[:20]}
     # 去重 + 打分
     kept = []
-    for unit in sorted(units, key=lambda x: (x["start"], x["end"])):
+    for unit in sorted(units, key=lambda x: (round(float(x["start"]), 3),
+                                             round(float(x["end"]), 3),
+                                             x["unitId"])):
         unit["importance"] = _score(unit, kept, style)
         # 低价值且无证据的段直接不进候选
         if unit["importance"] < 0.12 and not unit.get("quotes"):
@@ -742,12 +964,16 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     per = {}
     hook_id = ending_id = ""
     cut_rows = []
+    llm_calls = []
+    llm_used = False
     if use_llm:
         try:
-            picked, why = _llm_pick(kept, int(target), style, extra, ev)
+            picked, why = _llm_pick(kept, int(target), style, extra, ev,
+                                    sink=llm_calls, replay=replay)
         except Exception as exc:  # noqa: BLE001
             picked, why = None, "%s: %s" % (type(exc).__name__, exc)
         if picked:
+            llm_used = True
             by_id = {x["unitId"]: x for x in kept}
             ordered = [by_id[row["id"]] for row in picked["keep"] if row["id"] in by_id]
             per = {row["id"]: {"role": row.get("role"), "reason": row.get("reason")}
@@ -760,9 +986,9 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
                          "reason": c.get("reason") or ""}
                         for c in picked.get("cut") or [] if c.get("id") in by_id]
             llm_note = picked.get("notes") or ""
-            # 模型明确给了播放顺序，就按它的来（它才是剪辑师）
-            chosen = _order_impl(ordered, hook_id, ending_id, style,
-                                 respect_order=True)
+            # 第102轮：取舍归模型，顺序归规则（原片时序 + hook/ending）。
+            # 模型对同一批 id 会返回不同排列，顺序若跟着模型走，成片就不稳定。
+            chosen = _order_canonical(ordered, hook_id, ending_id, style)
         else:
             chosen, why2 = _fallback(kept, target, style)
             llm_note = "回退规则：" + (why or why2)
@@ -775,6 +1001,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         chosen = _merge_order(chosen, auto_filled, hook_id, ending_id)
         ev("模型少选，按时长补 %d 段（autoFilled，可审计）" % len(auto_filled))
     chosen, dropped = _fit_budget(chosen, target, hook_id, ending_id)
+    chosen = _order_canonical(chosen, hook_id, ending_id, style)
     if not chosen:
         return {"ok": False, "error": "预算过滤后没有可保留片段"}
     total = round(sum(_dur(x) for x in chosen), 3)
@@ -879,10 +1106,199 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     jp.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     (out_dir / "edit_decision.json").write_text(
         json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # 决策记录：把「为什么剪成这样」完整留档，并支持重放比对。
+    fp = plan_fingerprint(plan)
+    rec_path = out_dir / "plans" / ("%s.decision.json" % plan_id)
+    if record:
+        rec = _decision_record(
+            plan=plan, material=m, resolved=resolved, understanding=u,
+            kept=kept, chosen=chosen, dropped=dropped,
+            auto_filled=auto_filled, llm_calls=llm_calls, llm_used=llm_used,
+            target=target, style=style, extra=extra, use_llm=use_llm,
+            elapsed=round(time.time() - t_begin, 2), fingerprint=fp,
+            out_dir=out_dir)
+        rec_path.write_text(json.dumps(rec, ensure_ascii=False, indent=1),
+                            encoding="utf-8")
     ev("方案完成：%d 段 / %.0f 秒 / %s" % (len(segments), total, plan_id))
     return {"ok": True, "plan": plan, "json": str(jp),
             "latest": str(out_dir / "edit_decision.json"),
-            "dir": str(out_dir)}
+            "dir": str(out_dir), "fingerprint": fp,
+            "record": str(rec_path) if record else "",
+            "elapsed": round(time.time() - t_begin, 2)}
+
+
+RECORD_SCHEMA = "refcut.decision-record/1"
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    try:
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+    except Exception:  # noqa: BLE001
+        return ""
+    return h.hexdigest()
+
+
+def _decision_record(plan, material, resolved, understanding, kept, chosen,
+                     dropped, auto_filled, llm_calls, llm_used, target, style,
+                     extra, use_llm, elapsed, fingerprint, out_dir):
+    """完整决策记录：输入指纹 + 候选顺序 + 原始响应 + 取舍理由 + 时间线。"""
+    src = Path(resolved)
+    try:
+        st = src.stat()
+        src_meta = {"size": st.st_size, "mtime": round(st.st_mtime, 3)}
+    except Exception:  # noqa: BLE001
+        src_meta = {"size": 0, "mtime": 0}
+    upath = Path(out_dir) / "understanding.json"
+    umeta = {
+        "path": str(upath),
+        "sha256": _sha256_file(upath),
+        "events": len(understanding.get("events") or []),
+        "windows": len(understanding.get("windows") or []),
+        "analysisComplete": understanding.get("analysisComplete"),
+        "coverageRatio": (understanding.get("coverage") or {}).get("coverageRatio"),
+    }
+    chosen_ids = {u["unitId"] for u in chosen}
+    drop_ids = {u["unitId"] for u in (dropped or [])}
+    not_chosen = []
+    for u in kept:
+        if u["unitId"] in chosen_ids:
+            continue
+        if u["unitId"] in drop_ids:
+            why = "超预算丢弃（重要度 %.3f）" % float(u.get("importance") or 0)
+        elif u.get("lowConfidence"):
+            why = "模型未选（低置信候选）"
+        else:
+            why = "模型未选"
+        not_chosen.append({"unitId": u["unitId"], "eventId": u["eventId"],
+                           "start": u["start"], "end": u["end"],
+                           "type": u["type"],
+                           "importance": round(float(u.get("importance") or 0), 4),
+                           "reason": why})
+    calls = {}
+    for c in (llm_calls or []):
+        calls[c.get("key") or "single"] = c
+    return {
+        "schema": RECORD_SCHEMA,
+        "planId": plan["planId"],
+        "createdAt": plan.get("createdAt"),
+        "source": {
+            "id": material.get("id"), "path": resolved,
+            "name": material.get("name"),
+            "duration": material.get("duration"),
+            "size": src_meta["size"], "mtime": src_meta["mtime"],
+        },
+        "understanding": umeta,
+        "params": {
+            "target": round(float(target), 3), "style": style,
+            "extra": str(extra or ""), "use_llm": bool(use_llm),
+            "model": MODEL, "seed": DECISION_SEED,
+            "temperature": DECISION_TEMPERATURE, "top_p": DECISION_TOP_P,
+            "orderPolicy": ORDER_POLICY,
+        },
+        "candidates": [{
+            "order": i + 1, "unitId": u["unitId"], "eventId": u["eventId"],
+            "start": u["start"], "end": u["end"], "type": u["type"],
+            "importance": round(float(u.get("importance") or 0), 4),
+            "stage": u.get("stage") or "window",
+        } for i, u in enumerate(kept)],
+        "llm": {
+            "used": bool(llm_used),
+            "model": MODEL,
+            "params": {"temperature": DECISION_TEMPERATURE,
+                       "top_p": DECISION_TOP_P, "seed": DECISION_SEED},
+            "calls": calls,
+        },
+        "selection": {
+            "chosen": [u["unitId"] for u in chosen],
+            "keepRoles": {u["unitId"]: (u.get("role") or "") for u in chosen},
+            "autoFilled": [u["unitId"] for u in (auto_filled or [])],
+            "autoFillReason": ("模型少选时按重要度补足"
+                               "（importance>=0.35、与已选重叠<30%）"
+                               if auto_filled else ""),
+            "dropped": [u["unitId"] for u in (dropped or [])],
+            "notChosen": not_chosen,
+        },
+        "timeline": [{
+            "segmentId": s["segmentId"], "eventId": s["eventId"],
+            "sourceStart": s["sourceStart"], "sourceEnd": s["sourceEnd"],
+            "timelineStart": s["timelineStart"],
+            "timelineEnd": s["timelineEnd"], "role": s.get("role"),
+        } for s in plan["segments"]],
+        "result": {
+            "fingerprint": fingerprint,
+            "segments": len(plan["segments"]),
+            "duration": plan["summary"]["duration"],
+        },
+        "elapsedSeconds": elapsed,
+        "replay": {
+            "how": ("replay(record) 用 llm.calls 里的原始响应重算，不请求模型；"
+                    "指纹一致才算可复现。"),
+            "llmKeys": sorted(calls.keys()),
+        },
+    }
+
+
+def compare_plans(record, plan, fingerprint=None):
+    """记录 vs 重放结果的逐段差异。返回 {identical, diffs[]}。"""
+    old_rows = record.get("timeline") or []
+    old_res = record.get("result") or {}
+    new_rows = [{
+        "segmentId": s["segmentId"], "eventId": s["eventId"],
+        "sourceStart": s["sourceStart"], "sourceEnd": s["sourceEnd"],
+        "timelineStart": s["timelineStart"], "timelineEnd": s["timelineEnd"],
+        "role": s.get("role"),
+    } for s in plan["segments"]]
+    diffs = []
+    if len(old_rows) != len(new_rows):
+        diffs.append({"field": "segmentCount", "old": len(old_rows),
+                      "new": len(new_rows)})
+    for i in range(min(len(old_rows), len(new_rows))):
+        a, b = old_rows[i], new_rows[i]
+        for key in ("eventId", "sourceStart", "sourceEnd",
+                    "timelineStart", "timelineEnd"):
+            if a.get(key) != b.get(key):
+                diffs.append({"field": "%s[%d].%s"
+                              % (b.get("segmentId"), i, key),
+                              "old": a.get(key), "new": b.get(key)})
+    new_fp = fingerprint or plan_fingerprint(plan)
+    if old_res.get("fingerprint") and old_res["fingerprint"] != new_fp:
+        diffs.append({"field": "fingerprint", "old": old_res["fingerprint"],
+                      "new": new_fp})
+    return {"identical": not diffs, "diffs": diffs[:50],
+            "oldFingerprint": old_res.get("fingerprint"),
+            "newFingerprint": new_fp,
+            "oldDuration": old_res.get("duration"),
+            "newDuration": plan["summary"]["duration"]}
+
+
+def replay(record_path, on_event=None):
+    """按决策记录重放：不请求模型，用记录里的原始响应重算并比对。"""
+    p = Path(str(record_path))
+    if not p.exists():
+        return {"ok": False, "error": "找不到决策记录：%s" % p}
+    rec = json.loads(p.read_text(encoding="utf-8"))
+    if rec.get("schema") != RECORD_SCHEMA:
+        return {"ok": False, "error": "不是决策记录：%s" % rec.get("schema")}
+    params = rec.get("params") or {}
+    calls = (rec.get("llm") or {}).get("calls") or {}
+    r = build(rec["source"]["path"],
+              target=params.get("target") or 180,
+              style=params.get("style") or "variety",
+              extra=params.get("extra") or "",
+              use_llm=bool(params.get("use_llm", True)),
+              on_event=on_event, record=False,
+              replay=calls if calls else None)
+    if not r.get("ok"):
+        return {"ok": False, "error": r.get("error")}
+    cmp = compare_plans(rec, r["plan"], r.get("fingerprint"))
+    return {"ok": True, "plan": r["plan"], "compare": cmp,
+            "planId": r["plan"]["planId"],
+            "recordPlanId": rec.get("planId"),
+            "json": r.get("json")}
 
 
 def _fallback(units, target, style):

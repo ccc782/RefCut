@@ -214,7 +214,10 @@ def main():
     # 8. 分块取舍：>90 个候选不能静默截断
     calls = []
 
-    def fake_once(units, target, style, extra, on_event, label=""):
+    # 第102轮把 _llm_pick_once 的签名扩了 key/sink/replay（决策记录用），
+    # 这里同步补上，断言本身不动。
+    def fake_once(units, target, style, extra, on_event, label="",
+                  key="single", sink=None, replay=None):
         calls.append((len(units), label))
         return {"keep": [{"id": units[0]["unitId"], "role": "冲突",
                           "reason": "t"}], "cut": [], "hook": "",

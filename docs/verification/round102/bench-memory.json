@@ -1,0 +1,538 @@
+{
+ "schema": "refcut.round102.perf/1",
+ "createdAt": "2026-12-01 22:55:22",
+ "video": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "seconds": 42.3,
+ "windows": 9,
+ "windowsAnalyzed": 3,
+ "workers": 4,
+ "phases": {
+  "scanSeconds": 6.17,
+  "windowSeconds": 28.62,
+  "faceSeconds": 3.47,
+  "totalSeconds": 42.1
+ },
+ "memory": {
+  "rssPeakMB": 146.7,
+  "rssStartMB": 38.8,
+  "gpuDedicatedPeakMB": 52.0,
+  "gpuMemorySource": "Windows GPU Process Memory / Dedicated Usage",
+  "gpuSamples": 7,
+  "sampleCount": 84,
+  "cpuAvgPercent": 27.2,
+  "cpuMaxPercent": 141.0
+ },
+ "devices": {
+  "faceProvider": "DmlExecutionProvider",
+  "faceActualDevice": "gpu:dml",
+  "faceFallbackReason": "",
+  "windowAnalysis": "cloud model（ag/agnes-3.0-flash），设备字段由服务端决定，不是本机 GPU",
+  "asr": "本轮不跑 ASR（复用已有台词），ASR 设备见第93/94轮记录"
+ },
+ "samples": [
+  {
+   "t": 0.3,
+   "rssMB": 38.8,
+   "gpuMB": null,
+   "cpu": 141.0
+  },
+  {
+   "t": 0.8,
+   "rssMB": 44.0,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 1.3,
+   "rssMB": 44.0,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 1.8,
+   "rssMB": 44.0,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 2.3,
+   "rssMB": 44.0,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 2.8,
+   "rssMB": 44.0,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 3.3,
+   "rssMB": 44.0,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 3.8,
+   "rssMB": 44.0,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 4.3,
+   "rssMB": 44.0,
+   "gpuMB": null,
+   "cpu": 3.1
+  },
+  {
+   "t": 4.8,
+   "rssMB": 74.6,
+   "gpuMB": null,
+   "cpu": 25.0
+  },
+  {
+   "t": 5.3,
+   "rssMB": 74.6,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 5.8,
+   "rssMB": 74.6,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 6.3,
+   "rssMB": 75.0,
+   "gpuMB": null,
+   "cpu": 9.4
+  },
+  {
+   "t": 6.8,
+   "rssMB": 94.3,
+   "gpuMB": null,
+   "cpu": 56.2
+  },
+  {
+   "t": 7.3,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 37.5
+  },
+  {
+   "t": 7.8,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 8.3,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 8.8,
+   "rssMB": 80.9,
+   "gpuMB": null,
+   "cpu": 3.1
+  },
+  {
+   "t": 9.3,
+   "rssMB": 80.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 9.8,
+   "rssMB": 80.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 10.3,
+   "rssMB": 81.6,
+   "gpuMB": null,
+   "cpu": 56.2
+  },
+  {
+   "t": 10.8,
+   "rssMB": 81.6,
+   "gpuMB": null,
+   "cpu": 6.2
+  },
+  {
+   "t": 11.3,
+   "rssMB": 81.6,
+   "gpuMB": null,
+   "cpu": 3.1
+  },
+  {
+   "t": 11.8,
+   "rssMB": 81.6,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 12.3,
+   "rssMB": 81.6,
+   "gpuMB": null,
+   "cpu": 34.4
+  },
+  {
+   "t": 12.8,
+   "rssMB": 81.7,
+   "gpuMB": null,
+   "cpu": 3.1
+  },
+  {
+   "t": 13.3,
+   "rssMB": 81.7,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 13.8,
+   "rssMB": 81.7,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 14.3,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 34.4
+  },
+  {
+   "t": 14.8,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 15.3,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 15.8,
+   "rssMB": 81.7,
+   "gpuMB": null,
+   "cpu": 21.9
+  },
+  {
+   "t": 16.3,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 15.6
+  },
+  {
+   "t": 16.8,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 17.3,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 17.8,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 25.0
+  },
+  {
+   "t": 18.3,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 3.1
+  },
+  {
+   "t": 18.8,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 19.3,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 19.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 37.5
+  },
+  {
+   "t": 20.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 20.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 21.3,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 3.1
+  },
+  {
+   "t": 21.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 31.3
+  },
+  {
+   "t": 22.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 22.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 23.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 37.5
+  },
+  {
+   "t": 23.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 3.1
+  },
+  {
+   "t": 24.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 24.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 25.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 34.4
+  },
+  {
+   "t": 25.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 26.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 26.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 27.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 28.1
+  },
+  {
+   "t": 27.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 28.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 28.8,
+   "rssMB": 81.8,
+   "gpuMB": null,
+   "cpu": 21.9
+  },
+  {
+   "t": 29.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 15.6
+  },
+  {
+   "t": 29.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 30.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 30.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 28.1
+  },
+  {
+   "t": 31.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 3.1
+  },
+  {
+   "t": 31.8,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 32.3,
+   "rssMB": 81.9,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 32.8,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 53.1
+  },
+  {
+   "t": 33.3,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 33.8,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 34.3,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 34.8,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 35.3,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 35.8,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 36.3,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 36.8,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 37.3,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 37.8,
+   "rssMB": 92.1,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 38.3,
+   "rssMB": 91.0,
+   "gpuMB": null,
+   "cpu": 0.0
+  },
+  {
+   "t": 38.8,
+   "rssMB": 138.0,
+   "gpuMB": 8.5,
+   "cpu": 48.5
+  },
+  {
+   "t": 39.3,
+   "rssMB": 138.1,
+   "gpuMB": 8.5,
+   "cpu": 3.1
+  },
+  {
+   "t": 39.8,
+   "rssMB": 138.1,
+   "gpuMB": 8.5,
+   "cpu": 0.0
+  },
+  {
+   "t": 40.3,
+   "rssMB": 138.1,
+   "gpuMB": 8.5,
+   "cpu": 0.0
+  },
+  {
+   "t": 40.8,
+   "rssMB": 146.7,
+   "gpuMB": 52.0,
+   "cpu": 43.8
+  },
+  {
+   "t": 41.3,
+   "rssMB": 146.7,
+   "gpuMB": 52.0,
+   "cpu": 0.0
+  },
+  {
+   "t": 41.8,
+   "rssMB": 146.7,
+   "gpuMB": 52.0,
+   "cpu": 0.0
+  }
+ ]
+}

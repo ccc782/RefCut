@@ -2808,6 +2808,37 @@ def apply_event_values(events, threads=None):
     return events
 
 
+def _workers():
+    """窗口并发数。保守默认 4：云模型限流比本地 CPU 更容易踩到。"""
+    try:
+        n = int(os.environ.get("REFCUT_UNDERSTAND_WORKERS", "4"))
+    except Exception:  # noqa: BLE001
+        n = 4
+    return max(1, min(8, n))
+
+
+def _absorb_window(w, r, n, n_total, analyzed, win_results, failed, usage, ev, pgr):
+    """把单个窗口的结果并进总账。串行/并发共用，保证两条路径口径一致。"""
+    msg = "窗口 %d/%d  %s–%s" % (n, n_total, _mmss(w["start"]), _mmss(w["end"]))
+    if r.get("cancelled"):
+        raise RuntimeError("任务已取消")
+    if r.get("ok"):
+        analyzed.append(w["index"])
+        win_results.append((w, r))
+        if not r.get("cached"):
+            u = (r.get("meta") or {}).get("usage") or {}
+            usage["prompt_tokens"] += int(u.get("prompt_tokens") or 0)
+            usage["completion_tokens"] += int(u.get("completion_tokens") or 0)
+            usage["calls"] += 1
+    else:
+        failed.append({"window": w["index"], "start": w["start"],
+                       "end": w["end"], "error": r.get("error")})
+    ev({"type": "window", "index": w["index"], "total": n_total,
+        "ok": bool(r.get("ok")), "text": msg})
+    pgr(msg)
+    return len(analyzed) + len(failed)
+
+
 def _merge_events(events):
     """同一类型、时间高度重叠的事件合并，避免一个笑点占三条。"""
     out = []
@@ -2850,6 +2881,7 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
     ev = on_event or (lambda e: None)
     pgr = progress or (lambda s: None)
     t_start = time.time()
+    perf = {}
 
     segs = normalize_transcript(transcript)
     material = material_info(path, segs,
@@ -2857,7 +2889,9 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
     out_dir = store_dir(material, out_root)
 
     pgr("扫描整体结构")
+    _t = time.perf_counter()
     scan_info = scan(material, segs, progress=pgr)
+    perf["scanSeconds"] = round(time.perf_counter() - _t, 2)
     windows = scan_info["windows"]
     content = content_windows(windows)
     silent = [w for w in windows if w not in content]
@@ -2919,19 +2953,28 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
         pass
 
     usage = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}
-    for n, w in enumerate(todo, 1):
+    n_total = len(todo)
+
+    # 第102轮：窗口分析并发化。
+    #
+    # 这一步是「网络 + 云模型」负载，不是 GPU 负载；串行跑 60 分钟素材要 120 次
+    # 往返，纯等 IO。并发只改等待方式，不改任何判定逻辑：
+    #   · 每个窗口仍然用同样的 prompt / 图片 / 重试策略
+    #   · 结果按窗口 index 归位，最后 sort 一次，合并顺序与串行完全一致
+    #   · 单窗失败只记 failed，不影响其它窗口
+    #   · 取消：提交前检查一次，worker 内再检查一次
+    # 并发数默认 4（保守，避免把云模型打限流），可用 REFCUT_UNDERSTAND_WORKERS 覆盖。
+    workers = _workers()
+    _t_win = time.perf_counter()
+
+    def run_window(w, n):
         if cancelling(job_id):
-            raise RuntimeError("任务已取消")
-        msg = "窗口 %d/%d  %s–%s" % (n, len(todo), _mmss(w["start"]), _mmss(w["end"]))
-        pgr(msg)
-        _progress_write(out_dir, {"stage": "window", "done": n - 1,
-                                  "total": len(todo), "text": msg,
-                                  "job": job_id,
-                                  "started": t_start,
-                                  "coverage": coverage_report(
-                                      windows, analyzed, failed)})
+            return w, {"ok": False, "error": "任务已取消", "cancelled": True}, n
+        msg = "窗口 %d/%d  %s–%s" % (n, n_total, _mmss(w["start"]), _mmss(w["end"]))
         r = {"ok": False, "error": "未执行"}
         for attempt in (1, 2):
+            if cancelling(job_id):
+                return w, {"ok": False, "error": "任务已取消", "cancelled": True}, n
             try:
                 r = analyze_window(material, segs, w, out_dir,
                                    force=force, on_event=ev)
@@ -2944,23 +2987,47 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
                 ev({"type": "window_retry", "index": w["index"],
                     "error": str(r.get("error") or "")[:160]})
                 time.sleep(1.0)
-        if r.get("ok"):
-            analyzed.append(w["index"])
-            win_results.append((w, r))
-            if not r.get("cached"):
-                u = (r.get("meta") or {}).get("usage") or {}
-                usage["prompt_tokens"] += int(u.get("prompt_tokens") or 0)
-                usage["completion_tokens"] += int(u.get("completion_tokens") or 0)
-                usage["calls"] += 1
-        else:
-            failed.append({"window": w["index"], "start": w["start"],
-                           "end": w["end"], "error": r.get("error")})
-        ev({"type": "window", "index": w["index"], "total": len(todo),
-            "ok": bool(r.get("ok")), "text": msg})
-        if job_id and job_id in _JOBS:
-            _JOBS[job_id].update({"done": n, "total": len(todo), "text": msg})
-            if _JOBS[job_id].get("status") != "cancelling":
-                _JOBS[job_id]["status"] = "running"
+        return w, r, n
+
+    done_n = 0
+    if workers <= 1 or n_total <= 1:
+        for n, w in enumerate(todo, 1):
+            msg = "窗口 %d/%d  %s–%s" % (n, n_total, _mmss(w["start"]), _mmss(w["end"]))
+            pgr(msg)
+            _progress_write(out_dir, {"stage": "window", "done": n - 1,
+                                      "total": n_total, "text": msg,
+                                      "job": job_id, "started": t_start,
+                                      "workers": workers,
+                                      "coverage": coverage_report(
+                                          windows, analyzed, failed)})
+            w, r, n = run_window(w, n)
+            done_n = _absorb_window(w, r, n, n_total, analyzed, win_results,
+                                    failed, usage, ev, pgr)
+    else:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        pgr("窗口分析 %d/%d 并发（workers=%d）" % (n_total, n_total, workers))
+        with ThreadPoolExecutor(max_workers=workers,
+                                thread_name_prefix="win") as ex:
+            futs = {ex.submit(run_window, w, n): (w, n)
+                    for n, w in enumerate(todo, 1)}
+            try:
+                for fut in as_completed(futs):
+                    w, r, n = fut.result()
+                    done_n = _absorb_window(w, r, n, n_total, analyzed,
+                                            win_results, failed, usage, ev, pgr)
+                    msg = "窗口 %d/%d  %s–%s" % (n, n_total,
+                                                _mmss(w["start"]), _mmss(w["end"]))
+                    _progress_write(out_dir, {"stage": "window", "done": done_n,
+                                              "total": n_total, "text": msg,
+                                              "job": job_id, "started": t_start,
+                                              "workers": workers,
+                                              "coverage": coverage_report(
+                                                  windows, analyzed, failed)})
+            except Exception:
+                for f in futs:
+                    f.cancel()
+                raise
+    win_seconds = round(time.perf_counter() - _t_win, 2)
 
     # 合并事件
     win_results.sort(key=lambda x: x[0]["index"])
@@ -2968,6 +3035,7 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
     # 人脸：复用每窗已抽好的 12 张缩略帧，走 YuNet（DirectML 可用就走 GPU）。
     # 这一步不花模型钱，也不额外解码视频，所以对 1~3 小时素材也是常数级增量。
     pgr("人脸检测（YuNet）")
+    _t_face = time.perf_counter()
     face_rows, face_err = [], ""
     try:
         from core import face as _face
@@ -2994,6 +3062,7 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
     except Exception as exc:  # noqa: BLE001
         face_err = f"{type(exc).__name__}: {exc}"
         face_summary = {}
+    perf["faceSeconds"] = round(time.perf_counter() - _t_face, 2)
 
     face_counts = {row["window"]: row["uniqueFaces"] for row in face_rows}
     _window_ms = [r["meanMs"] for r in face_rows if r.get("meanMs")]
@@ -3331,6 +3400,10 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
         "uncertain": [{"window": w["index"], "items": r.get("uncertain") or []}
                       for w, r in win_results if r.get("uncertain")],
         "coverage": coverage,
+        "performance": dict(perf, workers=workers,
+                            windowSeconds=win_seconds,
+                            windowCount=len(todo),
+                            totalSeconds=round(time.time() - t_start, 2)),
         "analysisComplete": bool(coverage.get("complete")),
         "recall": recall_info,
         "valueSummary": {
