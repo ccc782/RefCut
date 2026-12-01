@@ -1,0 +1,11 @@
+$ C:\Users\xinwang\AppData\Local\Programs\Python\Python312\python.exe -X utf8 scripts/round97/run_all.py
+
+[stdout]
+PASS test_cue_status(97) pass=18 fail=0
+PASS test_cache_full_sha(97) pass=9 fail=0
+PASS round96_regression pass=88 fail=0
+{"ok": true, "pass": 115, "fail": 0, "skip": 0}
+
+[stderr]
+
+[rc] 0

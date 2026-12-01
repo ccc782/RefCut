@@ -1,0 +1,8 @@
+$ C:\Users\xinwang\AppData\Local\Programs\Python\Python312\python.exe -X utf8 scripts/round98/truth.py validate C:\CLuda\RefCut\docs\verification\round98\packets\annotator_A.csv --audio-duration 245.659 --out C:\CLuda\RefCut\docs\verification\round98\validate_A.json
+
+[stdout]
+{"rows": 103, "judged": 0, "undetermined": 0, "levels": {"unfilled": 103}}
+
+[stderr]
+
+[rc] 3

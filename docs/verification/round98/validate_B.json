@@ -1,0 +1,835 @@
+{
+ "source": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\packets\\annotator_B.csv",
+ "rows": 103,
+ "judged": 0,
+ "undetermined": 0,
+ "levels": {
+  "unfilled": 103
+ },
+ "issues": [
+  {
+   "row": 2,
+   "clip_id": "g1",
+   "char_index": "0",
+   "text": "你",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 3,
+   "clip_id": "g1",
+   "char_index": "1",
+   "text": "问",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 4,
+   "clip_id": "g1",
+   "char_index": "2",
+   "text": "你",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 5,
+   "clip_id": "g1",
+   "char_index": "3",
+   "text": "到",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 6,
+   "clip_id": "g1",
+   "char_index": "4",
+   "text": "底",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 7,
+   "clip_id": "g1",
+   "char_index": "5",
+   "text": "是",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 8,
+   "clip_id": "g1",
+   "char_index": "6",
+   "text": "不",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 9,
+   "clip_id": "g1",
+   "char_index": "7",
+   "text": "是",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 10,
+   "clip_id": "g1",
+   "char_index": "8",
+   "text": "剧",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 11,
+   "clip_id": "g1",
+   "char_index": "9",
+   "text": "本",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 12,
+   "clip_id": "g1",
+   "char_index": "10",
+   "text": "我",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 13,
+   "clip_id": "g1",
+   "char_index": "11",
+   "text": "目",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 14,
+   "clip_id": "g1",
+   "char_index": "12",
+   "text": "前",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 15,
+   "clip_id": "g1",
+   "char_index": "13",
+   "text": "来",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 16,
+   "clip_id": "g1",
+   "char_index": "14",
+   "text": "说",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 17,
+   "clip_id": "g1",
+   "char_index": "15",
+   "text": "不",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 18,
+   "clip_id": "g1",
+   "char_index": "16",
+   "text": "是",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 19,
+   "clip_id": "g1",
+   "char_index": "17",
+   "text": "我",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 20,
+   "clip_id": "g1",
+   "char_index": "18",
+   "text": "目",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 21,
+   "clip_id": "g1",
+   "char_index": "19",
+   "text": "前",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 22,
+   "clip_id": "g2",
+   "char_index": "0",
+   "text": "然",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 23,
+   "clip_id": "g2",
+   "char_index": "1",
+   "text": "后",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 24,
+   "clip_id": "g2",
+   "char_index": "2",
+   "text": "把",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 25,
+   "clip_id": "g2",
+   "char_index": "3",
+   "text": "我",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 26,
+   "clip_id": "g2",
+   "char_index": "4",
+   "text": "的",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 27,
+   "clip_id": "g2",
+   "char_index": "5",
+   "text": "订",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 28,
+   "clip_id": "g2",
+   "char_index": "6",
+   "text": "单",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 29,
+   "clip_id": "g2",
+   "char_index": "7",
+   "text": "取",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 30,
+   "clip_id": "g2",
+   "char_index": "8",
+   "text": "消",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 31,
+   "clip_id": "g2",
+   "char_index": "9",
+   "text": "了",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 32,
+   "clip_id": "g2",
+   "char_index": "10",
+   "text": "本",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 33,
+   "clip_id": "g2",
+   "char_index": "11",
+   "text": "来",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 34,
+   "clip_id": "g2",
+   "char_index": "12",
+   "text": "我",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 35,
+   "clip_id": "g2",
+   "char_index": "13",
+   "text": "还",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 36,
+   "clip_id": "g2",
+   "char_index": "14",
+   "text": "有",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 37,
+   "clip_id": "g2",
+   "char_index": "15",
+   "text": "1",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 38,
+   "clip_id": "g2",
+   "char_index": "16",
+   "text": "5",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 39,
+   "clip_id": "g2",
+   "char_index": "17",
+   "text": "滴",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 40,
+   "clip_id": "g2",
+   "char_index": "18",
+   "text": "血",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 41,
+   "clip_id": "g2",
+   "char_index": "19",
+   "text": "直",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 42,
+   "clip_id": "g3",
+   "char_index": "0",
+   "text": "o",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 43,
+   "clip_id": "g3",
+   "char_index": "1",
+   "text": "k",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 44,
+   "clip_id": "g3",
+   "char_index": "2",
+   "text": "行",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 45,
+   "clip_id": "g3",
+   "char_index": "3",
+   "text": "来",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 46,
+   "clip_id": "g3",
+   "char_index": "4",
+   "text": "水",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 47,
+   "clip_id": "g3",
+   "char_index": "5",
+   "text": "虎",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 48,
+   "clip_id": "g3",
+   "char_index": "6",
+   "text": "店",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 49,
+   "clip_id": "g3",
+   "char_index": "7",
+   "text": "就",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 50,
+   "clip_id": "g3",
+   "char_index": "8",
+   "text": "你",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 51,
+   "clip_id": "g3",
+   "char_index": "9",
+   "text": "这",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 52,
+   "clip_id": "g3",
+   "char_index": "10",
+   "text": "边",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 53,
+   "clip_id": "g3",
+   "char_index": "11",
+   "text": "说",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 54,
+   "clip_id": "g3",
+   "char_index": "12",
+   "text": "什",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 55,
+   "clip_id": "g3",
+   "char_index": "13",
+   "text": "么",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 56,
+   "clip_id": "g3",
+   "char_index": "14",
+   "text": "情",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 57,
+   "clip_id": "g3",
+   "char_index": "15",
+   "text": "况",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 58,
+   "clip_id": "g3",
+   "char_index": "16",
+   "text": "我",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 59,
+   "clip_id": "g3",
+   "char_index": "17",
+   "text": "这",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 60,
+   "clip_id": "g3",
+   "char_index": "18",
+   "text": "边",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 61,
+   "clip_id": "g3",
+   "char_index": "19",
+   "text": "简",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 62,
+   "clip_id": "g4",
+   "char_index": "0",
+   "text": "我",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 63,
+   "clip_id": "g4",
+   "char_index": "1",
+   "text": "订",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 64,
+   "clip_id": "g4",
+   "char_index": "2",
+   "text": "单",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 65,
+   "clip_id": "g4",
+   "char_index": "3",
+   "text": "了",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 66,
+   "clip_id": "g4",
+   "char_index": "4",
+   "text": "所",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 67,
+   "clip_id": "g4",
+   "char_index": "5",
+   "text": "以",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 68,
+   "clip_id": "g4",
+   "char_index": "6",
+   "text": "这",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 69,
+   "clip_id": "g4",
+   "char_index": "7",
+   "text": "才",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 70,
+   "clip_id": "g4",
+   "char_index": "8",
+   "text": "是",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 71,
+   "clip_id": "g4",
+   "char_index": "9",
+   "text": "导",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 72,
+   "clip_id": "g4",
+   "char_index": "10",
+   "text": "致",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 73,
+   "clip_id": "g4",
+   "char_index": "11",
+   "text": "我",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 74,
+   "clip_id": "g4",
+   "char_index": "12",
+   "text": "来",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 75,
+   "clip_id": "g4",
+   "char_index": "13",
+   "text": "售",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 76,
+   "clip_id": "g4",
+   "char_index": "14",
+   "text": "后",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 77,
+   "clip_id": "g4",
+   "char_index": "15",
+   "text": "的",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 78,
+   "clip_id": "g4",
+   "char_index": "16",
+   "text": "原",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 79,
+   "clip_id": "g4",
+   "char_index": "17",
+   "text": "因",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 80,
+   "clip_id": "g4",
+   "char_index": "18",
+   "text": "他",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 81,
+   "clip_id": "g4",
+   "char_index": "19",
+   "text": "们",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 82,
+   "clip_id": "g5",
+   "char_index": "0",
+   "text": "就",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 83,
+   "clip_id": "g5",
+   "char_index": "1",
+   "text": "是",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 84,
+   "clip_id": "g5",
+   "char_index": "2",
+   "text": "咱",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 85,
+   "clip_id": "g5",
+   "char_index": "3",
+   "text": "们",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 86,
+   "clip_id": "g5",
+   "char_index": "4",
+   "text": "已",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 87,
+   "clip_id": "g5",
+   "char_index": "5",
+   "text": "经",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 88,
+   "clip_id": "g5",
+   "char_index": "6",
+   "text": "拉",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 89,
+   "clip_id": "g5",
+   "char_index": "7",
+   "text": "群",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 90,
+   "clip_id": "g5",
+   "char_index": "8",
+   "text": "的",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 91,
+   "clip_id": "g5",
+   "char_index": "9",
+   "text": "那",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 92,
+   "clip_id": "g5",
+   "char_index": "10",
+   "text": "个",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 93,
+   "clip_id": "g5",
+   "char_index": "11",
+   "text": "时",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 94,
+   "clip_id": "g5",
+   "char_index": "12",
+   "text": "候",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 95,
+   "clip_id": "g5",
+   "char_index": "13",
+   "text": "就",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 96,
+   "clip_id": "g5",
+   "char_index": "14",
+   "text": "是",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 97,
+   "clip_id": "g5",
+   "char_index": "15",
+   "text": "我",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 98,
+   "clip_id": "g5",
+   "char_index": "16",
+   "text": "们",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 99,
+   "clip_id": "g5",
+   "char_index": "17",
+   "text": "家",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 100,
+   "clip_id": "g5",
+   "char_index": "18",
+   "text": "说",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 101,
+   "clip_id": "g5",
+   "char_index": "19",
+   "text": "后",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 102,
+   "clip_id": "g6",
+   "char_index": "0",
+   "text": "不",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 103,
+   "clip_id": "g6",
+   "char_index": "1",
+   "text": "必",
+   "level": "unfilled",
+   "reason": "human_empty"
+  },
+  {
+   "row": 104,
+   "clip_id": "g6",
+   "char_index": "2",
+   "text": "的",
+   "level": "unfilled",
+   "reason": "human_empty"
+  }
+ ]
+}

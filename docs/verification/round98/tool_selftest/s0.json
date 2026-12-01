@@ -1,0 +1,74 @@
+{
+ "truth": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\empty.csv",
+ "model": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\m.csv",
+ "includeReviewed": false,
+ "denominator": {
+  "truthRows": 1,
+  "scored": 0,
+  "excluded": {
+   "truth_unfilled": 1
+  }
+ },
+ "overall": {
+  "n": 0,
+  "start": {
+   "n": 0
+  },
+  "end": {
+   "n": 0
+  }
+ },
+ "scenario": {
+  "正常语速": {
+   "total": 1,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 1
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  }
+ },
+ "segmentStatus": {
+  "aligned": {
+   "total": 1,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 1
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  }
+ },
+ "charStatus": {
+  "aligned": {
+   "total": 1,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 1
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  }
+ },
+ "confidence": {
+  "n": 0,
+  "note": "confidence 是模型自报分数，不是准确率；只用于相关性检查",
+  "status": "insufficient_samples"
+ }
+}

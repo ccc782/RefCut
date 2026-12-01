@@ -1,0 +1,116 @@
+$ C:\Users\xinwang\AppData\Local\Programs\Python\Python312\python.exe -X utf8 scripts/round98/test_tools.py
+
+[stdout]
+{"rows": 6, "judged": 5, "undetermined": 1, "levels": {}}
+{"rows": 6, "judged": 4, "undetermined": 0, "levels": {"invalid": 7, "warning": 1}}
+{
+ "coverage": {
+  "union": 6,
+  "paired": 4,
+  "undetermined_a": 1,
+  "undetermined_b": 1,
+  "both_undetermined": 1,
+  "missing": 0,
+  "rate": 0.6667
+ },
+ "start": {
+  "n": 4,
+  "mae": 0.0675,
+  "p50": 0.06,
+  "p90": 0.12,
+  "max": 0.12,
+  "le50": 0.5,
+  "le100": 0.75,
+  "le150": 1.0,
+  "le200": 1.0
+ },
+ "end": {
+  "n": 4,
+  "mae": 0.0675,
+  "p50": 0.06,
+  "p90": 0.12,
+  "max": 0.12,
+  "le50": 0.5,
+  "le100": 0.75,
+  "le150": 1.0,
+  "le200": 1.0
+ },
+ "disagree_over_80ms": 1
+}
+{"a": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\a.csv", "b": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\b.csv", "thresholdSeconds": 0.08, "rows": 6, "counts": {"consensus": 3, "needs_review": 1, "single": 1, "undetermined": 1}, "consensus": 3, "needsReview": 1}
+{
+ "denominator": {
+  "truthRows": 6,
+  "scored": 3,
+  "excluded": {
+   "truth_needs_review": 1,
+   "truth_single": 1,
+   "truth_undetermined": 1
+  }
+ },
+ "overall": {
+  "n": 3,
+  "start": {
+   "n": 3,
+   "mae": 0.0417,
+   "p50": 0.04,
+   "p90": 0.08,
+   "max": 0.08,
+   "le50": 0.6667,
+   "le100": 1.0,
+   "le150": 1.0,
+   "le200": 1.0
+  },
+  "end": {
+   "n": 3,
+   "mae": 0.0417,
+   "p50": 0.04,
+   "p90": 0.08,
+   "max": 0.08,
+   "le50": 0.6667,
+   "le100": 1.0,
+   "le150": 1.0,
+   "le200": 1.0
+  },
+  "signed_start_mean": 0.0417,
+  "signed_start_p50": 0.04,
+  "signed_end_mean": 0.0417
+ },
+ "confidence": {
+  "n": 3,
+  "status": "insufficient_samples"
+ }
+}
+{
+ "denominator": {
+  "truthRows": 1,
+  "scored": 0,
+  "excluded": {
+   "truth_unfilled": 1
+  }
+ },
+ "overall": {
+  "n": 0,
+  "start": {
+   "n": 0
+  },
+  "end": {
+   "n": 0
+  }
+ },
+ "confidence": {
+  "n": 0,
+  "status": "insufficient_samples"
+ }
+}
+PASS validate_good_and_bad
+PASS compare_metrics_and_over80
+PASS adjudicate_consensus_review_single
+PASS score_exact_metrics_and_exclusions
+PASS score_no_scored_exit2
+PASS packet_is_blind
+total=6 pass=6 fail=0
+
+[stderr]
+
+[rc] 0

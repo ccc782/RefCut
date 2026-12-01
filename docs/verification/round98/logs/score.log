@@ -1,0 +1,29 @@
+$ C:\Users\xinwang\AppData\Local\Programs\Python\Python312\python.exe -X utf8 scripts/round98/truth.py score --truth C:\CLuda\RefCut\docs\verification\round98\truth_consensus.csv --model C:\CLuda\RefCut\docs\verification\round98\model_predictions_4min.csv --out C:\CLuda\RefCut\docs\verification\round98\score.json
+
+[stdout]
+{
+ "denominator": {
+  "truthRows": 103,
+  "scored": 0,
+  "excluded": {
+   "truth_unfilled": 103
+  }
+ },
+ "overall": {
+  "n": 0,
+  "start": {
+   "n": 0
+  },
+  "end": {
+   "n": 0
+  }
+ },
+ "confidence": {
+  "n": 0,
+  "status": "insufficient_samples"
+ }
+}
+
+[stderr]
+
+[rc] 2

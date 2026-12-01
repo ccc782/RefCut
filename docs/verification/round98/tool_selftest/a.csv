@@ -1,0 +1,7 @@
+﻿clip_id,group,audio_start,audio_end,char_index,text,human_start,human_end,undetermined,annotator,note
+g1,正常语速,0.0,2.0,0,一,0.1,0.3,,A,
+g1,正常语速,0.0,2.0,1,二,0.3,0.5,,A,
+g1,正常语速,0.0,2.0,2,三,0.5,0.7,,A,
+g1,正常语速,0.0,2.0,3,四,0.7,0.9,,A,
+g1,正常语速,0.0,2.0,4,五,0.9,1.1,,A,
+g1,正常语速,0.0,2.0,5,六,,,1,A,

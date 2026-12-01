@@ -1,0 +1,184 @@
+{
+ "truth": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\adj\\truth_consensus.csv",
+ "model": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\m.csv",
+ "includeReviewed": false,
+ "denominator": {
+  "truthRows": 6,
+  "scored": 3,
+  "excluded": {
+   "truth_needs_review": 1,
+   "truth_single": 1,
+   "truth_undetermined": 1
+  }
+ },
+ "overall": {
+  "n": 3,
+  "start": {
+   "n": 3,
+   "mae": 0.0417,
+   "p50": 0.04,
+   "p90": 0.08,
+   "max": 0.08,
+   "le50": 0.6667,
+   "le100": 1.0,
+   "le150": 1.0,
+   "le200": 1.0
+  },
+  "end": {
+   "n": 3,
+   "mae": 0.0417,
+   "p50": 0.04,
+   "p90": 0.08,
+   "max": 0.08,
+   "le50": 0.6667,
+   "le100": 1.0,
+   "le150": 1.0,
+   "le200": 1.0
+  },
+  "signed_start_mean": 0.0417,
+  "signed_start_p50": 0.04,
+  "signed_end_mean": 0.0417
+ },
+ "scenario": {
+  "正常语速": {
+   "total": 6,
+   "scored": 3,
+   "excluded": {
+    "truth_needs_review": 1,
+    "truth_single": 1,
+    "truth_undetermined": 1
+   },
+   "n": 3,
+   "start": {
+    "n": 3,
+    "mae": 0.0417,
+    "p50": 0.04,
+    "p90": 0.08,
+    "max": 0.08,
+    "le50": 0.6667,
+    "le100": 1.0,
+    "le150": 1.0,
+    "le200": 1.0
+   },
+   "end": {
+    "n": 3,
+    "mae": 0.0417,
+    "p50": 0.04,
+    "p90": 0.08,
+    "max": 0.08,
+    "le50": 0.6667,
+    "le100": 1.0,
+    "le150": 1.0,
+    "le200": 1.0
+   },
+   "signed_start_mean": 0.0417,
+   "signed_start_p50": 0.04,
+   "signed_end_mean": 0.0417
+  }
+ },
+ "segmentStatus": {
+  "?": {
+   "total": 2,
+   "scored": 0,
+   "excluded": {
+    "truth_single": 1,
+    "truth_undetermined": 1
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "aligned": {
+   "total": 4,
+   "scored": 3,
+   "excluded": {
+    "truth_needs_review": 1
+   },
+   "n": 3,
+   "start": {
+    "n": 3,
+    "mae": 0.0417,
+    "p50": 0.04,
+    "p90": 0.08,
+    "max": 0.08,
+    "le50": 0.6667,
+    "le100": 1.0,
+    "le150": 1.0,
+    "le200": 1.0
+   },
+   "end": {
+    "n": 3,
+    "mae": 0.0417,
+    "p50": 0.04,
+    "p90": 0.08,
+    "max": 0.08,
+    "le50": 0.6667,
+    "le100": 1.0,
+    "le150": 1.0,
+    "le200": 1.0
+   },
+   "signed_start_mean": 0.0417,
+   "signed_start_p50": 0.04,
+   "signed_end_mean": 0.0417
+  }
+ },
+ "charStatus": {
+  "?": {
+   "total": 2,
+   "scored": 0,
+   "excluded": {
+    "truth_single": 1,
+    "truth_undetermined": 1
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "aligned": {
+   "total": 4,
+   "scored": 3,
+   "excluded": {
+    "truth_needs_review": 1
+   },
+   "n": 3,
+   "start": {
+    "n": 3,
+    "mae": 0.0417,
+    "p50": 0.04,
+    "p90": 0.08,
+    "max": 0.08,
+    "le50": 0.6667,
+    "le100": 1.0,
+    "le150": 1.0,
+    "le200": 1.0
+   },
+   "end": {
+    "n": 3,
+    "mae": 0.0417,
+    "p50": 0.04,
+    "p90": 0.08,
+    "max": 0.08,
+    "le50": 0.6667,
+    "le100": 1.0,
+    "le150": 1.0,
+    "le200": 1.0
+   },
+   "signed_start_mean": 0.0417,
+   "signed_start_p50": 0.04,
+   "signed_end_mean": 0.0417
+  }
+ },
+ "confidence": {
+  "n": 3,
+  "note": "confidence 是模型自报分数，不是准确率；只用于相关性检查",
+  "status": "insufficient_samples"
+ }
+}

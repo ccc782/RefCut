@@ -1,0 +1,2 @@
+﻿clip_id,group,audio_start,audio_end,char_index,text,a_start,a_end,b_start,b_end,start_diff,end_diff,max_diff,issue,reviewed,human_start,human_end,review_note
+g1,正常语速,0.0,2.0,3,四,0.7,0.9,0.82,1.02,0.12,0.12,0.12,over_80ms,,,,

@@ -1,0 +1,115 @@
+{
+ "round": 98,
+ "generatedAt": "2026-12-01 15:04:22",
+ "head": "af6460a230ff7225fcc466020f00beb9e7060a76",
+ "worktreeDirtyAtStart": true,
+ "A_engineering": {
+  "status": "PASS",
+  "packets": {
+   "rows": 103,
+   "groups": [
+    {
+     "clip_id": "g1",
+     "group": "正常语速",
+     "segment_index": 7,
+     "start": 87.92,
+     "end": 96.16,
+     "segment_status": "aligned"
+    },
+    {
+     "clip_id": "g2",
+     "group": "快速语速",
+     "segment_index": 4,
+     "start": 41.2,
+     "end": 48.92,
+     "segment_status": "aligned"
+    },
+    {
+     "clip_id": "g3",
+     "group": "段内长停顿",
+     "segment_index": 23,
+     "start": 223.32,
+     "end": 232.2,
+     "segment_status": "aligned"
+    },
+    {
+     "clip_id": "g4",
+     "group": "数字英文",
+     "segment_index": 5,
+     "start": 50.0,
+     "end": 73.96,
+     "segment_status": "aligned"
+    },
+    {
+     "clip_id": "g5",
+     "group": "CTC partial",
+     "segment_index": 24,
+     "start": 232.2,
+     "end": 241.2,
+     "segment_status": "partial"
+    },
+    {
+     "clip_id": "g6",
+     "group": "CTC failed",
+     "segment_index": 17,
+     "start": 181.96,
+     "end": 184.68,
+     "segment_status": "failed"
+    }
+   ],
+   "blind": {
+    "modelColumnsInPackets": [],
+    "verifiedNoModelColumns": true
+   },
+   "slices": 6
+  },
+  "toolSelftest": {
+   "ok": true,
+   "cases": 6
+  },
+  "round97Regression": {
+   "ok": true,
+   "stdoutTail": "PASS test_cue_status(97) pass=18 fail=0\nPASS test_cache_full_sha(97) pass=9 fail=0\nPASS round96_regression pass=88 fail=0\n{\"ok\": true, \"pass\": 115, \"fail\": 0, \"skip\": 0}"
+  },
+  "steps": {
+   "packets": 0,
+   "tool_selftest": 0,
+   "validate_A": 3,
+   "validate_B": 3,
+   "compare": 2,
+   "adjudicate": 2,
+   "score": 2,
+   "round97_regression": 0
+  }
+ },
+ "B_human_ground_truth": {
+  "status": "BLOCKED",
+  "code": "HUMAN_GROUND_TRUTH_REQUIRED",
+  "annotatorsCompleted": 0,
+  "judgedPerAnnotator": {
+   "A": 0,
+   "B": 0
+  },
+  "undetermined": {
+   "A": 0,
+   "B": 0
+  },
+  "paired": 0,
+  "consensus": 0,
+  "needsReview": 0,
+  "reason": "两份盲标 CSV 的 human_start/human_end 仍为空，没有可复核的人工真值"
+ },
+ "C_time_accuracy": {
+  "status": "BLOCKED",
+  "code": "NO_HUMAN_GROUND_TRUTH",
+  "scoredChars": 0,
+  "note": "不存在人工真值，禁止报告 MAE/P90/命中率"
+ },
+ "nextActions": [
+  "标注人 A 只打开 docs/verification/round98/slices/ 与 packets/annotator_A.csv，逐字填写 human_start/human_end；听不清填 undetermined=1。",
+  "标注人 B 独立完成 annotator_B.csv，不得查看 A 的文件或 model_predictions。",
+  "运行 truth.py validate 两份文件，修正 invalid/unfilled。",
+  "运行 truth.py compare，>80ms 条目进入 review_queue.csv，由第三人复核。",
+  "复核完成后把 review_queue.csv 的 reviewed/human_start/human_end 填好，再运行 adjudicate + score。"
+ ]
+}

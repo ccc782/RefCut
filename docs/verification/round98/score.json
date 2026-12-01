@@ -1,0 +1,186 @@
+{
+ "truth": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\truth_consensus.csv",
+ "model": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\model_predictions_4min.csv",
+ "includeReviewed": false,
+ "denominator": {
+  "truthRows": 103,
+  "scored": 0,
+  "excluded": {
+   "truth_unfilled": 103
+  }
+ },
+ "overall": {
+  "n": 0,
+  "start": {
+   "n": 0
+  },
+  "end": {
+   "n": 0
+  }
+ },
+ "scenario": {
+  "CTC failed": {
+   "total": 3,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 3
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "CTC partial": {
+   "total": 20,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 20
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "快速语速": {
+   "total": 20,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 20
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "数字英文": {
+   "total": 20,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 20
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "正常语速": {
+   "total": 20,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 20
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "段内长停顿": {
+   "total": 20,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 20
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  }
+ },
+ "segmentStatus": {
+  "aligned": {
+   "total": 80,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 80
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "failed": {
+   "total": 3,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 3
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "partial": {
+   "total": 20,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 20
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  }
+ },
+ "charStatus": {
+  "aligned": {
+   "total": 100,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 100
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  },
+  "pseudo": {
+   "total": 3,
+   "scored": 0,
+   "excluded": {
+    "truth_unfilled": 3
+   },
+   "n": 0,
+   "start": {
+    "n": 0
+   },
+   "end": {
+    "n": 0
+   }
+  }
+ },
+ "confidence": {
+  "n": 0,
+  "note": "confidence 是模型自报分数，不是准确率；只用于相关性检查",
+  "status": "insufficient_samples"
+ }
+}

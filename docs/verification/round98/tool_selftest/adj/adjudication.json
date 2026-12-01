@@ -1,0 +1,14 @@
+{
+ "a": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\a.csv",
+ "b": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\b.csv",
+ "thresholdSeconds": 0.08,
+ "rows": 6,
+ "counts": {
+  "consensus": 3,
+  "needs_review": 1,
+  "single": 1,
+  "undetermined": 1
+ },
+ "consensus": 3,
+ "needsReview": 1
+}

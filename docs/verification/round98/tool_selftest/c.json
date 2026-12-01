@@ -1,0 +1,68 @@
+{
+ "a": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\a.csv",
+ "b": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\tool_selftest\\b.csv",
+ "thresholdSeconds": 0.08,
+ "coverage": {
+  "union": 6,
+  "paired": 4,
+  "undetermined_a": 1,
+  "undetermined_b": 1,
+  "both_undetermined": 1,
+  "missing": 0,
+  "rate": 0.6667
+ },
+ "start": {
+  "n": 4,
+  "mae": 0.0675,
+  "p50": 0.06,
+  "p90": 0.12,
+  "max": 0.12,
+  "le50": 0.5,
+  "le100": 0.75,
+  "le150": 1.0,
+  "le200": 1.0
+ },
+ "end": {
+  "n": 4,
+  "mae": 0.0675,
+  "p50": 0.06,
+  "p90": 0.12,
+  "max": 0.12,
+  "le50": 0.5,
+  "le100": 0.75,
+  "le150": 1.0,
+  "le200": 1.0
+ },
+ "center": {
+  "n": 4,
+  "mae": 0.0675,
+  "p50": 0.06,
+  "p90": 0.12,
+  "max": 0.12,
+  "le50": 0.5,
+  "le100": 0.75,
+  "le150": 1.0,
+  "le200": 1.0
+ },
+ "disagree_over_80ms": 1,
+ "disagreements": [
+  {
+   "clip_id": "g1",
+   "group": "正常语速",
+   "char_index": 3,
+   "text": "四",
+   "audio_start": "0.0",
+   "audio_end": "2.0",
+   "a_start": 0.7,
+   "a_end": 0.9,
+   "b_start": 0.82,
+   "b_end": 1.02,
+   "start_diff": 0.12,
+   "end_diff": 0.12,
+   "center_diff": 0.12,
+   "note": ""
+  }
+ ],
+ "unmatched": [],
+ "text_mismatch": []
+}

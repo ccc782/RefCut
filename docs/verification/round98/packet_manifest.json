@@ -1,0 +1,134 @@
+{
+ "sourceVideo": "clip_talk_4min.mp4",
+ "sourceAudio": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut94-4min.wav",
+ "segmentsJson": "C:\\CLuda\\RefCut\\docs\\verification\\round94\\align_4min_segments.json",
+ "limitPerGroup": 20,
+ "groups": [
+  {
+   "clip_id": "g1",
+   "group": "正常语速",
+   "segment_index": 7,
+   "start": 87.92,
+   "end": 96.16,
+   "segment_status": "aligned"
+  },
+  {
+   "clip_id": "g2",
+   "group": "快速语速",
+   "segment_index": 4,
+   "start": 41.2,
+   "end": 48.92,
+   "segment_status": "aligned"
+  },
+  {
+   "clip_id": "g3",
+   "group": "段内长停顿",
+   "segment_index": 23,
+   "start": 223.32,
+   "end": 232.2,
+   "segment_status": "aligned"
+  },
+  {
+   "clip_id": "g4",
+   "group": "数字英文",
+   "segment_index": 5,
+   "start": 50.0,
+   "end": 73.96,
+   "segment_status": "aligned"
+  },
+  {
+   "clip_id": "g5",
+   "group": "CTC partial",
+   "segment_index": 24,
+   "start": 232.2,
+   "end": 241.2,
+   "segment_status": "partial"
+  },
+  {
+   "clip_id": "g6",
+   "group": "CTC failed",
+   "segment_index": 17,
+   "start": 181.96,
+   "end": 184.68,
+   "segment_status": "failed"
+  }
+ ],
+ "slices": [
+  {
+   "clip_id": "g1",
+   "group": "正常语速",
+   "file": "docs\\verification\\round98\\slices\\g1_正常语速.wav",
+   "generated": true,
+   "start": 87.92,
+   "end": 96.16,
+   "chars": 20
+  },
+  {
+   "clip_id": "g2",
+   "group": "快速语速",
+   "file": "docs\\verification\\round98\\slices\\g2_快速语速.wav",
+   "generated": true,
+   "start": 41.2,
+   "end": 48.92,
+   "chars": 20
+  },
+  {
+   "clip_id": "g3",
+   "group": "段内长停顿",
+   "file": "docs\\verification\\round98\\slices\\g3_段内长停顿.wav",
+   "generated": true,
+   "start": 223.32,
+   "end": 232.2,
+   "chars": 20
+  },
+  {
+   "clip_id": "g4",
+   "group": "数字英文",
+   "file": "docs\\verification\\round98\\slices\\g4_数字英文.wav",
+   "generated": true,
+   "start": 50.0,
+   "end": 73.96,
+   "chars": 20
+  },
+  {
+   "clip_id": "g5",
+   "group": "CTC partial",
+   "file": "docs\\verification\\round98\\slices\\g5_CTC_partial.wav",
+   "generated": true,
+   "start": 232.2,
+   "end": 241.2,
+   "chars": 20
+  },
+  {
+   "clip_id": "g6",
+   "group": "CTC failed",
+   "file": "docs\\verification\\round98\\slices\\g6_CTC_failed.wav",
+   "generated": true,
+   "start": 181.96,
+   "end": 184.68,
+   "chars": 3
+  }
+ ],
+ "files": {
+  "annotator_A": {
+   "path": "docs\\verification\\round98\\packets\\annotator_A.csv",
+   "sha256": "f26897686945d9d863db0a7b31f4ee41a004a26dc3ea6508687f9a4c928d4ef2",
+   "rows": 103
+  },
+  "annotator_B": {
+   "path": "docs\\verification\\round98\\packets\\annotator_B.csv",
+   "sha256": "291fe67afa4b6414fc89749881acc58ef6ae6a397b8f6bc89f38cf7e2cb69a9f",
+   "rows": 103
+  },
+  "model": {
+   "path": "docs\\verification\\round98\\model_predictions_4min.csv",
+   "sha256": "3b76107afa179298ad729065aaf3e1139548d25f3c18b03baae48a69583222e0",
+   "rows": 103
+  }
+ },
+ "blind": {
+  "modelColumnsInPackets": [],
+  "verifiedNoModelColumns": true
+ },
+ "generatedAt": "2026-12-01 15:02:07"
+}

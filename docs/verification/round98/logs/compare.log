@@ -1,0 +1,25 @@
+$ C:\Users\xinwang\AppData\Local\Programs\Python\Python312\python.exe -X utf8 scripts/round98/truth.py compare C:\CLuda\RefCut\docs\verification\round98\packets\annotator_A.csv C:\CLuda\RefCut\docs\verification\round98\packets\annotator_B.csv --out C:\CLuda\RefCut\docs\verification\round98\compare.json
+
+[stdout]
+{
+ "coverage": {
+  "union": 103,
+  "paired": 0,
+  "undetermined_a": 0,
+  "undetermined_b": 0,
+  "both_undetermined": 0,
+  "missing": 0,
+  "rate": 0.0
+ },
+ "start": {
+  "n": 0
+ },
+ "end": {
+  "n": 0
+ },
+ "disagree_over_80ms": 0
+}
+
+[stderr]
+
+[rc] 2

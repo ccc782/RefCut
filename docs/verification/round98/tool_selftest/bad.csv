@@ -1,0 +1,7 @@
+﻿clip_id,group,audio_start,audio_end,char_index,text,human_start,human_end,undetermined,annotator,note
+x,组,0.0,2.0,0,甲,nan,0.3,,A,
+x,组,0.0,2.0,1,乙,0.6,0.4,,A,
+x,组,0.0,2.0,2,,0.5,0.7,,A,
+x,组,0.0,2.0,3,丁,1.0,,,A,
+x,组,0.0,2.0,0,甲,0.1,0.3,,A,
+x,组,0.0,2.0,4,戊,9.9,10.9,,A,

@@ -1,0 +1,11 @@
+{
+ "a": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\packets\\annotator_A.csv",
+ "b": "C:\\CLuda\\RefCut\\docs\\verification\\round98\\packets\\annotator_B.csv",
+ "thresholdSeconds": 0.08,
+ "rows": 103,
+ "counts": {
+  "unfilled": 103
+ },
+ "consensus": 0,
+ "needsReview": 0
+}

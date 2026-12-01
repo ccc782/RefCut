@@ -1,0 +1,5 @@
+﻿clip_id,group,audio_start,audio_end,char_index,text,model_start,model_end,method,char_status,segment_status,confidence,estimated_time,reason
+g1,正常语速,0.0,2.0,0,一,0.12,0.32,ctc,aligned,aligned,0.95,0,
+g1,正常语速,0.0,2.0,1,二,0.36,0.56,ctc,aligned,aligned,0.8,0,
+g1,正常语速,0.0,2.0,2,三,0.62,0.82,ctc,aligned,aligned,0.6,0,
+g1,正常语速,0.0,2.0,3,四,0.76,0.96,ctc,aligned,aligned,0.4,0,

@@ -1,0 +1,92 @@
+{
+ "synthetic": true,
+ "note": "合成夹具只用于验证工具公式，不是人工真值，不参与精度结论",
+ "ok": true,
+ "cases": [
+  {
+   "case": "validate_good_and_bad",
+   "ok": true,
+   "detail": {
+    "judged": 5,
+    "reasons": [
+     "char_index_out_of_order",
+     "duplicate_row",
+     "empty_text",
+     "human_end_le_start",
+     "human_half_filled",
+     "human_not_number",
+     "human_out_of_audio",
+     "human_outside_clip"
+    ]
+   }
+  },
+  {
+   "case": "compare_metrics_and_over80",
+   "ok": true,
+   "detail": {
+    "start": {
+     "n": 4,
+     "mae": 0.0675,
+     "p50": 0.06,
+     "p90": 0.12,
+     "max": 0.12,
+     "le50": 0.5,
+     "le100": 0.75,
+     "le150": 1.0,
+     "le200": 1.0
+    },
+    "over80": 1
+   }
+  },
+  {
+   "case": "adjudicate_consensus_review_single",
+   "ok": true,
+   "detail": {
+    "consensus": 3,
+    "needs_review": 1,
+    "single": 1,
+    "undetermined": 1
+   }
+  },
+  {
+   "case": "score_exact_metrics_and_exclusions",
+   "ok": true,
+   "detail": {
+    "start": {
+     "n": 3,
+     "mae": 0.0417,
+     "p50": 0.04,
+     "p90": 0.08,
+     "max": 0.08,
+     "le50": 0.6667,
+     "le100": 1.0,
+     "le150": 1.0,
+     "le200": 1.0
+    },
+    "denominator": {
+     "truthRows": 6,
+     "scored": 3,
+     "excluded": {
+      "truth_needs_review": 1,
+      "truth_single": 1,
+      "truth_undetermined": 1
+     }
+    }
+   }
+  },
+  {
+   "case": "score_no_scored_exit2",
+   "ok": true,
+   "detail": {
+    "rc": 2
+   }
+  },
+  {
+   "case": "packet_is_blind",
+   "ok": true,
+   "detail": {
+    "rows": 103
+   }
+  }
+ ]
+}

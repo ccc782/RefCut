@@ -1,0 +1,7 @@
+﻿clip_id,group,audio_start,audio_end,char_index,text,human_start,human_end,truth_status,note
+g1,正常语速,0.0,2.0,0,一,0.115,0.315,consensus,
+g1,正常语速,0.0,2.0,1,二,0.32,0.52,consensus,
+g1,正常语速,0.0,2.0,2,三,0.54,0.74,consensus,
+g1,正常语速,0.0,2.0,3,四,,,needs_review,
+g1,正常语速,0.0,2.0,4,五,0.9,1.1,single,
+g1,正常语速,0.0,2.0,5,六,,,undetermined,
