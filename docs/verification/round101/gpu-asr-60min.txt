@@ -1,0 +1,25 @@
+第101轮 · 60 分钟素材 ASR 实机证据（AMD RX 7650 GRE / 4GB）
+================================================================
+命令：python -u scripts/round101/run_asr.py C:\RefCutTest\v60.mp4 --out C:\RefCutTest\v60.transcript.json
+日志：docs/verification/round101/run-asr-60min.log
+
+结果（Observed）
+- 引擎：whisper-gpu（Const-me Whisper DirectCompute，ggml-medium.bin 1.53 GB）
+- 素材时长：3600.0 s / 6.8 GB / 50 fps
+- 转写耗时：399.0 s（含 16k 单声道提取约 17 s）
+- 实时率 RTF：0.111（约 9 倍速）
+- 分段数：640 句
+- 输出：C:\RefCutTest\v60.transcript.json
+
+GPU 实际执行证据（运行中采样）
+- 进程：main.exe（C:\CLuda\RefCut\app\bin\whisper\main.exe -m models\whisper\ggml-medium.bin -f <wav>）
+- Get-Counter '\GPU Engine(*)\Utilization Percentage'
+    pid_4584_luid_0x00000000_0x0000ba33_phys_0_eng_0_engtype_3d = 88.23 %
+  即该进程在 3D 引擎（DirectCompute 走的就是这个引擎）上持续占用 GPU，
+  不是“只检测到 Provider”而是真实计算。
+- 同进程 CPU 时间：342.2 s / 墙钟约 400 s，说明瓶颈不在 CPU。
+
+备注
+- asr.transcribe 返回的 device/model 字段为 null（旧接口没有回填），
+  实际设备以上面的进程与 GPU 计数器为准。
+- 本轮不做逐字时间戳验收，这里只记录理解链路所需的台词来源与耗时。

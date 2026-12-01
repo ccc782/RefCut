@@ -2013,8 +2013,9 @@ def _understanding_inputs(doc, args):
     "understand_material",
     "让 AI 真正理解一条素材：音视频同一根时间轴上的说话人、对话、情绪、事件、"
     "画面变化，每条判断带时间戳、证据和置信度。长视频按 30 秒窗口分层跑，"
-    "支持断点续跑，只分析重点窗口。耗时较长，所以立即返回 jobId，用 "
-    "understand_status 查进度。",
+    "再加一层 90 秒纯台词高召回扫描补漏；支持断点续跑。默认覆盖所有含语音的"
+    "窗口，返回的 coverage 会明确标出未处理区间。耗时较长，所以立即返回 jobId，"
+    "用 understand_status 查进度。",
     _obj({
         "source": _prop("string", "素材路径，默认取工程里已转写的素材"),
         "assetId": _prop("string", "可选，指定素材 id"),
@@ -2022,6 +2023,7 @@ def _understanding_inputs(doc, args):
         "maxWindows": _prop("integer", "本次最多分析几个窗口，控制花费"),
         "deep": _prop("boolean", "是否对冲突/反转等事件做逐秒复核，默认 true"),
         "link": _prop("boolean", "是否串跨窗口的事件线，默认 true"),
+        "recall": _prop("boolean", "是否做高召回补漏扫描，默认 true"),
         "force": _prop("boolean", "忽略缓存，全部重算，默认 false"),
     }),
     aliases=("understand_video", "analyze_material"),
@@ -2037,6 +2039,7 @@ def _understand_material(doc, args):
         max_windows=args.get("maxWindows"),
         deep=bool(args.get("deep", True)),
         link=bool(args.get("link", True)),
+        recall=bool(args.get("recall", True)),
         force=bool(args.get("force")),
     )
     return {
@@ -2044,7 +2047,7 @@ def _understand_material(doc, args):
         "jobId": job["id"],
         "windows": "后台分析中",
         "note": ("没有找到转写台词，这次只做画面理解；先调 transcribe 再跑会更准"
-                 if not segs else "已开始，用 understand_status 查进度"),
+                 if not segs else "已开始，用 understand_status 查进度和覆盖率"),
     }
 
 
@@ -2062,6 +2065,17 @@ def _understand_status(doc, args):
     if not job:
         return {"ok": False, "error": "还没有理解任务"}
     return {"ok": True, **job}
+
+
+@register(
+    "cancel_understand",
+    "取消正在跑的素材理解任务。当前窗口结束后停止，已完成的窗口全部保留，"
+    "下次再跑会从断点续上。",
+    _obj({"jobId": _prop("string", "understand_material 返回的 jobId")}),
+)
+def _cancel_understand(doc, args):
+    from core import understanding as U
+    return U.cancel_job(str(args.get("jobId") or ""))
 
 
 @register(
@@ -2094,7 +2108,10 @@ def _read_understanding(doc, args):
     return {"ok": True, "text": text, "scope": scope,
             "events": len(u.get("events") or []),
             "speakers": len(u.get("speakers") or []),
-            "coverage": u.get("coverage")}
+            "coverage": u.get("coverage"),
+            "analysisComplete": u.get("analysisComplete"),
+            "warning": ("" if u.get("analysisComplete")
+                        else "理解结果不完整，事件可能偏少；先补齐未处理区间")}
 
 
 @register(
@@ -2201,6 +2218,8 @@ def _plan_edit(doc, args):
         "summary": p["summary"],
         "segments": rows,
         "warnings": p.get("warnings") or [],
+        "coverageLimited": bool(p.get("coverageLimited")),
+        "coverage": p.get("coverage"),
         "cut": p.get("cut") or [],
         "json": r.get("json"),
         "note": "方案只描述要剪什么；apply_plan 才动时间线。",

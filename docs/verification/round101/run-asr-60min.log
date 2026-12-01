@@ -1,0 +1,12 @@
+[    3.9s] Whisper medium �� GPU תд�С���
+[   17.8s] ���� Whisper medium��GPU������
+[  379.3s] �����ֶ���ʱ���롭��
+{
+ "video": "C:\\RefCutTest\\v60.mp4",
+ "engine": "whisper-gpu",
+ "device": null,
+ "model": null,
+ "elapsedSeconds": 399.0,
+ "count": 640,
+ "out": "C:\\RefCutTest\\v60.transcript.json"
+}

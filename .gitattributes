@@ -1,1 +1,2 @@
 docs/verification/round100/*.mp4 filter=lfs diff=lfs merge=lfs -text
+docs/verification/round101/*.mp4 filter=lfs diff=lfs merge=lfs -text

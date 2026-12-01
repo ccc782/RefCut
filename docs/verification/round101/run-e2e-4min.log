@@ -1,0 +1,27 @@
+PASS ������������  | 1.0
+PASS ���⸲��ȫƬ
+PASS �¼����ǵ�Ƭβ  | 245.7
+  ����������15 ���¼� / 9 ������
+  ��ģ����ȡ�ᣨ7 ����ѡ��Ŀ�� 100 �룩��
+  ������ɣ�3 �� / 104 �� / p_8024ef630069
+PASS ���ɼ�������
+PASS �������� >= 3  | 3
+PASS ���Ŀ��ʱ����>=85%��  | 103.739
+PASS ÿ�ο�׷���¼�
+PASS ÿ�δ���Դ/����/��ֵ֤��
+PASS ��������  | C:\Users\xinwang\AppData\Local\RefCut\understanding\b78cbdde15fa\plans\p_8024ef630069.json
+PASS ��ɶ�칤��  | {'ok': True, 'planId': 'p_8024ef630069', 'applied': 3, 'punchIns': 1, 'captions': 2, 'tracks': ['T1', 'V1', 'V2'], 'duration': 103.739, 'warnings': ['1 �δ���Ч��ʾ����
+PASS V1 Ƭ����һ��  | 3
+PASS V2 ���������  | 1
+PASS ����д��  | 2
+PASS ÿ�� marker ��׷��
+PASS Ԥ������Ƶ��  | ['video', 'video', 'text']
+PASS Ԥ�������빤��һ��
+PASS �ؿ�Ƭ������  | 3
+PASS �ؿ� planId/eventId ����
+PASS �ؿ�ʱ��һ��  | (103.739, 103.739)
+PASS ������Ƭ  | 80.0 MB
+PASS ��Ƭʱ��=ʱ����  | (103.767, 103.739)
+PASS ��Ƭ���� 1080p  | (1920, 1080)
+PASS ��Ƭ����Ǻ���  | 1586280
+{"total": 23, "passed": 23, "failed": 0, "seconds": 18.9}

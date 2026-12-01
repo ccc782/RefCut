@@ -1,0 +1,46 @@
+�ز� 240.0s  C:\Users\xinwang\AppData\Local\Temp\refcut100-5xyabd7g\synth_240.mp4
+PASS ����: �Ƿ��¼����޳�  | [{'eventId': 'e4', 'why': 'ʱ��Խ���Ƿ�', 'start': 500.0, 'end': 520.0}, {'eventId': 'e5', 'why': 'ʱ��Խ���Ƿ�', 'start': 60.0, 'end': 55.0}]
+PASS ����: ���¼���ֲ�Խ���¼��߽磨�ع飩  | [(21.0, 48.8), (48.8, 78.6), (78.6, 93.8)]
+PASS ����: ���ʱ������Ҳ��ص�
+PASS ����: ͬһ groupId �ϲ���һ��ʵ���¼�  | ['g1', 'g2', 'g2', 'g2', 'g6']
+PASS ����: ����ģʽ������
+PASS ����: Ƭ��ȫ���� eventId  | ['e2', 'e1', 'e6']
+PASS ����: ͬһ���� planId �ȶ�  | p_5dc41743aa19
+PASS ����: ʱ���ߴ� 0 ���������ص�
+PASS ����: ʱ���ӽ�Ŀ��  | 93.4
+PASS ����: ֤������ԭ��/����
+PASS ����: СԤ�㲻�ᳬ̫��  | 27.8
+PASS ����: ��Ԥ�㶪���м�¼  | ['�� 2 ���¼�ʱ��Ƿ���������']
+PASS ����: ���ֲ��������ʿ�ͷ  | Ҳ����˵����ˮ�ȵ羺ȫ�Ǿ籾
+PASS ʧ��1: û���������ͱ���  | �����زĻ�û�������������� understand_material��
+PASS ʧ��1b: �زĲ����ھͱ���  | �Ҳ����ز��ļ���C:\Users\xinwang\AppData\Local\Temp\refcut100-5xyabd7g\nope.mp4
+PASS ���: ��������ͨ��У��
+PASS ���: �ҵ�Դ�ز���ʱ����ȷ  | a1
+PASS ʧ��2: ȱ eventId ����  | ['s1 ȱ eventId���޷�׷��']
+PASS ʧ��3: �Ҳ���Դ�زı���  | ['�������Ҳ���Դ�زģ�C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut100-5xyabd7g\\synth_240.mp4']
+PASS ʧ��4: ʱ��Խ�类��  | ['s1 �����ز�ʱ�� 240.000']
+PASS ���: ʱ�����ص�����  | ['s2 ����һ��ʱ�����ص���0.000 < 27.800��']
+PASS ���: schema ���Ա���  | ['���� schema ���ԣ�x/0']
+PASS ���: Ӧ�óɹ�  | {'ok': True, 'planId': 'p_5dc41743aa19', 'applied': 3, 'punchIns': 2, 'captions': 2, 'tracks': ['T1', 'V1', 'V2'], 'duration': 93.4, 'warnings': ['2 �δ���Ч��ʾ��������û
+PASS ���: V1 �������ڷ�������  | 3
+PASS ���: Ƭ�δ� planId/eventId ��׷��
+PASS ���: ��������  | 2
+PASS ���: �л���  | 2
+PASS ���: д���ݵȱ��
+PASS ���: ֻ����һ������  | 1
+PASS ���: ����һ��������
+PASS ���: �ؿ����̺�Ƭ��/�������
+PASS ʧ��7: �ظ�Ӧ���ݵ�  | {'ok': True, 'alreadyApplied': True, 'applied': 0, 'planId': 'p_5dc41743aa19', 'message': '��������Ѿ�Ӧ�ù���Ҫ������ overwrite=true��'}
+PASS ʧ��7: �ظ�Ӧ�ò�����Ƭ��
+PASS ���: V1 ���ֹ�����ʱ�ܾ�����  | ʱ���� V1 �������ݡ�����գ��� overwrite=true �滻 AI ������
+PASS ���: overwrite �طųɹ�  | {'ok': True, 'planId': 'p_5dc41743aa19', 'applied': 3, 'punchIns': 2, 'captions': 2, 'tracks': ['T2', 'V1', 'V2'], 'duration': 303.0, 'warnings': ['2 �δ���Ч��ʾ��������
+PASS ���: overwrite �����ֹ�Ƭ��  | c13
+PASS ���: overwrite ���ظ��� AI Ƭ��  | 3
+PASS ʧ��8: ��;ȡ������ʧ��  | KeyboardInterrupt: �û�ȡ��
+PASS ʧ��8: ��;ȡ������ԭ��
+PASS ʧ��9: ���浽����д·�����״������ŽӲ㶵ס��  | [WinError 183] ���ļ��Ѵ���ʱ���޷��������ļ���: 'C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut100-5xyabd7g\\blocker.txt'
+PASS ʧ��9: ����ʧ�ܲ�Ӱ���ڴ湤��
+PASS ʧ��5: ģ�ͷ��������Զ����˹���  | rules
+PASS ʧ��6: ���ݲ����Գ���������������  | ['���ݲ��㣺����Ƭ��ֻ�� 138 �룬Ŀ�� 1800 �루�ز����������⣩', '�� 2 ���¼�ʱ��Ƿ���������']
+
+43/43 PASS  2.4s

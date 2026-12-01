@@ -1,0 +1,61 @@
+{
+ "tag": "4min",
+ "video": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "duration": 245.659,
+ "wallSeconds": 18.9,
+ "windows": 9,
+ "analyzedWindows": 9,
+ "coverageRatio": 1.0,
+ "analysisComplete": true,
+ "unprocessedRanges": [],
+ "events": 15,
+ "eventTypes": {
+  "解释": 5,
+  "调侃": 4,
+  "转述冲突": 2,
+  "互怼": 2,
+  "争论": 1,
+  "质疑": 1
+ },
+ "groups": 5,
+ "persons": 2,
+ "speakers": 3,
+ "recall": {
+  "ok": true,
+  "version": "r1",
+  "blocks": 3,
+  "blocksCached": 3,
+  "calls": 0,
+  "candidates": 14,
+  "lowConfidence": 0,
+  "errors": [],
+  "usage": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "seconds": null,
+  "added": 1,
+  "confirmed": 13
+ },
+ "valueSummary": {
+  "events": 15,
+  "candidates": 1,
+  "lowConfidence": 0,
+  "crossWindowMerged": 1,
+  "recallConfirmed": 10,
+  "withValue": 15
+ },
+ "cost": {
+  "calls": 1,
+  "promptTokens": 866,
+  "completionTokens": 635,
+  "wallSeconds": 18.9,
+  "lifetime": {
+   "calls": 16,
+   "promptTokens": 30325,
+   "completionTokens": 13189,
+   "modelSeconds": 145.6
+  }
+ },
+ "path": "C:\\CLuda\\RefCut\\docs\\verification\\round101\\understanding-4min-after.json"
+}

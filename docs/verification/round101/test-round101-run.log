@@ -1,0 +1,40 @@
+PASS ���ַ��� coverage.partial  | budget:maxWindows=1
+PASS ���ַ���δ��������=������  | [{'start': 30.0, 'end': 90.0, 'seconds': 60.0}]
+PASS ���ַ���������=1/3  | 0.3333
+PASS ���ַ��� budgetLimited
+PASS �������� complete ����ȱ��
+PASS ���������ڲ����͸�����  | {'analyzedWindows': [0, 1, 2], 'pendingWindows': [], 'failedWindows': [], 'windowsTotal': 3, 'windowsAnalyzed': 3, 'allWindows': 4, 'skippedSilentWindows': [3], 'coverageRatio': 1.
+PASS ���ڴ���ͬ���¼��ϲ�  | [('����', 28.0, 36.0), ('��٩', 36.5, 39.0), ('����', 60.0, 65.0)]
+PASS �細�ںϲ�������Դ
+PASS ��ͬ�岻�ϲ�
+PASS Զ����ͬ�岻�ϲ�
+PASS �ص��ٻز������¼�  | {'added': 1, 'confirmed': 1}
+PASS �ص��ٻز�֤��
+PASS �����ź�ѡ������  | [{'type': '����', 'start': 40.0, 'end': 43.0, 'u': [9], 'quotes': ['��ȷ��'], 'confidence': 0.3, 'recallWhy': '׷��', 'stage': 'recall', 'candidate': True}]
+PASS ��ֵά����ȫ���� 0~1
+PASS �ֳ���ͻ�ָ�  | 0.94
+PASS �޻���֤��ʱ����װ���Ӿ���Դ  | ['window', 'text']
+PASS �ص����鱻�ϲ�  | [('g1', ['e1', 'e2']), ('g2', ['e3'])]
+PASS ���鲻���¼� id
+PASS ͬ��ֻ��һ�����¼�
+PASS 4min ��ʵ����������
+PASS 4min ������ 100%  | {'analyzedWindows': [0, 1, 2, 3, 4, 5, 6, 7, 8], 'pendingWindows': [], 'failedWindows': [], 'windowsTotal': 9, 'windowsAnalyzed': 9, 'allWindows': 9, 'skippedSilentWindows': [], 'c
+PASS 4min �¼���� 75 ��  | 245.7
+PASS ���߲��õ������ѡ  | 7
+PASS ��ѡʱ�䶼�Ϸ�
+PASS ͬһ���ڿյ�����������Ԫ
+PASS ��ѡ֮�䲻�ٴ�����ظ�
+PASS ����ģʽ�ܳ�����
+PASS ����ÿ����ָ����ʵ�¼�  | ['e5', 'e9', 'e11']
+PASS ��������ʱ���� coverageLimited
+PASS ��ѡ�ز��ض�  | {'events': 15, 'units': 7, 'scored': 7, 'sentToLlm': 7, 'mode': 'single', 'truncated': False}
+PASS ����Ӱ����
+PASS �� 4min ����ǲ�������  | [2, 3, 4, 5, 6, 7, 8]
+PASS �������ⱻ��� coverageLimited  | {'ok': True, 'limited': True, 'warnings': ['����δ���������زģ��ѷ��� 2/9 �����ݴ��ڣ�22%�������� 7 ��û��������ǰ����ֻ�����ѷ������֣����ܾݴ��ж��ز����ݲ�����', '����Ŀ�꣺����Ƭ�� 74 �룬Ŀ�� 100 �루������δ����ȫƬ��']}
+PASS ��������ʱ��ʾ������  | ['����δ���������زģ��ѷ��� 2/9 �����ݴ��ڣ�22%�������� 7 ��û��������ǰ����ֻ�����ѷ������֣����ܾݴ��ж��ز����ݲ�����', '����Ŀ�꣺����Ƭ�� 74 �룬Ŀ�� 100 �루������δ����ȫƬ��']
+PASS 200 ��ѡ�ֿ�ȡ��  | [(60, '�� 1/4 �Σ�0:00�C2:59'), (60, '�� 2/4 �Σ�3:00�C5:59'), (60, '�� 3/4 �Σ�6:00�C8:59'), (20, '�� 4/4 �Σ�9:00�C9:59')]
+PASS �ֿ����ǿ�
+PASS brief ��ʾ������  | # �ز����⣺clip_talk_4min.mp4
+ʱ�� 04:05.66 �� 1920��1080 �� 30 fps �� תд 26 ��
+���� 100.0% ��
+{"total": 37, "passed": 37, "failed": 0}

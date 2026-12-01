@@ -1,0 +1,85 @@
+transcript: 26 �䣨����������������
+[   0.1s] ɨ������ṹ
+[   0.1s] ɨ�賡���е�
+[   6.0s] ɨ������
+[   6.4s] ���ƾ���
+[   6.4s] �������� 0%
+[  10.2s] ���� 1/9  00:00.00�C00:30.00
+[  10.2s] ���� 2/9  00:30.00�C01:00.00
+[  10.2s] ���� 3/9  01:00.00�C01:30.00
+[  10.2s] ���� 4/9  01:30.00�C02:00.00
+[  10.2s] ���� 5/9  02:00.00�C02:30.00
+[  10.2s] ���� 6/9  02:30.00�C03:00.00
+[  10.2s] ���� 7/9  03:00.00�C03:30.00
+[  10.2s] ���� 8/9  03:30.00�C04:00.00
+[  10.2s] ���� 9/9  04:00.00�C04:05.66
+[  10.2s] ������⣨YuNet��
+[  12.0s] ���ٻ�ɨ��
+[  12.0s] �����¼� e2
+[  12.0s] �����¼� e5
+[  12.0s] �����¼� e6
+[  12.0s] �����¼� e8
+[  12.0s] �����¼� e9
+[  12.0s] �����¼� e15
+[  12.0s] ���¼���
+{
+ "tag": "4min",
+ "video": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "duration": 245.659,
+ "wallSeconds": 18.9,
+ "windows": 9,
+ "analyzedWindows": 9,
+ "coverageRatio": 1.0,
+ "analysisComplete": true,
+ "unprocessedRanges": [],
+ "events": 15,
+ "eventTypes": {
+  "����": 5,
+  "��٩": 4,
+  "ת����ͻ": 2,
+  "����": 2,
+  "����": 1,
+  "����": 1
+ },
+ "groups": 5,
+ "persons": 2,
+ "speakers": 3,
+ "recall": {
+  "ok": true,
+  "version": "r1",
+  "blocks": 3,
+  "blocksCached": 3,
+  "calls": 0,
+  "candidates": 14,
+  "lowConfidence": 0,
+  "errors": [],
+  "usage": {
+   "prompt_tokens": 0,
+   "completion_tokens": 0
+  },
+  "seconds": null,
+  "added": 1,
+  "confirmed": 13
+ },
+ "valueSummary": {
+  "events": 15,
+  "candidates": 1,
+  "lowConfidence": 0,
+  "crossWindowMerged": 1,
+  "recallConfirmed": 10,
+  "withValue": 15
+ },
+ "cost": {
+  "calls": 1,
+  "promptTokens": 866,
+  "completionTokens": 635,
+  "wallSeconds": 18.9,
+  "lifetime": {
+   "calls": 16,
+   "promptTokens": 30325,
+   "completionTokens": 13189,
+   "modelSeconds": 145.6
+  }
+ },
+ "path": "C:\\CLuda\\RefCut\\docs\\verification\\round101\\understanding-4min-after.json"
+}

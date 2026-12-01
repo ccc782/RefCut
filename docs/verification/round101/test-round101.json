@@ -1,0 +1,194 @@
+{
+ "summary": {
+  "total": 37,
+  "passed": 37,
+  "failed": 0
+ },
+ "checks": [
+  {
+   "name": "部分分析 coverage.partial",
+   "ok": true,
+   "detail": "budget:maxWindows=1"
+  },
+  {
+   "name": "部分分析未处理区间=后两窗",
+   "ok": true,
+   "detail": "[{'start': 30.0, 'end': 90.0, 'seconds': 60.0}]"
+  },
+  {
+   "name": "部分分析覆盖率=1/3",
+   "ok": true,
+   "detail": "0.3333"
+  },
+  {
+   "name": "部分分析 budgetLimited",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "完整分析 complete 且无缺口",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "纯静音窗口不拉低覆盖率",
+   "ok": true,
+   "detail": "{'analyzedWindows': [0, 1, 2], 'pendingWindows': [], 'failedWindows': [], 'windowsTotal': 3, 'windowsAnalyzed': 3, 'allWindows': 4, 'skippedSilentWindows': [3], 'coverageRatio': 1.0, 'coveredSeconds': 90.0, 'totalSeconds': 90.0, 'analyzedRanges': [{'start': 0.0, 'end': 90.0, 'seconds': 90.0}], 'unprocessedRanges': [], 'partial': False, 'complete': True, 'reason': '', 'budgetLimited': False, 'note': '所有含语音的窗口都已分析'}"
+  },
+  {
+   "name": "相邻窗口同族事件合并",
+   "ok": true,
+   "detail": "[('争论', 28.0, 36.0), ('调侃', 36.5, 39.0), ('争论', 60.0, 65.0)]"
+  },
+  {
+   "name": "跨窗口合并保留来源",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "不同族不合并",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "远距离同族不合并",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "重叠召回不新增事件",
+   "ok": true,
+   "detail": "{'added': 1, 'confirmed': 1}"
+  },
+  {
+   "name": "重叠召回补证据",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "低置信候选被保留",
+   "ok": true,
+   "detail": "[{'type': '质疑', 'start': 40.0, 'end': 43.0, 'u': [9], 'quotes': ['你确定'], 'confidence': 0.3, 'recallWhy': '追问', 'stage': 'recall', 'candidate': True}]"
+  },
+  {
+   "name": "价值维度齐全且在 0~1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "现场冲突分高",
+   "ok": true,
+   "detail": "0.94"
+  },
+  {
+   "name": "无画面证据时不假装有视觉来源",
+   "ok": true,
+   "detail": "['window', 'text']"
+  },
+  {
+   "name": "重叠旧组被合并",
+   "ok": true,
+   "detail": "[('g1', ['e1', 'e2']), ('g2', ['e3'])]"
+  },
+  {
+   "name": "归组不改事件 id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "同组只有一个主事件",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4min 真实理解结果存在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "4min 覆盖率 100%",
+   "ok": true,
+   "detail": "{'analyzedWindows': [0, 1, 2, 3, 4, 5, 6, 7, 8], 'pendingWindows': [], 'failedWindows': [], 'windowsTotal': 9, 'windowsAnalyzed': 9, 'allWindows': 9, 'skippedSilentWindows': [], 'coverageRatio': 1.0, 'coveredSeconds': 245.66, 'totalSeconds': 245.66, 'analyzedRanges': [{'start': 0.0, 'end': 245.66, 'seconds': 245.66}], 'unprocessedRanges': [], 'partial': False, 'complete': True, 'reason': '', 'budgetLimited': False, 'note': '所有含语音的窗口都已分析', 'silentWindows': []}"
+  },
+  {
+   "name": "4min 事件跨过 75 秒",
+   "ok": true,
+   "detail": "245.7"
+  },
+  {
+   "name": "决策层拿到多个候选",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "name": "候选时间都合法",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "同一组内空档不被剪进单元",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "候选之间不再大面积重复",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "规则模式能出方案",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "方案每段能指回真实事件",
+   "ok": true,
+   "detail": "['e5', 'e9', 'e11']"
+  },
+  {
+   "name": "完整理解时不报 coverageLimited",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "候选池不截断",
+   "ok": true,
+   "detail": "{'events': 15, 'units': 7, 'scored': 7, 'sentToLlm': 7, 'mode': 'single', 'truncated': False}"
+  },
+  {
+   "name": "风格会影响打分",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "旧 4min 结果是部分理解",
+   "ok": true,
+   "detail": "[2, 3, 4, 5, 6, 7, 8]"
+  },
+  {
+   "name": "部分理解被标记 coverageLimited",
+   "ok": true,
+   "detail": "{'ok': True, 'limited': True, 'warnings': ['理解未覆盖完整素材：已分析 2/9 个内容窗口（22%），还有 7 段没处理。当前方案只基于已分析部分，不能据此判断素材内容不够。', '低于目标：成片 74 秒，目标 100 秒（理解结果未覆盖全片）']}"
+  },
+  {
+   "name": "部分理解时提示补覆盖",
+   "ok": true,
+   "detail": "['理解未覆盖完整素材：已分析 2/9 个内容窗口（22%），还有 7 段没处理。当前方案只基于已分析部分，不能据此判断素材内容不够。', '低于目标：成片 74 秒，目标 100 秒（理解结果未覆盖全片）']"
+  },
+  {
+   "name": "200 候选分块取舍",
+   "ok": true,
+   "detail": "[(60, '第 1/4 段，0:00–2:59'), (60, '第 2/4 段，3:00–5:59'), (60, '第 3/4 段，6:00–8:59'), (20, '第 4/4 段，9:00–9:59')]"
+  },
+  {
+   "name": "分块结果非空",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "brief 显示覆盖率",
+   "ok": true,
+   "detail": "# 素材理解：clip_talk_4min.mp4\n时长 04:05.66 · 1920×1080 · 30 fps · 转写 26 句\n覆盖 100.0% ·"
+  }
+ ]
+}

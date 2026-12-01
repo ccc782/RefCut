@@ -1,0 +1,1358 @@
+diff --git a/.gitattributes b/.gitattributes
+index a41dfc3..5b3cf3d 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -1 +1,2 @@
+ docs/verification/round100/*.mp4 filter=lfs diff=lfs merge=lfs -text
++docs/verification/round101/*.mp4 filter=lfs diff=lfs merge=lfs -text
+diff --git a/app/core/decide.py b/app/core/decide.py
+index 2171fe4..43befdb 100644
+--- a/app/core/decide.py
++++ b/app/core/decide.py
+@@ -50,6 +50,23 @@ ROLE_OF_TYPE = {
+     "转述冲突": "转述",
+ }
+ 
++# 不同剪辑目标看不同的维度。这里不做“总分排序”，而是按目标调权重：
++# 综艺要冲突/趣味，访谈要信息/完整，冷静要信息/叙事，爆点要趣味/冲突。
++STYLE_WEIGHTS = {
++    "variety": {"conflict": 0.24, "humor": 0.24, "narrative": 0.16,
++                "info": 0.08, "completeness": 0.12, "person": 0.06,
++                "confidence": 0.10},
++    "punchy": {"conflict": 0.30, "humor": 0.30, "narrative": 0.10,
++               "info": 0.04, "completeness": 0.10, "person": 0.04,
++               "confidence": 0.12},
++    "talk": {"conflict": 0.14, "humor": 0.12, "narrative": 0.18,
++             "info": 0.24, "completeness": 0.16, "person": 0.06,
++             "confidence": 0.10},
++    "calm": {"conflict": 0.08, "humor": 0.08, "narrative": 0.22,
++             "info": 0.28, "completeness": 0.18, "person": 0.06,
++             "confidence": 0.10},
++}
++
+ 
+ def _understanding():
+     try:
+@@ -181,13 +198,27 @@ def _units(u, duration):
+ 
+     utterances = u.get("utterances") or []
+     units, seen = [], set()
++    # 同一个 group 里也可能有先后两拍（中间隔着别的对话）。
++    # 以前直接取 min/max 会把中间的空档一起剪进去；这里按 2 秒间隔切簇。
++    clusters = []
+     for gid, evs in groups.items():
++        ordered = sorted(evs, key=lambda e: (_num(e["start"]), _num(e["end"])))
++        cur = []
++        for e in ordered:
++            if cur and _num(e["start"]) - max(_num(x["end"]) for x in cur) > 2.0:
++                clusters.append((gid, cur))
++                cur = []
++            cur.append(e)
++        if cur:
++            clusters.append((gid, cur))
++    for gid, evs in clusters:
+         s = min(_num(e["start"]) for e in evs)
+         t = max(_num(e["end"]) for e in evs)
+         s, t = _snap(s, t, utterances, duration)
+         if t - s < 0.8:
+             continue
+-        primary = max(evs, key=lambda e: _num(e.get("confidence"), 0))
++        primary = max(evs, key=lambda e: (
++            TYPE_WEIGHT.get(_type_of(e), 0.2), _num(e.get("confidence"), 0)))
+         types = []
+         for e in evs:
+             ty = _type_of(e)
+@@ -207,6 +238,15 @@ def _units(u, duration):
+             for p in (e.get("personIds") or []):
+                 if p not in persons:
+                     persons.append(p)
++        value = {}
++        for key in ("completeness", "conflict", "humor", "info",
++                    "narrative", "person", "contextDependency"):
++            value[key] = round(max(
++                [_num((e.get("value") or {}).get(key)) for e in evs] or [0.0]), 3)
++        sources = sorted({str(s) for e in evs
++                          for s in ((e.get("value") or {}).get("evidenceSources") or [])})
++        value["evidenceSources"] = sources
++        stage = "recall" if all(e.get("stage") == "recall" for e in evs) else "window"
+         key = (round(s, 2), round(t, 2), tuple(eids))
+         if key in seen:
+             continue
+@@ -217,7 +257,7 @@ def _units(u, duration):
+             "eventIds": list(dict.fromkeys(eids)),
+             "groupId": gid,
+             "types": types,
+-            "type": types[0] if types else "unknown",
++            "type": _type_of(primary) if evs else "unknown",
+             "start": s,
+             "end": t,
+             "summary": str(primary.get("summary") or "").strip(),
+@@ -232,6 +272,13 @@ def _units(u, duration):
+             "needsContext": any(bool(e.get("needsContext")) for e in evs),
+             "thread": next((threads.get(x, "") for x in eids if threads.get(x)), ""),
+             "typeRaw": primary.get("typeRaw") or primary.get("type") or "",
++            "value": value,
++            "arcRole": primary.get("arcRole") or "",
++            "threadTopic": primary.get("threadTopic") or "",
++            "stage": stage,
++            "recallConfirmed": any(bool(e.get("recallConfirmed")) for e in evs),
++            "crossWindowMerged": any(bool(e.get("crossWindowMerged")) for e in evs),
++            "lowConfidence": max(_num(e.get("confidence"), 0) for e in evs) < 0.5,
+         })
+ 
+     # 超长事件按句界拆开，保留同一 eventId（后续 segment 标 split）
+@@ -267,16 +314,34 @@ def _units(u, duration):
+     return out, bad
+ 
+ 
+-def _score(unit, selected_units):
++def _score(unit, selected_units, style="variety"):
++    """按剪辑目标给事件打分：分维度加权，不再是一个固定公式。
++
++    事件理解层只提供 dims（冲突/趣味/信息/叙事/完整度…），
++    这里才决定“这次要剪什么”。所以同一份素材换 style 会得到不同方案，
++    而不是把某个总分硬套到所有目标上。
++    """
+     ty = unit["type"]
+-    base = TYPE_WEIGHT.get(ty, 0.25) * 0.46
+-    base += float(unit.get("confidence") or 0) * 0.22
+-    base += float(unit.get("emotionIntensity") or 0) * 0.12
+-    base += float(unit.get("whoConfidence") or 0) * 0.06
+-    base += min(len(unit.get("quotes") or []), 3) * 0.025
+-    base += 0.04 if unit.get("thread") else 0.0
++    val = unit.get("value") or {}
++    w = STYLE_WEIGHTS.get(style) or STYLE_WEIGHTS["variety"]
++    base = 0.0
++    for key, weight in w.items():
++        if key == "confidence":
++            dim = float(unit.get("confidence") or 0)
++        else:
++            dim = float(val.get(key) or 0)
++        base += weight * max(0.0, min(1.0, dim))
++    # 类型先验只做小幅修正，不能压过真实证据
++    base += (float(TYPE_WEIGHT.get(ty, 0.25)) - 0.5) * 0.12
++    base += min(len(unit.get("quotes") or []), 3) * 0.012
++    base += 0.02 if unit.get("thread") else 0.0
++    base += 0.015 if unit.get("arcRole") in ("铺垫", "反转", "结果") else 0.0
+     if unit.get("needsContext"):
+-        base += 0.02
++        base += 0.01
++    if unit.get("stage") == "recall" and not unit.get("recallConfirmed"):
++        base -= 0.03
++    if unit.get("lowConfidence"):
++        base -= 0.02
+     if unit.get("splitIndex", 0) > 0:
+         base -= 0.05
+     grams = _bigrams(" ".join(unit.get("quotes") or []) or unit.get("summary"))
+@@ -319,15 +384,20 @@ def _parse_json(text):
+             return None
+ 
+ 
+-def _llm_pick(units, target, style, extra, on_event):
++def _llm_pick_once(units, target, style, extra, on_event, label=""):
+     """LLM 只做取舍：给它候选 id，不让它算时间。"""
+     lines = []
+-    for u in units[:120]:
++    for u in units:
+         quotes = " / ".join((u.get("quotes") or [])[:2])[:120]
++        v = u.get("value") or {}
+         lines.append(
+-            "%s | %s | %.1f-%.1fs | 重要度%.2f | %s | %s"
++            "%s | %s | %.1f-%.1fs | 重要度%.2f | "
++            "冲突%.2f 趣味%.2f 信息%.2f 完整%.2f | %s | %s"
+             % (u["unitId"], u["type"], u["start"], u["end"],
+-               u["importance"], (u.get("summary") or "")[:110], quotes))
++               u["importance"],
++               float(v.get("conflict") or 0), float(v.get("humor") or 0),
++               float(v.get("info") or 0), float(v.get("completeness") or 0),
++               (u.get("summary") or "")[:110], quotes))
+     prompt = (
+         "你是直播/综艺切片剪辑师。目标成片 %d 秒，风格：%s。\n"
+         "下面是已经理解过的事件候选（id | 类型 | 原片时间 | 重要度 | 摘要 | 原话）。\n"
+@@ -340,10 +410,14 @@ def _llm_pick(units, target, style, extra, on_event):
+         "- keep 的顺序就是播放顺序。\n"
+         "- 必须保留冲突/反转/笑点的前因，不许只留情绪最高的一句。\n"
+         "- 同一件事的重复描述只留一次。\n"
++        "- 候选足够时，keep 总时长必须 ≥ 目标的 85%；不够算漏选。\n"
+         "- 总时长尽量接近目标，允许 ±15%%。\n"
+         "- 拿不准的可以不选，但 keep 不能为空。\n"
+         "候选：\n" + "\n".join(lines)
+     )
++    if label:
++        prompt += ("\n本次候选只是全片的一段：%s。"
++                   "只从本段选，不要假设别段内容。" % label)
+     if extra:
+         prompt += "\n用户额外要求：" + str(extra)[:400]
+     on_event("让模型做取舍（%d 个候选，目标 %d 秒）…" % (len(units), target))
+@@ -370,6 +444,112 @@ def _llm_pick(units, target, style, extra, on_event):
+             "notes": str(data.get("notes") or "")[:400]}, ""
+ 
+ 
++def _llm_pick(units, target, style, extra, on_event):
++    """候选多时分块取舍。
++
++    以前写死 units[:120]，60 分钟素材第 121 条以后永远进不了决策，
++    表现为“素材明明有内容，方案里却没有”。现在按时间顺序切成 60 条一块，
++    每块只花本块的预算，最后按时间合并；候选不再被静默截断。
++    """
++    if len(units) <= 90:
++        return _llm_pick_once(units, target, style, extra, on_event)
++    chunks, cur = [], []
++    for u in units:
++        cur.append(u)
++        if len(cur) >= 60:
++            chunks.append(cur)
++            cur = []
++    if cur:
++        chunks.append(cur)
++    share = max(20.0, float(target) / max(1, len(chunks)))
++    keeps, cuts, notes = [], [], []
++    hook = ending = ""
++    for i, ch in enumerate(chunks, 1):
++        label = "第 %d/%d 段，%s–%s" % (
++            i, len(chunks),
++            "%d:%02d" % (int(ch[0]["start"]) // 60, int(ch[0]["start"]) % 60),
++            "%d:%02d" % (int(ch[-1]["end"]) // 60, int(ch[-1]["end"]) % 60))
++        r, err = _llm_pick_once(ch, int(share), style, extra,
++                                on_event, label=label)
++        if not r:
++            notes.append("%s失败：%s" % (label, err))
++            continue
++        keeps.extend(r["keep"])
++        cuts.extend(r["cut"])
++        if not hook and r.get("hook"):
++            hook = r["hook"]
++        if r.get("ending"):
++            ending = r["ending"]
++        if r.get("notes"):
++            notes.append(r["notes"])
++    if not keeps:
++        return None, "分块取舍全部失败"
++    order = {u["unitId"]: i for i, u in enumerate(units)}
++    seen = set()
++    merged = []
++    for row in keeps:
++        if row["id"] in seen or row["id"] not in order:
++            continue
++        seen.add(row["id"])
++        merged.append(row)
++    merged.sort(key=lambda r: order[r["id"]])
++    on_event("分 %d 块取舍，共保留 %d 段（目标 %d 秒）"
++             % (len(chunks), len(merged), target))
++    return {"keep": merged, "cut": cuts, "hook": hook,
++            "ending": ending, "notes": "；".join(notes)[:400]}, ""
++
++
++def _overlap_ratio(a, b):
++    inter = min(a["end"], b["end"]) - max(a["start"], b["start"])
++    if inter <= 0:
++        return 0.0
++    base = min(a["end"] - a["start"], b["end"] - b["start"])
++    return inter / base if base > 0 else 0.0
++
++
++def _topup(chosen, pool, target, hook_id="", ending_id=""):
++    """模型选少了就补，但不拿低价值和重复内容凑数。
++
++    只补 importance >= 0.35、与已选片段重叠 < 30% 的候选；补进来的段
++    在方案里标 autoFilled，报告可以单独审计，不冒充模型判断。
++    """
++    total = sum(_dur(u) for u in chosen)
++    low = target * 0.90
++    if total >= low:
++        return chosen, []
++    used = {u["unitId"] for u in chosen}
++    cands = [u for u in pool
++             if u["unitId"] not in used
++             and float(u.get("importance") or 0) >= 0.35]
++    cands.sort(key=lambda u: -float(u.get("importance") or 0))
++    added = []
++    for u in cands:
++        if total >= target * 0.98:
++            break
++        if any(_overlap_ratio(u, x) > 0.30 for x in chosen):
++            continue
++        u = dict(u)
++        u["autoFilled"] = True
++        chosen.append(u)
++        added.append(u)
++        total += _dur(u)
++    return chosen, added
++
++
++def _merge_order(chosen, added, hook_id="", ending_id=""):
++    """把补进来的段插到它在原片时间上该在的位置，hook/ending 位置不动。"""
++    if not added:
++        return chosen
++    base = list(chosen)
++    for u in sorted(added, key=lambda x: x["start"]):
++        pos = next((i for i, x in enumerate(base)
++                    if x["start"] > u["start"]), len(base))
++        lo = 1 if (base and base[0]["unitId"] == hook_id) else 0
++        hi = len(base) - 1 if (base and base[-1]["unitId"] == ending_id) else len(base)
++        base.insert(max(lo, min(pos, hi)), u)
++    return base
++
++
+ def _fit_budget(chosen, target, hook_id="", ending_id=""):
+     """超预算时按重要度丢；但 hook/ending 和它们的前因不动。"""
+     # 注意：这里不能重排 chosen。模型给的 keep 顺序就是播放顺序，
+@@ -476,7 +656,9 @@ def _build_segments(units, role_map, source_id, source_path):
+             "timelineStart": round(cursor, 3),
+             "timelineEnd": round(cursor + dur, 3),
+             "trackId": "V1",
+-            "decision": "split" if u.get("splitIndex") is not None else "keep",
++            "decision": ("auto-fill" if u.get("autoFilled")
++                         else "split" if u.get("splitIndex") is not None
++                         else "keep"),
+             "role": role,
+             "reason": reason[:300],
+             "importance": round(float(u["importance"]), 3),
+@@ -488,6 +670,10 @@ def _build_segments(units, role_map, source_id, source_path):
+                 "who": u.get("who") or [],
+                 "emotionType": u.get("emotionType") or "unknown",
+                 "thread": u.get("thread") or "",
++                "arcRole": u.get("arcRole") or "",
++                "stage": u.get("stage") or "window",
++                "recallConfirmed": bool(u.get("recallConfirmed")),
++                "value": u.get("value") or {},
+             },
+             "transition": {"in": "cut", "duration": 0.0},
+             "packagingHints": pack,
+@@ -544,7 +730,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+     # 去重 + 打分
+     kept = []
+     for unit in sorted(units, key=lambda x: (x["start"], x["end"])):
+-        unit["importance"] = _score(unit, kept)
++        unit["importance"] = _score(unit, kept, style)
+         # 低价值且无证据的段直接不进候选
+         if unit["importance"] < 0.12 and not unit.get("quotes"):
+             continue
+@@ -584,6 +770,10 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+         chosen, why2 = _fallback(kept, target, style)
+         llm_note = "规则模式：" + why2
+ 
++    chosen, auto_filled = _topup(chosen, kept, target, hook_id, ending_id)
++    if auto_filled:
++        chosen = _merge_order(chosen, auto_filled, hook_id, ending_id)
++        ev("模型少选，按时长补 %d 段（autoFilled，可审计）" % len(auto_filled))
+     chosen, dropped = _fit_budget(chosen, target, hook_id, ending_id)
+     if not chosen:
+         return {"ok": False, "error": "预算过滤后没有可保留片段"}
+@@ -592,17 +782,50 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+     plan_id = _plan_id(m.get("id"), target, style, segments, extra)
+ 
+     warnings = []
++    cov = u.get("coverage") or {}
++    # 兼容第101轮之前写下的旧 understanding.json：那时没有 partial 字段，
++    # 但 pendingWindows 已经说明没跑完，不能当成“素材内容不足”。
++    partial = bool(cov.get("partial") or cov.get("pendingWindows"))
++    if partial:
++        _wa = int(cov.get("windowsAnalyzed") or len(cov.get("analyzedWindows") or []))
++        _wt = int(cov.get("windowsTotal")
++                  or (_wa + len(cov.get("pendingWindows") or [])))
++        _ratio = float(cov.get("coverageRatio")
++                       or ((_wa / _wt) if _wt else 0.0))
++        warnings.append(
++            "理解未覆盖完整素材：已分析 %d/%d 个内容窗口（%.0f%%），"
++            "还有 %d 段没处理%s。当前方案只基于已分析部分，"
++            "不能据此判断素材内容不够。"
++            % (_wa, _wt, _ratio * 100,
++               len(cov.get("unprocessedRanges") or [])
++               or len(cov.get("pendingWindows") or []),
++               "（本次受 maxWindows 限制）" if cov.get("budgetLimited") else ""))
+     if total < target * 0.5:
+-        warnings.append("内容不足：可用片段只有 %.0f 秒，目标 %.0f 秒" % (total, target))
++        if partial:
++            warnings.append("当前只剪出 %.0f 秒，目标 %.0f 秒；先补齐未分析区间再判断"
++                            % (total, target))
++        else:
++            warnings.append("内容不足：可用片段只有 %.0f 秒，目标 %.0f 秒（素材已完整理解）"
++                            % (total, target))
+     elif total < target * 0.85:
+-        warnings.append("低于目标：可用片段 %.0f 秒，目标 %.0f 秒（理解结果里可剪事件不够）"
+-                        % (total, target))
++        pool_sec = sum(_dur(x) for x in kept)
++        if partial:
++            why = "理解结果未覆盖全片"
++        elif pool_sec < target * 0.85:
++            why = "全片候选总时长只有 %.0f 秒" % pool_sec
++        else:
++            why = "候选池 %.0f 秒，取舍后只留 %.0f 秒" % (pool_sec, total)
++        warnings.append("低于目标：成片 %.0f 秒，目标 %.0f 秒（%s）"
++                        % (total, target, why))
+     if total > target * 1.18:
+         warnings.append("超出目标：%.0f 秒（目标 %.0f）" % (total, target))
+     if bad:
+         warnings.append("有 %d 个事件时间非法，已跳过" % len(bad))
+     if dropped:
+         warnings.append("超预算丢弃 %d 段" % len(dropped))
++    if auto_filled:
++        warnings.append("模型少选，按时长自动补 %d 段（autoFilled，可审计）"
++                        % len(auto_filled))
+     if not resolve_source(m.get("path") or ""):
+         warnings.append("素材路径不可直接访问，应用时会再校验")
+ 
+@@ -623,8 +846,28 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+             "target": round(target, 3),
+             "eventCount": len(u.get("events") or []),
+             "candidateCount": len(kept),
++            "unitsTotal": len(units),
++            "lowConfidence": sum(1 for x in kept if x.get("lowConfidence")),
++            "recallCandidates": sum(1 for x in kept
++                                    if x.get("stage") == "recall"),
++            "poolSeconds": round(sum(_dur(x) for x in kept), 1),
++            "autoFilled": len(auto_filled),
++            "autoFilledSeconds": round(sum(_dur(x) for x in auto_filled), 1),
+             "llmNote": llm_note[:400],
+         },
++        "coverage": cov,
++        "analysisComplete": bool(u.get(
++            "analysisComplete",
++            cov.get("complete", not cov.get("pendingWindows")))),
++        "coverageLimited": partial,
++        "candidatePool": {
++            "events": len(u.get("events") or []),
++            "units": len(units),
++            "scored": len(kept),
++            "sentToLlm": len(kept),
++            "mode": "chunked" if len(kept) > 90 else "single",
++            "truncated": False,
++        },
+         "segments": segments,
+         "cut": cut_rows,
+         "invalidEvents": bad[:20],
+diff --git a/app/core/understanding.py b/app/core/understanding.py
+index 6802d21..8862426 100644
+--- a/app/core/understanding.py
++++ b/app/core/understanding.py
+@@ -67,6 +67,8 @@ PROMPT_VERSION = "u1"
+ POST_VERSION = "p2"           # 后处理版本：人物关联/类型/情绪/归组/事件线
+ DEEP_PROMPT_VERSION = "d3"
+ LINK_PROMPT_VERSION = "l4"
++RECALL_VERSION = "r1"         # 高召回扫描：按 90 秒块补事件，只引用台词编号
++RECALL_BLOCK = 90.0           # 高召回块长度
+ WINDOW = 30.0                 # 一个理解窗口多少秒
+ WINDOW_FRAMES = 12            # 每窗取几格画面（30 秒 12 格 ≈ 2.5 秒一格）
+ DEEP_SECONDS = 14.0           # 深入分析看多长
+@@ -1756,6 +1758,75 @@ def rebuild_groups_meta(events):
+     return out
+ 
+ 
++def regroup_events(events):
++    """deep 复核会改事件时间；归组必须按最终时间重算，否则同一段内容
++    会留在两个组里，决策层就会把同一段剪两遍。
++
++    id 保持不变（deep/threads 都引用它），只重算 groupId/parentEventId。
++    """
++    events = list(events or [])
++    n = len(events)
++    parent = list(range(n))
++
++    def find(x):
++        while parent[x] != x:
++            parent[x] = parent[parent[x]]
++            x = parent[x]
++        return x
++
++    def union(a, b):
++        ra, rb = find(a), find(b)
++        if ra != rb:
++            parent[rb] = ra
++
++    # 原来同组的必须还在一组：避免一次重算把已经归好的事件拆散
++    by_gid = {}
++    for i, e in enumerate(events):
++        by_gid.setdefault(e.get("groupId") or "", []).append(i)
++    for ids in by_gid.values():
++        for j in ids[1:]:
++            union(ids[0], j)
++
++    for i in range(n):
++        for j in range(i + 1, n):
++            a, b = events[i], events[j]
++            inter = min(float(a["end"]), float(b["end"])) - max(
++                float(a["start"]), float(b["start"]))
++            if inter <= 0:
++                continue
++            base = min(float(a["end"]) - float(a["start"]),
++                       float(b["end"]) - float(b["start"]))
++            if base <= 0:
++                continue
++            ratio = inter / base
++            same = _event_family(a["type"]) == _event_family(b["type"])
++            if ratio < (0.4 if same else 0.6):
++                continue
++            if abs((a["start"] + a["end"]) / 2
++                   - (b["start"] + b["end"]) / 2) > 180:
++                continue
++            union(i, j)
++
++    buckets = {}
++    for i, e in enumerate(events):
++        buckets.setdefault(find(i), []).append(e)
++    groups = sorted(buckets.values(),
++                    key=lambda g: (min(float(e["start"]) for e in g),
++                                   -max(float(e["end"]) for e in g)))
++    for gi, members in enumerate(groups, 1):
++        prev = next((e for e in members if not e.get("parentEventId")), None)
++        primary = prev or max(members, key=lambda e: (
++            EVENT_PRIORITY.get(e.get("type"), 0),
++            float(e.get("confidence") or 0),
++            float(e["end"]) - float(e["start"])))
++        for e in members:
++            e["groupId"] = "g%d" % gi
++            e["parentEventId"] = None if e is primary else primary.get("id")
++            e["relatedEventIds"] = [x.get("id") for x in members
++                                    if x is not e and x.get("id")]
++    return events, rebuild_groups_meta(events)
++
++
+ def thread_coverage(events, threads):
+     """事件线覆盖率：只统计组代表；子事件随组代表一起算覆盖。"""
+     prim_by_group = {}
+@@ -2268,6 +2339,475 @@ def _lifetime_usage(out_dir):
+     return tot
+ 
+ 
++def cancelling(job_id):
++    """后台任务是否已被要求取消。没有 job 上下文时永远 False。"""
++    if not job_id:
++        return False
++    return (_JOBS.get(job_id) or {}).get("status") == "cancelling"
++
++
++def content_windows(windows):
++    """需要真正理解的窗口：有台词、有人声，或扫描判定为高优先级。
++
++    纯静音窗口不参与覆盖率分母。否则长视频里几段静音会永远把
++    coverage 卡在 90%，看起来像漏分析。
++    """
++    out = []
++    for w in windows or []:
++        if (int(w.get("utterances") or 0) > 0
++                or float(w.get("speechSeconds") or 0) > 0.5
++                or int(w.get("priority") or 0) >= 1):
++            out.append(w)
++    return out
++
++
++def _merge_ranges(rows):
++    out = []
++    for r in sorted(rows, key=lambda x: float(x["start"])):
++        if out and float(r["start"]) <= float(out[-1]["end"]) + 0.01:
++            out[-1]["end"] = max(float(out[-1]["end"]), float(r["end"]))
++        else:
++            out.append({"start": float(r["start"]), "end": float(r["end"])})
++    for r in out:
++        r["start"] = round(r["start"], 2)
++        r["end"] = round(r["end"], 2)
++        r["seconds"] = round(r["end"] - r["start"], 2)
++    return out
++
++
++def coverage_report(windows, done_idx, failed, budget=None):
++    """覆盖率只按内容窗口算，并给出真实的未处理时间区间。
++
++    这是本轮的核心不变量：部分理解必须被明确标出来，不能伪装成
++    “素材里只有这么多事件”。
++    """
++    windows = list(windows or [])
++    content = content_windows(windows)
++    content_ids = {w["index"] for w in content}
++    done_idx = set(int(x) for x in (done_idx or []))
++    total_sec = sum(max(0.0, float(w["end"]) - float(w["start"])) for w in content)
++    done_sec = sum(max(0.0, float(w["end"]) - float(w["start"]))
++                   for w in content if w["index"] in done_idx)
++    pending = [w for w in content if w["index"] not in done_idx]
++    failed_idx = sorted({int(f.get("window")) for f in (failed or [])
++                         if isinstance(f, dict) and f.get("window") is not None})
++    if total_sec <= 0:
++        ratio = 1.0 if not content else 0.0
++    else:
++        ratio = done_sec / total_sec
++    reason = ""
++    if pending:
++        if budget:
++            reason = "budget:maxWindows=%s" % budget
++        elif failed_idx and all(w["index"] in failed_idx for w in pending):
++            reason = "blocked:window_failures"
++        else:
++            reason = "partial:not_processed"
++    return {
++        "analyzedWindows": sorted(done_idx & content_ids),
++        "pendingWindows": [w["index"] for w in pending],
++        "failedWindows": failed or [],
++        "windowsTotal": len(content),
++        "windowsAnalyzed": len(done_idx & content_ids),
++        "allWindows": len(windows),
++        "skippedSilentWindows": [w["index"] for w in windows
++                                 if w["index"] not in content_ids],
++        "coverageRatio": round(ratio, 4),
++        "coveredSeconds": round(done_sec, 2),
++        "totalSeconds": round(total_sec, 2),
++        "analyzedRanges": _merge_ranges([
++            {"start": w["start"], "end": w["end"]} for w in content
++            if w["index"] in done_idx]),
++        "unprocessedRanges": _merge_ranges([
++            {"start": w["start"], "end": w["end"]} for w in pending]),
++        "partial": bool(pending),
++        "complete": not pending,
++        "reason": reason,
++        "budgetLimited": bool(pending and budget),
++        "note": ("还有未分析的内容窗口；先补齐再判断素材是否足够"
++                 if pending else "所有含语音的窗口都已分析"),
++    }
++
++
++# ---------------------------------------------------------------- 高召回扫描
++
++RECALL_PROMPT = """你在做直播/访谈素材的“高召回”事件扫描，目标是尽量别漏掉可剪的内容。
++
++下面是 {sec:.0f} 秒的一段台词，带编号 #u<句号> 和原片时间。
++「前文」「后文」只用来理解上下文，事件必须落在【本段】里，不能引用前文/后文的时间。
++
++要求：
++1. 只根据台词判断，不要编画面、不要编人物身份；画面可以写 unknown。
++2. 宁可多报，不要漏报。不确定也可以报，confidence 写 0.3。
++3. 不要把每一句都当事件。一个事件可以覆盖连续几句（给 u 数组）。
++4. 关注：铺垫、质疑、互怼、争论、现场冲突、转述冲突、嘲讽、调侃、笑点、
++   误解、解释、反转、意外、情绪爆发、回应、结果、其他。
++5. 「一个人讲过去发生的冲突」不是现场冲突，类型写转述冲突。
++6. 如果这段确实没有值得剪的内容，返回空数组。
++7. 只输出 JSON，不要解释，不要 markdown。
++
++输出：
++{{"moments": [{{"u": [12, 13], "type": "争执|调侃|笑点|铺垫|反转|回应|解释|其他",
++  "why": "一句话说清这里发生了什么、为什么值得留",
++  "confidence": 0.0, "context_dependency": true}}],
++  "uncertain": ["拿不准的"]}}
++
++本段时间：{a}–{b}
++台词：
++{lines}
++"""
++
++
++def _recall_type(raw):
++    s = str(raw or "").strip()
++    alias = {
++        "争执": "争论", "争吵": "争论", "口角": "争论", "互喷": "互怼",
++        "冲突": "现场冲突", "吵架": "现场冲突", "打架": "现场冲突",
++        "讲冲突": "转述冲突", "转述": "转述冲突", "引用冲突": "转述冲突",
++        "玩笑": "调侃", "搞笑": "笑点", "笑": "笑点", "幽默": "笑点",
++        "情绪": "情绪爆发", "爆发": "情绪爆发", "惊讶": "意外",
++        "提问": "质疑", "追问": "质疑", "信息": "解释", "说明": "解释",
++        "承接": "回应", "收尾": "结果", "结论": "结果", "背景": "铺垫",
++    }
++    if s in EVENT_TYPES:
++        return s
++    if s in alias:
++        return alias[s]
++    for k, v in alias.items():
++        if k and k in s:
++            return v
++    for t in EVENT_TYPES:
++        if t in s:
++            return t
++    return "其他"
++
++
++def _recall_blocks(segs, block=RECALL_BLOCK):
++    """按时间切块，块里至少有一句台词。返回 [(a, b, [utt idx])]。"""
++    if not segs:
++        return []
++    end = max(float(s["end"]) for s in segs)
++    out, a = [], 0.0
++    while a < end:
++        b = min(end, a + block)
++        ids = [i for i, s in enumerate(segs)
++               if float(s["end"]) > a and float(s["start"]) < b]
++        if ids:
++            out.append((round(a, 2), round(b, 2), ids))
++        a = b
++    return out
++
++
++def recall_moments(material, segs, out_dir, force=False, on_event=None):
++    """第二阶段：纯台词的高召回扫描。只补候选，不改任何已有事件。"""
++    ev = on_event or (lambda e: None)
++    out_dir = Path(out_dir)
++    cache_dir = out_dir / "recall"
++    cache_dir.mkdir(parents=True, exist_ok=True)
++    fp = transcript_fingerprint(segs)
++    blocks = _recall_blocks(segs)
++    rows, errors, calls = [], [], 0
++    usage = {"prompt_tokens": 0, "completion_tokens": 0}
++    for bi, (a, b, ids) in enumerate(blocks, 1):
++        cache = cache_dir / ("b%03d.json" % bi)
++        old = None
++        if cache.exists() and not force:
++            try:
++                cand = json.loads(cache.read_text(encoding="utf-8"))
++                meta = cand.get("meta") or {}
++                if (cand.get("ok") and meta.get("prompt") == RECALL_VERSION
++                        and meta.get("transcript") == fp
++                        and meta.get("model") in (None, MODEL, "")):
++                    old = cand
++            except Exception:  # noqa: BLE001
++                old = None
++        if old is None:
++            before = [(i, s) for i, s in enumerate(segs)
++                      if float(s["end"]) <= a][-2:]
++            after = [(i, s) for i, s in enumerate(segs)
++                     if float(s["start"]) >= b][:2]
++            lines = []
++            for i, s in before:
++                lines.append("前文 #u%d  %s–%s  %s"
++                             % (i, _mmss(s["start"]), _mmss(s["end"]), s["text"]))
++            for i in ids:
++                s = segs[i]
++                lines.append("#u%d  %s–%s  %s"
++                             % (i, _mmss(s["start"]), _mmss(s["end"]), s["text"]))
++            for i, s in after:
++                lines.append("后文 #u%d  %s–%s  %s"
++                             % (i, _mmss(s["start"]), _mmss(s["end"]), s["text"]))
++            prompt = RECALL_PROMPT.format(
++                sec=b - a, a=_mmss(a), b=_mmss(b), lines="\n".join(lines))
++            ev({"type": "recall", "text": "高召回 %d/%d  %s–%s"
++                % (bi, len(blocks), _mmss(a), _mmss(b))})
++            r = _post_with_fallback(prompt, None, timeout=240,
++                                    max_tokens=3000, on_event=ev)
++            obj = _parse_obj(r.get("text")) if r.get("ok") else None
++            if not obj:
++                errors.append({"block": bi, "start": a, "end": b,
++                               "error": "; ".join(r.get("errors") or [])[:300]})
++                continue
++            old = {
++                "ok": True,
++                "meta": {"prompt": RECALL_VERSION,
++                         "model": r.get("model") or MODEL,
++                         "transcript": fp,
++                         "usage": r.get("usage") or {},
++                         "seconds": r.get("seconds"),
++                         "start": a, "end": b, "block": bi,
++                         "at": time.strftime("%Y-%m-%d %H:%M:%S")},
++                "moments": [{
++                    "u": [int(x) for x in (m.get("u") or [])
++                          if str(x).strip().lstrip("-").isdigit()],
++                    "type": str(m.get("type") or "其他")[:20],
++                    "why": str(m.get("why") or "")[:300],
++                    "confidence": round(float(m.get("confidence") or 0.4), 2),
++                    "contextDependency": bool(m.get("context_dependency")),
++                } for m in (obj.get("moments") or [])],
++                "uncertain": [str(x)[:200] for x in (obj.get("uncertain") or [])][:8],
++            }
++            u = old["meta"].get("usage") or {}
++            usage["prompt_tokens"] += int(u.get("prompt_tokens") or 0)
++            usage["completion_tokens"] += int(u.get("completion_tokens") or 0)
++            calls += 1
++            _atomic_write(cache, json.dumps(old, ensure_ascii=False, indent=1))
++        rows.append(old)
++
++    moments = []
++    for bi, (a, b, ids) in enumerate(blocks, 1):
++        block = next((r for r in rows
++                      if (r.get("meta") or {}).get("block") == bi), None)
++        if not block:
++            continue
++        valid = set(ids)
++        for m in block.get("moments") or []:
++            refs = [i for i in (m.get("u") or []) if i in valid]
++            if not refs:
++                continue
++            sa = min(float(segs[i]["start"]) for i in refs)
++            sb = max(float(segs[i]["end"]) for i in refs)
++            moments.append({
++                "type": _recall_type(m.get("type")),
++                "start": round(max(a, sa), 2),
++                "end": round(min(b, sb), 2),
++                "u": sorted(set(refs)),
++                "who": [],
++                "summary": str(m.get("why") or "")[:300],
++                "context": "unknown",
++                "quotes": [segs[i]["text"][:160] for i in refs[:2]],
++                "visual": [],
++                "confidence": round(max(0.15, min(0.9,
++                                     float(m.get("confidence") or 0.4))), 2),
++                "needsContext": bool(m.get("contextDependency")),
++                "stage": "recall",
++                "recallBlock": bi,
++                "recallWhy": str(m.get("why") or "")[:300],
++                "window": int(max(a, sa) // WINDOW),
++                "candidate": float(m.get("confidence") or 0.4) < 0.5,
++            })
++    # 去掉块内完全重复的候选（同一批 u、同一类型）
++    dedup, seen = [], set()
++    for m in moments:
++        key = (m["type"], tuple(m["u"]))
++        if key in seen:
++            continue
++        seen.add(key)
++        dedup.append(m)
++    return dedup, {
++        "ok": True,
++        "version": RECALL_VERSION,
++        "blocks": len(blocks),
++        "blocksCached": len(rows) - calls,
++        "calls": calls,
++        "candidates": len(dedup),
++        "lowConfidence": sum(1 for m in dedup if m.get("candidate")),
++        "errors": errors,
++        "usage": usage,
++        "seconds": None,
++    }
++
++
++def merge_recall_events(events, recalls):
++    """把高召回候选并进窗口事件：重叠的补证据，不重叠的作为低置信候选保留。"""
++    added = confirmed = 0
++    for r in recalls:
++        hit = None
++        for e in events:
++            if _event_family(e["type"]) != _event_family(r["type"]):
++                continue
++            inter = min(float(e["end"]), r["end"]) - max(float(e["start"]), r["start"])
++            if inter <= 0:
++                continue
++            base = min(float(e["end"]) - float(e["start"]), r["end"] - r["start"])
++            if base > 0 and inter / base >= 0.35:
++                hit = e
++                break
++        if hit is None:
++            events.append(dict(r))
++            added += 1
++            continue
++        hit["recallConfirmed"] = True
++        hit["recallWhy"] = r.get("recallWhy") or ""
++        hit["confidence"] = round(min(0.95, max(
++            float(hit.get("confidence") or 0),
++            float(r.get("confidence") or 0) * 0.9)), 2)
++        quotes = list(hit.get("quotes") or [])
++        for q in (r.get("quotes") or []):
++            if q and q not in quotes:
++                quotes.append(q)
++        hit["quotes"] = quotes[:4]
++        confirmed += 1
++    return events, {"added": added, "confirmed": confirmed}
++
++
++def merge_cross_window(events, max_gap=2.0):
++    """把被 30 秒窗口边界劈开的同一事件接回去。
++
++    只在“相邻窗口 + 同一事件族 + 台词编号相邻 + 间隔 <= 2 秒”时合并；
++    不靠主题相似硬串，避免把两件不同的事揉成一件。
++    """
++    ordered = sorted(events, key=lambda e: (float(e["start"]), -float(e["end"])))
++    out = []
++    for e in ordered:
++        if out:
++            p = out[-1]
++            pa, pb = float(p["end"]), float(e["start"])
++            if (p.get("stage") != "recall" and e.get("stage") != "recall"
++                    and isinstance(p.get("window"), int)
++                    and isinstance(e.get("window"), int)
++                    and abs(int(e["window"]) - int(p["window"])) == 1
++                    and _event_family(p["type"]) == _event_family(e["type"])
++                    and -0.5 <= pb - pa <= max_gap
++                    and (float(p["end"]) - float(p["start"]))
++                    + (float(e["end"]) - float(e["start"])) <= 120.0):
++                pu = [int(x) for x in (p.get("u") or [])]
++                eu = [int(x) for x in (e.get("u") or [])]
++                if not pu or not eu or min(eu) - max(pu) <= 2:
++                    p["start"] = round(min(float(p["start"]), float(e["start"])), 2)
++                    p["end"] = round(max(float(p["end"]), float(e["end"])), 2)
++                    p["u"] = sorted(set(pu) | set(eu))
++                    p["quotes"] = list(dict.fromkeys(
++                        (p.get("quotes") or []) + (e.get("quotes") or [])))[:6]
++                    p["visual"] = list(dict.fromkeys(
++                        (p.get("visual") or []) + (e.get("visual") or [])))[:6]
++                    p["who"] = list(dict.fromkeys(
++                        (p.get("who") or []) + (e.get("who") or [])))[:5]
++                    p["windows"] = sorted(set(
++                        (p.get("windows") or [p.get("window")])
++                        + (e.get("windows") or [e.get("window")])))
++                    p.setdefault("mergedFrom", []).append({
++                        "window": e.get("window"), "start": e.get("start"),
++                        "end": e.get("end"), "type": e.get("type")})
++                    p["crossWindowMerged"] = True
++                    if e["type"] != p["type"]:
++                        p["secondaryTypes"] = sorted(set(
++                            (p.get("secondaryTypes") or []) + [e["type"]]))
++                    if len(str(e.get("summary") or "")) > len(str(p.get("summary") or "")):
++                        p["summary"] = e.get("summary")
++                    p["confidence"] = round(max(float(p.get("confidence") or 0),
++                                                float(e.get("confidence") or 0)), 2)
++                    p["needsContext"] = bool(p.get("needsContext")
++                                             or e.get("needsContext"))
++                    continue
++        out.append(dict(e))
++    return out
++
++
++def evaluate_event(e):
++    """给事件打“剪辑可用性”多维分。
++
++    返回的是分维度，不是总分：不同剪辑目标（综艺/访谈/冷静）权重不同，
++    总分在 decide 里按 style 现算，避免一个固定阈值把所有内容压平。
++    """
++    dur = max(0.0, float(e.get("end") or 0) - float(e.get("start") or 0))
++    quotes = [str(q) for q in (e.get("quotes") or []) if str(q).strip()]
++    fam = _event_family(e.get("type") or "")
++    emo = max(0.0, min(1.0, float(e.get("emotionIntensity") or 0)))
++    expr = str(e.get("emotionExpression") or "")
++    completeness = 0.0
++    completeness += 0.30 if quotes else 0.0
++    completeness += 0.20 if len(str(e.get("summary") or "")) >= 6 else 0.0
++    if 2.0 <= dur <= 90.0:
++        completeness += 0.25
++    elif dur > 0:
++        completeness += 0.05
++    completeness += 0.15 if (e.get("u") or []) else 0.0
++    if str(e.get("context") or "") not in ("", "unknown"):
++        completeness += 0.10
++    conflict = 0.0
++    if fam == "conflict":
++        conflict = 0.50 + 0.30 * emo + (0.20 if e.get("eventForm") == "现场" else 0.0)
++    humor = 0.0
++    if e.get("type") in ("调侃", "笑点", "嘲讽"):
++        humor = 0.60 + 0.20 * emo + (0.20 if "笑" in expr else 0.0)
++    info = 0.0
++    if e.get("type") in ("解释", "回应", "铺垫", "结果", "其他"):
++        info = 0.45
++    info += min(0.25, len("".join(quotes)) / 120.0)
++    if e.get("threadTopic"):
++        info += 0.20
++    arc = str(e.get("arcRole") or "")
++    narrative = {"铺垫": 0.90, "提出问题": 0.80, "回应": 0.70,
++                 "冲突": 0.85, "反转": 0.95, "结果": 0.80}.get(arc, 0.40)
++    persons = len(set([str(x) for x in (e.get("personIds") or [])])
++                  | set([str(x) for x in (e.get("who") or []) if x]))
++    sources = []
++    if e.get("stage") != "recall":
++        sources.append("window")
++    if e.get("stage") == "recall" or e.get("recallConfirmed"):
++        sources.append("recall")
++    if e.get("deep"):
++        sources.append("deep")
++    if (e.get("emotionEvidenceVisual") or e.get("visual")):
++        sources.append("visual")
++    if quotes:
++        sources.append("text")
++    return {
++        "completeness": round(min(1.0, completeness), 3),
++        "conflict": round(min(1.0, conflict), 3),
++        "humor": round(min(1.0, humor), 3),
++        "info": round(min(1.0, info), 3),
++        "narrative": round(min(1.0, narrative), 3),
++        "person": round(min(1.0, persons / 2.0), 3),
++        "contextDependency": 0.85 if e.get("needsContext") else 0.45,
++        "confidence": round(float(e.get("confidence") or 0), 3),
++        "duration": round(dur, 2),
++        "evidenceSources": sources,
++    }
++
++
++def apply_event_values(events, threads=None):
++    """写入 arcRole（叙事位置）和 value（多维分）。"""
++    arc_by_id = {}
++    for t in threads or []:
++        nums = t.get("events") or []
++        arcs = t.get("arc") or []
++        for i, n in enumerate(nums):
++            eid = "e%s" % n
++            arc_by_id[eid] = {
++                "arcRole": str(arcs[i]) if i < len(arcs) else "",
++                "threadTopic": t.get("topic") or "",
++                "arcPosition": i,
++                "arcSize": len(nums),
++            }
++    fallback = {"铺垫": "铺垫", "质疑": "提出问题", "回应": "回应",
++                "解释": "回应", "调侃": "回应", "结论": "结果",
++                "结果": "结果", "反转": "反转"}
++    for e in events or []:
++        info = arc_by_id.get(str(e.get("id")) or "", {})
++        if info:
++            e.update(info)
++        elif not e.get("arcRole"):
++            if _event_family(e.get("type") or "") == "conflict":
++                e["arcRole"] = "冲突"
++            else:
++                e["arcRole"] = fallback.get(e.get("type") or "", "回应")
++        e["value"] = evaluate_event(e)
++        e["value"]["arcRole"] = e.get("arcRole") or ""
++    return events
++
++
+ def _merge_events(events):
+     """同一类型、时间高度重叠的事件合并，避免一个笑点占三条。"""
+     out = []
+@@ -2304,7 +2844,7 @@ def _merge_events(events):
+ 
+ 
+ def analyze(path, transcript=None, out_root=None, tier="auto",
+-            max_windows=None, deep=True, link=True, force=False,
++            max_windows=None, deep=True, link=True, recall=True, force=False,
+             on_event=None, progress=None, job_id=None):
+     """完整跑一遍，返回 understanding dict（同时落盘）。"""
+     ev = on_event or (lambda e: None)
+@@ -2319,8 +2859,12 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+     pgr("扫描整体结构")
+     scan_info = scan(material, segs, progress=pgr)
+     windows = scan_info["windows"]
++    content = content_windows(windows)
++    silent = [w for w in windows if w not in content]
+     if tier == "auto":
+-        todo = [w for w in windows if w["priority"] >= 1]
++        # auto 也要覆盖所有“有人说话”的窗口：低语音密度不等于没内容，
++        # 一句笑点完全可能落在密度 0.2 的窗口里。纯静音窗口才跳过。
++        todo = list(content)
+     elif tier == "all":
+         todo = list(windows)
+     else:
+@@ -2376,13 +2920,30 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+ 
+     usage = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}
+     for n, w in enumerate(todo, 1):
++        if cancelling(job_id):
++            raise RuntimeError("任务已取消")
+         msg = "窗口 %d/%d  %s–%s" % (n, len(todo), _mmss(w["start"]), _mmss(w["end"]))
+         pgr(msg)
+         _progress_write(out_dir, {"stage": "window", "done": n - 1,
+                                   "total": len(todo), "text": msg,
+                                   "job": job_id,
+-                                  "started": t_start})
+-        r = analyze_window(material, segs, w, out_dir, force=force, on_event=ev)
++                                  "started": t_start,
++                                  "coverage": coverage_report(
++                                      windows, analyzed, failed)})
++        r = {"ok": False, "error": "未执行"}
++        for attempt in (1, 2):
++            try:
++                r = analyze_window(material, segs, w, out_dir,
++                                   force=force, on_event=ev)
++            except Exception as exc:  # noqa: BLE001
++                r = {"ok": False,
++                     "error": "%s: %s" % (type(exc).__name__, str(exc)[:200])}
++            if r.get("ok"):
++                break
++            if attempt == 1:
++                ev({"type": "window_retry", "index": w["index"],
++                    "error": str(r.get("error") or "")[:160]})
++                time.sleep(1.0)
+         if r.get("ok"):
+             analyzed.append(w["index"])
+             win_results.append((w, r))
+@@ -2392,12 +2953,14 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+                 usage["completion_tokens"] += int(u.get("completion_tokens") or 0)
+                 usage["calls"] += 1
+         else:
+-            failed.append({"window": w["index"], "error": r.get("error")})
++            failed.append({"window": w["index"], "start": w["start"],
++                           "end": w["end"], "error": r.get("error")})
+         ev({"type": "window", "index": w["index"], "total": len(todo),
+             "ok": bool(r.get("ok")), "text": msg})
+         if job_id and job_id in _JOBS:
+-            _JOBS[job_id].update({"done": n, "total": len(todo),
+-                                  "text": msg, "status": "running"})
++            _JOBS[job_id].update({"done": n, "total": len(todo), "text": msg})
++            if _JOBS[job_id].get("status") != "cancelling":
++                _JOBS[job_id]["status"] = "running"
+ 
+     # 合并事件
+     win_results.sort(key=lambda x: x[0]["index"])
+@@ -2447,6 +3010,20 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+             e["window"] = w["index"]
+             events.append(e)
+ 
++    # 第二阶段：高召回扫描。窗口模型只报告它认得出的事件，容易漏；
++    # 这里用纯台词再扫一遍，重叠的补证据，不重叠的作为低置信候选保留。
++    recall_info = {"ok": False, "reason": "关闭"}
++    if recall and segs:
++        pgr("高召回扫描")
++        recalls, recall_info = recall_moments(
++            material, segs, out_dir, force=force, on_event=ev)
++        for key in ("prompt_tokens", "completion_tokens"):
++            usage[key] += int((recall_info.get("usage") or {}).get(key) or 0)
++        usage["calls"] += int(recall_info.get("calls") or 0)
++        events, merged_info = merge_recall_events(events, recalls)
++        recall_info.update(merged_info)
++    events = merge_cross_window(events)
++
+     # 事件类型细化 + 情绪拆分（先用画面/台词能看到的证据，不猜）
+     for e in events:
+         refine_event_type(e)
+@@ -2596,7 +3173,7 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+             finalize_emotion_evidence(e)
+             e["emotion"] = e.get("emotionType")
+ 
+-    event_groups = rebuild_groups_meta(events)
++    events, event_groups = regroup_events(events)
+ 
+     # 事件类型在 deep 后可能变化，事件线和人物归属按最终结果重算一次
+     for e in events:
+@@ -2686,14 +3263,13 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+             # 同一套“表情是否能证明这个情绪”的规则也用到台词层。
+             finalize_emotion_evidence(tgt)
+ 
+-    # 覆盖情况
++    # 覆盖情况：只统计有内容的窗口；部分理解必须显式标出来。
+     done = {w["index"] for w, _ in win_results}
+-    coverage = {
+-        "analyzedWindows": sorted(done),
+-        "pendingWindows": [w["index"] for w in windows if w["index"] not in done],
+-        "failedWindows": failed,
+-        "note": "pending 是优先级低、尚未花模型钱的窗口；再跑一次会自动续上",
+-    }
++    coverage = coverage_report(windows, done, failed, budget=max_windows)
++    coverage["silentWindows"] = [w["index"] for w in silent]
++
++    # 叙事位置 + 多维价值：必须在 link 之后算，事件线才知道谁在铺垫谁在收尾。
++    apply_event_values(events, global_info.get("threads") or [])
+ 
+     result = {
+         "schema": SCHEMA,
+@@ -2755,6 +3331,19 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+         "uncertain": [{"window": w["index"], "items": r.get("uncertain") or []}
+                       for w, r in win_results if r.get("uncertain")],
+         "coverage": coverage,
++        "analysisComplete": bool(coverage.get("complete")),
++        "recall": recall_info,
++        "valueSummary": {
++            "events": len(events),
++            "candidates": sum(1 for e in events if e.get("stage") == "recall"),
++            "lowConfidence": sum(1 for e in events
++                                 if float(e.get("confidence") or 0) < 0.5),
++            "crossWindowMerged": sum(1 for e in events
++                                     if e.get("crossWindowMerged")),
++            "recallConfirmed": sum(1 for e in events
++                                   if e.get("recallConfirmed")),
++            "withValue": sum(1 for e in events if e.get("value")),
++        },
+         "cost": {
+             "calls": usage["calls"],
+             "promptTokens": usage["prompt_tokens"],
+@@ -2808,9 +3397,17 @@ def brief(u, scope="overview", start=None, end=None, limit=40):
+          % (_mmss(m["duration"]), m["width"], m["height"],
+             float(m["fps"] or 0), len(u.get("utterances") or []))]
+     cov = u.get("coverage") or {}
+-    L.append("已分析 %d 个窗口，待分析 %d 个"
+-             % (len(cov.get("analyzedWindows") or []),
+-                len(cov.get("pendingWindows") or [])))
++    L.append("覆盖 %.1f%% · 已分析 %d/%d 个内容窗口%s"
++             % (float(cov.get("coverageRatio") or 0) * 100,
++                len(cov.get("analyzedWindows") or []),
++                int(cov.get("windowsTotal") or 0),
++                "" if cov.get("complete") else
++                " · 未处理 %s 段（事件数可能偏少）"
++                % len(cov.get("unprocessedRanges") or [])))
++    if cov.get("unprocessedRanges"):
++        L.append("  未处理区间：%s"
++                 % "、".join("%s–%s" % (_mmss(r["start"]), _mmss(r["end"]))
++                            for r in cov["unprocessedRanges"][:8]))
+     spk = u.get("speakers") or []
+     if spk:
+         L.append("")
+@@ -2860,6 +3457,23 @@ def brief(u, scope="overview", start=None, end=None, limit=40):
+                         e.get("emotionType") or "unknown",
+                         float(e.get("emotionIntensity") or 0),
+                         e.get("emotionExpression") or "证据不足"))
++            if e.get("arcRole"):
++                L.append("  叙事位置：%s%s"
++                         % (e["arcRole"],
++                            "（事件线：%s）" % e["threadTopic"]
++                            if e.get("threadTopic") else ""))
++            if e.get("value"):
++                v = e["value"]
++                L.append("  价值：完整 %.2f · 冲突 %.2f · 趣味 %.2f · 信息 %.2f"
++                         " · 人物 %.2f · 依赖上下文 %.2f · 来源 %s"
++                         % (v.get("completeness", 0), v.get("conflict", 0),
++                            v.get("humor", 0), v.get("info", 0),
++                            v.get("person", 0), v.get("contextDependency", 0),
++                            ",".join(v.get("evidenceSources") or [])))
++            if e.get("stage") == "recall":
++                L.append("  来源：高召回候选%s"
++                         % ("（低置信，保留待人工/AI 复核）"
++                            if float(e.get("confidence") or 0) < 0.5 else ""))
+             if e.get("personIds"):
+                 L.append("  人物：%s（%s）"
+                          % (", ".join(e["personIds"]),
+@@ -2984,7 +3598,8 @@ def start_job(path, transcript=None, **kw):
+             def prog(text):
+                 j = _JOBS[jid]
+                 j["text"] = text
+-                j["status"] = "running"
++                if j.get("status") != "cancelling":
++                    j["status"] = "running"
+ 
+             res = analyze(path, transcript=transcript, job_id=jid,
+                           progress=prog, **kw)
+@@ -2992,8 +3607,21 @@ def start_job(path, transcript=None, **kw):
+             j.update({"status": "done", "text": "完成",
+                       "events": len(res.get("events") or []),
+                       "cost": res.get("cost"),
++                      "coverage": res.get("coverage"),
++                      "analysisComplete": res.get("analysisComplete"),
++                      "recall": res.get("recall"),
+                       "path": str(store_dir(material, kw.get("out_root"))
+                                   / "understanding.json")})
++        except RuntimeError as exc:
++            j = _JOBS[jid]
++            j.update({"status": "cancelled", "text": str(exc) or "已取消"})
++            try:
++                p = store_dir(material, kw.get("out_root")) / "progress.json"
++                if p.exists():
++                    j["coverage"] = (json.loads(p.read_text(encoding="utf-8"))
++                                     .get("coverage"))
++            except Exception:  # noqa: BLE001
++                pass
+         except Exception as exc:  # noqa: BLE001
+             _JOBS[jid].update({"status": "failed",
+                                "text": "%s: %s" % (type(exc).__name__, exc)})
+@@ -3007,6 +3635,17 @@ def job_status(jid):
+     return _JOBS.get(jid) or {"ok": False, "error": "没有这个任务"}
+ 
+ 
++def cancel_job(jid):
++    j = _JOBS.get(jid)
++    if not j:
++        return {"ok": False, "error": "没有这个任务"}
++    if j.get("status") in ("done", "failed", "cancelled"):
++        return {"ok": False, "error": "任务已结束：%s" % j.get("status")}
++    j["status"] = "cancelling"
++    j["text"] = "正在取消（当前窗口结束后停止）"
++    return {"ok": True, "jobId": jid}
++
++
+ def latest_job():
+     if not _JOBS:
+         return None
+@@ -3025,6 +3664,7 @@ def _cli():
+     ap.add_argument("--max-windows", type=int, default=None)
+     ap.add_argument("--no-deep", action="store_true")
+     ap.add_argument("--no-link", action="store_true")
++    ap.add_argument("--no-recall", action="store_true")
+     ap.add_argument("--force", action="store_true")
+     ap.add_argument("--brief", default=None,
+                     choices=["overview", "events", "timeline"])
+@@ -3032,11 +3672,13 @@ def _cli():
+     tr = a.transcript
+     u = analyze(a.video, transcript=tr, out_root=a.out, tier=a.tier,
+                 max_windows=a.max_windows, deep=not a.no_deep,
+-                link=not a.no_link, force=a.force,
++                link=not a.no_link, recall=not a.no_recall, force=a.force,
+                 progress=lambda s: _log(s))
+     print(json.dumps({"events": len(u["events"]),
+                       "speakers": len(u["speakers"]),
+                       "cost": u["cost"],
++                      "coverage": u.get("coverage"),
++                      "analysisComplete": u.get("analysisComplete"),
+                       "path": str(store_dir(u["material"], a.out)
+                                   / "understanding.json")},
+                      ensure_ascii=False, indent=1))
+diff --git a/app/toolcatalog.py b/app/toolcatalog.py
+index 0d55c3e..1ed596e 100644
+--- a/app/toolcatalog.py
++++ b/app/toolcatalog.py
+@@ -2013,8 +2013,9 @@ def _understanding_inputs(doc, args):
+     "understand_material",
+     "让 AI 真正理解一条素材：音视频同一根时间轴上的说话人、对话、情绪、事件、"
+     "画面变化，每条判断带时间戳、证据和置信度。长视频按 30 秒窗口分层跑，"
+-    "支持断点续跑，只分析重点窗口。耗时较长，所以立即返回 jobId，用 "
+-    "understand_status 查进度。",
++    "再加一层 90 秒纯台词高召回扫描补漏；支持断点续跑。默认覆盖所有含语音的"
++    "窗口，返回的 coverage 会明确标出未处理区间。耗时较长，所以立即返回 jobId，"
++    "用 understand_status 查进度。",
+     _obj({
+         "source": _prop("string", "素材路径，默认取工程里已转写的素材"),
+         "assetId": _prop("string", "可选，指定素材 id"),
+@@ -2022,6 +2023,7 @@ def _understanding_inputs(doc, args):
+         "maxWindows": _prop("integer", "本次最多分析几个窗口，控制花费"),
+         "deep": _prop("boolean", "是否对冲突/反转等事件做逐秒复核，默认 true"),
+         "link": _prop("boolean", "是否串跨窗口的事件线，默认 true"),
++        "recall": _prop("boolean", "是否做高召回补漏扫描，默认 true"),
+         "force": _prop("boolean", "忽略缓存，全部重算，默认 false"),
+     }),
+     aliases=("understand_video", "analyze_material"),
+@@ -2037,6 +2039,7 @@ def _understand_material(doc, args):
+         max_windows=args.get("maxWindows"),
+         deep=bool(args.get("deep", True)),
+         link=bool(args.get("link", True)),
++        recall=bool(args.get("recall", True)),
+         force=bool(args.get("force")),
+     )
+     return {
+@@ -2044,7 +2047,7 @@ def _understand_material(doc, args):
+         "jobId": job["id"],
+         "windows": "后台分析中",
+         "note": ("没有找到转写台词，这次只做画面理解；先调 transcribe 再跑会更准"
+-                 if not segs else "已开始，用 understand_status 查进度"),
++                 if not segs else "已开始，用 understand_status 查进度和覆盖率"),
+     }
+ 
+ 
+@@ -2064,6 +2067,17 @@ def _understand_status(doc, args):
+     return {"ok": True, **job}
+ 
+ 
++@register(
++    "cancel_understand",
++    "取消正在跑的素材理解任务。当前窗口结束后停止，已完成的窗口全部保留，"
++    "下次再跑会从断点续上。",
++    _obj({"jobId": _prop("string", "understand_material 返回的 jobId")}),
++)
++def _cancel_understand(doc, args):
++    from core import understanding as U
++    return U.cancel_job(str(args.get("jobId") or ""))
++
++
+ @register(
+     "read_understanding",
+     "读素材理解结果。overview=概览与事件线；events=逐条事件带原话和画面证据；"
+@@ -2094,7 +2108,10 @@ def _read_understanding(doc, args):
+     return {"ok": True, "text": text, "scope": scope,
+             "events": len(u.get("events") or []),
+             "speakers": len(u.get("speakers") or []),
+-            "coverage": u.get("coverage")}
++            "coverage": u.get("coverage"),
++            "analysisComplete": u.get("analysisComplete"),
++            "warning": ("" if u.get("analysisComplete")
++                        else "理解结果不完整，事件可能偏少；先补齐未处理区间")}
+ 
+ 
+ @register(
+@@ -2201,6 +2218,8 @@ def _plan_edit(doc, args):
+         "summary": p["summary"],
+         "segments": rows,
+         "warnings": p.get("warnings") or [],
++        "coverageLimited": bool(p.get("coverageLimited")),
++        "coverage": p.get("coverage"),
+         "cut": p.get("cut") or [],
+         "json": r.get("json"),
+         "note": "方案只描述要剪什么；apply_plan 才动时间线。",
+diff --git a/app/webapp.py b/app/webapp.py
+index 893faeb..1c9f786 100644
+--- a/app/webapp.py
++++ b/app/webapp.py
+@@ -1260,6 +1260,21 @@ class Bridge:
+                     self._js("RefCutUI.aiEditProgress(" + json.dumps(
+                         str(msg or ""), ensure_ascii=False) + ")")
+ 
++                # AI 剪辑依赖 understanding.json。界面上原来没有入口生成它，
++                # 用户点“AI 剪辑”只会看到“先跑 understand_material”的死路。
++                # 这里按正式链路自动补齐：全窗口覆盖 + 高召回，再进决策。
++                from core import understanding as U
++                u0 = U.load(a["path"])
++                # 只有“跑过但没跑完”的旧结果也要补：以前 auto 只挑重点窗口，
++                # 覆盖率可能只有 20%，直接拿去决策会把“没分析”当成“没内容”。
++                if not u0 or not u0.get("analysisComplete"):
++                    prog("还没有完整素材理解，先做全片理解（可随时看进度）…")
++                    U.analyze(a["path"],
++                              transcript=a.get("transcript") or None,
++                              tier="auto", deep=True, link=True, recall=True,
++                              progress=prog)
++                    prog("素材理解完成，开始做剪辑决策…")
++
+                 r = decide.build(a["path"],
+                                  target=float(target or 180),
+                                  style=str(style or "variety"),

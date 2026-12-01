@@ -1,0 +1,135 @@
+{
+ "tag": "60min",
+ "target": 300,
+ "total": 25,
+ "passed": 25,
+ "failed": 0,
+ "seconds": 770.6,
+ "checks": [
+  {
+   "name": "有完整理解结果",
+   "ok": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "理解覆盖全片",
+   "ok": true,
+   "detail": "120"
+  },
+  {
+   "name": "事件覆盖到片尾",
+   "ok": true,
+   "detail": "3594.8"
+  },
+  {
+   "name": "生成剪辑方案",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "方案段数 >= 2",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "name": "达成目标时长（>=85%）",
+   "ok": true,
+   "detail": "327.68"
+  },
+  {
+   "name": "每段可追溯事件",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "每段带来源/叙事/价值证据",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "候选池未静默截断",
+   "ok": true,
+   "detail": "{'events': 224, 'units': 153, 'scored': 153, 'sentToLlm': 153, 'mode': 'chunked', 'truncated': False}"
+  },
+  {
+   "name": "理解未覆盖时不误报素材不足",
+   "ok": true,
+   "detail": "['超预算丢弃 22 段']"
+  },
+  {
+   "name": "方案落盘",
+   "ok": true,
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\plans\\p_a5cc982e4426.json"
+  },
+  {
+   "name": "落成多轨工程",
+   "ok": true,
+   "detail": "{'ok': True, 'planId': 'p_a5cc982e4426', 'applied': 11, 'punchIns': 4, 'captions': 11, 'tracks': ['T1', 'V1', 'V2'], 'duration': 327.68, 'warnings': ['7 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+  },
+  {
+   "name": "V1 片段数一致",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "name": "V2 推拉层存在",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "花字写入",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "name": "每段 marker 可追溯",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "预览有视频层",
+   "ok": true,
+   "detail": "['video', 'video', 'text']"
+  },
+  {
+   "name": "预览画布与工程一致",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "重开片段仍在",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "name": "重开 planId/eventId 仍在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "重开时长一致",
+   "ok": true,
+   "detail": "(327.68, 327.68)"
+  },
+  {
+   "name": "导出成片",
+   "ok": true,
+   "detail": "179.6 MB"
+  },
+  {
+   "name": "成片时长=时间线",
+   "ok": true,
+   "detail": "(327.68, 327.68)"
+  },
+  {
+   "name": "成片保持 1080p",
+   "ok": true,
+   "detail": "(1920, 1080)"
+  },
+  {
+   "name": "成片画面非黑屏",
+   "ok": true,
+   "detail": "1403151"
+  }
+ ]
+}

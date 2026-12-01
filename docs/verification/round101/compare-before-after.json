@@ -1,0 +1,276 @@
+{
+ "4min-before": {
+  "events": 3,
+  "eventTypes": {
+   "解释": 1,
+   "转述冲突": 1,
+   "调侃": 1
+  },
+  "windowsTotal": null,
+  "windowsAnalyzed": null,
+  "coverageRatio": null,
+  "unprocessedRanges": 0,
+  "analysisComplete": null,
+  "groups": 2,
+  "persons": 3,
+  "speakers": 3,
+  "recall": null,
+  "valueSummary": null,
+  "eventEndMax": 74.0,
+  "eventStartMin": 0.0,
+  "lowConfidence": 0,
+  "crossWindowMerged": 0,
+  "withValue": 0,
+  "cost": {
+   "calls": 0,
+   "promptTokens": 0,
+   "completionTokens": 0,
+   "wallSeconds": 11.0,
+   "lifetime": {
+    "calls": 3,
+    "promptTokens": 4527,
+    "completionTokens": 2134,
+    "modelSeconds": 55.0
+   }
+  }
+ },
+ "4min-after": {
+  "events": 15,
+  "eventTypes": {
+   "解释": 5,
+   "调侃": 4,
+   "转述冲突": 2,
+   "互怼": 2,
+   "争论": 1,
+   "质疑": 1
+  },
+  "windowsTotal": 9,
+  "windowsAnalyzed": 9,
+  "coverageRatio": 1.0,
+  "unprocessedRanges": 0,
+  "analysisComplete": true,
+  "groups": 5,
+  "persons": 2,
+  "speakers": 3,
+  "recall": {
+   "ok": true,
+   "version": "r1",
+   "blocks": 3,
+   "blocksCached": 3,
+   "calls": 0,
+   "candidates": 14,
+   "lowConfidence": 0,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+   },
+   "seconds": null,
+   "added": 1,
+   "confirmed": 13
+  },
+  "valueSummary": {
+   "events": 15,
+   "candidates": 1,
+   "lowConfidence": 0,
+   "crossWindowMerged": 1,
+   "recallConfirmed": 10,
+   "withValue": 15
+  },
+  "eventEndMax": 245.7,
+  "eventStartMin": 0.0,
+  "lowConfidence": 0,
+  "crossWindowMerged": 1,
+  "withValue": 15,
+  "cost": {
+   "calls": 1,
+   "promptTokens": 866,
+   "completionTokens": 635,
+   "wallSeconds": 18.9,
+   "lifetime": {
+    "calls": 16,
+    "promptTokens": 30325,
+    "completionTokens": 13189,
+    "modelSeconds": 145.6
+   }
+  }
+ },
+ "20min-before": {
+  "events": 59,
+  "eventTypes": {
+   "解释": 15,
+   "转述冲突": 14,
+   "质疑": 13,
+   "调侃": 5,
+   "回应": 5,
+   "互怼": 3,
+   "铺垫": 1,
+   "其他": 1,
+   "结果": 1,
+   "争论": 1
+  },
+  "windowsTotal": null,
+  "windowsAnalyzed": null,
+  "coverageRatio": null,
+  "unprocessedRanges": 0,
+  "analysisComplete": null,
+  "groups": 45,
+  "persons": 7,
+  "speakers": 3,
+  "recall": null,
+  "valueSummary": null,
+  "eventEndMax": 1200.2,
+  "eventStartMin": 0.0,
+  "lowConfidence": 0,
+  "crossWindowMerged": 0,
+  "withValue": 0,
+  "cost": {
+   "calls": 51,
+   "promptTokens": 102580,
+   "completionTokens": 51966,
+   "wallSeconds": 1740.6,
+   "lifetime": {
+    "calls": 51,
+    "promptTokens": 102580,
+    "completionTokens": 51966,
+    "modelSeconds": 625.3
+   }
+  }
+ },
+ "20min-after": {
+  "events": 79,
+  "eventTypes": {
+   "解释": 18,
+   "质疑": 15,
+   "转述冲突": 14,
+   "回应": 7,
+   "调侃": 5,
+   "反转": 4,
+   "笑点": 4,
+   "铺垫": 3,
+   "其他": 3,
+   "互怼": 3,
+   "结果": 2,
+   "争论": 1
+  },
+  "windowsTotal": 40,
+  "windowsAnalyzed": 40,
+  "coverageRatio": 1.0,
+  "unprocessedRanges": 0,
+  "analysisComplete": true,
+  "groups": 37,
+  "persons": 7,
+  "speakers": 3,
+  "recall": {
+   "ok": true,
+   "version": "r1",
+   "blocks": 14,
+   "blocksCached": 0,
+   "calls": 14,
+   "candidates": 80,
+   "lowConfidence": 3,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 20016,
+    "completion_tokens": 6314
+   },
+   "seconds": null,
+   "added": 24,
+   "confirmed": 56
+  },
+  "valueSummary": {
+   "events": 79,
+   "candidates": 24,
+   "lowConfidence": 2,
+   "crossWindowMerged": 6,
+   "recallConfirmed": 42,
+   "withValue": 79
+  },
+  "eventEndMax": 1200.2,
+  "eventStartMin": 0.0,
+  "lowConfidence": 2,
+  "crossWindowMerged": 6,
+  "withValue": 79,
+  "cost": {
+   "calls": 23,
+   "promptTokens": 39796,
+   "completionTokens": 10373,
+   "wallSeconds": 202.4,
+   "lifetime": {
+    "calls": 56,
+    "promptTokens": 112079,
+    "completionTokens": 53595,
+    "modelSeconds": 585.4
+   }
+  }
+ },
+ "60min-after": {
+  "events": 224,
+  "eventTypes": {
+   "解释": 63,
+   "调侃": 37,
+   "转述冲突": 24,
+   "质疑": 24,
+   "回应": 24,
+   "其他": 14,
+   "结果": 10,
+   "互怼": 8,
+   "铺垫": 5,
+   "现场冲突": 5,
+   "笑点": 4,
+   "嘲讽": 3,
+   "反转": 2,
+   "意外": 1
+  },
+  "windowsTotal": 120,
+  "windowsAnalyzed": 120,
+  "coverageRatio": 1.0,
+  "unprocessedRanges": 0,
+  "analysisComplete": true,
+  "groups": 144,
+  "persons": 10,
+  "speakers": 2,
+  "recall": {
+   "ok": true,
+   "version": "r1",
+   "blocks": 40,
+   "blocksCached": 0,
+   "calls": 40,
+   "candidates": 152,
+   "lowConfidence": 7,
+   "errors": [],
+   "usage": {
+    "prompt_tokens": 50744,
+    "completion_tokens": 13931
+   },
+   "seconds": null,
+   "added": 56,
+   "confirmed": 96
+  },
+  "valueSummary": {
+   "events": 224,
+   "candidates": 56,
+   "lowConfidence": 3,
+   "crossWindowMerged": 11,
+   "recallConfirmed": 71,
+   "withValue": 224
+  },
+  "eventEndMax": 3594.8,
+  "eventStartMin": 1.0,
+  "lowConfidence": 3,
+  "crossWindowMerged": 11,
+  "withValue": 224,
+  "cost": {
+   "calls": 171,
+   "promptTokens": 309214,
+   "completionTokens": 149154,
+   "wallSeconds": 4367.1,
+   "lifetime": {
+    "calls": 131,
+    "promptTokens": 258470,
+    "completionTokens": 135223,
+    "modelSeconds": 951.9
+   }
+  }
+ }
+}

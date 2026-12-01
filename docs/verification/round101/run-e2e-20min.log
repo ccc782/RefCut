@@ -1,0 +1,29 @@
+PASS 有完整理解结果  | 1.0
+PASS 理解覆盖全片  | 40
+PASS 事件覆盖到片尾  | 1200.2
+  读理解结果：79 个事件 / 40 个窗口
+  让模型做取舍（48 个候选，目标 180 秒）…
+  方案完成：8 段 / 178 秒 / p_f4efbde0d789
+PASS 生成剪辑方案
+PASS 方案段数 >= 2  | 8
+PASS 达成目标时长（>=85%）  | 178.2
+PASS 每段可追溯事件
+PASS 每段带来源/叙事/价值证据
+PASS 候选池未静默截断  | {'events': 79, 'units': 48, 'scored': 48, 'sentToLlm': 48, 'mode': 'single', 'truncated': False}
+PASS 理解未覆盖时不误报素材不足  | ['超预算丢弃 9 段']
+PASS 方案落盘  | C:\Users\xinwang\AppData\Local\RefCut\understanding\b88668a2418c\plans\p_f4efbde0d789.json
+PASS 落成多轨工程  | {'ok': True, 'planId': 'p_f4efbde0d789', 'applied': 8, 'punchIns': 4, 'captions': 7, 'tracks': ['T1', 'V1', 'V2'], 'duration': 178.2, 'warnings': ['6 段带音效提示，但本轮
+PASS V1 片段数一致  | 8
+PASS V2 推拉层存在  | 4
+PASS 花字写入  | 7
+PASS 每段 marker 可追溯
+PASS 预览有视频层  | ['video', 'video', 'text']
+PASS 预览画布与工程一致
+PASS 重开片段仍在  | 8
+PASS 重开 planId/eventId 仍在
+PASS 重开时长一致  | (178.2, 178.2)
+PASS 导出成片  | 157.8 MB
+PASS 成片时长=时间线  | (178.2, 178.2)
+PASS 成片保持 1080p  | (1920, 1080)
+PASS 成片画面非黑屏  | 1453280
+{"total": 25, "passed": 25, "failed": 0, "seconds": 38.8}

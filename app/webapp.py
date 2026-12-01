@@ -1260,6 +1260,21 @@ class Bridge:
                     self._js("RefCutUI.aiEditProgress(" + json.dumps(
                         str(msg or ""), ensure_ascii=False) + ")")
 
+                # AI 剪辑依赖 understanding.json。界面上原来没有入口生成它，
+                # 用户点“AI 剪辑”只会看到“先跑 understand_material”的死路。
+                # 这里按正式链路自动补齐：全窗口覆盖 + 高召回，再进决策。
+                from core import understanding as U
+                u0 = U.load(a["path"])
+                # 只有“跑过但没跑完”的旧结果也要补：以前 auto 只挑重点窗口，
+                # 覆盖率可能只有 20%，直接拿去决策会把“没分析”当成“没内容”。
+                if not u0 or not u0.get("analysisComplete"):
+                    prog("还没有完整素材理解，先做全片理解（可随时看进度）…")
+                    U.analyze(a["path"],
+                              transcript=a.get("transcript") or None,
+                              tier="auto", deep=True, link=True, recall=True,
+                              progress=prog)
+                    prog("素材理解完成，开始做剪辑决策…")
+
                 r = decide.build(a["path"],
                                  target=float(target or 180),
                                  style=str(style or "variety"),
