@@ -1,0 +1,158 @@
+{
+ "test_id": "indep_ts_A1012_S0007_duplex",
+ "purpose": "independent Chinese per-character timestamp test material (duplex conversation)",
+ "created_at": "2026-12-01T18:23:43+08:00",
+ "build": {
+  "script": "build_test_clip.py",
+  "python": "3.12.10",
+  "numpy": "2.5.1",
+  "platform": "Windows-11-10.0.26200-SP0"
+ },
+ "source_dataset": "MagicDataTech/multi-stream-spontaneous-conversation-training-datasets_chinese",
+ "source_url": "https://huggingface.co/datasets/MagicDataTech/multi-stream-spontaneous-conversation-training-datasets_chinese",
+ "conversation_id": "A1012_S0007",
+ "channels": {
+  "L": {
+   "speaker": "G0019",
+   "gender": "Male",
+   "age": 21,
+   "region": "China Liaoning",
+   "device": "vivo V2403A",
+   "source_file": "WAV/A1012_S0007_0_G0019.wav",
+   "transcript_file": "TXT/A1012_S0007_0_G0019.txt"
+  },
+  "R": {
+   "speaker": "G0020",
+   "gender": "Male",
+   "age": 23,
+   "region": "China Liaoning",
+   "device": "Xiaomi 2211133C",
+   "source_file": "WAV/A1012_S0007_0_G0020.wav",
+   "transcript_file": "TXT/A1012_S0007_0_G0020.txt"
+  }
+ },
+ "window": {
+  "start_s": 452.5,
+  "end_s": 750.5,
+  "duration_s": 298.0,
+  "frame_range": [
+   7240000,
+   12008000
+  ],
+  "boundary_check": "both cut points fall inside annotation-free gaps, no utterance is cut"
+ },
+ "audio": {
+  "original": [
+   {
+    "path": "source/A1012_S0007_0_G0019.wav",
+    "speaker": "G0019",
+    "duration_s": 772.970688,
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width_bits": 16,
+    "frames": 12367531,
+    "bytes": 24740600,
+    "sha256": "495d12a60a856ccad0fa7f08b26340df21cdfa91d7c81ac92b943e801ec6ed58"
+   },
+   {
+    "path": "source/A1012_S0007_0_G0020.wav",
+    "speaker": "G0020",
+    "duration_s": 772.970688,
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_width_bits": 16,
+    "frames": 12367531,
+    "bytes": 24740600,
+    "sha256": "09f5281047971857e68eaebb0613aff4a8a70c0c8d68ef1efff6a495d8765d19"
+   }
+  ],
+  "test_clip": {
+   "path": "test_clip_stereo_452500-750500ms.wav",
+   "duration_s": 298.0,
+   "sample_rate": 16000,
+   "channels": 2,
+   "sample_width_bits": 16,
+   "frames": 4768000,
+   "bytes": 19072044,
+   "sha256": "f4eafe280c6a7996f9a297a00334d65bb168b8378ee89053a4902a54c1c45949",
+   "layout": "L=G0019 raw track, R=G0020 raw track",
+   "cut_method": "frame-exact PCM slice per channel, interleaved; no mix, gain, resample, denoise, speed change or re-encode",
+   "verified": "each channel compared sample-by-sample against its own source window",
+   "channel_levels": {
+    "L": {
+     "speaker": "G0019",
+     "rms_dbfs": 50.61,
+     "peak": 16490,
+     "clipped_samples": 0
+    },
+    "R": {
+     "speaker": "G0020",
+     "rms_dbfs": 70.89,
+     "peak": 32767,
+     "clipped_samples": 17
+    }
+   },
+   "channel_mapping_check": {
+    "L": {
+     "speaker": "G0019",
+     "intervals_ge_1s": 15,
+     "mean_own_minus_other_db": 37.1,
+     "min_db": 8.36,
+     "intervals_where_own_louder": 15
+    },
+    "R": {
+     "speaker": "G0020",
+     "intervals_ge_1s": 20,
+     "mean_own_minus_other_db": 24.36,
+     "min_db": -2.95,
+     "intervals_where_own_louder": 19
+    }
+   },
+   "level_note": "the two source devices differ by about 20.3 dB RMS; this is the raw dataset property, not a processing artefact"
+  }
+ },
+ "transcript": {
+  "lines_with_text": 49,
+  "chars": 1278,
+  "cjk": 1151,
+  "per_speaker": {
+   "G0019": {
+    "lines": 19,
+    "chars": 487,
+    "cjk": 435,
+    "speech_seconds": 100.46
+   },
+   "G0020": {
+    "lines": 30,
+    "chars": 791,
+    "cjk": 716,
+    "speech_seconds": 180.841
+   }
+  },
+  "speech_union_seconds": 269.343,
+  "speech_union_ratio": 0.9038,
+  "max_silence_gap_seconds": 2.929,
+  "simultaneous_speech_seconds": 11.958,
+  "tags": {
+   "[ENS]": 7,
+   "[*]": 1
+  },
+  "dropped_tag_only_lines": 8,
+  "language": "zh-CN (Mandarin, Liaoning accent, spontaneous)",
+  "timestamp_level": "utterance/segment only, not per-character"
+ },
+ "license": {
+  "hf_metadata": "apache-2.0",
+  "dataset_page": "https://huggingface.co/datasets/MagicDataTech/multi-stream-spontaneous-conversation-training-datasets_chinese",
+  "dataset_readme_body": "limited to academic research purposes only. No commercial use is allowed.",
+  "interpretation": "academic / non-commercial research only; do not redistribute the audio publicly",
+  "commercial_contact": "business@magicdatatech.com",
+  "redistribution": "local test use only; not committed or uploaded in this round"
+ },
+ "round98_overlap": "none; different dataset, speaker and audio; see round98_overlap_check.json",
+ "not_done_in_this_round": [
+  "RefCut ASR was not run",
+  "no model timestamp was generated",
+  "git add / commit / push not performed"
+ ]
+}

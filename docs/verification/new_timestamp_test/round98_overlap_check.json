@@ -1,0 +1,48 @@
+{
+ "ours": {
+  "test_clip_stereo_452500-750500ms.wav": "f4eafe280c6a7996f9a297a00334d65bb168b8378ee89053a4902a54c1c45949",
+  "A1012_S0007_0_G0019.wav": "495d12a60a856ccad0fa7f08b26340df21cdfa91d7c81ac92b943e801ec6ed58",
+  "A1012_S0007_0_G0020.wav": "09f5281047971857e68eaebb0613aff4a8a70c0c8d68ef1efff6a495d8765d19"
+ },
+ "round98_slices": [
+  {
+   "file": "slices/g1_正常语速.wav",
+   "sha256": "dcd0e025f67906d274d3afcd66b87569477948ed33a5a4940d4b3e2537edb8f2"
+  },
+  {
+   "file": "slices/g2_快速语速.wav",
+   "sha256": "a3f239ec2e168ebadfa139bbd7dd52e02b463a01c127eaf6c56ea9150d8ae0d8"
+  },
+  {
+   "file": "slices/g3_段内长停顿.wav",
+   "sha256": "51d1f2bc9910e2e933146e49e1bce0db79ed65682a31580afad7b0c8e4f91aee"
+  },
+  {
+   "file": "slices/g4_数字英文.wav",
+   "sha256": "493fc8d207c2bca9a1330cb8198ca5ecd56d0be7b8df074574a19045c10596a9"
+  },
+  {
+   "file": "slices/g5_CTC_partial.wav",
+   "sha256": "8921486d72d40f198602da4b6596a9e7dd3c876dd8635b8e0d3b95f8350f86ce"
+  },
+  {
+   "file": "slices/g6_CTC_failed.wav",
+   "sha256": "0b08be05b0d21999ff4563f8e27c367c30c3302646e0c7dc38fc44fc4c4cb498"
+  }
+ ],
+ "round98_slice_count": 6,
+ "hash_match": false,
+ "matched": [],
+ "text_search": {
+  "patterns": [
+   "A1012",
+   "G0020",
+   "G0019",
+   "MagicData",
+   "multi-stream",
+   "452500"
+  ],
+  "hits": []
+ },
+ "conclusion": "no overlap"
+}

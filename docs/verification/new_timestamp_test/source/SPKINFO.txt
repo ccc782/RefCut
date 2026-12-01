@@ -1,0 +1,7 @@
+CHANNEL	SPEAKER_ID	GENDER	AGE	REGION,CITY	DEVICE
+C0	G0022	Male	25	China Liaoning	OPPO PEQM00
+C0	G0021	Male	23	China Liaoning	iPhone15
+C0	G0020	Male	23	China Liaoning	Xiaomi 2211133C
+C0	G0019	Male	21	China Liaoning	vivo V2403A
+C0	G0023	Male	24	China Liaoning	HUAWEI JEF-AN20
+C0	G0024	Male	24	China Liaoning	Redmi 23113RKC6C

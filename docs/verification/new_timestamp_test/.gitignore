@@ -1,0 +1,4 @@
+# 数据集音频仅限学术研究，且体积大：不进公开仓库。
+source/*.wav
+asr_run/audio/*.wav
+test_clip_*.wav
