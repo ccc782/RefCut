@@ -1,0 +1,3 @@
+== 4min 全缓存理解 · 进程内存采样（0.5s）==
+peakWorkingSetMB: 128.5
+exitCode: 0
