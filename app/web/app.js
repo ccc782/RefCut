@@ -7683,6 +7683,25 @@ async function initAsrEngine() {
     const res = await bridge.setAsrEngine(v);
     if (!res || !res.ok) { toast('没切换成功：' + ((res && res.error) || '')); return; }
     toast('转写引擎：' + sel.options[sel.selectedIndex].text);
+    if (v === 'whisper-gpu') {
+      // small 随包；medium 首次按需下载（断点续传 + SHA256 校验）
+      if (!inst['whisper-gpu-small']) {
+        const r0 = await bridge.asrEnsure('whisper-gpu-small');
+        if (r0 && r0.ok) inst['whisper-gpu-small'] = true;
+      }
+      if (!inst['whisper-gpu-medium']) {
+        toast('首次使用 Whisper medium（约 1.4 GB，支持断点续传），下载完成前可先用 small');
+        const r1 = await bridge.asrEnsure('whisper-gpu-medium');
+        if (!r1 || !r1.ok) {
+          toast('medium 没装上：' + ((r1 && r1.error) || '') + '（可先切回 auto）');
+        } else {
+          inst['whisper-gpu-medium'] = true;
+          toast('Whisper medium 装好并校验通过');
+        }
+      }
+      sel.dataset.installed = JSON.stringify(inst);
+      return;
+    }
     if (v !== 'paraformer' && v !== 'whisper-turbo') return;
     if (inst[v]) return;
     toast('先下模型（' + (v === 'paraformer' ? '约 227 MB' : '约 1.6 GB') + '），下完自动用');

@@ -697,6 +697,89 @@ def _sheet_for_window(material, a, b, out_dir, n=WINDOW_FRAMES):
     return {"path": str(page), "times": [round(t, 2) for t in times]}
 
 
+# ---------------------------------------------------------------- 人脸（YuNet/DirectML）
+
+SHEET_FACES_VERSION = "f2"   # f2: 人脸框轨迹按 boxes 传入，修掉 tracks 恒为空
+
+
+def _face_for_window(material, w, out_dir, n=WINDOW_FRAMES):
+    """对一窗已经抽好的缩略帧跑 YuNet，返回这一窗的人脸统计。
+
+    只复用 `_sheet_for_window` 落盘的那 12 张 480px 帧，不额外解码视频，
+    所以对长视频来说增量成本只有 12 次 DirectML 推理（每次约 4~6 ms）。
+    结果单独缓存成 windows/wNNNN.faces.json：理解主缓存的 PROMPT_VERSION
+    不变，不会把已经花过模型钱的窗口结果冲掉。
+    """
+    from core import face as _face
+    from core import track as _track
+
+    out_dir = Path(out_dir)
+    cache = out_dir / "windows" / ("w%04d.faces.json" % w["index"])
+    meta_key = {"version": SHEET_FACES_VERSION,
+                "start": round(float(w["start"]), 2),
+                "end": round(float(w["end"]), 2),
+                "n": int(n)}
+    if cache.exists():
+        try:
+            old = json.loads(cache.read_text(encoding="utf-8"))
+            if old.get("ok") and old.get("meta") == meta_key:
+                old["cached"] = True
+                return old
+        except Exception:  # noqa: BLE001
+            pass
+
+    a, b = float(w["start"]), float(w["end"])
+    span = max(0.5, b - a)
+    times = [a + span * (i + 0.5) / n for i in range(n)]
+    det = _face.detector("dml")
+    before = det.frames
+    per = []
+    t0 = time.perf_counter()
+    for t in times:
+        jpg = out_dir / "sheets" / ("f_%07.2f.jpg" % t)
+        if not jpg.exists():
+            continue
+        faces = det.detect_file(jpg)
+        per.append({"t": round(t, 2),
+                    "faces": [{"box": f["box"], "score": f["score"]}
+                              for f in faces]})
+    if not per:
+        return {"ok": False, "error": "没有现成缩略帧",
+                "meta": meta_key, "frames": []}
+    used = det.frames - before
+    data = {
+        "ok": True,
+        "meta": meta_key,
+        "provider": det.provider,
+        "actualDevice": det.actual,
+        "fallbackReason": det.fallback,
+        "window": w["index"],
+        "start": round(a, 2),
+        "end": round(b, 2),
+        "frames": per,
+        "samples": len(per),
+        "detections": sum(len(f["faces"]) for f in per),
+        "uniqueFaces": None,
+        "tracks": [],
+        "seconds": round(time.perf_counter() - t0, 3),
+        "meanMs": round(det.times[-used] * 1000, 2) if used and det.times else None,
+    }
+    tracks = _track.link_boxes(
+        [{"t": f["t"], "boxes": [x["box"] for x in f["faces"]]}
+         for f in per])
+    data["tracks"] = tracks[:12]
+    # 2.5 秒一格，IoU 串不起来是常态；用峰值同框数作为“这窗几个人”的估计，
+    # 轨迹数另给，避免把一个人移动位置算成 12 个人。
+    data["peakFaces"] = max([len(f["faces"]) for f in per] or [0])
+    data["uniqueFaces"] = data["peakFaces"]
+    data["trackCount"] = len(tracks)
+    try:
+        _atomic_write(cache, json.dumps(data, ensure_ascii=False, indent=1))
+    except Exception:  # noqa: BLE001
+        pass
+    return data
+
+
 def _merge_people(people):
     """同一窗里同一描述合并。"""
     out = []
@@ -2266,10 +2349,16 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
     speakers = speakers_summary(segs, labels, feats) if segs else []
     try:
         from core import gpu
+        _spk_secs = __import__("time").perf_counter() - _t_spk
+        _audio = float((material or {}).get("duration") or 0.0)
         gpu.record("understand.cluster_speakers", "cpu", "cpu",
-                   __import__("time").perf_counter() - _t_spk,
-                   "F0+MFCC 是 numpy 实现；本机无可用 GPU 数值库（torch 未安装）",
-                   utterances=len(segs or []))
+                   _spk_secs,
+                   "F0+MFCC 是 numpy 实现；sherpa-onnx 2.0.3 只认 cpu/cuda，"
+                   "本机无 torch/cupy 数值后端。实测 203 秒素材 0.48 秒，"
+                   "1 小时约 9 秒，GPU 化的收益抵不过数据搬运",
+                   utterances=len(segs or []),
+                   audioSeconds=round(_audio, 2),
+                   realtimeFactor=(round(_spk_secs / _audio, 5) if _audio else None))
     except Exception:
         pass
 
@@ -2300,6 +2389,41 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
 
     # 合并事件
     win_results.sort(key=lambda x: x[0]["index"])
+
+    # 人脸：复用每窗已抽好的 12 张缩略帧，走 YuNet（DirectML 可用就走 GPU）。
+    # 这一步不花模型钱，也不额外解码视频，所以对 1~3 小时素材也是常数级增量。
+    pgr("人脸检测（YuNet）")
+    face_rows, face_err = [], ""
+    try:
+        from core import face as _face
+        for w, r in win_results:
+            try:
+                fr = _face_for_window(material, w, out_dir)
+            except Exception as exc:  # noqa: BLE001
+                fr = {"ok": False, "error": f"{type(exc).__name__}: {exc}",
+                      "window": w["index"]}
+            r["faces"] = fr
+            face_rows.append({
+                "window": w["index"],
+                "start": w["start"], "end": w["end"],
+                "ok": bool(fr.get("ok")),
+                "samples": fr.get("samples") or 0,
+                "detections": fr.get("detections") or 0,
+                "uniqueFaces": fr.get("uniqueFaces") or 0,
+                "actualDevice": fr.get("actualDevice") or "",
+                "meanMs": fr.get("meanMs"),
+                "cached": bool(fr.get("cached")),
+                "error": fr.get("error") or "",
+            })
+        face_summary = _face.detector("dml").flush("understand.face")
+    except Exception as exc:  # noqa: BLE001
+        face_err = f"{type(exc).__name__}: {exc}"
+        face_summary = {}
+
+    face_counts = {row["window"]: row["uniqueFaces"] for row in face_rows}
+    _window_ms = [r["meanMs"] for r in face_rows if r.get("meanMs")]
+    _face_mean = (round(sum(_window_ms) / len(_window_ms), 2) if _window_ms
+                  else (face_summary or {}).get("meanMs"))
     persons, window_map, skipped_people = build_persons(win_results)
     speaker_person_map, per_u_person = map_speakers_to_persons(
         segs, labels, win_results, window_map)
@@ -2334,8 +2458,10 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
         attach_event_persons([e], window_map)
 
     # 第三层：挑值得复核的。新引入/易混淆的形态优先各保一条，再按分数补。
+    # deep=False 表示“不花新的模型钱”，但已经复核过的结果必须仍然生效：
+    # 否则一次快速刷新就会把上一轮逐秒复核的类型/情绪修正冲掉。
     deep_results = []
-    if deep and events:
+    if events:
         def worth(e):
             if e["type"] in ("现场冲突", "转述冲突", "争论", "互怼", "质疑",
                              "反转", "情绪爆发", "笑点", "误解", "嘲讽"):
@@ -2366,6 +2492,10 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
         picks.sort(key=lambda e: e["start"])
 
         for e in picks:
+            if not deep:
+                cached_deep = Path(out_dir) / "deep" / (str(e["id"]) + ".json")
+                if not cached_deep.exists():
+                    continue
             pgr("复核事件 %s" % e["id"])
             d = deep_dive(material, segs, e, out_dir, force=force, on_event=ev)
             if d.get("ok"):
@@ -2581,11 +2711,32 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
                                           global_info.get("threads") or []),
         "repeats": (global_info.get("repeats") or []),
         "people": [{"window": w["index"], "start": w["start"], "end": w["end"],
+                    "faceCount": face_counts.get(w["index"], 0),
+                    "faceTracks": (r.get("faces") or {}).get("tracks") or [],
                     "people": [
                         _annotate_person(
                             p, w["index"], window_map, skipped_people)
                         for p in (r.get("people") or [])]}
                    for w, r in win_results],
+        "faces": {
+            "method": "YuNet + DirectML（复用窗口缩略帧）",
+            "available": bool(face_rows) and not face_err,
+            "error": face_err,
+            "provider": (face_summary or {}).get("provider", ""),
+            "actualDevice": (face_summary or {}).get("actualDevice", ""),
+            "fallbackReason": (face_summary or {}).get("fallbackReason", ""),
+            "summary": {
+                "windows": len(face_rows),
+                "windowsWithFaces": sum(1 for r in face_rows
+                                        if r["uniqueFaces"] > 0),
+                "totalDetections": sum(r["detections"] for r in face_rows),
+                "uniqueFaces": sum(r["uniqueFaces"] for r in face_rows),
+                "maxFacesPerWindow": max([r["uniqueFaces"] for r in face_rows]
+                                         or [0]),
+                "meanMs": _face_mean,
+            },
+            "windows": face_rows,
+        },
         "peopleSkipped": skipped_people,
         "shots": [{"window": w["index"], "items": r.get("shots") or []}
                   for w, r in win_results if r.get("shots")],

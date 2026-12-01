@@ -253,6 +253,86 @@ def scan_frames(folder, prefer="dml", score=DEFAULT_SCORE, limit=None,
             "sessionFrames": det.frames - before_frames}
 
 
+def probe_media(path, samples=3, long_edge=640, prefer="dml",
+                score=DEFAULT_SCORE, task="asset.face"):
+    """素材导入时的快速人脸抽样：抽头/中/尾几帧，不扫全片。
+
+    为什么要放进产品路径：素材池里如果一眼就能看到“有没有人、几个人”，
+    后面的智能剪口播 / 人物分析才有起点；只放在测试脚本里等于没做。
+
+    返回 {ok, seconds, provider, faceCount, uniqueFaces, frames:[{t, faces}]}
+    失败不抛异常：导入不能被一张坏图卡住。
+    """
+    import tempfile
+
+    import engine  # noqa: F401  延迟导入，避免模块级循环
+    from core import frames as _frames
+    from core import track as _track
+
+    p = Path(str(path))
+    if not p.exists():
+        return {"ok": False, "error": "找不到文件"}
+    try:
+        info = engine.probe(str(p))
+        dur = float(info.get("duration") or 0)
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "error": f"probe 失败：{exc}"}
+    if dur <= 0:
+        return {"ok": False, "error": "读不出时长"}
+
+    n = max(1, int(samples))
+    times = [dur * (i + 0.5) / n for i in range(n)]
+    det = detector(prefer)
+    frames_out = []
+    t0 = time.perf_counter()
+    tmp = Path(tempfile.mkdtemp(prefix="refcut-face-"))
+    try:
+        for t in times:
+            out = tmp / ("p_%07.2f.jpg" % t)
+            try:
+                _frames.grab(str(p), t, out=out, long_edge=long_edge)
+            except Exception:  # noqa: BLE001
+                continue
+            faces = det.detect_file(out, score=score) if out.exists() else []
+            frames_out.append({"t": round(t, 2),
+                               "faces": [{"box": f["box"],
+                                          "score": f["score"]} for f in faces]})
+    finally:
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+    if not frames_out:
+        return {"ok": False, "error": "一帧也没取到"}
+    tracks = _track.link_boxes(
+        [{"t": f["t"], "boxes": [x["box"] for x in f["faces"]]}
+         for f in frames_out])
+    # 采样帧间隔大（几百毫秒到几秒），IoU 串轨迹只能当参考；
+    # “这一窗有几个人”用峰值同框数更诚实，track 数单独给。
+    peak = max([len(f["faces"]) for f in frames_out] or [0])
+    elapsed = round(time.perf_counter() - t0, 3)
+    face_total = sum(len(f["faces"]) for f in frames_out)
+    try:
+        from core import gpu as _gpu
+        _gpu.record(task, "gpu:dml", det.actual, elapsed,
+                    det.fallback,
+                    vram_mb=_gpu.process_memory_mb(), vram_source="process",
+                    model=Path(det.model).name, frames=len(frames_out),
+                    faces=face_total, peakFaces=peak, tracks=len(tracks),
+                    provider=det.provider)
+    except Exception:  # noqa: BLE001
+        pass
+    return {
+        "ok": True,
+        "seconds": elapsed,
+        "provider": det.provider,
+        "sampleFrames": len(frames_out),
+        "faceCount": face_total,
+        "peakFaces": peak,
+        "uniqueFaces": peak,
+        "tracks": tracks[:8],
+        "frames": frames_out,
+    }
+
+
 def main(argv=None):
     import argparse
     import json

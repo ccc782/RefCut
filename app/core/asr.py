@@ -204,6 +204,9 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
     path = str(path)
     size = size or default_size()
     size = str(size).strip().lower()
+    # 用户是不是明确点的 whisper-gpu（决定“缺模型要不要下”）。
+    # 环境变量把 auto 提升到 GPU 时不算显式：缺模型应该回退，不是悄悄下 1.5GB。
+    explicit_gpu = size in ("whisper-gpu", "whisper_gpu", "gpu")
     if not Path(path).exists():
         return {"ok": False, "error": "找不到文件", "segments": []}
 
@@ -233,11 +236,55 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
     _gpu_asr = None
     if want_gpu:
         _gpu_asr = _mod("asr_gpu")
+        explicit = explicit_gpu
+        # 显式选 GPU 但模型还没装：先按需下载（断点续传，装完校验 SHA256）
+        if explicit and _gpu_asr is not None and _gpu_asr.model_path(gpu_model) is None:
+            mid = ("whisper-gpu-medium" if gpu_model == "medium"
+                   else "whisper-gpu-small")
+            try:
+                from . import models as _models
+            except Exception:  # noqa: BLE001
+                try:
+                    import models as _models  # type: ignore
+                except Exception:  # noqa: BLE001
+                    _models = None
+            if _models is not None:
+                if progress:
+                    progress("首次使用 Whisper %s：下载模型（支持断点续传）……"
+                             % gpu_model)
+                r_dl = _models.ensure(mid, progress=progress)
+                if not r_dl.get("ok"):
+                    return {"ok": False,
+                            "error": "Whisper 模型没装好：" + (r_dl.get("error") or ""),
+                            "segments": []}
+        # 4GB 显存：medium 单独跑；显存能读且明显不够时降到 small，并留记录
+        if explicit and gpu_model == "medium":
+            try:
+                from core import gpu as _gpumod
+                ok_v, why_v = _gpumod.has_vram(1900)
+            except Exception:  # noqa: BLE001
+                ok_v, why_v = True, ""
+            if not ok_v:
+                if _gpu_asr.model_path("small") is None:
+                    try:
+                        from . import models as _models2
+                        _models2.ensure("whisper-gpu-small", progress=progress)
+                    except Exception:  # noqa: BLE001
+                        pass
+                if _gpu_asr.model_path("small") is not None:
+                    try:
+                        from core import gpu as _gpumod2
+                        _gpumod2.record("asr.whisper-gpu", "gpu:directcompute",
+                                        "gpu:directcompute", 0.0,
+                                        "medium 需要约 1.9GB 显存，已降级 small：" + why_v)
+                    except Exception:  # noqa: BLE001
+                        pass
+                    gpu_model = "small"
         ok_gpu, why_gpu = (False, "asr_gpu 模块缺失")
         if _gpu_asr is not None:
             ok_gpu, why_gpu = _gpu_asr.available(gpu_model)
         if not ok_gpu:
-            if size in ("whisper-gpu", "whisper_gpu", "gpu"):
+            if explicit_gpu:
                 return {"ok": False, "error": why_gpu, "segments": []}
             try:
                 from core import gpu as _gpumod

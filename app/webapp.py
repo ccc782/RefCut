@@ -594,6 +594,20 @@ class Bridge:
                 continue
             asset = self.doc.add_asset(p, info)
             asset["thumb"] = coremedia.thumb(p, 1.0)
+            # 素材池里先看一眼“有没有人、几个人”：只抽 3 帧，走 YuNet
+            # （DirectML 可用即 GPU）。失败不阻塞导入，原因写进 GPU 任务记录。
+            try:
+                from core import face as _face
+                probe = _face.probe_media(p, samples=3, long_edge=480)
+                if probe.get("ok"):
+                    asset["faceCount"] = probe.get("faceCount", 0)
+                    asset["faceUnique"] = probe.get("uniqueFaces", 0)
+                    asset["faceSample"] = probe.get("frames") or []
+                    asset["faceProvider"] = probe.get("provider", "")
+                else:
+                    asset["faceError"] = probe.get("error") or ""
+            except Exception as exc:  # noqa: BLE001
+                asset["faceError"] = f"{type(exc).__name__}: {exc}"
             added.append(asset)
         if not added:
             return None

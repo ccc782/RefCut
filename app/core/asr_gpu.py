@@ -47,6 +47,9 @@ CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 _EXE_CANDIDATES = (
     APP_DIR / "bin" / "whisper" / "main.exe",
     APP_DIR / "bin" / "whisper" / "main",
+    # PyInstaller 把 datas 放到 _MEIPASS 根下，不在 app 子目录里
+    APP_DIR.parent / "bin" / "whisper" / "main.exe",
+    APP_DIR.parent / "bin" / "whisper" / "main",
     ROOT / "vendor" / "whisper-dml" / "cli" / "main.exe",
     ROOT / "vendor" / "whisper-dml" / "cli" / "main",
 )
@@ -54,6 +57,8 @@ _EXE_CANDIDATES = (
 _MODEL_DIRS = (
     APP_DIR / "models" / "whisper",
     ROOT / "models" / "whisper",
+    # 按需下载的 medium 落在用户目录（重装不丢）
+    Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "RefCut" / "models" / "whisper",
 )
 
 _TS = re.compile(
@@ -260,8 +265,26 @@ def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
         srt = wav.with_suffix(".srt")
         fallback = ""
         if rc != 0 or not srt.exists():
-            # -gpu 参数失败时再试一次默认后端（Const-me 在部分机器上默认仍走 GPU）
             tail = [x for x in text_err.strip().splitlines() if x.strip()][-1:]
+            low = text_err[-4000:].lower()
+            # 只有“-gpu 参数不被接受 / 初始化不了设备”才值得再跑一次默认后端。
+            # 进程被外部杀掉、崩溃、磁盘满这类错误重试只会把整条素材再算一遍。
+            gpu_related = any(k in low for k in (
+                "error", "failed", "cannot", "unsupported", "not supported",
+                "unable", "invalid", "exception", "0x800"))
+            if not gpu_related:
+                msg = "Whisper 进程异常退出（rc=%s）：%s" % (
+                    rc, tail[0][:300] if tail else "无错误输出")
+                try:
+                    from core import gpu as _gpu
+                    _gpu.record("asr.whisper-gpu", "gpu:directcompute", "cpu",
+                                time.perf_counter() - t_all, msg,
+                                model=f"ggml-{size}.bin", modelSize=size,
+                                exitCode=rc)
+                except Exception:
+                    pass
+                return {"ok": False, "error": msg, "segments": [],
+                        "exitCode": rc}
             fallback = "-gpu 0 执行失败，尝试默认后端：" + (tail[0][:200] if tail
                                                           else "无错误输出")
             rc, text_err, wall = _run(exe, base, tmp, cancel)

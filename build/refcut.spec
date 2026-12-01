@@ -34,10 +34,22 @@ for name in ("ffmpeg.exe", "ffprobe.exe"):
     if f.exists():
         datas.append((str(f), "bin"))
 
+# 模型：人脸（YuNet，232KB）和随包的 whisper small（约 465MB）。
+# 不打包就会变成“开发机上有、装完没有”，GPU 能力等于没发出去。
+models_dir = APP / "models"
+if models_dir.exists():
+    datas.append((str(models_dir), "models"))
+
+# whisper DirectCompute 可执行文件（Const-me CLI）
+whisper_bin = APP / "bin" / "whisper"
+if whisper_bin.exists():
+    datas.append((str(whisper_bin), "bin/whisper"))
+
 hiddenimports = ["engine", "match", "ui", "workspace", "timeline", "agentpanel",
                  "tools", "understand", "filmhtml", "agenttools",
                  "core", "core.doc", "core.media", "core.render", "core.agent",
                  "core.asr", "core.music", "core.persist",
+                 "core.asr_gpu", "core.face", "core.gpu", "core.track",
                  "core.lint", "core.motion", "core.motionrender",
                  "core.httpserver", "dialogs", "cli_agent",
                  "mcp_server", "mcp_register", "version"]
