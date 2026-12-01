@@ -1,0 +1,141 @@
+{
+ "ok": true,
+ "cases": [
+  {
+   "case": "char_classify",
+   "ok": true,
+   "detail": {
+    "pairs": [
+     [
+      "中",
+      "supported"
+     ],
+     [
+      "A",
+      "supported"
+     ],
+     [
+      "1",
+      "supported"
+     ],
+     [
+      "，",
+      "punctuation"
+     ],
+     [
+      "。",
+      "punctuation"
+     ],
+     [
+      ",",
+      "punctuation"
+     ],
+     [
+      ".",
+      "punctuation"
+     ],
+     [
+      " ",
+      "whitespace"
+     ],
+     [
+      "㐀",
+      "unsupported"
+     ],
+     [
+      "😀",
+      "unsupported"
+     ]
+    ]
+   }
+  },
+  {
+   "case": "unsupported_words",
+   "ok": true,
+   "detail": {
+    "issues": [
+     {
+      "index": -1,
+      "char": "",
+      "level": "invalid",
+      "reason": "aligned_with_non_ctc"
+     }
+    ],
+    "cue": {
+     "text": "好㐀的",
+     "alignmentStatus": "partial",
+     "alignmentChars": {
+      "ctc": 2,
+      "pseudo": 0,
+      "unsupported": 1,
+      "total": 3
+     }
+    }
+   }
+  },
+  {
+   "case": "pipeline_roundtrip",
+   "ok": true,
+   "detail": {
+    "cues": 2,
+    "statuses": [
+     "aligned",
+     "partial"
+    ],
+    "caption_roundtrip": {
+     "ctc": 2,
+     "pseudo": 2,
+     "unsupported": 0,
+     "total": 4
+    }
+   }
+  },
+  {
+   "case": "split_keeps_words",
+   "ok": true,
+   "detail": {
+    "texts": [
+     "一二三四五",
+     "六七八九十"
+    ],
+    "ends": [
+     2.45,
+     4.95
+    ]
+   }
+  },
+  {
+   "case": "check_rules",
+   "ok": true,
+   "detail": {
+    "reasons": [
+     "aligned_with_non_ctc",
+     "end_before_start",
+     "out_of_audio",
+     "out_of_segment",
+     "pseudo_has_confidence",
+     "too_short"
+    ]
+   }
+  },
+  {
+   "case": "threshold_config",
+   "ok": true,
+   "detail": {
+    "default": [
+     "too_short"
+    ],
+    "relaxed": []
+   }
+  },
+  {
+   "case": "subsync_keeps_caption",
+   "ok": true,
+   "detail": {
+    "count": 1,
+    "status": "aligned",
+    "caption_words": 2
+   }
+  }
+ ]
+}

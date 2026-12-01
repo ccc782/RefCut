@@ -1,0 +1,226 @@
+{
+ "segment": {
+  "start": 0.0,
+  "end": 8.4,
+  "text": "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以"
+ },
+ "note": "pseudoStart=旧均分；start/end=CTC；status/method 为第95轮新增",
+ "chars": [
+  {
+   "char": "嗯",
+   "pseudoStart": 0.0,
+   "start": 0.21,
+   "end": 0.27,
+   "confidence": 0.6741,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "那",
+   "pseudoStart": 0.117,
+   "start": 0.45,
+   "end": 0.51,
+   "confidence": 0.9995,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "我",
+   "pseudoStart": 0.233,
+   "start": 0.57,
+   "end": 0.63,
+   "confidence": 1.0,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "觉",
+   "pseudoStart": 0.35,
+   "start": 0.69,
+   "end": 0.75,
+   "confidence": 0.9997,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "得",
+   "pseudoStart": 0.467,
+   "start": 0.87,
+   "end": 0.93,
+   "confidence": 0.9997,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "的",
+   "pseudoStart": 0.583,
+   "start": 0.99,
+   "end": 1.17,
+   "confidence": 0.7019,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "话",
+   "pseudoStart": 0.7,
+   "start": 1.23,
+   "end": 1.29,
+   "confidence": 0.9987,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "就",
+   "pseudoStart": 0.817,
+   "start": 1.41,
+   "end": 1.47,
+   "confidence": 0.9997,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "是",
+   "pseudoStart": 0.933,
+   "start": 1.47,
+   "end": 1.53,
+   "confidence": 0.9999,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "那",
+   "pseudoStart": 1.05,
+   "start": 1.77,
+   "end": 1.83,
+   "confidence": 0.9996,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "其",
+   "pseudoStart": 1.167,
+   "start": 1.95,
+   "end": 2.01,
+   "confidence": 1.0,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "他",
+   "pseudoStart": 1.283,
+   "start": 2.01,
+   "end": 2.07,
+   "confidence": 0.9338,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "店",
+   "pseudoStart": 1.4,
+   "start": 2.13,
+   "end": 2.19,
+   "confidence": 0.0214,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "经",
+   "pseudoStart": 1.517,
+   "start": 2.25,
+   "end": 2.31,
+   "confidence": 0.0,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "是",
+   "pseudoStart": 1.633,
+   "start": 2.37,
+   "end": 2.43,
+   "confidence": 0.9996,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "不",
+   "pseudoStart": 1.75,
+   "start": 2.43,
+   "end": 2.49,
+   "confidence": 0.9994,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "是",
+   "pseudoStart": 1.867,
+   "start": 2.49,
+   "end": 2.55,
+   "confidence": 0.9862,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "也",
+   "pseudoStart": 1.983,
+   "start": 2.55,
+   "end": 2.61,
+   "confidence": 0.9997,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "可",
+   "pseudoStart": 2.1,
+   "start": 2.61,
+   "end": 2.67,
+   "confidence": 0.9999,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "以",
+   "pseudoStart": 2.217,
+   "start": 2.67,
+   "end": 2.73,
+   "confidence": 0.9999,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "说",
+   "pseudoStart": 2.333,
+   "start": 2.73,
+   "end": 2.79,
+   "confidence": 0.9982,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "你",
+   "pseudoStart": 2.45,
+   "start": 2.85,
+   "end": 2.91,
+   "confidence": 0.9993,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "们",
+   "pseudoStart": 2.567,
+   "start": 2.91,
+   "end": 2.97,
+   "confidence": 0.9988,
+   "method": "ctc",
+   "status": "aligned"
+  },
+  {
+   "char": "水",
+   "pseudoStart": 2.683,
+   "start": 3.03,
+   "end": 3.09,
+   "confidence": 0.995,
+   "method": "ctc",
+   "status": "aligned"
+  }
+ ]
+}

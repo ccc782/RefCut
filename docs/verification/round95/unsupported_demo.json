@@ -1,0 +1,134 @@
+{
+ "targets": [
+  [
+   "好",
+   11590,
+   "supported"
+  ],
+  [
+   "㐀",
+   null,
+   "unsupported"
+  ],
+  [
+   "的",
+   15134,
+   "supported"
+  ],
+  [
+   "😀",
+   null,
+   "unsupported"
+  ]
+ ],
+ "segment": {
+  "start": 0.0,
+  "end": 1.2,
+  "text": "好㐀的😀",
+  "words": [
+   {
+    "word": "好",
+    "text": "好",
+    "start": 0.1,
+    "end": 0.4,
+    "confidence": 0.99,
+    "alignmentMethod": "ctc",
+    "alignmentStatus": "aligned"
+   },
+   {
+    "word": "㐀",
+    "text": "㐀",
+    "start": 0.4,
+    "end": 0.4,
+    "confidence": null,
+    "alignmentMethod": "unsupported",
+    "alignmentStatus": "unsupported",
+    "estimatedTime": true,
+    "reason": "char_not_in_vocab"
+   },
+   {
+    "word": "的",
+    "text": "的",
+    "start": 0.5,
+    "end": 0.8,
+    "confidence": 0.98,
+    "alignmentMethod": "ctc",
+    "alignmentStatus": "aligned"
+   },
+   {
+    "word": "😀",
+    "text": "😀",
+    "start": 0.8,
+    "end": 0.8,
+    "confidence": null,
+    "alignmentMethod": "unsupported",
+    "alignmentStatus": "unsupported",
+    "estimatedTime": true,
+    "reason": "char_not_in_vocab"
+   }
+  ],
+  "alignmentStatus": "partial",
+  "alignmentMethod": "ctc",
+  "alignmentChars": {
+   "supported": 2,
+   "ctc": 2,
+   "pseudo": 0,
+   "unsupported": 2
+  }
+ },
+ "cue": {
+  "start": 0.1,
+  "end": 0.8,
+  "text": "好㐀的😀",
+  "alignmentStatus": "partial",
+  "alignmentMethod": "mixed",
+  "alignmentConfidence": 0.985,
+  "alignmentChars": {
+   "ctc": 2,
+   "pseudo": 0,
+   "unsupported": 2,
+   "total": 4
+  },
+  "sourceSegments": [
+   0
+  ],
+  "words": [
+   {
+    "text": "好",
+    "start": 0.1,
+    "end": 0.4,
+    "method": "ctc",
+    "status": "aligned",
+    "confidence": 0.99,
+    "segmentIndex": 0
+   },
+   {
+    "text": "㐀",
+    "start": 0.4,
+    "end": 0.4,
+    "method": "unsupported",
+    "status": "unsupported",
+    "confidence": null,
+    "segmentIndex": 0
+   },
+   {
+    "text": "的",
+    "start": 0.5,
+    "end": 0.8,
+    "method": "ctc",
+    "status": "aligned",
+    "confidence": 0.98,
+    "segmentIndex": 0
+   },
+   {
+    "text": "😀",
+    "start": 0.8,
+    "end": 0.8,
+    "method": "unsupported",
+    "status": "unsupported",
+    "confidence": null,
+    "segmentIndex": 0
+   }
+  ]
+ }
+}

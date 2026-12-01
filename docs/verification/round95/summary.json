@@ -1,0 +1,147 @@
+{
+ "4min": {
+  "segments": 26,
+  "status": {
+   "aligned": 24,
+   "failed": 1,
+   "partial": 1
+  },
+  "alignment": {
+   "engine": "sensevoice-ctc",
+   "model": "model.int8.onnx",
+   "device": "cpu",
+   "segments": 26,
+   "aligned": 24,
+   "partial": 1,
+   "failed": 1,
+   "duration": 245.62,
+   "cacheHits": 0,
+   "error": "",
+   "audioFingerprint": "clip_talk_4min.mp4:58219005:875d04f23ca119d7b5f1",
+   "modelFingerprint": "model.int8.onnx:239233841:0060c1f39c2034cfd614",
+   "tokensFingerprint": "tokens.txt:315894:8a98a1fdd74fe1738e8d",
+   "algo": "ctc-align-2",
+   "issues": {
+    "warning": 0,
+    "invalid": 0
+   },
+   "unsupportedChars": 0,
+   "seconds": 5.137,
+   "status": "partial"
+  },
+  "issues": {
+   "levels": {},
+   "reasons": {}
+  },
+  "captions": 128,
+  "captionStatus": {
+   "aligned": 126,
+   "pseudo": 1,
+   "partial": 1
+  },
+  "captionChars": {
+   "ctc": 1692,
+   "pseudo": 5,
+   "unsupported": 0,
+   "total": 1697
+  }
+ },
+ "20min": {
+  "segments": 144,
+  "status": {
+   "aligned": 141,
+   "partial": 2,
+   "failed": 1
+  },
+  "alignment": {
+   "engine": "sensevoice-ctc",
+   "model": "model.int8.onnx",
+   "device": "cpu",
+   "segments": 144,
+   "aligned": 141,
+   "partial": 2,
+   "failed": 1,
+   "duration": 1200.19,
+   "cacheHits": 0,
+   "error": "",
+   "audioFingerprint": "v20.mp4:280085567:5d6f6e3ec17226a64135",
+   "modelFingerprint": "model.int8.onnx:239233841:0060c1f39c2034cfd614",
+   "tokensFingerprint": "tokens.txt:315894:8a98a1fdd74fe1738e8d",
+   "algo": "ctc-align-2",
+   "issues": {
+    "warning": 0,
+    "invalid": 0
+   },
+   "unsupportedChars": 0,
+   "seconds": 21.531,
+   "status": "partial"
+  },
+  "issues": {
+   "levels": {},
+   "reasons": {}
+  },
+  "captions": 625,
+  "captionStatus": {
+   "aligned": 621,
+   "partial": 2,
+   "pseudo": 2
+  },
+  "captionChars": {
+   "ctc": 8111,
+   "pseudo": 21,
+   "unsupported": 0,
+   "total": 8132
+  }
+ },
+ "60min": {
+  "segments": 640,
+  "status": {
+   "aligned": 486,
+   "partial": 112,
+   "failed": 42
+  },
+  "alignment": {
+   "engine": "sensevoice-ctc",
+   "model": "model.int8.onnx",
+   "device": "cpu",
+   "segments": 640,
+   "aligned": 486,
+   "partial": 112,
+   "failed": 42,
+   "duration": 3600.02,
+   "cacheHits": 610,
+   "error": "",
+   "audioFingerprint": "v60.mp4:6803650747:68a876dcc602e82727e5",
+   "modelFingerprint": "model.int8.onnx:239233841:0060c1f39c2034cfd614",
+   "tokensFingerprint": "tokens.txt:315894:8a98a1fdd74fe1738e8d",
+   "algo": "ctc-align-2",
+   "issues": {
+    "warning": 379,
+    "invalid": 0
+   },
+   "unsupportedChars": 0,
+   "seconds": 2.622,
+   "status": "partial"
+  },
+  "issues": {
+   "levels": {
+    "warning": 379
+   },
+   "reasons": {
+    "too_short": 379
+   }
+  },
+  "captions": 1152,
+  "captionStatus": {
+   "aligned": 1038,
+   "partial": 67,
+   "pseudo": 47
+  },
+  "captionChars": {
+   "ctc": 11561,
+   "pseudo": 484,
+   "unsupported": 0,
+   "total": 12045
+  }
+ }
+}

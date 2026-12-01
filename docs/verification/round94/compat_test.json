@@ -7,7 +7,20 @@
    "first": {
     "start": 1.0,
     "end": 3.0,
-    "text": "这是一段没有词级"
+    "text": "这是一段没有词级",
+    "alignmentStatus": "pseudo",
+    "alignmentMethod": "pseudo",
+    "alignmentConfidence": null,
+    "alignmentChars": {
+     "ctc": 0,
+     "pseudo": 8,
+     "unsupported": 0,
+     "total": 8
+    },
+    "sourceSegments": [
+     0
+    ],
+    "words": []
    }
   },
   {
@@ -23,7 +36,57 @@
     {
      "start": 0.1,
      "end": 0.8,
-     "text": "你好，世界"
+     "text": "你好，世界",
+     "alignmentStatus": "aligned",
+     "alignmentMethod": "ctc",
+     "alignmentConfidence": 0.9067,
+     "alignmentChars": {
+      "ctc": 3,
+      "pseudo": 0,
+      "unsupported": 0,
+      "total": 3
+     },
+     "sourceSegments": [
+      0
+     ],
+     "words": [
+      {
+       "text": "你",
+       "start": 0.1,
+       "end": 0.3,
+       "method": "ctc",
+       "status": "",
+       "confidence": 0.93,
+       "segmentIndex": 0
+      },
+      {
+       "text": "好",
+       "start": 0.32,
+       "end": 0.55,
+       "method": "ctc",
+       "status": "",
+       "confidence": 0.91,
+       "segmentIndex": 0
+      },
+      {
+       "text": "，",
+       "start": 0.55,
+       "end": 0.55,
+       "method": "punctuation",
+       "status": "",
+       "confidence": 0.0,
+       "segmentIndex": 0
+      },
+      {
+       "text": "世界",
+       "start": 0.6,
+       "end": 0.8,
+       "method": "ctc",
+       "status": "",
+       "confidence": 0.88,
+       "segmentIndex": 0
+      }
+     ]
     }
    ]
   },

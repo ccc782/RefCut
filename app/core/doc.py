@@ -1200,6 +1200,11 @@ class Doc:
                 out[k] = c[k]
         if c.get("bold"):
             out["bold"] = True
+        # 字幕的字符级对齐来源：预览/导出只读 start/duration，
+        # 但 Agent、字幕重排和验收要能追到每个字来自哪一段。
+        cap = _norm_caption(c.get("caption"))
+        if cap:
+            out["caption"] = cap
         return out
 
     def _norm_marker(self, m):
@@ -1265,6 +1270,38 @@ class Doc:
 def clip_duration(c):
     speed = max(0.05, _f(c.get("speed"), 1.0))
     return _round(max(0.0, (_f(c.get("srcEnd")) - _f(c.get("srcStart"))) / speed))
+
+
+def _norm_caption(cap):
+    """字幕条上的字符级对齐信息。旧工程没有它，读进来就是空。"""
+    if not isinstance(cap, dict) or not cap:
+        return None
+    words = []
+    for w in cap.get("words") or []:
+        if not isinstance(w, dict):
+            continue
+        words.append({
+            "text": str(w.get("text") or ""),
+            "start": round(_f(w.get("start")), 3),
+            "end": round(_f(w.get("end")), 3),
+            "method": str(w.get("method") or ""),
+            "status": str(w.get("status") or ""),
+            "confidence": w.get("confidence"),
+            "segmentIndex": w.get("segmentIndex"),
+        })
+    chars = {}
+    for k, v in (cap.get("chars") or {}).items():
+        if isinstance(v, (int, float)):
+            chars[str(k)] = int(v)
+    return {
+        "status": str(cap.get("status") or ""),
+        "method": str(cap.get("method") or ""),
+        "confidence": cap.get("confidence"),
+        "chars": chars,
+        "sourceSegments": [int(x) for x in (cap.get("sourceSegments") or [])
+                           if isinstance(x, (int, float))],
+        "words": words,
+    }
 
 
 def _ids(ids):

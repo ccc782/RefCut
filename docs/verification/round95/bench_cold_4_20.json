@@ -1,0 +1,32 @@
+{
+ "measuredAt": "2026-12-01 13:37:14",
+ "note": "同一进程内 align_segments(use_cache=False)，device=cpu；每素材共两次冷跑，另一轮为 4min 5.568s / 20min 23.122s，段状态完全一致",
+ "rows": [
+  {
+   "name": "4min",
+   "video": "clip_talk_4min.mp4",
+   "asrCache": "asr_f365618f12a7aaef.json",
+   "wallSeconds": 7.034,
+   "wallSecondsRun2": 5.568,
+   "aligned": 24,
+   "partial": 1,
+   "failed": 1,
+   "device": "cpu",
+   "segments": 26,
+   "duration": 245.62
+  },
+  {
+   "name": "20min",
+   "video": "v20.mp4",
+   "asrCache": "asr_39f3622975733be7.json",
+   "wallSeconds": 21.891,
+   "wallSecondsRun2": 23.122,
+   "aligned": 141,
+   "partial": 2,
+   "failed": 1,
+   "device": "cpu",
+   "segments": 144,
+   "duration": 1200.19
+  }
+ ]
+}

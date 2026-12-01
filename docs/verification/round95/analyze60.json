@@ -1,0 +1,1040 @@
+{
+ "segments": 640,
+ "summary": {
+  "aligned": {
+   "high_rate>6字/秒": 60,
+   "low_rate<2字/秒": 67,
+   "long_segment>15s": 9,
+   "silence_ratio>50%": 65,
+   "short_text<=3": 37,
+   "low_energy<-40dBFS": 15
+  },
+  "partial": {
+   "silence_ratio>50%": 43,
+   "high_rate>6字/秒": 9,
+   "short_text<=3": 47,
+   "low_rate<2字/秒": 51,
+   "low_conf<0.35": 56,
+   "low_energy<-40dBFS": 26,
+   "long_segment>15s": 5,
+   "coverage<50%": 1
+  },
+  "failed": {
+   "high_rate>6字/秒": 1,
+   "low_energy<-40dBFS": 4,
+   "silence_ratio>50%": 12,
+   "coverage<50%": 42,
+   "conf_missing": 30,
+   "reason:no_viterbi_path": 30,
+   "low_rate<2字/秒": 12,
+   "short_text<=3": 11,
+   "long_segment>15s": 1
+  }
+ },
+ "failed": 42,
+ "partial": 112,
+ "failedTags": {
+  "high_rate>6字/秒": 1,
+  "low_energy<-40dBFS": 4,
+  "silence_ratio>50%": 12,
+  "coverage<50%": 42,
+  "conf_missing": 30,
+  "reason:no_viterbi_path": 30,
+  "low_rate<2字/秒": 12,
+  "short_text<=3": 11,
+  "long_segment>15s": 1
+ },
+ "partialTags": {
+  "silence_ratio>50%": 43,
+  "high_rate>6字/秒": 9,
+  "short_text<=3": 47,
+  "low_rate<2字/秒": 51,
+  "low_conf<0.35": 56,
+  "low_energy<-40dBFS": 26,
+  "long_segment>15s": 5,
+  "coverage<50%": 1
+ },
+ "failedSamples": [
+  {
+   "index": 125,
+   "status": "failed",
+   "start": 814.16,
+   "end": 815.16,
+   "text": "你这名字看着有点像剧本",
+   "tags": [
+    "high_rate>6字/秒",
+    "low_energy<-40dBFS",
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 11,
+    "ctc": 0,
+    "pseudo": 11,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 11.0,
+   "db": -62.0,
+   "silence": 1.0,
+   "conf": null
+  },
+  {
+   "index": 126,
+   "status": "failed",
+   "start": 815.16,
+   "end": 823.16,
+   "text": "对啊 对啊 还有一点就是你的你的APP的名字 老板隐私了",
+   "tags": [
+    "silence_ratio>50%",
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 25,
+    "ctc": 10,
+    "pseudo": 15,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 3
+   },
+   "rate": 3.12,
+   "db": -23.8,
+   "silence": 0.675,
+   "conf": 0.8909
+  },
+  {
+   "index": 128,
+   "status": "failed",
+   "start": 832.16,
+   "end": 838.56,
+   "text": "不是 我原本原本不叫这个名字 然后我事后了我才改了这个名字",
+   "tags": [
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 27,
+    "ctc": 5,
+    "pseudo": 22,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 2
+   },
+   "rate": 4.22,
+   "db": -23.1,
+   "silence": 0.367,
+   "conf": 0.9987
+  },
+  {
+   "index": 306,
+   "status": "failed",
+   "start": 2061.72,
+   "end": 2069.8,
+   "text": "你拿去拿 拿个汤汤 拿个手包给过来 给你拿 给你拿",
+   "tags": [
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 21,
+    "ctc": 1,
+    "pseudo": 20,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 4
+   },
+   "rate": 2.6,
+   "db": -25.6,
+   "silence": 0.309,
+   "conf": 0.9218
+  },
+  {
+   "index": 321,
+   "status": "failed",
+   "start": 2159.84,
+   "end": 2163.24,
+   "text": "啊 多少啊",
+   "tags": [
+    "low_rate<2字/秒",
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 4,
+    "ctc": 0,
+    "pseudo": 4,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 1
+   },
+   "rate": 1.18,
+   "db": -28.8,
+   "silence": 0.618,
+   "conf": null
+  },
+  {
+   "index": 332,
+   "status": "failed",
+   "start": 2245.36,
+   "end": 2246.76,
+   "text": "OK",
+   "tags": [
+    "short_text<=3",
+    "low_rate<2字/秒",
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 2,
+    "ctc": 0,
+    "pseudo": 2,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 1.43,
+   "db": -32.7,
+   "silence": 0.786,
+   "conf": null
+  },
+  {
+   "index": 380,
+   "status": "failed",
+   "start": 2450.4,
+   "end": 2469.2,
+   "text": "走这边 东坡店吧 23",
+   "tags": [
+    "low_rate<2字/秒",
+    "long_segment>15s",
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 9,
+    "ctc": 1,
+    "pseudo": 8,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 2
+   },
+   "rate": 0.48,
+   "db": -30.1,
+   "silence": 0.263,
+   "conf": 0.7091
+  },
+  {
+   "index": 382,
+   "status": "failed",
+   "start": 2472.6,
+   "end": 2474.6,
+   "text": "700万800万",
+   "tags": [
+    "low_energy<-40dBFS",
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 8,
+    "ctc": 0,
+    "pseudo": 8,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 4.0,
+   "db": -43.0,
+   "silence": 0.725,
+   "conf": null
+  },
+  {
+   "index": 383,
+   "status": "failed",
+   "start": 2474.6,
+   "end": 2480.6,
+   "text": "哥 这边还有个QQ8 我帮你扔地上了",
+   "tags": [
+    "low_energy<-40dBFS",
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 16,
+    "ctc": 0,
+    "pseudo": 16,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 2
+   },
+   "rate": 2.67,
+   "db": -44.3,
+   "silence": 0.8,
+   "conf": null
+  },
+  {
+   "index": 384,
+   "status": "failed",
+   "start": 2480.6,
+   "end": 2484.6,
+   "text": "来来来 我走人 我走人就这 你帮哥带着弄一下",
+   "tags": [
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 19,
+    "ctc": 0,
+    "pseudo": 19,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 3
+   },
+   "rate": 4.75,
+   "db": -27.6,
+   "silence": 0.525,
+   "conf": null
+  },
+  {
+   "index": 385,
+   "status": "failed",
+   "start": 2484.6,
+   "end": 2486.6,
+   "text": "ok ok ok",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 6,
+    "ctc": 0,
+    "pseudo": 6,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 2
+   },
+   "rate": 3.0,
+   "db": -22.1,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 386,
+   "status": "failed",
+   "start": 2486.6,
+   "end": 2490.6,
+   "text": "哥 你跟我来这边呗 哥",
+   "tags": [
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 9,
+    "ctc": 2,
+    "pseudo": 7,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 2
+   },
+   "rate": 2.25,
+   "db": -20.8,
+   "silence": 0.138,
+   "conf": 0.9718
+  },
+  {
+   "index": 387,
+   "status": "failed",
+   "start": 2490.6,
+   "end": 2492.6,
+   "text": "那我们来这边",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 6,
+    "ctc": 0,
+    "pseudo": 6,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 3.0,
+   "db": -25.2,
+   "silence": 0.175,
+   "conf": null
+  },
+  {
+   "index": 388,
+   "status": "failed",
+   "start": 2492.6,
+   "end": 2498.6,
+   "text": "你把包子拿下来 拿下来",
+   "tags": [
+    "low_rate<2字/秒",
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 10,
+    "ctc": 1,
+    "pseudo": 9,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 1
+   },
+   "rate": 1.67,
+   "db": -21.2,
+   "silence": 0.167,
+   "conf": 0.9975
+  },
+  {
+   "index": 414,
+   "status": "failed",
+   "start": 2623.8,
+   "end": 2625.8,
+   "text": "OKOK",
+   "tags": [
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 4,
+    "ctc": 0,
+    "pseudo": 4,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 2.0,
+   "db": -29.1,
+   "silence": 0.8,
+   "conf": null
+  },
+  {
+   "index": 416,
+   "status": "failed",
+   "start": 2639.8,
+   "end": 2641.8,
+   "text": "OKOK",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 4,
+    "ctc": 0,
+    "pseudo": 4,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 2.0,
+   "db": -27.3,
+   "silence": 0.5,
+   "conf": null
+  },
+  {
+   "index": 439,
+   "status": "failed",
+   "start": 2764.8,
+   "end": 2766.8,
+   "text": "拿上吧 还没说有用",
+   "tags": [
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 8,
+    "ctc": 3,
+    "pseudo": 5,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 1
+   },
+   "rate": 4.0,
+   "db": -28.0,
+   "silence": 0.425,
+   "conf": 0.9903
+  },
+  {
+   "index": 444,
+   "status": "failed",
+   "start": 2780.8,
+   "end": 2781.8,
+   "text": "我来拿着吧",
+   "tags": [
+    "low_energy<-40dBFS",
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 5,
+    "ctc": 0,
+    "pseudo": 5,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 5.0,
+   "db": -79.3,
+   "silence": 1.0,
+   "conf": null
+  },
+  {
+   "index": 462,
+   "status": "failed",
+   "start": 2877.8,
+   "end": 2880.8,
+   "text": "背进去哥",
+   "tags": [
+    "low_rate<2字/秒",
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 4,
+    "ctc": 0,
+    "pseudo": 4,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 1.33,
+   "db": -33.1,
+   "silence": 0.95,
+   "conf": null
+  },
+  {
+   "index": 466,
+   "status": "failed",
+   "start": 2909.8,
+   "end": 2912.8,
+   "text": "我来人了",
+   "tags": [
+    "low_rate<2字/秒",
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 4,
+    "ctc": 1,
+    "pseudo": 3,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 1.33,
+   "db": -29.0,
+   "silence": 0.083,
+   "conf": 0.8807
+  },
+  {
+   "index": 469,
+   "status": "failed",
+   "start": 2923.8,
+   "end": 2926.8,
+   "text": "背进去 背进去 放门了",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 9,
+    "ctc": 0,
+    "pseudo": 9,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 2
+   },
+   "rate": 3.0,
+   "db": -18.4,
+   "silence": 0.167,
+   "conf": null
+  },
+  {
+   "index": 472,
+   "status": "failed",
+   "start": 2947.8,
+   "end": 2949.8,
+   "text": "OKOKOK",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 6,
+    "ctc": 0,
+    "pseudo": 6,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 3.0,
+   "db": -27.2,
+   "silence": 0.1,
+   "conf": null
+  },
+  {
+   "index": 494,
+   "status": "failed",
+   "start": 3047.8,
+   "end": 3048.8,
+   "text": "换弹中",
+   "tags": [
+    "short_text<=3",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 3,
+    "ctc": 0,
+    "pseudo": 3,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 3.0,
+   "db": -19.5,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 497,
+   "status": "failed",
+   "start": 3053.8,
+   "end": 3054.8,
+   "text": "电刺",
+   "tags": [
+    "short_text<=3",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 2,
+    "ctc": 0,
+    "pseudo": 2,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 2.0,
+   "db": -24.3,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 498,
+   "status": "failed",
+   "start": 3056.8,
+   "end": 3057.8,
+   "text": "电刺",
+   "tags": [
+    "short_text<=3",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 2,
+    "ctc": 0,
+    "pseudo": 2,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 2.0,
+   "db": -24.8,
+   "silence": 0.15,
+   "conf": null
+  },
+  {
+   "index": 499,
+   "status": "failed",
+   "start": 3057.8,
+   "end": 3058.8,
+   "text": "电刺",
+   "tags": [
+    "short_text<=3",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 2,
+    "ctc": 0,
+    "pseudo": 2,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 2.0,
+   "db": -19.1,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 500,
+   "status": "failed",
+   "start": 3058.8,
+   "end": 3059.8,
+   "text": "电刺",
+   "tags": [
+    "short_text<=3",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 2,
+    "ctc": 0,
+    "pseudo": 2,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 2.0,
+   "db": -28.8,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 511,
+   "status": "failed",
+   "start": 3125.8,
+   "end": 3126.8,
+   "text": "上面发了是吗",
+   "tags": [
+    "silence_ratio>50%",
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 6,
+    "ctc": 2,
+    "pseudo": 4,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 6.0,
+   "db": -28.7,
+   "silence": 0.65,
+   "conf": 0.985
+  },
+  {
+   "index": 521,
+   "status": "failed",
+   "start": 3140.8,
+   "end": 3141.8,
+   "text": "是一点多",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 4,
+    "ctc": 0,
+    "pseudo": 4,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 4.0,
+   "db": -21.9,
+   "silence": 0.4,
+   "conf": null
+  },
+  {
+   "index": 550,
+   "status": "failed",
+   "start": 3243.8,
+   "end": 3244.8,
+   "text": "先探讨虚实",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 5,
+    "ctc": 0,
+    "pseudo": 5,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 5.0,
+   "db": -22.4,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 560,
+   "status": "failed",
+   "start": 3278.8,
+   "end": 3279.8,
+   "text": "进进进",
+   "tags": [
+    "short_text<=3",
+    "silence_ratio>50%",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 3,
+    "ctc": 0,
+    "pseudo": 3,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 3.0,
+   "db": -31.5,
+   "silence": 0.65,
+   "conf": null
+  },
+  {
+   "index": 561,
+   "status": "failed",
+   "start": 3279.8,
+   "end": 3281.8,
+   "text": "关门了",
+   "tags": [
+    "short_text<=3",
+    "low_rate<2字/秒",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 3,
+    "ctc": 0,
+    "pseudo": 3,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 1.5,
+   "db": -23.4,
+   "silence": 0.45,
+   "conf": null
+  },
+  {
+   "index": 562,
+   "status": "failed",
+   "start": 3281.8,
+   "end": 3283.8,
+   "text": "我精彩",
+   "tags": [
+    "short_text<=3",
+    "low_rate<2字/秒",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 3,
+    "ctc": 0,
+    "pseudo": 3,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 1.5,
+   "db": -34.8,
+   "silence": 0.05,
+   "conf": null
+  },
+  {
+   "index": 563,
+   "status": "failed",
+   "start": 3283.8,
+   "end": 3293.8,
+   "text": "我没听到",
+   "tags": [
+    "low_rate<2字/秒",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 4,
+    "ctc": 0,
+    "pseudo": 4,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 0.4,
+   "db": -17.3,
+   "silence": 0.125,
+   "conf": null
+  },
+  {
+   "index": 564,
+   "status": "failed",
+   "start": 3293.8,
+   "end": 3300.8,
+   "text": "见到了",
+   "tags": [
+    "short_text<=3",
+    "low_rate<2字/秒",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 3,
+    "ctc": 0,
+    "pseudo": 3,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 0.43,
+   "db": -17.9,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 569,
+   "status": "failed",
+   "start": 3312.8,
+   "end": 3314.8,
+   "text": "OKOKOKOK",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 8,
+    "ctc": 0,
+    "pseudo": 8,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 4.0,
+   "db": -16.3,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 575,
+   "status": "failed",
+   "start": 3325.8,
+   "end": 3327.8,
+   "text": "OK",
+   "tags": [
+    "short_text<=3",
+    "low_rate<2字/秒",
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 2,
+    "ctc": 0,
+    "pseudo": 2,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 1.0,
+   "db": -23.3,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 588,
+   "status": "failed",
+   "start": 3388.8,
+   "end": 3389.8,
+   "text": "众所周知了",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 5,
+    "ctc": 0,
+    "pseudo": 5,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 5.0,
+   "db": -18.4,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 589,
+   "status": "failed",
+   "start": 3389.8,
+   "end": 3390.8,
+   "text": "哎已经开了",
+   "tags": [
+    "coverage<50%",
+    "conf_missing",
+    "reason:no_viterbi_path"
+   ],
+   "chars": {
+    "supported": 5,
+    "ctc": 0,
+    "pseudo": 5,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 5.0,
+   "db": -16.0,
+   "silence": 0.0,
+   "conf": null
+  },
+  {
+   "index": 595,
+   "status": "failed",
+   "start": 3408.8,
+   "end": 3415.8,
+   "text": "你们也看刘继东直播吗",
+   "tags": [
+    "low_rate<2字/秒",
+    "coverage<50%"
+   ],
+   "chars": {
+    "supported": 10,
+    "ctc": 4,
+    "pseudo": 6,
+    "unsupported": 0,
+    "punctuation": 0,
+    "whitespace": 0
+   },
+   "rate": 1.43,
+   "db": -16.8,
+   "silence": 0.0,
+   "conf": 0.979
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "total": {
+  "pass": 49,
+  "fail": 0,
+  "skip": 1
+ },
+ "suites": [
+  {
+   "suite": "app/selftest_core.py",
+   "pass": 30,
+   "fail": 0,
+   "skip": 0,
+   "rc": 0
+  },
+  {
+   "suite": "test_align_pipeline",
+   "pass": 7,
+   "fail": 0,
+   "skip": 0,
+   "rc": 0
+  },
+  {
+   "suite": "test_cache",
+   "pass": 7,
+   "fail": 0,
+   "skip": 0,
+   "rc": 0
+  },
+  {
+   "suite": "test_compat(round94)",
+   "pass": 1,
+   "fail": 0,
+   "skip": 0,
+   "rc": 0
+  },
+  {
+   "suite": "test_cancel(round94)",
+   "pass": 1,
+   "fail": 0,
+   "skip": 0,
+   "rc": 0
+  },
+  {
+   "suite": "summary",
+   "pass": 1,
+   "fail": 0,
+   "skip": 0,
+   "rc": 0
+  },
+  {
+   "suite": "analyze60",
+   "pass": 1,
+   "fail": 0,
+   "skip": 0,
+   "rc": 0
+  },
+  {
+   "suite": "verify_export",
+   "pass": 1,
+   "fail": 0,
+   "skip": 0,
+   "rc": 0
+  },
+  {
+   "suite": "ground_truth(人工标注)",
+   "pass": 0,
+   "fail": 0,
+   "skip": 1,
+   "rc": 0,
+   "note": "模板已生成，human_start/human_end 未填，无法计算真实误差"
+  }
+ ]
+}

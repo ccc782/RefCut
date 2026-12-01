@@ -1,0 +1,63 @@
+{
+ "ok": true,
+ "cacheDir": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut95-cache-ckyhbccr\\cache",
+ "cases": [
+  {
+   "case": "first_miss",
+   "ok": true,
+   "detail": {
+    "cacheHits": 0,
+    "status": "aligned",
+    "afp": "real.wav:7859986:9cbbe39eef2ca16380ac"
+   }
+  },
+  {
+   "case": "second_hit",
+   "ok": true,
+   "detail": {
+    "cacheHits": 1
+   }
+  },
+  {
+   "case": "same_size_same_mtime_new_content",
+   "ok": true,
+   "detail": {
+    "hit": 0,
+    "size": 7859986,
+    "afp": "real.wav:7859986:82e7e9737545839424cc"
+   }
+  },
+  {
+   "case": "tokens_change",
+   "ok": true,
+   "detail": {
+    "hit": 0,
+    "tokensFingerprint": "tokens.txt:315912:37e26c76f52bb5961f40"
+   }
+  },
+  {
+   "case": "model_fingerprint",
+   "ok": true,
+   "detail": {
+    "real": "model.int8.onnx:239233841:0060c1f39c2034cfd614",
+    "fake": "fake.onnx:65536:595622090c7368ee7c50"
+   }
+  },
+  {
+   "case": "algo_version_change",
+   "ok": true,
+   "detail": {
+    "hit": 0,
+    "algo": "ctc-align-3-test"
+   }
+  },
+  {
+   "case": "corrupt_cache_recovery",
+   "ok": true,
+   "detail": {
+    "hit": 0,
+    "recoveredStatus": "aligned"
+   }
+  }
+ ]
+}

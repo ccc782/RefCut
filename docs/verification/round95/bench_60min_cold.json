@@ -1,0 +1,10 @@
+{
+ "measuredAt": "2026-12-01 13:38:23",
+ "wallSeconds": 63.351,
+ "aligned": 486,
+ "partial": 112,
+ "failed": 42,
+ "device": "cpu",
+ "segments": 640,
+ "duration": 3600.02
+}

@@ -648,27 +648,81 @@ def to_srt(segments):
     return "\n".join(lines)
 
 
+def _wtext(w):
+    return str(w.get("word") or w.get("text") or "")
+
+
+def _cue_from_words(buf, seg_index):
+    """一组词 → 字幕条，并把字符级对齐状态一起带上。"""
+    text = "".join(_wtext(w) for w in buf).strip()
+    if not text:
+        return None
+    chars = [w for w in buf
+             if (w.get("alignmentMethod") or "") not in ("punctuation", "whitespace")]
+    ctc = [w for w in chars if w.get("alignmentMethod") == "ctc"]
+    pseudo = [w for w in chars if w.get("alignmentMethod") == "pseudo"]
+    unsupported = [w for w in chars if w.get("alignmentMethod") == "unsupported"]
+    if chars and len(ctc) == len(chars):
+        status = "aligned"
+    elif ctc:
+        status = "partial"
+    else:
+        status = "pseudo"
+    if unsupported:
+        # 有词表外的字就不算完整对齐，哪怕其余字全是 CTC。
+        status = "partial"
+    method = ("ctc" if chars and len(ctc) == len(chars)
+              else "mixed" if ctc else "pseudo")
+    confs = [w.get("confidence") for w in ctc if w.get("confidence") is not None]
+    conf = round(sum(confs) / len(confs), 4) if confs else None
+    return {
+        "start": round(float(buf[0]["start"]), 3),
+        "end": round(float(buf[-1]["end"]), 3),
+        "text": text,
+        "alignmentStatus": status,
+        "alignmentMethod": method,
+        "alignmentConfidence": conf,
+        "alignmentChars": {"ctc": len(ctc), "pseudo": len(pseudo),
+                           "unsupported": len(unsupported), "total": len(chars)},
+        "sourceSegments": [seg_index],
+        "words": [{"text": _wtext(w),
+                   "start": round(float(w["start"]), 3),
+                   "end": round(float(w["end"]), 3),
+                   "method": w.get("alignmentMethod") or "",
+                   "status": w.get("alignmentStatus") or "",
+                   "confidence": w.get("confidence"),
+                   "segmentIndex": seg_index} for w in buf],
+    }
+
+
 def to_captions(segments, max_chars=16, max_dur=4.0, min_dur=0.6):
-    """把逐句转写切成字幕条（一行不超过 max_chars 字）。"""
+    """把逐句转写切成字幕条（一行不超过 max_chars 字）。
+
+    返回值兼容老的 start/end/text，同时带字符级对齐状态：
+    alignmentStatus / alignmentMethod / alignmentConfidence /
+    alignmentChars / sourceSegments / words。
+    """
     cues = []
-    for s in segments:
+    for si, s in enumerate(segments):
         text = (s.get("text") or "").strip()
         if not text:
             continue
         words = s.get("words") or []
         if words:
-            buf, t0 = [], None
+            buf = []
             for w in words:
-                if t0 is None:
-                    t0 = w["start"]
-                buf.append(w["word"])
-                joined = "".join(buf).strip()
-                if len(joined) >= max_chars or (w["end"] - t0) >= max_dur:
-                    cues.append({"start": t0, "end": w["end"], "text": joined})
-                    buf, t0 = [], None
+                buf.append(w)
+                joined = "".join(_wtext(x) for x in buf).strip()
+                dur = float(w["end"]) - float(buf[0]["start"])
+                if len(joined) >= max_chars or dur >= max_dur:
+                    cue = _cue_from_words(buf, si)
+                    if cue:
+                        cues.append(cue)
+                    buf = []
             if buf:
-                cues.append({"start": t0, "end": words[-1]["end"],
-                             "text": "".join(buf).strip()})
+                cue = _cue_from_words(buf, si)
+                if cue:
+                    cues.append(cue)
         else:
             # 没有词级时间戳就按字数均分
             n = max(1, len(text) // max_chars + (1 if len(text) % max_chars else 0))
@@ -678,20 +732,52 @@ def to_captions(segments, max_chars=16, max_dur=4.0, min_dur=0.6):
                 if piece:
                     cues.append({"start": s["start"] + k * step,
                                  "end": s["start"] + (k + 1) * step,
-                                 "text": piece})
-    return [c for c in cues if c["end"] - c["start"] >= min_dur * 0.5]
+                                 "text": piece,
+                                 "alignmentStatus": "pseudo",
+                                 "alignmentMethod": "pseudo",
+                                 "alignmentConfidence": None,
+                                 "alignmentChars": {"ctc": 0, "pseudo": len(piece),
+                                                    "unsupported": 0,
+                                                    "total": len(piece)},
+                                 "sourceSegments": [si],
+                                 "words": []})
+    # 过短的条不能直接丢（会丢字）：只把展示时长补到 120 ms，
+    # words 里的原始时间不动，并在 cue 上标明这是展示补偿。
+    out = []
+    for c in cues:
+        if not c.get("text"):
+            continue
+        if c["end"] - c["start"] < min_dur * 0.5:
+            c["displayExtended"] = True
+            c["end"] = round(c["start"] + max(0.12, c["end"] - c["start"]), 3)
+        out.append(c)
+    return out
 
 
 def captions_to_clips(cues, track="T1", limit=None):
-    """字幕条 → 可以塞进 Doc.add_clips 的条目。"""
+    """字幕条 → 可以塞进 Doc.add_clips 的条目。
+
+    caption 子对象保留字符级来源；Doc._norm_clip 会原样收下，预览/导出
+    仍只读 start/duration，不受影响。
+    """
     out = []
     for c in cues:
         dur = round(c["end"] - c["start"], 3)
         if dur <= 0.05:
             continue
-        out.append({"start": round(c["start"], 3),
-                    "duration": dur, "srcStart": 0, "srcEnd": dur,
-                    "text": c["text"]})
+        item = {"start": round(c["start"], 3),
+                "duration": dur, "srcStart": 0, "srcEnd": dur,
+                "text": c["text"]}
+        if c.get("alignmentStatus"):
+            item["caption"] = {
+                "status": c.get("alignmentStatus"),
+                "method": c.get("alignmentMethod"),
+                "confidence": c.get("alignmentConfidence"),
+                "chars": c.get("alignmentChars") or {},
+                "sourceSegments": c.get("sourceSegments") or [],
+                "words": c.get("words") or [],
+            }
+        out.append(item)
         if limit and len(out) >= limit:
             break
     return out

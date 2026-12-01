@@ -53,6 +53,28 @@ _VOCAB = None
 _CMVN = None
 _LAST = {}
 
+# 字符分类：unsupported 绝不能伪装成 punctuation。
+CHAR_PUNCT = "punctuation"
+CHAR_SPACE = "whitespace"
+CHAR_SUPPORTED = "supported"
+CHAR_UNSUPPORTED = "unsupported"
+
+# 改对齐算法、特征或阈值时必须动它，否则旧缓存会冒充新结果。
+ALGO_VERSION = "ctc-align-2"
+FP_VERSION = 2
+FP_CHUNK = 1 << 20
+
+# 字符级异常检测阈值。只报警，不直接判失败。
+DEFAULT_CHECKS = {
+    "seg_slack": 0.25,        # 允许超出 segment 边界的余量（秒）
+    "min_ctc": 0.010,         # 单字短于 10 ms 只 warning
+    "max_ctc": 0.450,         # 单字长于 450 ms 只 warning（拖音/连读）
+    "overlap": 0.050,         # 相邻 CTC 字允许 50 ms 内重叠
+    "same_point_eps": 0.002,  # 起点差小于 2 ms 视为挤在同一点
+    "cluster_max": 6,         # 连续 >6 个字同起点判 invalid
+    "edge_window": 0.10,      # 贴 segment 首尾 100 ms 视为贴边
+    "edge_ratio": 0.50,       # 超过一半 CTC 字贴边判 warning
+}
 
 def available():
     if not (MODEL.exists() and TOKENS.exists()):
@@ -106,8 +128,8 @@ def _cmvn():
     global _CMVN
     if _CMVN is not None:
         return _CMVN
-    import onnxruntime as ort
-    s = ort.InferenceSession(str(MODEL), providers=["CPUExecutionProvider"])
+    # 复用对齐会话，避免为了读 metadata 再加载一次 239 MB 模型。
+    s, _, _ = _session()
     meta = s.get_modelmeta().custom_metadata_map
     neg = np.array([float(x) for x in meta["neg_mean"].split(",")], np.float32)
     inv = np.array([float(x) for x in meta["inv_stddev"].split(",")], np.float32)
@@ -153,9 +175,13 @@ def _session():
 
 def reset():
     """释放 session（换模型 / 显存紧张时用）。"""
-    global _SESS, _SESS_DEV, _SESS_WHY
+    global _SESS, _SESS_DEV, _SESS_WHY, _VOCAB, _CMVN
     _SESS = None
     _SESS_DEV = _SESS_WHY = ""
+    _VOCAB = None
+    _CMVN = None
+    # _CHAR_IDS 是按词表懒加载的，tokens 换了必须一起清。
+    globals().pop("_CHAR_IDS", None)
 
 
 def _fbank(samples, sr):
@@ -294,18 +320,44 @@ def _label_pseudo(seg):
     for w in seg.get("words") or []:
         if not w.get("alignmentMethod"):
             w["alignmentMethod"] = "pseudo"
+        if not w.get("alignmentStatus"):
+            w["alignmentStatus"] = "pseudo"
+
+
+def _mark_failed(seg, reason, n_supported=0, n_unsupported=0,
+                 n_punct=0, n_space=0):
+    """失败也把状态写全，别让统计脚本靠猜。"""
+    seg["alignmentStatus"] = "failed"
+    seg["alignmentReason"] = reason
+    seg["alignmentMethod"] = "none" if reason == "empty_text" else "pseudo"
+    seg["alignmentChars"] = {
+        "supported": n_supported, "ctc": 0, "pseudo": n_supported,
+        "unsupported": n_unsupported,
+        "punctuation": n_punct, "whitespace": n_space,
+    }
+    _label_pseudo(seg)
 
 
 def _targets(text):
-    """文本 → [(char, token_id or None)]；标点单独标记，不参与 CTC。"""
+    """文本 → [(char, token_id, kind)]。
+
+    kind 只有四种：punctuation / whitespace / supported / unsupported。
+    词表里没有的字必须标 unsupported，不能塞进标点分支。
+    """
     ids = _char_ids()
     out = []
     for ch in text:
-        if ch in _PUNCT or ch.isspace():
-            out.append((ch, None))
+        if ch.isspace():
+            out.append((ch, None, CHAR_SPACE))
+            continue
+        if ch in _PUNCT:
+            out.append((ch, None, CHAR_PUNCT))
             continue
         tid = ids.get(ch)
-        out.append((ch, tid))
+        if tid is None:
+            out.append((ch, None, CHAR_UNSUPPORTED))
+        else:
+            out.append((ch, tid, CHAR_SUPPORTED))
     return out
 
 
@@ -313,17 +365,178 @@ def _frame_time(i):
     return max(0.0, (i * LFR_N - (LFR_M - 1) // 2) * FRAME_SHIFT)
 
 
-def _audio_fp(path):
+def _file_fp(path, full=False):
+    """内容指纹：小文件全量，大文件头/中/尾各 1 MB。
+
+    不用 mtime：同大小、同 mtime 的内容替换也必须让缓存失效。
+    分块指纹的碰撞风险是"改动恰好全部落在三个采样块之外"，对音视频
+    转码/替换这种整文件级变化不成立；文件大小和块哈希会一起变。
+    """
     try:
-        st = Path(path).stat()
-        return f"{Path(path).name}:{st.st_size}:{st.st_mtime_ns}"
+        p = Path(path)
+        st = p.stat()
+        h = hashlib.sha1()
+        h.update(f"{FP_VERSION}:{st.st_size}".encode())
+        with p.open("rb") as f:
+            if full or st.st_size <= 2 * FP_CHUNK:
+                for blk in iter(lambda: f.read(FP_CHUNK), b""):
+                    h.update(blk)
+            else:
+                h.update(f.read(FP_CHUNK))
+                f.seek(max(0, st.st_size // 2 - FP_CHUNK // 2))
+                h.update(f.read(FP_CHUNK))
+                f.seek(max(0, st.st_size - FP_CHUNK))
+                h.update(f.read(FP_CHUNK))
+        return f"{p.name}:{st.st_size}:{h.hexdigest()[:20]}"
     except OSError:
         return str(path)
+
+
+# 兼容第 94 轮调用点；语义已从 stat 指纹换成内容指纹。
+_audio_fp = _file_fp
 
 
 def _cache_path(key):
     h = hashlib.sha1(key.encode("utf-8", "ignore")).hexdigest()[:24]
     return CACHE / f"align_{h}.json"
+
+
+def _load_cache(cp, text):
+    """读缓存前先验结构；坏了就当没命中，不能把转写拖挂。"""
+    try:
+        c = json.loads(cp.read_text(encoding="utf-8"))
+        if c.get("v") != ALGO_VERSION or c.get("text") != text:
+            return None
+        raw = c.get("spans")
+        if not isinstance(raw, list) or not raw:
+            return None
+        spans = []
+        for pair in raw:
+            if not (isinstance(pair, (list, tuple)) and len(pair) == 2):
+                return None
+            f0, f1 = int(pair[0]), int(pair[1])
+            if f0 < 0 or f1 <= f0:
+                return None
+            spans.append((f0, f1))
+        conf = c.get("conf")
+        if conf is not None:
+            if not isinstance(conf, list) or len(conf) != len(spans):
+                return None
+            conf = [float(x) for x in conf]
+        return spans, conf
+    except Exception:
+        return None
+
+
+def check_words(seg, audio_duration=None, thresholds=None):
+    """字符级质量检查。返回 [{index,char,level,reason,...}]。
+
+    warning 只提示；invalid 表示时间戳/状态已经不可信。调用方按需
+    把 aligned 降为 partial，不直接判整句失败。
+    """
+    th = dict(DEFAULT_CHECKS)
+    if thresholds:
+        th.update(thresholds)
+    words = seg.get("words") or []
+    seg_start = float(seg.get("start", 0.0))
+    seg_end = float(seg.get("end", 0.0))
+    seg_status = seg.get("alignmentStatus")
+    issues = []
+    prev_ctc_end = None
+    same_run = 0
+    prev_start = None
+    ctc_total = 0
+    ctc_edge = 0
+
+    def add(i, ch, level, reason, **kw):
+        issues.append({"index": i, "char": ch, "level": level,
+                       "reason": reason, **kw})
+
+    for i, w in enumerate(words):
+        ch = w.get("text") or w.get("word") or ""
+        method = w.get("alignmentMethod") or ""
+        s, e = w.get("start"), w.get("end")
+        if s is None or e is None:
+            add(i, ch, "invalid", "missing_time")
+            continue
+        try:
+            s, e = float(s), float(e)
+        except (TypeError, ValueError):
+            add(i, ch, "invalid", "bad_time_type")
+            continue
+        if e < s - 1e-6:
+            add(i, ch, "invalid", "end_before_start", start=s, end=e)
+        if s < -0.05:
+            add(i, ch, "invalid", "negative_start", start=s, end=e)
+        if audio_duration is not None and e > float(audio_duration) + 0.1:
+            add(i, ch, "invalid", "out_of_audio", start=s, end=e,
+                audio=str(round(float(audio_duration), 3)))
+        if s < seg_start - th["seg_slack"] or e > seg_end + th["seg_slack"]:
+            add(i, ch, "invalid", "out_of_segment", start=s, end=e,
+                segment=[round(seg_start, 3), round(seg_end, 3)])
+
+        if method in (CHAR_PUNCT, CHAR_SPACE):
+            if e - s > 1e-6:
+                add(i, ch, "invalid", "punct_has_duration", start=s, end=e)
+            prev_start = None
+            same_run = 0
+            continue
+        if method == "unsupported":
+            if w.get("alignmentStatus") != CHAR_UNSUPPORTED:
+                add(i, ch, "invalid", "unsupported_not_marked")
+            if e - s > 1e-6:
+                add(i, ch, "invalid", "unsupported_has_duration", start=s, end=e)
+            if w.get("confidence") is not None:
+                add(i, ch, "invalid", "unsupported_has_confidence")
+            prev_start = None
+            same_run = 0
+            continue
+        if method == "ctc":
+            ctc_total += 1
+            if w.get("alignmentStatus") == CHAR_UNSUPPORTED:
+                add(i, ch, "invalid", "unsupported_as_ctc")
+            dur = e - s
+            if dur < th["min_ctc"]:
+                add(i, ch, "warning", "too_short", start=s, end=e,
+                    duration=round(dur, 4))
+            if dur > th["max_ctc"]:
+                add(i, ch, "warning", "too_long", start=s, end=e,
+                    duration=round(dur, 4))
+            if prev_ctc_end is not None and s < prev_ctc_end - th["overlap"]:
+                add(i, ch, "warning", "overlap_prev",
+                    start=s, prev_end=round(prev_ctc_end, 3))
+            if s <= seg_start + th["edge_window"] or e >= seg_end - th["edge_window"]:
+                ctc_edge += 1
+            prev_ctc_end = e
+            if prev_start is not None and abs(s - prev_start) <= th["same_point_eps"]:
+                same_run += 1
+                if same_run >= th["cluster_max"]:
+                    add(i, ch, "invalid", "same_start_cluster",
+                        start=s, run=same_run + 1)
+            else:
+                same_run = 0
+            prev_start = s
+            continue
+        if method == "pseudo":
+            if w.get("confidence") is not None:
+                add(i, ch, "warning", "pseudo_has_confidence")
+            if not (w.get("estimatedTime") or w.get("alignmentStatus") in
+                    ("pseudo", "failed", "partial")):
+                add(i, ch, "warning", "pseudo_not_marked")
+            prev_start = None
+            same_run = 0
+            continue
+        add(i, ch, "invalid", "unknown_method", method=method)
+
+    if seg_status == "aligned":
+        bad = [w for w in words if w.get("alignmentMethod") in
+               ("pseudo", "unsupported")]
+        if bad:
+            add(-1, "", "invalid", "aligned_with_non_ctc")
+        if ctc_total and ctc_edge / ctc_total > th["edge_ratio"]:
+            add(-1, "", "warning", "mostly_at_segment_edges",
+                edge=ctc_edge, total=ctc_total)
+    return issues
 
 
 def align_segments(audio_path, segments, cancel=None, source=None,
@@ -363,7 +576,16 @@ def align_segments(audio_path, segments, cancel=None, source=None,
     samples = raw.astype(np.float32) * 32768.0
     dur = len(samples) / float(sr)
     meta["duration"] = round(dur, 2)
-    meta["audioFingerprint"] = _audio_fp(source or audio_path)
+    # 内容指纹只算一次：源视频可能 6 GB，不能每段都读一遍。
+    afp = _audio_fp(source or audio_path)
+    mfp = _file_fp(MODEL)
+    tfp = _file_fp(TOKENS, full=True)
+    meta["audioFingerprint"] = afp
+    meta["modelFingerprint"] = mfp
+    meta["tokensFingerprint"] = tfp
+    meta["algo"] = ALGO_VERSION
+    meta["issues"] = {"warning": 0, "invalid": 0}
+    meta["unsupportedChars"] = 0
     device = ""
     t0 = time.perf_counter()
     for n, seg in enumerate(segments or []):
@@ -374,54 +596,49 @@ def align_segments(audio_path, segments, cancel=None, source=None,
             break
         text = (seg.get("text") or "").strip()
         pairs = _targets(text)
-        words = [{"text": ch, "word": ch} for ch, _ in pairs]
-        ids = [tid for _, tid in pairs if tid is not None]
+        ids = [tid for _, tid, kind in pairs if kind == CHAR_SUPPORTED]
+        n_unsupported = sum(1 for _, _, k in pairs if k == CHAR_UNSUPPORTED)
+        n_punct = sum(1 for _, _, k in pairs if k == CHAR_PUNCT)
+        n_space = sum(1 for _, _, k in pairs if k == CHAR_SPACE)
+        meta["unsupportedChars"] += n_unsupported
         if not text or not ids:
             seg["words"] = seg.get("words") or []
-            seg["alignmentStatus"] = "failed"
-            seg["alignmentMethod"] = "none" if not text else "pseudo"
-            _label_pseudo(seg)
+            _mark_failed(seg, "empty_text" if not text else "no_supported_chars",
+                         len(ids), n_unsupported, n_punct, n_space)
             meta["failed"] += 1
             continue
         a = max(0.0, float(seg["start"]) - PAD)
         b = min(dur, float(seg["end"]) + PAD)
         if b - a < 0.25:
-            seg["alignmentStatus"] = "failed"
-            seg["alignmentMethod"] = "pseudo"
-            _label_pseudo(seg)
+            _mark_failed(seg, "segment_too_short", len(ids), n_unsupported,
+                         n_punct, n_space)
             meta["failed"] += 1
             continue
         key = json.dumps({
-            "v": 1, "audio": _audio_fp(source or audio_path),
-            "model": f"{MODEL.name}:{MODEL.stat().st_size}:{MODEL.stat().st_mtime_ns}",
+            "v": ALGO_VERSION, "audio": afp,
+            "model": mfp, "tokens": tfp,
+            "pad": PAD, "minConf": MIN_CONF,
             "a": round(a, 3), "b": round(b, 3), "text": text,
             "lfr": [LFR_M, LFR_N]}, ensure_ascii=False, sort_keys=True)
         cp = _cache_path(key)
         spans, confs = None, None
         if use_cache and cp.exists():
-            try:
-                c = json.loads(cp.read_text(encoding="utf-8"))
-                spans, confs = c.get("spans"), c.get("conf")
-                if spans:
-                    meta["cacheHits"] += 1
-                else:
-                    spans = None
-            except Exception:
-                spans = None
+            got = _load_cache(cp, text)
+            if got:
+                spans, confs = got
+                meta["cacheHits"] += 1
         if spans is None:
             chunk = samples[int(a * sr): int(b * sr)]
             logp, device = _emissions(chunk, sr)
             if logp is None:
-                seg["alignmentStatus"] = "failed"
-                seg["alignmentMethod"] = "pseudo"
-                _label_pseudo(seg)
+                _mark_failed(seg, "emission_failed", len(ids), n_unsupported,
+                             n_punct, n_space)
                 meta["failed"] += 1
                 continue
             spans, complete = _viterbi(logp, ids)
             if not spans:
-                seg["alignmentStatus"] = "failed"
-                seg["alignmentMethod"] = "pseudo"
-                _label_pseudo(seg)
+                _mark_failed(seg, "no_viterbi_path", len(ids), n_unsupported,
+                             n_punct, n_space)
                 meta["failed"] += 1
                 continue
             confs = []
@@ -430,30 +647,48 @@ def align_segments(audio_path, segments, cancel=None, source=None,
                 confs.append(round(float(p.mean()), 4))
             try:
                 CACHE.mkdir(parents=True, exist_ok=True)
-                cp.write_text(json.dumps({"spans": spans, "conf": confs,
-                                          "a": a, "b": b, "text": text},
+                cp.write_text(json.dumps({"v": ALGO_VERSION, "spans": spans,
+                                          "conf": confs, "a": a, "b": b,
+                                          "text": text},
                                          ensure_ascii=False), encoding="utf-8")
             except OSError:
                 pass
         complete = len(spans) == len(ids)
         # 帧 → 绝对时间
-        times = [(_frame_time(f0) + a, _frame_time(f1) + a) for f0, f1 in spans]
+        seg_s = float(seg["start"])
+        seg_e = float(seg["end"])
+        times = [(max(seg_s, min(_frame_time(f0) + a, seg_e)),
+                  max(seg_s, min(_frame_time(f1) + a, seg_e)))
+                 for f0, f1 in spans]
         ki = 0
-        prev_end = float(seg["start"])
+        prev_end = seg_s
         out = []
         used = 0
         # 没被声学覆盖到的尾部字（通常是 Whisper 多写/幻觉）按剩余时间均分，
         # 每个字自己标 pseudo，句子标 partial —— 不冒充 aligned。
         rest = len(ids) - len(spans)
-        tail_start = times[-1][1] if times else float(seg["start"])
-        tail_end = max(tail_start + 0.05, float(seg["end"]))
-        tail_step = (tail_end - tail_start) / rest if rest > 0 else 0.0
+        tail_start = times[-1][1] if times else seg_s
+        tail_start = max(seg_s, min(tail_start, seg_e))
+        tail_end = seg_e
+        tail_step = max(0.0, (tail_end - tail_start)) / rest if rest > 0 else 0.0
         tail_i = 0
-        for ch, tid in pairs:
-            if tid is None:
+        for ch, tid, kind in pairs:
+            if kind in (CHAR_PUNCT, CHAR_SPACE):
                 out.append({"word": ch, "text": ch,
                             "start": round(prev_end, 3), "end": round(prev_end, 3),
-                            "confidence": 0.0, "alignmentMethod": "punctuation"})
+                            "confidence": 0.0, "alignmentMethod": kind,
+                            "alignmentStatus": kind})
+                continue
+            if kind == CHAR_UNSUPPORTED:
+                # 词表里没有这个字：保留原文，零宽占位，明确标 unsupported。
+                # 不给它任何"看起来精确"的语音时间。
+                out.append({"word": ch, "text": ch,
+                            "start": round(prev_end, 3), "end": round(prev_end, 3),
+                            "confidence": None,
+                            "alignmentMethod": "unsupported",
+                            "alignmentStatus": CHAR_UNSUPPORTED,
+                            "estimatedTime": True,
+                            "reason": "char_not_in_vocab"})
                 continue
             if ki >= len(spans):
                 s0 = tail_start + tail_i * tail_step
@@ -461,17 +696,19 @@ def align_segments(audio_path, segments, cancel=None, source=None,
                 tail_i += 1
                 out.append({"word": ch, "text": ch,
                             "start": round(s0, 3), "end": round(s1, 3),
-                            "confidence": None, "alignmentMethod": "pseudo"})
+                            "confidence": None, "alignmentMethod": "pseudo",
+                            "alignmentStatus": "pseudo", "estimatedTime": True})
                 prev_end = s1
                 continue
             s0, s1 = times[ki]
-            s0 = max(float(seg["start"]), min(s0, float(seg["end"])))
-            s1 = max(s0 + 0.02, min(s1, float(seg["end"])))
+            s0 = max(seg_s, min(s0, max(seg_s, seg_e - 0.01)))
+            s1 = min(seg_e, max(s1, s0 + 0.01))
             prev_end = s1
             out.append({"word": ch, "text": ch,
                         "start": round(s0, 3), "end": round(s1, 3),
                         "confidence": confs[ki] if confs else None,
-                        "alignmentMethod": "ctc"})
+                        "alignmentMethod": "ctc",
+                        "alignmentStatus": "aligned"})
             ki += 1
             used += 1
         seg["words"] = out
@@ -480,11 +717,13 @@ def align_segments(audio_path, segments, cancel=None, source=None,
         phrases = []
         buf = []
         for w in out:
-            if w.get("alignmentMethod") == "punctuation":
+            if w.get("alignmentMethod") == CHAR_PUNCT:
                 if buf:
                     phrases.append({"text": "".join(x["text"] for x in buf),
                                     "start": buf[0]["start"], "end": buf[-1]["end"]})
                     buf = []
+                continue
+            if w.get("alignmentMethod") == CHAR_SPACE:
                 continue
             if buf and float(w["start"]) - float(buf[-1]["end"]) >= 0.35:
                 phrases.append({"text": "".join(x["text"] for x in buf),
@@ -500,15 +739,31 @@ def align_segments(audio_path, segments, cancel=None, source=None,
         mean_conf = float(np.mean(vals)) if vals else 0.0
         seg["alignmentConfidence"] = round(mean_conf, 4)
         seg["alignmentMethod"] = "ctc" if used else "pseudo"
-        if used == len(ids) and mean_conf >= MIN_CONF:
-            seg["alignmentStatus"] = "aligned"
-            meta["aligned"] += 1
+        seg["alignmentChars"] = {
+            "supported": len(ids), "ctc": used,
+            "pseudo": max(0, len(ids) - used),
+            "unsupported": n_unsupported,
+            "punctuation": sum(1 for _, _, k in pairs if k == CHAR_PUNCT),
+            "whitespace": sum(1 for _, _, k in pairs if k == CHAR_SPACE),
+        }
+        if used == len(ids) and mean_conf >= MIN_CONF and n_unsupported == 0:
+            status = "aligned"
         elif used >= max(1, int(len(ids) * 0.5)):
-            seg["alignmentStatus"] = "partial"
-            meta["partial"] += 1
+            status = "partial"
         else:
-            seg["alignmentStatus"] = "failed"
-            meta["failed"] += 1
+            status = "failed"
+        issues = check_words(seg, dur)
+        if issues:
+            seg["alignmentIssues"] = issues
+            for it in issues:
+                meta["issues"][it["level"]] = meta["issues"].get(it["level"], 0) + 1
+            bad = [it for it in issues if it["level"] == "invalid"]
+            if bad and status == "aligned":
+                # 句级平均置信度高，但字级检查不过：降为 partial，不装完整。
+                status = "partial"
+                seg["alignmentReason"] = bad[0]["reason"]
+        seg["alignmentStatus"] = status
+        meta[status] += 1
         if progress and n % 10 == 0:
             progress(f"对齐 {n + 1}/{len(segments)} 段……")
     meta["device"] = device or _SESS_DEV or "cpu"

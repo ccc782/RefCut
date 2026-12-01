@@ -1,0 +1,57 @@
+{
+ "name": "4min",
+ "video": "clip_talk_4min.mp4",
+ "asr": {
+  "segments": 26,
+  "duration": 245.62
+ },
+ "alignment": {
+  "engine": "sensevoice-ctc",
+  "model": "model.int8.onnx",
+  "device": "cpu",
+  "segments": 26,
+  "aligned": 24,
+  "partial": 1,
+  "failed": 1,
+  "duration": 245.62,
+  "cacheHits": 0,
+  "error": "",
+  "audioFingerprint": "clip_talk_4min.mp4:58219005:875d04f23ca119d7b5f1",
+  "modelFingerprint": "model.int8.onnx:239233841:0060c1f39c2034cfd614",
+  "tokensFingerprint": "tokens.txt:315894:8a98a1fdd74fe1738e8d",
+  "algo": "ctc-align-2",
+  "issues": {
+   "warning": 0,
+   "invalid": 0
+  },
+  "unsupportedChars": 0,
+  "seconds": 5.137,
+  "status": "partial"
+ },
+ "wallSeconds": 7.139,
+ "stats": {
+  "chars": 1859,
+  "ctcChars": 1692,
+  "pseudoChars": 5,
+  "deltaVsPseudo": {
+   "mean": 0.455,
+   "p50": 0.319,
+   "p90": 1.04,
+   "max": 4.44
+  },
+  "alignedGapsOver250ms": 25,
+  "pseudoGapsOver250ms": 31
+ },
+ "vram": {
+  "known": false,
+  "state": "unknown",
+  "gpu": "AMD Radeon RX 7650 GRE",
+  "totalMB": 4095,
+  "usedMB": -1,
+  "freeMB": -1,
+  "processMB": 0,
+  "source": "process-counter",
+  "reason": "AMD/Intel 无全局已用显存接口；只能读进程专用占用（gpuMemorySource=process）"
+ },
+ "device": "cpu"
+}

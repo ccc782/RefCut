@@ -76,7 +76,7 @@ def _words_of(doc, asset_id=None):
         return "", []
     segs = a.get("transcript") or []
     words = []
-    for seg in segs:
+    for si, seg in enumerate(segs):
         raw = seg.get("words") or []
         if raw:
             items = raw
@@ -97,9 +97,48 @@ def _words_of(doc, asset_id=None):
             e = _num(w.get("end"), s)
             if e <= s:
                 e = s + 0.05
-            words.append({"text": text, "s": s, "e": e, "seg": len(words)})
+            words.append({"text": text, "s": s, "e": e, "seg": len(words),
+                          "segIndex": si,
+                          "method": w.get("alignmentMethod") or
+                          ("" if raw else "pseudo"),
+                          "status": w.get("alignmentStatus") or
+                          ("" if raw else "pseudo"),
+                          "conf": w.get("confidence")})
     words.sort(key=lambda w: w["s"])
     return a.get("id") or "", words
+
+
+def _cue_words(buf):
+    """一组词 → 带字符级状态的字幕条。"""
+    text = "".join(w["text"] for w in buf).strip()
+    chars = [w for w in buf if w.get("method") not in ("punctuation", "whitespace")]
+    ctc = [w for w in chars if w.get("method") == "ctc"]
+    pseudo = [w for w in chars if w.get("method") == "pseudo"]
+    unsupported = [w for w in chars if w.get("method") == "unsupported"]
+    if chars and len(ctc) == len(chars):
+        status = "aligned"
+    elif ctc:
+        status = "partial"
+    else:
+        status = "pseudo"
+    if unsupported:
+        status = "partial"
+    confs = [w.get("conf") for w in ctc if w.get("conf") is not None]
+    return {
+        "text": text,
+        "alignmentStatus": status,
+        "alignmentMethod": ("ctc" if chars and len(ctc) == len(chars)
+                            else "mixed" if ctc else "pseudo"),
+        "alignmentConfidence": round(sum(confs) / len(confs), 4) if confs else None,
+        "alignmentChars": {"ctc": len(ctc), "pseudo": len(pseudo),
+                           "unsupported": len(unsupported), "total": len(chars)},
+        "sourceSegments": sorted({w.get("segIndex") for w in buf
+                                  if w.get("segIndex") is not None}),
+        "words": [{"text": w["text"], "start": round(w["s"], 3),
+                   "end": round(w["e"], 3), "method": w.get("method") or "",
+                   "status": w.get("status") or "", "confidence": w.get("conf"),
+                   "segmentIndex": w.get("segIndex")} for w in buf],
+    }
 
 
 def _cues(mapped, max_chars=MAX_CHARS):
@@ -111,18 +150,21 @@ def _cues(mapped, max_chars=MAX_CHARS):
         if t0 is None:
             t0, buf = w["s"], []
         gap = (w["s"] - prev_e) if prev_e is not None else 0.0
-        text = "".join(buf)
+        text = "".join(x["text"] for x in buf)
         # 跨剪接点必须断行：切过一刀，字幕也跟着分成两条，像剪映那样
         splice = prev_clip is not None and w.get("clip") != prev_clip
         if buf and (splice or gap > MAX_GAP or len(text) >= max_chars
                     or (w["e"] - t0) > MAX_DUR):
-            cues.append({"start": t0, "end": prev_e, "text": text.strip()})
+            cues.append({"start": t0, "end": prev_e, "text": text.strip(),
+                         **_cue_words(buf)})
             t0, buf = w["s"], []
         prev_clip = w.get("clip")
-        buf.append(w["text"])
+        buf.append(w)
         prev_e = w["e"]
     if buf:
-        cues.append({"start": t0, "end": prev_e, "text": "".join(buf).strip()})
+        text = "".join(x["text"] for x in buf).strip()
+        cues.append({"start": t0, "end": prev_e, "text": text,
+                     **_cue_words(buf)})
     out = []
     for c in cues:
         text = c["text"].strip()
@@ -202,7 +244,11 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
             # 词尾落在被剪掉的缝里：保留半个字宽，别让整词消失
             e = s + max(0.08, min(0.30, w["e"] - w["s"]))
         mapped.append({"text": w["text"], "s": s, "e": e,
-                       "seg": w["seg"], "clip": slot})
+                       "seg": w["seg"], "clip": slot,
+                       "segIndex": w.get("segIndex"),
+                       "method": w.get("method") or "",
+                       "status": w.get("status") or "",
+                       "conf": w.get("conf")})
 
     cues = _cues(mapped, max_chars=max_chars)
     if manual:
@@ -229,14 +275,24 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
     added = []
     for cue in cues:
         dur = max(0.10, round(cue["end"] - cue["start"], 3))
-        item = doc._norm_clip({
+        payload = {
             "start": round(cue["start"], 3),
             "srcStart": 0.0,
             "srcEnd": dur,
             "duration": dur,
             "text": cue["text"],
             "style": "subtitle",
-        })
+        }
+        if cue.get("alignmentStatus"):
+            payload["caption"] = {
+                "status": cue.get("alignmentStatus"),
+                "method": cue.get("alignmentMethod"),
+                "confidence": cue.get("alignmentConfidence"),
+                "chars": cue.get("alignmentChars") or {},
+                "sourceSegments": cue.get("sourceSegments") or [],
+                "words": cue.get("words") or [],
+            }
+        item = doc._norm_clip(payload)
         item["id"] = doc._new_id("c")
         item["track"] = tid
         doc.clips.append(item)
