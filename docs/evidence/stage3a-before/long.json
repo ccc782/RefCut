@@ -1,0 +1,9026 @@
+{
+ "schema": "refcut.understanding/1",
+ "material": {
+  "id": "df66008f3fa7",
+  "path": "<MEDIA_DIR>\\刘旭东外网颜粉\\刘旭东跟limi老板懂得都懂_!开庭全是剧本_! #东东电竞 #东东电竞二创大赛 #刘旭东 #三角洲行动 @东东（东东电竞负责人）.mp4",
+  "name": "刘旭东跟limi老板懂得都懂_!开庭全是剧本_! #东东电竞 #东东电竞二创大赛 #刘旭东 #三角洲行动 @东东（东东电竞负责人）.mp4",
+  "duration": 2134.067,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "hasAudio": true,
+  "size": 518173271,
+  "transcriptSource": "inline",
+  "utteranceCount": 131
+ },
+ "version": {
+  "prompt": "u1",
+  "created": "2026-11-29 23:05:23",
+  "models": {
+   "window": "ag/agnes-3.0-flash",
+   "link": "ag/agnes-3.0-flash"
+  },
+  "transcript": "bc784c904dfb"
+ },
+ "scan": {
+  "duration": 2134.067,
+  "cutCount": 78,
+  "cuts": [
+   0.13,
+   914.73,
+   916.87,
+   1008.6,
+   1016.5,
+   1046.17,
+   1068.2,
+   1069.5,
+   1072.77,
+   1083.57,
+   1092.93,
+   1105.23,
+   1112.63,
+   1113.57,
+   1115.07,
+   1132.57,
+   1138.37,
+   1141.17,
+   1142.13,
+   1147.33,
+   1151.13,
+   1155.13,
+   1159.7,
+   1160.97,
+   1162.27,
+   1164.47,
+   1194.53,
+   1197.03,
+   1199.03,
+   1208.2,
+   1209.33,
+   1210.03,
+   1212.67,
+   1214.93,
+   1215.73,
+   1216.43,
+   1217.0,
+   1217.87,
+   1218.67,
+   1220.4,
+   1221.57,
+   1223.43,
+   1225.77,
+   1226.23,
+   1227.03,
+   1228.37,
+   1228.87,
+   1229.23,
+   1230.53,
+   1230.93,
+   1234.13,
+   1236.63,
+   1237.23,
+   1238.87,
+   1239.4,
+   1240.1,
+   1240.9,
+   1241.57,
+   1243.47,
+   1244.57,
+   1245.43,
+   1246.27,
+   1247.27,
+   1248.5,
+   1249.5,
+   1251.7,
+   1252.17,
+   1253.53,
+   1257.33,
+   1258.8,
+   1259.4,
+   1261.03,
+   1261.67,
+   1304.17,
+   1915.4,
+   2094.6,
+   2100.43,
+   2102.07
+  ],
+  "selected": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71
+  ],
+  "summary": {
+   "windows": 72,
+   "speechSeconds": 2096.7,
+   "utterances": 131,
+   "chars": 16951
+  }
+ },
+ "windows": [
+  {
+   "index": 0,
+   "start": 0.0,
+   "end": 30.0,
+   "speechSeconds": 35.4,
+   "speechDensity": 1.18,
+   "chars": 261,
+   "utterances": 2,
+   "cuts": 1,
+   "rmsMean": 0.0924,
+   "rmsPeak": 0.2067,
+   "rmsStd": 0.0487,
+   "priority": 3
+  },
+  {
+   "index": 1,
+   "start": 30.0,
+   "end": 60.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 325,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0917,
+   "rmsPeak": 0.1917,
+   "rmsStd": 0.0414,
+   "priority": 3
+  },
+  {
+   "index": 2,
+   "start": 60.0,
+   "end": 90.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 163,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0957,
+   "rmsPeak": 0.2043,
+   "rmsStd": 0.0428,
+   "priority": 3
+  },
+  {
+   "index": 3,
+   "start": 90.0,
+   "end": 120.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 347,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.09,
+   "rmsPeak": 0.2474,
+   "rmsStd": 0.0449,
+   "priority": 3
+  },
+  {
+   "index": 4,
+   "start": 120.0,
+   "end": 150.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 187,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0968,
+   "rmsPeak": 0.219,
+   "rmsStd": 0.0438,
+   "priority": 3
+  },
+  {
+   "index": 5,
+   "start": 150.0,
+   "end": 180.0,
+   "speechSeconds": 26.3,
+   "speechDensity": 0.878,
+   "chars": 215,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0958,
+   "rmsPeak": 0.2073,
+   "rmsStd": 0.0432,
+   "priority": 3
+  },
+  {
+   "index": 6,
+   "start": 180.0,
+   "end": 210.0,
+   "speechSeconds": 28.0,
+   "speechDensity": 0.933,
+   "chars": 232,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0986,
+   "rmsPeak": 0.2227,
+   "rmsStd": 0.0469,
+   "priority": 3
+  },
+  {
+   "index": 7,
+   "start": 210.0,
+   "end": 240.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 341,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0868,
+   "rmsPeak": 0.2081,
+   "rmsStd": 0.0475,
+   "priority": 3
+  },
+  {
+   "index": 8,
+   "start": 240.0,
+   "end": 270.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 168,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0889,
+   "rmsPeak": 0.1974,
+   "rmsStd": 0.0445,
+   "priority": 3
+  },
+  {
+   "index": 9,
+   "start": 270.0,
+   "end": 300.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 374,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0983,
+   "rmsPeak": 0.212,
+   "rmsStd": 0.0399,
+   "priority": 3
+  },
+  {
+   "index": 10,
+   "start": 300.0,
+   "end": 330.0,
+   "speechSeconds": 17.1,
+   "speechDensity": 0.569,
+   "chars": 137,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0862,
+   "rmsPeak": 0.2287,
+   "rmsStd": 0.0486,
+   "priority": 2
+  },
+  {
+   "index": 11,
+   "start": 330.0,
+   "end": 360.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 301,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0825,
+   "rmsPeak": 0.393,
+   "rmsStd": 0.0632,
+   "priority": 3
+  },
+  {
+   "index": 12,
+   "start": 360.0,
+   "end": 390.0,
+   "speechSeconds": 22.3,
+   "speechDensity": 0.742,
+   "chars": 186,
+   "utterances": 3,
+   "cuts": 0,
+   "rmsMean": 0.0688,
+   "rmsPeak": 0.3963,
+   "rmsStd": 0.0544,
+   "priority": 3
+  },
+  {
+   "index": 13,
+   "start": 390.0,
+   "end": 420.0,
+   "speechSeconds": 17.2,
+   "speechDensity": 0.574,
+   "chars": 114,
+   "utterances": 5,
+   "cuts": 0,
+   "rmsMean": 0.0451,
+   "rmsPeak": 0.2221,
+   "rmsStd": 0.0485,
+   "priority": 2
+  },
+  {
+   "index": 14,
+   "start": 420.0,
+   "end": 450.0,
+   "speechSeconds": 27.8,
+   "speechDensity": 0.927,
+   "chars": 185,
+   "utterances": 4,
+   "cuts": 0,
+   "rmsMean": 0.0635,
+   "rmsPeak": 0.3932,
+   "rmsStd": 0.0571,
+   "priority": 3
+  },
+  {
+   "index": 15,
+   "start": 450.0,
+   "end": 480.0,
+   "speechSeconds": 44.9,
+   "speechDensity": 1.498,
+   "chars": 425,
+   "utterances": 6,
+   "cuts": 0,
+   "rmsMean": 0.0657,
+   "rmsPeak": 0.2089,
+   "rmsStd": 0.0476,
+   "priority": 3
+  },
+  {
+   "index": 16,
+   "start": 480.0,
+   "end": 510.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 187,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0901,
+   "rmsPeak": 0.1885,
+   "rmsStd": 0.0396,
+   "priority": 3
+  },
+  {
+   "index": 17,
+   "start": 510.0,
+   "end": 540.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 323,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0852,
+   "rmsPeak": 0.1885,
+   "rmsStd": 0.041,
+   "priority": 3
+  },
+  {
+   "index": 18,
+   "start": 540.0,
+   "end": 570.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 181,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0827,
+   "rmsPeak": 0.2001,
+   "rmsStd": 0.0419,
+   "priority": 3
+  },
+  {
+   "index": 19,
+   "start": 570.0,
+   "end": 600.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 288,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0794,
+   "rmsPeak": 0.2918,
+   "rmsStd": 0.0495,
+   "priority": 3
+  },
+  {
+   "index": 20,
+   "start": 600.0,
+   "end": 630.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 164,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0682,
+   "rmsPeak": 0.3234,
+   "rmsStd": 0.0521,
+   "priority": 3
+  },
+  {
+   "index": 21,
+   "start": 630.0,
+   "end": 660.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 367,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0821,
+   "rmsPeak": 0.2108,
+   "rmsStd": 0.0429,
+   "priority": 3
+  },
+  {
+   "index": 22,
+   "start": 660.0,
+   "end": 690.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 168,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0876,
+   "rmsPeak": 0.2888,
+   "rmsStd": 0.049,
+   "priority": 3
+  },
+  {
+   "index": 23,
+   "start": 690.0,
+   "end": 720.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 354,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0756,
+   "rmsPeak": 0.2367,
+   "rmsStd": 0.0413,
+   "priority": 3
+  },
+  {
+   "index": 24,
+   "start": 720.0,
+   "end": 750.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 147,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0891,
+   "rmsPeak": 0.3361,
+   "rmsStd": 0.0499,
+   "priority": 3
+  },
+  {
+   "index": 25,
+   "start": 750.0,
+   "end": 780.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 328,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0879,
+   "rmsPeak": 0.2445,
+   "rmsStd": 0.0427,
+   "priority": 3
+  },
+  {
+   "index": 26,
+   "start": 780.0,
+   "end": 810.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 160,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0894,
+   "rmsPeak": 0.1938,
+   "rmsStd": 0.044,
+   "priority": 3
+  },
+  {
+   "index": 27,
+   "start": 810.0,
+   "end": 840.0,
+   "speechSeconds": 27.2,
+   "speechDensity": 0.906,
+   "chars": 220,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0756,
+   "rmsPeak": 0.1927,
+   "rmsStd": 0.0484,
+   "priority": 3
+  },
+  {
+   "index": 28,
+   "start": 840.0,
+   "end": 870.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 327,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0886,
+   "rmsPeak": 0.2065,
+   "rmsStd": 0.0461,
+   "priority": 3
+  },
+  {
+   "index": 29,
+   "start": 870.0,
+   "end": 900.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 153,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.057,
+   "rmsPeak": 0.2047,
+   "rmsStd": 0.039,
+   "priority": 3
+  },
+  {
+   "index": 30,
+   "start": 900.0,
+   "end": 930.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 284,
+   "utterances": 2,
+   "cuts": 2,
+   "rmsMean": 0.0628,
+   "rmsPeak": 0.2914,
+   "rmsStd": 0.0542,
+   "priority": 3
+  },
+  {
+   "index": 31,
+   "start": 930.0,
+   "end": 960.0,
+   "speechSeconds": 8.9,
+   "speechDensity": 0.297,
+   "chars": 59,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0561,
+   "rmsPeak": 0.3413,
+   "rmsStd": 0.0611,
+   "priority": 2
+  },
+  {
+   "index": 32,
+   "start": 960.0,
+   "end": 990.0,
+   "speechSeconds": 32.0,
+   "speechDensity": 1.065,
+   "chars": 165,
+   "utterances": 5,
+   "cuts": 0,
+   "rmsMean": 0.0724,
+   "rmsPeak": 0.5002,
+   "rmsStd": 0.0845,
+   "priority": 3
+  },
+  {
+   "index": 33,
+   "start": 990.0,
+   "end": 1020.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 259,
+   "utterances": 2,
+   "cuts": 2,
+   "rmsMean": 0.0796,
+   "rmsPeak": 0.4969,
+   "rmsStd": 0.0692,
+   "priority": 3
+  },
+  {
+   "index": 34,
+   "start": 1020.0,
+   "end": 1050.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 113,
+   "utterances": 1,
+   "cuts": 1,
+   "rmsMean": 0.0364,
+   "rmsPeak": 0.2397,
+   "rmsStd": 0.0468,
+   "priority": 3
+  },
+  {
+   "index": 35,
+   "start": 1050.0,
+   "end": 1080.0,
+   "speechSeconds": 29.3,
+   "speechDensity": 0.977,
+   "chars": 176,
+   "utterances": 3,
+   "cuts": 3,
+   "rmsMean": 0.0608,
+   "rmsPeak": 0.271,
+   "rmsStd": 0.064,
+   "priority": 3
+  },
+  {
+   "index": 36,
+   "start": 1080.0,
+   "end": 1110.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 303,
+   "utterances": 2,
+   "cuts": 3,
+   "rmsMean": 0.0311,
+   "rmsPeak": 0.2504,
+   "rmsStd": 0.0526,
+   "priority": 3
+  },
+  {
+   "index": 37,
+   "start": 1110.0,
+   "end": 1140.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 150,
+   "utterances": 1,
+   "cuts": 5,
+   "rmsMean": 0.0666,
+   "rmsPeak": 0.2494,
+   "rmsStd": 0.0504,
+   "priority": 3
+  },
+  {
+   "index": 38,
+   "start": 1140.0,
+   "end": 1170.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 283,
+   "utterances": 2,
+   "cuts": 9,
+   "rmsMean": 0.064,
+   "rmsPeak": 0.2243,
+   "rmsStd": 0.0462,
+   "priority": 3
+  },
+  {
+   "index": 39,
+   "start": 1170.0,
+   "end": 1200.0,
+   "speechSeconds": 19.9,
+   "speechDensity": 0.663,
+   "chars": 140,
+   "utterances": 1,
+   "cuts": 3,
+   "rmsMean": 0.0517,
+   "rmsPeak": 0.1788,
+   "rmsStd": 0.0408,
+   "priority": 3
+  },
+  {
+   "index": 40,
+   "start": 1200.0,
+   "end": 1230.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 243,
+   "utterances": 2,
+   "cuts": 19,
+   "rmsMean": 0.0563,
+   "rmsPeak": 0.222,
+   "rmsStd": 0.0427,
+   "priority": 3
+  },
+  {
+   "index": 41,
+   "start": 1230.0,
+   "end": 1260.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.666,
+   "chars": 110,
+   "utterances": 1,
+   "cuts": 23,
+   "rmsMean": 0.0412,
+   "rmsPeak": 0.2078,
+   "rmsStd": 0.0312,
+   "priority": 3
+  },
+  {
+   "index": 42,
+   "start": 1260.0,
+   "end": 1290.0,
+   "speechSeconds": 28.8,
+   "speechDensity": 0.958,
+   "chars": 228,
+   "utterances": 6,
+   "cuts": 2,
+   "rmsMean": 0.0454,
+   "rmsPeak": 0.2166,
+   "rmsStd": 0.0517,
+   "priority": 3
+  },
+  {
+   "index": 43,
+   "start": 1290.0,
+   "end": 1320.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 150,
+   "utterances": 1,
+   "cuts": 1,
+   "rmsMean": 0.0732,
+   "rmsPeak": 0.2138,
+   "rmsStd": 0.0534,
+   "priority": 3
+  },
+  {
+   "index": 44,
+   "start": 1320.0,
+   "end": 1350.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 338,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0662,
+   "rmsPeak": 0.2332,
+   "rmsStd": 0.0411,
+   "priority": 3
+  },
+  {
+   "index": 45,
+   "start": 1350.0,
+   "end": 1380.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 168,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0683,
+   "rmsPeak": 0.2273,
+   "rmsStd": 0.0448,
+   "priority": 3
+  },
+  {
+   "index": 46,
+   "start": 1380.0,
+   "end": 1410.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 363,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0909,
+   "rmsPeak": 0.3131,
+   "rmsStd": 0.0567,
+   "priority": 3
+  },
+  {
+   "index": 47,
+   "start": 1410.0,
+   "end": 1440.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 168,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.1037,
+   "rmsPeak": 0.3875,
+   "rmsStd": 0.0719,
+   "priority": 3
+  },
+  {
+   "index": 48,
+   "start": 1440.0,
+   "end": 1470.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 336,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0837,
+   "rmsPeak": 0.298,
+   "rmsStd": 0.0501,
+   "priority": 3
+  },
+  {
+   "index": 49,
+   "start": 1470.0,
+   "end": 1500.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 173,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0891,
+   "rmsPeak": 0.4045,
+   "rmsStd": 0.0584,
+   "priority": 3
+  },
+  {
+   "index": 50,
+   "start": 1500.0,
+   "end": 1530.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 325,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0928,
+   "rmsPeak": 0.268,
+   "rmsStd": 0.0543,
+   "priority": 3
+  },
+  {
+   "index": 51,
+   "start": 1530.0,
+   "end": 1560.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 157,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0798,
+   "rmsPeak": 0.2426,
+   "rmsStd": 0.049,
+   "priority": 3
+  },
+  {
+   "index": 52,
+   "start": 1560.0,
+   "end": 1590.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 338,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0878,
+   "rmsPeak": 0.2311,
+   "rmsStd": 0.0484,
+   "priority": 3
+  },
+  {
+   "index": 53,
+   "start": 1590.0,
+   "end": 1620.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 181,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0576,
+   "rmsPeak": 0.1864,
+   "rmsStd": 0.0387,
+   "priority": 3
+  },
+  {
+   "index": 54,
+   "start": 1620.0,
+   "end": 1650.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 370,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0748,
+   "rmsPeak": 0.3585,
+   "rmsStd": 0.0559,
+   "priority": 3
+  },
+  {
+   "index": 55,
+   "start": 1650.0,
+   "end": 1680.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 184,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0634,
+   "rmsPeak": 0.2312,
+   "rmsStd": 0.0416,
+   "priority": 3
+  },
+  {
+   "index": 56,
+   "start": 1680.0,
+   "end": 1710.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 363,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0652,
+   "rmsPeak": 0.2674,
+   "rmsStd": 0.0436,
+   "priority": 3
+  },
+  {
+   "index": 57,
+   "start": 1710.0,
+   "end": 1740.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 179,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0799,
+   "rmsPeak": 0.2682,
+   "rmsStd": 0.0488,
+   "priority": 3
+  },
+  {
+   "index": 58,
+   "start": 1740.0,
+   "end": 1770.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 328,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0799,
+   "rmsPeak": 0.3971,
+   "rmsStd": 0.0556,
+   "priority": 3
+  },
+  {
+   "index": 59,
+   "start": 1770.0,
+   "end": 1800.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 176,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0701,
+   "rmsPeak": 0.3236,
+   "rmsStd": 0.0524,
+   "priority": 3
+  },
+  {
+   "index": 60,
+   "start": 1800.0,
+   "end": 1830.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 354,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0686,
+   "rmsPeak": 0.2499,
+   "rmsStd": 0.0465,
+   "priority": 3
+  },
+  {
+   "index": 61,
+   "start": 1830.0,
+   "end": 1860.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 174,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0845,
+   "rmsPeak": 0.3812,
+   "rmsStd": 0.0553,
+   "priority": 3
+  },
+  {
+   "index": 62,
+   "start": 1860.0,
+   "end": 1890.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 353,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0897,
+   "rmsPeak": 0.2049,
+   "rmsStd": 0.039,
+   "priority": 3
+  },
+  {
+   "index": 63,
+   "start": 1890.0,
+   "end": 1920.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 173,
+   "utterances": 1,
+   "cuts": 1,
+   "rmsMean": 0.078,
+   "rmsPeak": 0.222,
+   "rmsStd": 0.046,
+   "priority": 3
+  },
+  {
+   "index": 64,
+   "start": 1920.0,
+   "end": 1950.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 349,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0866,
+   "rmsPeak": 0.2567,
+   "rmsStd": 0.0508,
+   "priority": 3
+  },
+  {
+   "index": 65,
+   "start": 1950.0,
+   "end": 1980.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 155,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0856,
+   "rmsPeak": 0.3856,
+   "rmsStd": 0.0575,
+   "priority": 3
+  },
+  {
+   "index": 66,
+   "start": 1980.0,
+   "end": 2010.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 348,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0746,
+   "rmsPeak": 0.3041,
+   "rmsStd": 0.0582,
+   "priority": 3
+  },
+  {
+   "index": 67,
+   "start": 2010.0,
+   "end": 2040.0,
+   "speechSeconds": 20.0,
+   "speechDensity": 0.667,
+   "chars": 170,
+   "utterances": 1,
+   "cuts": 0,
+   "rmsMean": 0.0724,
+   "rmsPeak": 0.219,
+   "rmsStd": 0.0445,
+   "priority": 3
+  },
+  {
+   "index": 68,
+   "start": 2040.0,
+   "end": 2070.0,
+   "speechSeconds": 40.0,
+   "speechDensity": 1.333,
+   "chars": 321,
+   "utterances": 2,
+   "cuts": 0,
+   "rmsMean": 0.0667,
+   "rmsPeak": 0.254,
+   "rmsStd": 0.0451,
+   "priority": 3
+  },
+  {
+   "index": 69,
+   "start": 2070.0,
+   "end": 2100.0,
+   "speechSeconds": 34.6,
+   "speechDensity": 1.154,
+   "chars": 258,
+   "utterances": 2,
+   "cuts": 1,
+   "rmsMean": 0.0567,
+   "rmsPeak": 0.3014,
+   "rmsStd": 0.048,
+   "priority": 3
+  },
+  {
+   "index": 70,
+   "start": 2100.0,
+   "end": 2130.0,
+   "speechSeconds": 17.1,
+   "speechDensity": 0.571,
+   "chars": 158,
+   "utterances": 1,
+   "cuts": 2,
+   "rmsMean": 0.0659,
+   "rmsPeak": 0.2749,
+   "rmsStd": 0.0496,
+   "priority": 2
+  },
+  {
+   "index": 71,
+   "start": 2130.0,
+   "end": 2134.07,
+   "speechSeconds": 0.0,
+   "speechDensity": 0.0,
+   "chars": 0,
+   "utterances": 0,
+   "cuts": 0,
+   "rmsMean": 0.0422,
+   "rmsPeak": 0.1167,
+   "rmsStd": 0.03,
+   "priority": 2
+  }
+ ],
+ "speakers": [
+  {
+   "id": "S1",
+   "gender": "混",
+   "utterances": 56,
+   "speechSeconds": 779.0,
+   "first": 0.0,
+   "last": 1279.42,
+   "f0Median": 156.5
+  },
+  {
+   "id": "S2",
+   "gender": "男",
+   "utterances": 75,
+   "speechSeconds": 1317.7,
+   "first": 407.03,
+   "last": 2134.03,
+   "f0Median": 139.6
+  }
+ ],
+ "speakerMethod": {
+  "ok": true,
+  "clusters": 2,
+  "silhouette": 0.227,
+  "method": "f0+mfcc-v1",
+  "note": "声纹簇，不是身份；同一人换语气也可能分错"
+ },
+ "utterances": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 15.4,
+   "text": "最重要的一个问题是什么？第二组打手，他辱曼您还有丽米电竞。他说，刘旭东的直播全是剧本，不要去利米电竞下单。因为看你的直播，我觉得咱们京咚电竞服务好，我才来下单的，相当于你是我的偶像嘛，他就这样侮辱我的偶像。厘米电竞的老板说跟您有特殊的关系，懂得都懂。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 150.2,
+   "emotion": "不满",
+   "emotionEvidence": "画面左侧男子眉头微皱，神情严肃地叙述；字幕对应台词提到“侮辱”、“不要去下单”，表明他在转述负面评价。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 1,
+   "start": 15.83,
+   "end": 35.83,
+   "text": "那我先讲一下事情经过吧，就是前几天我在这个水浒电竞下了一单小巨人趣位单，一开始是15滴血，炸一把，他就加一滴血，然后是没有上线的。然后如果是丢包或者是留局的话，就不加血，不扣血。订单是一共打了32把，然后总共是撤离了4把，炸单了26把，留局了两把，总共打了32局之后还是。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 141.1,
+   "emotion": "平静",
+   "emotionEvidence": "说话时表情平和，主要是在陈述数据（撤离4把、炸单26把等）",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 2,
+   "start": 35.83,
+   "end": 55.83,
+   "text": "5D血啊，然后这个是订单。然后事情经过呢，就是一共有两组打手。一开始第一组打手呢在整个服务期间，我个人主观角度是认为他态度不太好嘛。就是打完最后一把的时候，那个打手跟我说，他要换一组打手，然后他们是以账号没有哈弗币的理由，我就很纳闷，其实我能感觉的出来是他们自己不想跟我玩了。因为我点开他主页，我看了一下他的资产还有一个币。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 151.9,
+   "emotion": "不满",
+   "emotionEvidence": "说话时眉头微皱，描述对方“态度不太好”，且对自己“没有哈弗币”的借口表示疑惑",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 3,
+   "start": 55.83,
+   "end": 75.83,
+   "text": "不是应该还有一个亿，他给出的借口是呃，这个是他租的号，然后号里面有很多大红办不了。然后我看了一下他的流动资产，也有几百个M。因为当时已经是凌晨三四点了，我本来就是在网吧里面玩嘛，我想的是通宵，我就说你们重新租个号吧，我也愿意等。但是打手就跟我说，现在的号商已经下班了，租不到其他账号，我就觉得这个借口比较扯，因为24小时营业。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 161.8,
+   "emotion": "不满",
+   "emotionEvidence": "画面字幕显示“借口比较扯”，口型与台词同步，左侧男子听时表情平静略带疑惑。",
+   "emotionConfidence": 0.95,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 4,
+   "start": 75.83,
+   "end": 95.83,
+   "text": "这种号伤也大把的事，连我都知道这打手肯定也知道啊，这是第一组打手的问题，就是我认为他欺骗我了。后面也经过他们这个客服部门，就是他们售后嘛去跟打手确认了，确确确实实是骗我了。然后第二组打手的话，刚刚换过来的时候就是态度还可以。东哥不好意思啊。因为这个比较长，我可能需要耽误点时间啊，没事，就咱可以说尽量的说一些重点就行。他前面。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 157.2,
+   "emotion": "委屈",
+   "emotionEvidence": "画面中右侧男子眼神向下看（01:33.75-01:38.75），面部表情略显凝重；台词中反复提及“骗了我”、“态度不太好”、“犟嘴”，体现出对游戏体验的不满",
+   "emotionConfidence": 0.85,
+   "basis": "画面（低头/凝重）+文本（诉苦内容）"
+  },
+  {
+   "i": 5,
+   "start": 95.83,
+   "end": 115.83,
+   "text": "爸的态度都还行，一开始就是说不用玩女一啊，也可以玩红狼这种的。然后后面可能因为连炸，导致他们心态崩了，然后态度不太好，多次与我犟嘴。为了保撤离打法过于猥琐。啊，当时我也可以理解，长时间躲在一个地方嘛，我多次的讲了，我说可以换一个地方找人打或者是换一个地方吃东西。因为这个地方我已经吃过了。但是我劝说还是无果，他们还是待在原地。然后在我还有。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 151.1,
+   "emotion": "平静",
+   "emotionEvidence": "虽然内容在投诉，但画面中男子（01:41.25-01:48.75）姿态端正，眼神偶尔看向镜头上方或侧方，似乎在努力客观陈述，没有激烈的情绪爆发",
+   "emotionConfidence": 0.75,
+   "basis": "画面（姿态稳定）+文本（陈述事实）"
+  },
+  {
+   "i": 6,
+   "start": 115.83,
+   "end": 135.83,
+   "text": "恶命的情况下，就是我一次都没死，他们就让我苟在房间里面，不允许我出来，全程不允许开枪。第二个问题就是他们多次未带红包，未带左轮，而且是经过我多次提醒一下，就是比如说他这一局没带，我就说那你下局下一局记得带好，进入下一局之后，我又问他，你带了吗？他说没带。然后我就说那你下一局记得带，然后结果下一局还是没带，就是多次提醒后，他还是没带，然后多次未开一手包。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 163.8,
+   "emotion": "平静",
+   "emotionEvidence": "声音平稳，画面左侧男子在02:11.25摸头，似在回顾逻辑；字幕出现“多次未带红包”",
+   "emotionConfidence": 0.5,
+   "basis": "文字"
+  },
+  {
+   "i": 7,
+   "start": 135.83,
+   "end": 155.83,
+   "text": "都没偷物资我不清楚，反正也是多次提醒之后，依旧开一手包给我的理由是，他说他要拿背甲。但是他们其中有两个打手嘛，其中一个打手，他就是直接开一手包拿了拿背夹。另一个打手，他就会先问我，他会问我说这哥这个包我能不能开，我要拿个背夹啊，主要是那个另一个打手的责任。然后第四点就是多次撤离之后，没有将我的装备和枪械带出去。因为我是卡战备的嘛，我没有哈弗B了，我带了把野牛，他们可能是。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 167.2,
+   "emotion": "平静",
+   "emotionEvidence": "画面中右侧男子主要面向镜头说话（02:33-02:43），左侧男子处于倾听状态，字幕同步显示台词内容。",
+   "emotionConfidence": 0.6,
+   "basis": "画面"
+  },
+  {
+   "i": 8,
+   "start": 155.83,
+   "end": 175.83,
+   "text": "眼牛太便宜了啊，就不给我带出来。但是我强调了，我说就是能不能帮我带一下，他们说这个野牛只有1万块钱哈弗币就没必要带。第五个问题吧，多次未开全图的房卡，就是我一开始在对局前面讲了的，我说你们有没有带好全卡，因为我主要是来吃卡的，他们说带带齐了，什么卡都准备好了，但是总共我打了32把，总共吃了不到5次的房卡，然后这些全部都我就认为为。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 158.6,
+   "emotion": "平静",
+   "emotionEvidence": "右侧男子持续面对镜头，左侧男子偶尔抬头，字幕对应‘多次未开全图的房卡...’部分。",
+   "emotionConfidence": 0.6,
+   "basis": "画面"
+  },
+  {
+   "i": 9,
+   "start": 175.83,
+   "end": 182.16,
+   "text": "问题都不大，最重要的一个问题是什么？第二组打手，他鲁曼宁还有利米电竞。他说，刘旭东的直播全是剧本。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 154.7,
+   "emotion": "平静",
+   "emotionEvidence": "画面中他面对镜头讲述，语速平稳，左侧男子在旁边聆听；字幕显示他在转述'刘旭东'直播是剧本的事情",
+   "emotionConfidence": 0.8,
+   "basis": "文字+画面"
+  },
+  {
+   "i": 10,
+   "start": 183.14,
+   "end": 203.14,
+   "text": "厘米电竞的直播全是剧本，让我避雷li米电竞，不要去利米电竞下单。首先第一，我是我跟其他的这种商卖老板可能不一样，我不是什么红卡，也不是什么钻石卡，我就是一个普普通的老板。但是我是因为看你的直播，我觉得咱们就用电竞服务好，我才来下单的。相当于你是我的偶像吗？结果没想到他就这样侮辱我的偶像，我还多次问他，我说你确定吗？我说你有没有实质性的证据说流旭东。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 155.5,
+   "emotion": "委屈",
+   "emotionEvidence": "他提到'避雷'和'侮辱我的偶像'，字幕显示'结果没想到他就这样侮辱我的偶像'；左侧男子此时表情较为关切/惊讶",
+   "emotionConfidence": 0.75,
+   "basis": "文字+画面"
+  },
+  {
+   "i": 11,
+   "start": 203.14,
+   "end": 211.13,
+   "text": "播全是剧本，他说证不证据不重要吧。他说圈内的人都知道，然后还他还说呃，厘米电机的老板说跟您有特殊的关系，懂得都懂。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 170.5,
+   "emotion": "其他",
+   "emotionEvidence": "画面中（03:31.25）右侧男子正对着左侧男子说话，左侧男子静静聆听。文本内容是转述他人的言论。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 12,
+   "start": 213.52,
+   "end": 233.52,
+   "text": "真是就是当时都给我看笑了，我是一边笑，我一边跟他讲的，我说你确定吗？我说你你下单过利米电竞吗？还是怎么？我不知道为什么，他既然是在我们东东电竞接单，这要是靠刘旭东要靠东东哥您吃饭的吧。他为什么要这样就是去辱骂你呢？然后最重要的是，我觉得他就算私底下说你是个试剧本，还有说利米电竞是剧本都好了。为什么要我让我避雷，就是去。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 187.8,
+   "emotion": "调侃",
+   "emotionEvidence": "画面中（03:33.75）听到自己的话，左侧男子做出了捂脸/扶额的夸张动作。右侧男子文本中有“真是就是当时都给我看笑了，我是一边笑”的描述。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 13,
+   "start": 233.52,
+   "end": 253.52,
+   "text": "别的俱乐部下单。那我觉得的的话就是那其他电竞是不是也可以说你们水浒电竞全是剧本，让我不要去下单。只是说刚好我这个老板碰到了，那其他的来咱们水浒电竞消费的老板是不是都可以认为避雷这个俱乐部。然后我要讲一下，就是东哥，咱们这个售后并不是需要刷礼物才能上麦。我总共售后了不到7天，前面三天是在平台处理，然后给我拉了这个开庭的群之后，三天之内我就上麦了，我也没刷一分钱。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 153.9,
+   "emotion": "平静",
+   "emotionEvidence": "画面中左侧男子持续开口说话，手势自然，字幕内容与其讲解的售后流程对应（如04:03.75 '我总共售后了不到7天'）",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 14,
+   "start": 253.52,
+   "end": 273.52,
+   "text": "就是这个抢项里卖我花2块钱，所以说我要帮东哥澄清一下，确确实实不用刷钱也可以上麦了，2块钱其实也不用说，要不然又说刷刷两个也要刷了，其实也没没刷钱，对不对？2块也没刷，对不？对对对，然后最后的话打完这个单，甚至他骂了东哥骂了离你定近。我都跟他讲了，我说我不售后你们算了也不容易。我看他们因为这个俱乐部是好像是新的俱乐部吧，也没接多少单。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 154.9,
+   "emotion": "平静",
+   "emotionEvidence": "画面中该男子一直在说话（对应 04:31.25, 04:36.25 等字幕），表情较为平复，似乎在客观描述事情经过。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 15,
+   "start": 273.52,
+   "end": 293.52,
+   "text": "结果就是他们走了之后，这个打手立马把我拉黑了，然后把我的订单取消了。本来我还有15滴血，直接把我订单取消了，我就问他什么情况，结果发过去就是红色港叹号了。然后我就问客服什么情况，那客服说是打手手滑了，不小心点错了，点了取消订单了，所以这才是导致我来售后的原因。他们水浒电器给了我一把方案，就是说赔偿我500块钱，然后加打手的道歉信。我的诉求是打手必须飞身，然后道歉信不要给我道歉去给。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 172.2,
+   "emotion": "不满",
+   "emotionEvidence": "讲述订单被取消、拉黑以及客服说手滑等糟心经历（对应 04:41.25, 04:46.25 等字幕），眉头微皱。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 16,
+   "start": 293.52,
+   "end": 313.52,
+   "text": "刘旭东还有厘米电竞道歉，因为他我觉得这次算侮辱他们了，又说他们搞剧本啊，又说他们这个厘米电竞和这个刘旭东的关系怎么怎么样啊，他懂得都懂，我就联系了平台售后嘛，平台售后给我的方案就是只是把这个500块钱变成了600块钱，然后到最后是给变成了650块钱，就是6500个钻石吗？但是我我一直讲的是我的重点是要飞身这个打手。为什么这种毒瘤还要留在要死宝这个打手啊？难道是？",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 154.2,
+   "emotion": "不满",
+   "emotionEvidence": "画面05:01-05:08中，左侧男子在陈述投诉结果，提到售后只给了650块钱（6500钻石），而他认为重点是“打手”问题，语气带着无奈和强调。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 17,
+   "start": 313.52,
+   "end": 322.41,
+   "text": "这个水浒渐竞哎，算了，我换一句话说吧，难道是刘旭东真的有剧本吗？这还有保好了，我讲完了。ok行，那我回答你一个问题，你是剧本吗？我应该不是吧，不是怎么还能是应该不是啊。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 161.7,
+   "emotion": "平静",
+   "emotionEvidence": "画面05:18.75，右侧男子（戴眼镜）接话，表情平静，反问对方是不是剧本。",
+   "emotionConfidence": 0.95,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 18,
+   "start": 322.81,
+   "end": 330.99,
+   "text": "就问你到底是不是剧本？我目前来说不是我目前来说不是啥意思啊？万一水浒电竞，他这个私底下给我塞钱了，等一下。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 156.5,
+   "emotion": "质疑",
+   "emotionEvidence": "画面中右侧男子指着左侧男子，字幕显示他在追问是否是剧本",
+   "emotionConfidence": 0.7,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 19,
+   "start": 332.76,
+   "end": 352.76,
+   "text": "水浒电竞给你塞钱了，我说万一吗？不是你你万一你到底跟水浒到底有没有搞剧本？没有啊，我从始至终就只有售他们售后售后部门联系过我，他们店长都从来没有联系过我，一个道歉也没讲过。不那你那你是我找的剧本吗？应该不是不是不是咋是应该不是应该不是是啥呀？就是我也真的下了当呀，然后也真的突来。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 166.6,
+   "emotion": "紧张",
+   "emotionEvidence": "左侧男子神情略显局促，在回应时提到只联系过售后，字幕显示他在解释没有直接联系店长",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 20,
+   "start": 352.76,
+   "end": 372.76,
+   "text": "前说个录屏也在啊，不那为啥是应该是呢？那？我找你是不是剧本，是剧本就是剧本，不是剧本就不是剧本，咋还来个应该是剧本。我说应该不是剧本，不应该不你为啥会说应该不是剧本，不就是剧本，就是剧本，不是剧本，就不是剧本。因为我联系咱们平台售后嘛，但是平台售后也是给出的方案，他并不能非飞上这个打手，我也不知道是剧是不是剧本，就是我。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 196.0,
+   "emotion": "紧张",
+   "emotionEvidence": "画面左侧男子（06:01-06:06）持续说话，表情比较严肃，似乎在解释自己联系过平台售后。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 21,
+   "start": 372.76,
+   "end": 377.51,
+   "text": "知道为什么这种人还要留在东东啊，不是我说你这个是不是剧本，反正目前在我这边不是剧本。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 162.4,
+   "emotion": "不满",
+   "emotionEvidence": "画面左侧男子（06:13-06:16）托腮，字幕显示“这种人还要留在东东”，语气带有抱怨和不解。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 22,
+   "start": 378.22,
+   "end": 382.84,
+   "text": "最以现在你你到底是不是我问你这个是不是剧本，大将俊你觉得我这个是剧本吗？我觉得。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 174.3,
+   "emotion": "质问",
+   "emotionEvidence": "画面左侧男子（06:18）身体前倾，手势较多，字幕显示“你到底是不是我问你这个是不是剧本”。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 23,
+   "start": 383.41,
+   "end": 396.31,
+   "text": "那就不是肯定不是。哎呦，我去那就不是我说你这个是不是剧本，不是说前面的是不是剧本，就说你这个是不是剧本，不是剧本，你这个不是剧本，那OK了。那你说打手都说咱们都是剧本，最起码你这上来肯定不是剧本吧，不是剧本。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 163.6,
+   "emotion": "调侃",
+   "emotionEvidence": "左侧男子一直在说话，画面字幕对应他的台词内容，他在反复询问对方是不是剧本，语气带有试探和调侃。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 24,
+   "start": 398.87,
+   "end": 399.77,
+   "text": "这。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 171.7,
+   "emotion": "平静",
+   "emotionEvidence": "台词只有一个“这。”，且时间极短，难以确定说话人，画面中两人都在动。",
+   "emotionConfidence": 0.3,
+   "basis": "unknown"
+  },
+  {
+   "i": 25,
+   "start": 400.38,
+   "end": 406.4,
+   "text": "对啊，对呀，还有一点就是你的APP的名字老板隐私了。ok没事，他那他的名字有符号。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 155.2,
+   "emotion": "平静",
+   "emotionEvidence": "左侧男子继续主导话题，字幕显示“对啊，对呀...APP的名字老板隐私了”，这是他在回应关于名字的话题。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 26,
+   "start": 407.03,
+   "end": 411.32,
+   "text": "我就是你的名字里面有一些符号，咱们去掉符号，你的名字叫狗都不去飘柔，是吗？",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 153.5,
+   "emotion": "调侃",
+   "emotionEvidence": "左侧男子说“你的名字叫狗都不去飘柔”，这是一个明显的恶搞/调侃名字，画面中他看着右侧男子，表情轻松。",
+   "emotionConfidence": 0.95,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 27,
+   "start": 413.17,
+   "end": 416.36,
+   "text": "不是我原本原本不叫这个名字，然后我事后了，我才改了这个名字。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 157.5,
+   "emotion": "其他",
+   "emotionEvidence": "右侧男子解释“不是我原本原本不叫这个名字...我才改了”，画面中他看着左侧男子，表情比较认真但在听。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 28,
+   "start": 416.73,
+   "end": 419.54,
+   "text": "我屁啊。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 248.1,
+   "emotion": "委屈",
+   "emotionEvidence": "右侧男子最后说“我屁啊”，并在画面格子里（06:58.75）可以看到他身体前倾/低头，看起来有些无奈或被气笑的感觉。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 29,
+   "start": 420.02,
+   "end": 423.3,
+   "text": "知道我今天来的，老板狗都不。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 162.7,
+   "emotion": "调侃",
+   "emotionEvidence": "画面中男子嘴角上扬，神态轻松，字幕显示其正在说“知道我今天来的，老板狗都不去”",
+   "emotionConfidence": 0.95,
+   "basis": "画面+文本"
+  },
+  {
+   "i": 30,
+   "start": 423.95,
+   "end": 443.95,
+   "text": "我看啊你写的要求是针对消费者要求退一赔3，然后未带左轮红包，按照点单须知索赔320块，要求打手自证。针对俱乐部要求打俱乐部停运30天，设事打手飞升开除加扣除双金。咱们这的诉求是第一退一赔3，第二赔偿320，再加停停业整顿30天，打手飞升开除扣除双金。对，O你你是去。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 149.0,
+   "emotion": "平静",
+   "emotionEvidence": "画面中戴眼镜男子正对着镜头陈述，字幕对应他详细列举的索赔金额和停业要求。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 31,
+   "start": 443.95,
+   "end": 447.92,
+   "text": "漂柔吗？为什么你名字叫狗都不去漂柔啊，我当然是在漂柔消费过。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 137.2,
+   "emotion": "惊讶",
+   "emotionEvidence": "左侧男子身体微微前倾，眉毛上扬，嘴巴微张，字幕显示他在确认对方是否去过‘漂柔’（谐音狗都不去的地方），右侧男子点头回应‘我当然是在漂柔消费过’。",
+   "emotionConfidence": 0.9,
+   "basis": "画面+文本"
+  },
+  {
+   "i": 32,
+   "start": 448.92,
+   "end": 449.48,
+   "text": "不好意思啊，老。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 122.6,
+   "emotion": "其他",
+   "emotionEvidence": "画面中右侧男子做出双手合十的动作，字幕显示他正在对‘老板’（即左侧男子代称的角色）表示歉意。",
+   "emotionConfidence": 0.85,
+   "basis": "画面+文本"
+  },
+  {
+   "i": 33,
+   "start": 450.25,
+   "end": 451.17,
+   "text": "哎，就有不好的体验。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 112.9,
+   "emotion": "不满",
+   "emotionEvidence": "画面中该男子双手合十放在胸前，神情无奈；台词表达不满体验。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 34,
+   "start": 451.63,
+   "end": 451.9,
+   "text": "抱歉。",
+   "gender": "",
+   "speaker": "S2",
+   "f0": 101.7,
+   "emotion": "平静",
+   "emotionEvidence": "画面中该男子头部微低或看向对方，进行回应；台词为道歉。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 35,
+   "start": 453.97,
+   "end": 456.8,
+   "text": "没，今天没处理好，我就去票入充卡了，没毛病没毛病。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 146.1,
+   "emotion": "平静",
+   "emotionEvidence": "男子放下双手，继续讲述过程；台词解释去充卡的事并说没毛病。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 36,
+   "start": 457.21,
+   "end": 458.13,
+   "text": "O。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 114.3,
+   "emotion": "平静",
+   "emotionEvidence": "画面中无明显动作，仅一声语气词。",
+   "emotionConfidence": 0.5,
+   "basis": "文本"
+  },
+  {
+   "i": 37,
+   "start": 459.17,
+   "end": 479.17,
+   "text": "okK行，来水浒店就你这边说什么情况？呃，我这边简单说一下，首先不好意思，跟老板先说句不好意思。因为我那个我是店长，然后第一时间对接到我这来的时候，就是咱们已经拉群了。那个时候就是我们家售后就跟我说这个事可能可能可能要到您这来，要麻烦您了啊。我简单先说一下前面呃版单提出的，我们前面的打手炸单，然后到了打手是号没钱，因为当时他们是打到凌晨已经凌晨四五点了，然后他们已经打了个8车一。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 128.2,
+   "emotion": "平静",
+   "emotionEvidence": "画面07:41-07:51期间，该男子主导谈话，手势轻微（摊手），字幕显示“来水浒电竞你这边什么情况”及自我介绍身份“我是店长”。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 38,
+   "start": 479.17,
+   "end": 499.17,
+   "text": "这边呢打手说没钱了，可提出给老板换一组打手。那我先说号的事吧。因为后来我们跟他核实，他是姐他是跟我们说呃，他这个号是租的他朋友的号，租的是个现金号，他是跟他朋友就是用他这个号用了好多次了，他每次都是跟他约定好，会给他留一点什么几百万的启动资金，让他朋友再去禁毒啊，或者跑刀什么的。他说以他当时趁号上剩个六几百万，他就没钱了。而且他们打手当时可能说账状态已经不太好了，也熬了一个大夜，就可。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 143.7,
+   "emotion": "平静",
+   "emotionEvidence": "画面中左侧男子（无眼镜）在08:08.75至08:28.75期间多次抬头直视镜头或侧方进行阐述，表情自然，配合了转写文本中的长段落陈述",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 39,
+   "start": 499.17,
+   "end": 519.17,
+   "text": "能是萌生了退役，不太想继续往下打了。然后刚好号也没钱了，就这么跟板板说。然后我们也是有相关规定说下单次数比较多，连着炸了个四五把就要跟正常跟版本询问说是否需要换人。呃，不管是任何单续位单还是体验单呃一直出不来，我相信呃板本玩点也不开心。呃，然后我们是为了保证老板后续的游戏体验，所以说打手可能没有第一时间去考虑再租一个新的号。而且板蓝提出有24小时的商行，这个肯定是存在的。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 133.4,
+   "emotion": "平静",
+   "emotionEvidence": "台词内容是在解释打手（游戏代练）因为账号没钱和状态不好（连炸）导致的问题，以及平台规定，语气较为平和客观。画面中左侧男子在08:48.75开始说话，可能是该段前半部分的解说者。",
+   "emotionConfidence": 0.4,
+   "basis": "文本"
+  },
+  {
+   "i": 40,
+   "start": 519.17,
+   "end": 539.17,
+   "text": "但是每个打手他也有自己常用的商行，但那个打手他自己用的那个商行，就是个12点到24点营业的商行，他也给我们有有那个截图证据。打手跟板板这边解释的只是说呃号没钱了啊，没有给他解清楚，解释清楚前因后果呃，所以平台高级售后给的是处罚是呃也算欺诈老板吧，就罚款200，我们是接受呃，至于第二组打手没有给版板代代。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 127.6,
+   "emotion": "平静",
+   "emotionEvidence": "解释打手有自己常用的商行（12-24点营业），有截图证据，并提到打手只解释了没钱没解释清楚，平台处罚为欺诈罚款200，他们接受处罚。",
+   "emotionConfidence": 0.4,
+   "basis": "文本"
+  },
+  {
+   "i": 41,
+   "start": 539.17,
+   "end": 559.17,
+   "text": "没有开卡以及他们打法这些东西。嗯，这些东西我感觉呃是打法的个人服务问题，以及他的服务态度问题，以及他的个人打法。为了结单。打法问题是我们都认全盘接受，我们做的不好地方我们改。至于板白说的，没有给他开卡。就是我们打手的卡都是备好的，只是有确实你想打了二十几把，炸了十几吧，有很多把他落地就死了，他们有机会去开卡，炸了很多打打手的心态可能有影响。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 127.7,
+   "emotion": "平静",
+   "emotionEvidence": "画面中左侧男子表情自然，语速平稳；台词内容是在解释打手的问题",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 42,
+   "start": 559.17,
+   "end": 579.17,
+   "text": "也是想接单，想打稳一点，就慢慢慢慢就打的虚了一点啊，这个当然我不是否认，我也不是便捷。这个我们都认影响到版本的游戏体验。这个我看录屏和合适的录屏是板板这边是用野牛卡战备，然后野牛上面卡了很多配件，我们的打手都是把贵的配件都拆下来了，就剩了把裸引牛没带。嗯，这个可能当然也是也不是多便捷的意思，就是把这个过期过程给解释清楚。好这样吧，我看你要讲很多那我挑这个说吧。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 135.9,
+   "emotion": "平静",
+   "emotionEvidence": "画面中该男子正在陈述关于“野牛卡”和配件的解释，试图缓和局面，画面字幕显示“也不是便捷的意思”。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 43,
+   "start": 579.17,
+   "end": 599.17,
+   "text": "。第一，老板投诉的是32把车了四把，投诉你们技住差。第二呢，老板的投诉就是说你们找借口，就是说本来是可以打完的，结果呢就是说找借口说是那个号的问题说打不了了，到底是不是欺骗老板，这是第二点。第三点就是多次不带包，每次都不带包。第四点态度不好，犟犟嘴。然后第五点，打法猥琐。第六点，多次开一手包，老板投诉说是。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 136.9,
+   "emotion": "其他",
+   "emotionEvidence": "该男子开始列举编号（第一、第二、第三...），语气像在宣读或复述投诉点，表情严肃。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 44,
+   "start": 599.17,
+   "end": 619.17,
+   "text": "我说过了，开一手包，但是那个每次打手都会问能不能拿背甲啥的，都还是会开。然后第七点不带老板的野牛出来。第八点不给老板开房卡。第九点，打手骂人，说我这边搞剧本，说我跟那个那个厘米电竞店长有特殊的关系，不清不楚的关系。嗯，完了之后呢呃第这是第几点啊？第八第这这是第八点第。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 128.5,
+   "emotion": "平静",
+   "emotionEvidence": "他在详细列举第八、九点投诉内容，语气连贯且带有叙述性质，画面中他主要承担陈述角色。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 45,
+   "start": 619.17,
+   "end": 639.17,
+   "text": "8点就是订单没打完，打手，直接给老板拉黑了。呃，来一共8点投诉8点。呃，这个账号的事情我已经解解解释过了。东哥就是你就是我我的意思就是说第一就是这个是不是有这几个问题，老板是不是投诉了。嗯对，是的，你先你先咱们先对，你不要说是老板那边瞎胡说八道了，对吧？有那说明老板说的这些确实有，那咱们就看他怎么解决，对吧？有有有一个是那个。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 144.2,
+   "emotion": "平静",
+   "emotionEvidence": "画面中该男子表情严肃，正在陈述事实，字幕显示其说“你不要说是老板那边瞎胡说八道了，对吧？有那说明老板说的这些确实有”",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 46,
+   "start": 639.17,
+   "end": 659.17,
+   "text": "呃，没有，就是说多次不带包。呃，至于嗯就是版门也提到过，一开始我们给的赔偿方案是罚款500嘛。呃至于后来到了平台售后，平台售候也提供，我们也提供录屏，平台售后核实之后提供了呃关于不带包。因为我们自己平家里怎么自己电电归是不带包是一把10块。通过核实录屏，不带包的情况，可能就呃三四把那种我们就按五把算，就才多了这50块钱啊。当然我不是不是说便解啊给。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 137.2,
+   "emotion": "平静",
+   "emotionEvidence": "画面中该男子在听，字幕显示他解释“赔偿方案是罚款500嘛”、“通过核实录屏...我们就按五把算”",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 47,
+   "start": 659.17,
+   "end": 679.17,
+   "text": "版造成不好的游戏体验一定是我们的错。这个给版本道歉，实在不好意思。除了就是呃最后的打手讨论您的这个问题呃，前面的那些游戏体验问题，只要版本体验不好，我们都认，就是我们打手不做，就是我们没有对打手的服务质量，培训和把控做的不够完善。然后把这个订单价格是多少？和688688订单打完了吗？688订单没打完，他的订单没打完上多少地选刚好跟开始是一样的，刚好跟开始一样的，就没打完对吧？首先。",
+   "gender": "混",
+   "speaker": "S2",
+   "f0": 140.3,
+   "emotion": "平静",
+   "emotionEvidence": "文字显示该男子正在陈述并承认问题，画面中他表情严肃且处于主导地位，左侧男子在听",
+   "emotionConfidence": 0.6,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 48,
+   "start": 679.17,
+   "end": 699.17,
+   "text": "1688退的688退了，因为相当于进度没变。其次呢，中间这个占损亏没亏，占损合适应该是没亏的。因为板本应该吃了有三四千万。okK这是没亏好，这是第一点继续打手这边有没有撒谎，他应没有撒没有撒谎，只是说打手没有再去想办法再弄一个新号。他那个当时那个号确实没钱了，他也不能喷他但是他为什么显示一是EB是吗？对他的那是他账号的资产嘛？就是大。",
+   "gender": "混",
+   "speaker": "S2",
+   "f0": 144.8,
+   "emotion": "平静",
+   "emotionEvidence": "画面中右侧男子在11:31-11:38期间一直在说话，左侧男子在旁听；台词内容涉及“打手”、“账号”等专业或圈内术语，语气较为客观。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 49,
+   "start": 699.17,
+   "end": 719.17,
+   "text": "啊或者背包啊，6套这些东西嘛。因为他这个不是商行租的号，租他自己朋友的号，他只就是用他朋友的现金，跟他朋友商量好的，是不卖他东西的。这个是呃聊天记录和截图都可以证明的。这个我们这边都有啊，你确实有这个证明是吧？把这个东西发到群里。好，来下一个态度不好犟嘴了吗？呃犟嘴我这边理理解的看跟何时入屏到不了犟嘴的地步吧，只是说可能板板说呃我们这边要怎么怎么打，。",
+   "gender": "混",
+   "speaker": "S2",
+   "f0": 150.4,
+   "emotion": "解释",
+   "emotionEvidence": "继续陈述关于“朋友的号”、“不卖他东西”等细节，试图解释之前的争议。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 50,
+   "start": 719.17,
+   "end": 739.17,
+   "text": "然然后打手会说先不这么打，我们先拿一下信息，或者说怎么怎么样，可能会呃没有完全顺应版本的要求。到不了说犟犟嘴的地步吧。呃，当时他怎么说的原话怎么说的呃，版本会说要不我们去比如说蓝色去黑市，然后大师就会说呃先不走先不走跟呃，这边没信息，我们这先再再等一会儿，再等一会儿，类似于这这叫犟嘴吗？对，所以我说理我然后应该不是这个片段吧。你说的确定是这个片段吗？。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 139.9,
+   "emotion": "辩解/平静",
+   "emotionEvidence": "台词内容在复述之前的对话（“打手会说...大师就会说...”），试图解释所谓的“犟嘴”行为。画面中左侧男子有激烈的手势（12:01.25），随后低头（12:08.75），符合正在组织语言解释或回忆的状态。",
+   "emotionConfidence": 0.6,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 51,
+   "start": 739.17,
+   "end": 759.17,
+   "text": "得了吗？就是我觉得打手在犟嘴的片段是可能是这些。不要你觉得你直接问老板大概犟嘴是什么时候，你去看不就得了。把录屏发过来。录屏有点长哥，你直接就让老板说问老板，或者他老板什么地方觉得犟嘴啊？对，或者板本您这边说是哪一个片段版本那个打手给您犟嘴了，犟嘴的地方是在就是我我还有恶秘的情况下面，他让我。",
+   "gender": "混",
+   "speaker": "S2",
+   "f0": 151.2,
+   "emotion": "其他",
+   "emotionEvidence": "画面12:31-12:36他在说话并询问对方具体时间段，语气较为直接。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 52,
+   "start": 759.17,
+   "end": 779.17,
+   "text": "躲在那个房间里面，然我不要出来，然后我就在房间里面没事干嘛，然后我就开了枪。然后那个打手叫我别开枪。我说我说好的，那我不开枪，然后打手是说让我在他们两个没死之前都不允许开枪。我说你确定吗？那你们两个死了，我开枪还有什么作用呢？那我要是不开枪，我带把刀剑来玩不就行了。那我点你们赔玩的意义是什么？然后那个打手就是说确定，然后我就问他，那我。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 168.5,
+   "emotion": "其他",
+   "emotionEvidence": "画面12:38开始他在讲述经历，提到“打手叫我别开枪”，语气相对平缓但在叙述矛盾。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 53,
+   "start": 779.17,
+   "end": 799.17,
+   "text": "能不能开枪，他说可以呗，他说可以呗，他说可以吧，最主要犟嘴的地方是在在哪里？就是在于他开一手包的地方。我问他开没开，他说没开，最后查了那我看了个录屏，他确实开了，就是他一直跟我犟嘴说他没开，他只是为了拿个背角ok来这找一下个论，还有那个不带红包，我做个解释，就是他并不是说只有只有三把没带反他问A打手A打手，你能不能。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 160.1,
+   "emotion": "委屈",
+   "emotionEvidence": "文字提到“查了录屏...确实开了...一直跟我犟嘴”，画面中该男子（左侧）在13:01.25起持续说话，表情严肃，有指责对方的意味",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 54,
+   "start": 799.17,
+   "end": 819.17,
+   "text": "闭嘴，你刚刚这个店长讲话的时候，我们又插一句嘴吧。呃，老板说老板不好思不好意思，您说呃，就是这这个带红包，就是他并不是说只有三四把没给我带红包，而是只有三四把呃，这个五六把给我带了红包。那么他这个店长估计是看录屏，就是他可能很多把都带了红包，但是他并没有给我，就是在我个人认为啊，即便是他带了红包，但是他不给老板，那他。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 160.5,
+   "emotion": "其他",
+   "emotionEvidence": "画面中左侧男子在说话，右侧男子保持静默并注视他。字幕显示左侧男子在复述店长的观点。",
+   "emotionConfidence": 0.85,
+   "basis": "画面（左侧口型与字幕对应）"
+  },
+  {
+   "i": 55,
+   "start": 819.17,
+   "end": 826.35,
+   "text": "带了有什么用呢？对不对？他哪怕是带了左轮，带了这个负动针，带了这个红包。但是他的在对局里面他不给我，那我是不是可以默认他没带呢？",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 190.4,
+   "emotion": "其他",
+   "emotionEvidence": "左侧男子持续发言，字幕显示其反问句，语气似乎在论证逻辑。",
+   "emotionConfidence": 0.85,
+   "basis": "画面（左侧口型与字幕对应）"
+  },
+  {
+   "i": 56,
+   "start": 829.69,
+   "end": 849.69,
+   "text": "嗯嗯，有时候打手他他他落地，他他就死了，或者拿枪位，然后他就没打过我没来得及给这个我们认啊，这个没给到老板。如果呃也也认是我们做的不好，打手没服务好老板，这个给您抱歉，嗯，不好意思。然后那个关于这个侮鲁刘旭东还有利米电竞的那个视频，我发到群里面啊。ok那啥吧水浒电来识别录屏发一下那个片段，然后我最重要的诉诉求。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 134.8,
+   "emotion": "委屈",
+   "emotionEvidence": "台词中反复使用“我们认啊”、“做得不好”、“抱歉”等词，语速较快，带有致歉意味。画面中该男子表情严肃，身体前倾，似乎在认真解释。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 57,
+   "start": 849.69,
+   "end": 869.69,
+   "text": "就是一定要飞升这两个打手，出澄清视频，还有道歉视频给利敏电竞，还有给刘旭东啊，一定要飞升，对吧？那那个俱乐部停业30天还需要吗？如果他不飞升的话，那那就要啊。然后呢，还有就是这个退一赔三还需要吗？之前因为我不懂东东的规则嘛，我觉得欺骗消费者不就是要退一赔三吗？后面我了解的东东规则，就是欺骗消费者就是赔200嘛？然后面我也接受了，欺骗消费。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 153.4,
+   "emotion": "紧张",
+   "emotionEvidence": "台词询问对方诉求“一定要飞诚...”、“停业30天还需要吗？”，是在确认惩罚措施，画面中男子神情专注。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 58,
+   "start": 869.69,
+   "end": 889.69,
+   "text": "者呃是骗人和欺诈的不一样，就是他是不是欺骗欺骗消费了，还是说呃我骗人了。就比如说我现在这个没号了，那但实际上有号这种的，咱们最开始的诉求是退一赔三，加俱乐部停业30天再加打手飞诚双金给咱们是吧？对啊，就现在就是只要飞诚打手，然后那个退一赔三呢，推一赔三，就是赔多少的话，是按就是按咱们公中的规则嘛，退一赔三加停业。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 134.1,
+   "emotion": "平静",
+   "emotionEvidence": "画面中该男子在说话，字幕显示“咱们最开始的诉求是退一...”、“按他们中东的规则嘛”，语气平稳解释法律诉求",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 59,
+   "start": 889.69,
+   "end": 909.69,
+   "text": "30天加飞升两个打手双击给到老板啊，那个录屏有了吗？呃，我还还还得找那个具体的片段，不好意思，对因为因为确实好几个小时摞在一块了，我才快进找稍等一，是不是剧本，那其实就比较有意思了，你知道吗？他虽然在我旁边，但实际上他也是我竞争对手。他要是看到我后台这都是剧本，估计听里开心死，偷偷拍个照片，每天曝光我了。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 153.3,
+   "emotion": "调侃",
+   "emotionEvidence": "语气带有玩笑意味，画面中左侧男子在听，右侧男子表情轻松",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 60,
+   "start": 909.69,
+   "end": 929.69,
+   "text": "这肯定肯定不是剧本大家。哎呀，我兄的你看这这工单，我靠，全是工单兄弟这全都是工单，已完结没完结的。这大将军等着我暴露呢，还在等着我暴露呢。哎说徐德妈下来，我终于知道为啥，我跟你说，大将军从下了车之后就一直嚷嚷着跟我说，刘旭东你啥时候开庭了，我在你旁边学习学习呗，我就觉得他心里没干好事，我现在终。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 135.9,
+   "emotion": "惊讶",
+   "emotionEvidence": "配合画面中的表格展示，表情带有强调和惊讶（'我靠'），左侧男子看着屏幕",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 61,
+   "start": 929.69,
+   "end": 949.69,
+   "text": "懂了他为啥一定要坐我旁边，他就找证据来了，他就找证据来了。结果一看刘旭东真是不搞剧本。真的呀。从前天他来了之后，我就请他吃饭喝酒，他说晚上给我开庭，我说你别呀，对吧？我请你再玩一玩，到了合肥，这两天先攻击一下我的大脑，先让惯用伎俩想找证据来了，说是他一定要看开庭。你现在。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 156.1,
+   "emotion": "调侃",
+   "emotionEvidence": "画面中右侧男子（戴眼镜）口型在 15:31-15:43 持续开合，配合字幕内容，面部带有戏谑感。左侧男子在 15:41 画面中微笑倾听。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 62,
+   "start": 949.69,
+   "end": 958.59,
+   "text": "待着吧，要要喝的有喝的，要吃的有喝的，吃的有美女要美女给美女，要帅哥给帅哥，对吧？你在这乐不思思处就行了，待着挺了啊。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 118.9,
+   "emotion": "调侃",
+   "emotionEvidence": "画面 15:51.25 右侧男子嘴部动作对应“要吃的有喝的吃的”，且 15:46.25 字幕“啊惯用伎俩”对应他在 15:43.75 附近的口型，表明他在主导叙述。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 63,
+   "start": 960.67,
+   "end": 961.03,
+   "text": "没胸。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 124.2,
+   "emotion": "调侃",
+   "emotionEvidence": "画面16:01.25左侧男子大笑，字幕显示“没胸”。",
+   "emotionConfidence": 0.6,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 64,
+   "start": 961.69,
+   "end": 966.04,
+   "text": "我手放这儿了，咋了，你摸了。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 132.1,
+   "emotion": "不满",
+   "emotionEvidence": "画面16:03.75和16:06.25字幕显示“我把手放了咋了你摸了”，右侧男子身体后仰或做出解释姿态，左侧男子继续大笑。",
+   "emotionConfidence": 0.7,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 65,
+   "start": 967.11,
+   "end": 972.01,
+   "text": "肯定道不能把我号码，我是哪。",
+   "gender": "女",
+   "speaker": "S2",
+   "f0": 154.1,
+   "emotion": "平静",
+   "emotionEvidence": "时间戳16:07-16:12，画面中左侧男子似乎有肢体动作（前倾），字幕文本“肯定道不能把我号码...”逻辑不清，可能是语音识别错误。",
+   "emotionConfidence": 0.4,
+   "basis": "文本"
+  },
+  {
+   "i": 66,
+   "start": 972.58,
+   "end": 974.93,
+   "text": "那什么可过来。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 151.6,
+   "emotion": "平静",
+   "emotionEvidence": "时间戳16:12-16:14，字幕“那什么可过来”。",
+   "emotionConfidence": 0.4,
+   "basis": "文本"
+  },
+  {
+   "i": 67,
+   "start": 975.53,
+   "end": 995.53,
+   "text": "带处罚商家就注册注销东东账号，别带节奏了。你们带节奏，你让老板咋说呀？带节奏带节奏的。没关系，东哥，平时我看你直播我也喜欢带对吧？你看你们一个个的在这带节奏，真让你真让你出事了，你都希望我维权，对吧？不用带节奏，带啥节奏啊，作为消费者，那没毛病啊，对吧？",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 174.5,
+   "emotion": "平静",
+   "emotionEvidence": "画面中男子在 16:31-16:38 期间一直对着镜头说话，字幕显示他在与观众或弹幕互动，提及'带节奏'。",
+   "emotionConfidence": 0.9,
+   "basis": "画面"
+  },
+  {
+   "i": 68,
+   "start": 995.53,
+   "end": 1015.53,
+   "text": "你这也不维护消费的由谁，谁还花钱啊？还是那句话，等事发生到你身上了，你就双标了啊。大幕小将就就救的，大家不用不用不用带节奏，因为我们确实也做的不好，这是一定的一定肯老板造成不好体验这是肯定的我们犯错，我们都认我们来挨打力正。哥，你看吃完我我来拿个拿个背甲用一下，我操来人了。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 138.6,
+   "emotion": "平静",
+   "emotionEvidence": "在 16:38-16:46 画面中，男子承认'做的不好'，随后说'来人了'。此时画面左侧确实出现了一名站立的黑衣人。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 69,
+   "start": 1015.53,
+   "end": 1035.53,
+   "text": "呃，面对吗？没对面对，就是那个能娜okok ok ok哥我拿个拿个甲。好的，呃，我刚刚不是说了，这个包让我开，我要拿对甲呢。喂，哥，我说要拿背甲拿背甲，你不能等我开了再拿吗？没有那么多开命的呀，哥刚刚这个兄弟，他他为什么能等我拿能打开了包在拿。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 150.5,
+   "emotion": "不满",
+   "emotionEvidence": "台词中反复强调'我刚刚不是说了'、'不能等我开了再拿吗'，语气带有质问和轻微的责备；画面中(17:08.75-17:11.25)直播主正走向队友刚刚打开的箱子。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 70,
+   "start": 1035.53,
+   "end": 1055.53,
+   "text": "呃，哥，因为他当时在帮我加枪，我刚起来嘛，不是我知道我是说这个这个露娜的包就是刚刚被打死那个对我掏了个背甲呀。哥枪我没动啊，不是我不是说你动不动，你动也没关系，我是我的意思是为什么不帮我开经一手包，我外了一个无名修脚的左边左。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 166.5,
+   "emotion": "不满",
+   "emotionEvidence": "台词中提到'刚起来'、'为什么'，画面中玩家在找东西并查看物资。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 71,
+   "start": 1055.53,
+   "end": 1058.64,
+   "text": "不知道两个。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 160.0,
+   "emotion": "",
+   "emotionEvidence": "",
+   "emotionConfidence": 0,
+   "basis": ""
+  },
+  {
+   "i": 72,
+   "start": 1059.0,
+   "end": 1065.2,
+   "text": "上了，喂，大哥在打架。",
+   "gender": "女",
+   "speaker": "S1",
+   "f0": 191.0,
+   "emotion": "",
+   "emotionEvidence": "",
+   "emotionConfidence": 0,
+   "basis": ""
+  },
+  {
+   "i": 73,
+   "start": 1065.61,
+   "end": 1085.61,
+   "text": "呃，现在可以回答了吗？嗯，可以哥，你说我说啥啊，你说一手包式是吧？对，因为比如说我们打架的话，万一万一来第二队人的话，我没有甲，完全接不了的。而且我的开包是第一时间，我说前面的包uff我就没怪你，我是说这个露娜打死为什么要拿，就是他呀，就是打死了他，万一万一那对无名直接上来，我没法打呀？哥，张嘴吗？没有啊，哥，我说。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 152.7,
+   "emotion": "委屈",
+   "emotionEvidence": "文本内容中该人物试图解释“万一来第二队人...没有甲，完全接不了”，并反问“为什么要拿...就是我呀”，表现出被指责后的辩解和委屈。",
+   "emotionConfidence": 0.8,
+   "basis": "文本"
+  },
+  {
+   "i": 74,
+   "start": 1085.61,
+   "end": 1105.61,
+   "text": "下次我们再了啊最后一次激情okO啊，你上这个包我不是第一次说，我已经说了过两次了，而且换句话来说，就算打不过也是你菜吧，么不厉害一点呢，或者你怎么不自己带一个背夹呢？或者你开之前你是不能畏惧我老板，我现在又打人，我能不能开个包，拿个背甲，也不至于犟嘴巴，没有哥，我只是再跟你解释。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 157.1,
+   "emotion": "不满",
+   "emotionEvidence": "文本中该人物反驳“我不是第一次说”、“就算打不过也是你菜吧”、“或者你怎么不自己带一个背夹呢”，语气强烈，指责对方。",
+   "emotionConfidence": 0.85,
+   "basis": "文本"
+  },
+  {
+   "i": 75,
+   "start": 1105.61,
+   "end": 1125.61,
+   "text": "也释不是犟嘴吗？我跟你说的是，下回能不能别开我的一手包了，你就说可以的，我让你解释了吗？OO哥就这边也确实开了一手包了。当时确实是开了个包呃，哥，你看这边你你方便把你那边那个视频发过来呗，就是说辱骂我们的，我上面已经发了哥，就是他这边拿背甲是跟咱们说了是吗？这个视频里面有两个打手呃，其中一个打手还可以，就是问了的，我是那个。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 137.9,
+   "emotion": "解释",
+   "emotionEvidence": "台词中提到“当时确实是开了个包呃”、“我上面已经发了哥”，画面中该男子在18:51.25有明显的说话口型，神情相对平静",
+   "emotionConfidence": 0.6,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 76,
+   "start": 1125.61,
+   "end": 1145.61,
+   "text": "不好的打手就是态度不好的打手，他是没问的，就是那那个吃露娜包的那个，然后也是犟嘴的那一个，就我刚刚看的这个视角呗，就是他呗啊，对对对，你们也会点配娃吗？我们不点，那你怎么知道那个什么min米最近啊，min米啊，min咪就是众所周知了，众所周知，唉已经开了，你们怎么不考东东的自营啊，呃，太容易被夺了。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 141.1,
+   "emotion": "平静",
+   "emotionEvidence": "两人正在讨论游戏内“打手”和主播的话题",
+   "emotionConfidence": 0.6,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 77,
+   "start": 1145.61,
+   "end": 1165.61,
+   "text": "赚的多容易容易被推训哦，你们也看刘旭东直播吗？我们没时也喜欢看，我就是看他就多的，他他有些他有些那种开屏就特别特别假。但是刘旭东不是说没有剧本吗？呃东哥，我讲一下，就是这个片段前面还有10分钟左右。然后我是听他讲了这个你们是剧本，我才开的录屏哦，理解好，我记得之前刘旭东。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 152.9,
+   "emotion": "不满",
+   "emotionEvidence": "台词提到“有些开屏就特别特别假”，“听他讲了这个你们是剧本”，画面中男性嘴巴在动，似乎在控诉",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 78,
+   "start": 1165.61,
+   "end": 1185.61,
+   "text": "开庭的时候，他那个好多人都在说不是已经飞升了吗？有些打手不是已经飞升了吗？他依然接单啊，就是厘米电竞是吧？也不说是利米电竞吧，就是搞剧本那些就是表面上说给他飞升，就很简单一个就是中东电竞那个瑞文，就是瑞文知道吧？我看了那那一集我看了，对，就是一周赚呃一周赚70万的那个嗯，他之前他之前被连续开。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 135.5,
+   "emotion": "平静",
+   "emotionEvidence": "男子对着镜头做手势解释，画面显示游戏大厅和仓库界面，正在阐述关于“飞升”和“接单”的逻辑",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 79,
+   "start": 1185.61,
+   "end": 1205.49,
+   "text": "了三四次，然后都说要飞神，人家现在正八，然后现在一周赚70万赚的好好的也没飞升，也没飞啊。哇了，厘米真近，他他就在首页啊。我刚看了对他排兵还很高级，哎，机枪也在前面，我靠，李米怎么就排第一啊，除了除了自营之外，就排第一，他人气很高的，很多都是被炒上去的啊，就是因为开庭一直开庭了。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 140.2,
+   "emotion": "平静",
+   "emotionEvidence": "画面中主播在打游戏，台词内容在讨论他人直播的剧本和热度",
+   "emotionConfidence": 0.8,
+   "basis": "文字"
+  },
+  {
+   "i": 80,
+   "start": 1206.46,
+   "end": 1226.46,
+   "text": "嗯，开庭开庭一大半都是，其他很爽，跟我关系挺好的，你也怎么知道呢？所以你只要就是比较关注比较关注这方面的东西，懂我意思吧？我经我经常看游戏动词，那个开庭，只是有时候是大半夜看你不会就是你不会去往里往就是往更深层一点去研究他们直接。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 153.0,
+   "emotion": "调侃",
+   "emotionEvidence": "台词中提到'跟你关系挺好'，并解释自己经常关注游戏动态",
+   "emotionConfidence": 0.8,
+   "basis": "文字"
+  },
+  {
+   "i": 81,
+   "start": 1226.46,
+   "end": 1246.46,
+   "text": "哎我就觉得他们开D挺有意思的，因为他维护老板权益嘛，只是我觉得克他确实有些比较离谱，但是他不会多了，他直播没有一个是剧本。那很简单一个东西哥，如果我如果我跟你说，我不想缺你钱，你微信我吧哦，就是他等于他是有些是剧本，有些可能是真的啊，对，很少很少挣的还是。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 156.4,
+   "emotion": "调侃",
+   "emotionEvidence": "语音内容讨论其他主播的‘剧本’，带有评价性质的语气；字幕显示“我觉得克他确实有些比较离谱”。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 82,
+   "start": 1246.46,
+   "end": 1266.44,
+   "text": "一半一半吧，这说那他还挺聪明的，这样这样搞流量确实可以啊。对，因为观众就喜欢，你可发现他成场直播都是10万加走走他是同行会戳穿他飘柔啊，哥，你是从那个飘柔那边过来的是吧？就之前没在飘柔下单是吧？对我在飘柔消费过哦，理解。",
+   "gender": "混",
+   "speaker": "S1",
+   "f0": 145.8,
+   "emotion": "调侃",
+   "emotionEvidence": "提到流量和同行，左侧男子在21:03画面有反应，左侧男子后文提到“老板”",
+   "emotionConfidence": 0.6,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 83,
+   "start": 1267.4,
+   "end": 1268.38,
+   "text": "将军哥。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 139.2,
+   "emotion": "调侃",
+   "emotionEvidence": "短促的称呼，画面中左侧男子较活跃",
+   "emotionConfidence": 0.4,
+   "basis": "画面"
+  },
+  {
+   "i": 84,
+   "start": 1268.81,
+   "end": 1270.56,
+   "text": "我我改这个名字，不用报备吧。",
+   "gender": "女",
+   "speaker": "S2",
+   "f0": 174.4,
+   "emotion": "惊讶",
+   "emotionEvidence": "询问改名问题，画面中左侧男子有肢体动作",
+   "emotionConfidence": 0.5,
+   "basis": "画面"
+  },
+  {
+   "i": 85,
+   "start": 1272.44,
+   "end": 1273.7,
+   "text": "这个你想叫什么就叫么。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 106.8,
+   "emotion": "平静",
+   "emotionEvidence": "21:13画面显示左侧男子指着前方说“这个你想叫什么...”，可能是指代右边的人或直播间设置，但根据语序也可能是右侧男子在解释",
+   "emotionConfidence": 0.3,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 86,
+   "start": 1274.1,
+   "end": 1276.85,
+   "text": "之前一直在你们那儿老板，你在挑楼叫啥呀，我再送你点。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 119.7,
+   "emotion": "调侃",
+   "emotionEvidence": "21:16画面字幕“老板在飘柔叫啥呀”，左侧男子侧头看右侧男子",
+   "emotionConfidence": 0.7,
+   "basis": "画面"
+  },
+  {
+   "i": 87,
+   "start": 1277.41,
+   "end": 1279.42,
+   "text": "哥别说他要开你呼熊的。",
+   "gender": "男",
+   "speaker": "S1",
+   "f0": 155.5,
+   "emotion": "调侃",
+   "emotionEvidence": "21:18画面字幕“他要开你尸兄弟”，语气明显是开玩笑",
+   "emotionConfidence": 0.7,
+   "basis": "画面"
+  },
+  {
+   "i": 88,
+   "start": 1281.91,
+   "end": 1301.91,
+   "text": "就哥咱这儿这这这一单是那个第一次来东东电竞下单是吧？就之前在飘友，我看咱是消费呃，是充值了消费了131块钱，是第一单。对我在东东这是第二单吗哦，想要第二单嘛，这是第一单还是第二单，反正就是刚来嘛。对，懂你意思。就是呃那个视频里面后面不是我稍微就是一直在Q厘米电竞嘛。因为我个人对厘米电竞的店长，他的印象挺好的，所以我就一直。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 140.1,
+   "emotion": "平静",
+   "emotionEvidence": "文本显示他在询问订单情况（'就哥咱这儿这...是第一次来东东电竞下单是吧'），画面中他看着左侧男子说话，神情专注，没有明显的情绪波动。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 89,
+   "start": 1301.91,
+   "end": 1321.91,
+   "text": "把这个东西录下来。行行行，没问题。哥谭是在这东东下了下了第二单吗？这是对第一单第单第没有，这个是一个订单，然后之前消费是给是一个送的礼物哦哦哦送的礼物，就订单是第一单对吧？对我看现在收获率百分百，我寻思啥呢？第一单是的O行那个啥电脑来了吗？喂喂东哥不好意思不好意思，刚刚那抖音卡了，你的打手能联系吗？",
+   "gender": "混",
+   "speaker": "S2",
+   "f0": 159.7,
+   "emotion": "平静",
+   "emotionEvidence": "画面字幕显示“啊你那边手能联系吗”，人物正在说话，神态正常",
+   "emotionConfidence": 0.8,
+   "basis": "文字+画面"
+  },
+  {
+   "i": 90,
+   "start": 1321.91,
+   "end": 1341.91,
+   "text": "不知道我先发个信息问一下吧，在吗？你把这样来来，我给他对个字，我看看是不是剧本啊，天天搁这混合说别人，结果自己上来了。行，我我喊一下打手稍等啊，那啥吧，能联系打手吗？联系不到就直接处理吧，也不耽误大家时间呃，啊行行行哥，您说您说就行。OK行，我看暂时还没有回复我，您说第一订单没有结束，对吧？所以你这边本来就回到最初始的那你最起码把这个订单退了。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 138.3,
+   "emotion": "不满",
+   "emotionEvidence": "字幕显示“结果自己上来了”，语速稍快，似乎在陈述对方行为；左侧男子在“联系不到就直接处理吧”处点头",
+   "emotionConfidence": 0.7,
+   "basis": "文字+画面"
+  },
+  {
+   "i": 91,
+   "start": 1341.91,
+   "end": 1361.91,
+   "text": "中间也有出现什么多次不带个包，多次开一手包，然后问了能不能拿背夹。但是这个打手他没有问就是哥咱们这边是有一个态度特别好的，完了有一个特态度特别差的是吧？对的对的对的，O咱们是要求两个打手都飞升是吧？呃，主要是那个那个嘛剧本的那一个我看咱们的诉求是两个打手都飞了，就是态度好的，也飞是吗？飞那个剧本的吧，行我就单纯问一嘴，因为我看。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 150.4,
+   "emotion": "平静",
+   "emotionEvidence": "右侧男子全程在说话并做出手势，左侧男子在说话间隙有反应，但两人声音难以区分具体是谁说了哪一句",
+   "emotionConfidence": 0.4,
+   "basis": "画面+文本"
+  },
+  {
+   "i": 92,
+   "start": 1361.91,
+   "end": 1381.91,
+   "text": "就是咱们说这个要飞声嘛？行，那我想的是什么呢？因为旁边那个另外一个打手也没提醒他，你就你别说这些东西了哦，理解哈，那行，第一呢就是说这个订单订单是这样的，按照道理来讲，一个订单里面肯定是有一部分是体验的。就比如说这个没有带老板的野牛，没有带老板的房卡，或者说没有多次没有问老板能不能开一手包，这种问题，你们水水水浒俱乐部是不是有没有这。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 146.8,
+   "emotion": "平静",
+   "emotionEvidence": "语速较快，正在梳理订单逻辑，提到罚款标准时画面左侧男子点头",
+   "emotionConfidence": 0.6,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 93,
+   "start": 1381.91,
+   "end": 1401.91,
+   "text": "相关的规定呃，有的是罚款10块到50不等，是视情节而定。比如说没带包，就10块钱一把，就相当于你这边有赔付标准，对吧？对的是的，OK行，那这样哈，第一呢订单没打完，所以该退就退。完了之后呢，第二呢态度不好，犟嘴。刚刚我看了一下视频，这个打手确实声音盖过老板了，可能让老板觉得体验不好。完了之后给老板道歉。嗯，可以可以好的，这没毛病吧。前后文来看，可能说中间是没有。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 146.9,
+   "emotion": "平静",
+   "emotionEvidence": "继续分析订单没打完的情况，画面左侧男子闭眼聆听",
+   "emotionConfidence": 0.6,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 94,
+   "start": 1401.91,
+   "end": 1421.91,
+   "text": "冲突。但是这一段时间让老板体验不好了，有冲突了。那这一段肯定打手有问题。然后声音该我老板了，刚刚跟他老板顶嘴，完了之后呢，老板让他那个啥说，就一直在狡辩嘛，反正也不是在狡辩嘛，一直在解释，但是搞得老板体验不好，搞得老板体验不好，你们这边怎么处理呃，体验不好，如正常售后的话，就是免免30%到免50%嘛。OK那这样哈，首先呢就是中间可能这个订单是没有打完的。所以。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 131.6,
+   "emotion": "平静",
+   "emotionEvidence": "左侧男子托腮倾听（画面），右侧男子说话。台词描述“老板体验不好”，并讨论售后政策“免30%到免50%”。",
+   "emotionConfidence": 0.4,
+   "basis": "画面+文本"
+  },
+  {
+   "i": 95,
+   "start": 1421.91,
+   "end": 1441.91,
+   "text": "对呃，那这样哈，第一你不用给老板免单，但你要把这个订单那个打完，这是第一。第二呢，这个订单是606688块钱，但688块钱你要给老板退一部分，为什么呢？因为中间有一部分顶嘴了，免1%到30%没毛病吗？没毛病哥没毛病。好，OK然后还有就是多次不带包，带了包，其实就是带了不给老板对吧？你带了，你带了虽然是带了，但是你不给老板，老板这边就。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 132.8,
+   "emotion": "平静",
+   "emotionEvidence": "画面显示他在陈述规则（“第一你不用给老板免单...”），左侧男子回应“没毛病哥”，字幕对应“但是你不给老板”。",
+   "emotionConfidence": 0.7,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 96,
+   "start": 1441.91,
+   "end": 1461.91,
+   "text": "那啥，但是这个确实是怎么说呢？也能理解中间是有几把是没有带的吗？其实我看我看录屏是可有有的跟那么两三把吧，没事，我们也就按按版来说的来吧，就是没给他，就当就当没有吧。没关系，就罚对张。那你们这边的相关规定是什么？就是一局没带，就是10块钱，ok一局没带10块钱OK那你这边是查了是多少局，五局是吗？呃，录屏。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 147.2,
+   "emotion": "平静",
+   "emotionEvidence": "他解释“也能理解中间是有几把是没有带的”，并提出“按板报来说的来”。字幕对应“没事我们也按按板报说的来吧”。",
+   "emotionConfidence": 0.7,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 97,
+   "start": 1461.91,
+   "end": 1481.91,
+   "text": "共给高级售后了，高级售后给的50块，这个标准是然后我们接受我们说是OK好OK行，然后还有就是开一手包。这个你这个打手确实也一直没有说那个问老板开一手包的话也是50到100，就是50到100，就是相当于没有问对吧？对，就是如果直接不问开的话，ok行，也就是进行处罚。完了之后呢，还有就是那个打手中间说这个东说我自己说我刘旭东还有说厘米这个事情其实就是问我和当事人嘛。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 140.5,
+   "emotion": "平静",
+   "emotionEvidence": "画面中主要口型在动的是右侧男子，他在复述“高级售后给50块”、“打手没问开一手包”等事实细节",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 98,
+   "start": 1481.91,
+   "end": 1501.91,
+   "text": "如果我不追究当事人不追究，其实也无所谓。因为咱老板属于是热心肠，老板没毛病，也是热心肠，想帮我俩维权，但是主要还是看我俩当事人到底追不追究嘛。如果要是我跟那个李米都不追究，其实也无所谓，对吧？哥没毛病，对吧？但是咱这儿我也是非常感谢，咱们也是也是说一直为了我们考虑嘛，对吧？也是说是为了我们操心嘛，但是这事儿也就要心意我们领了，但毕竟这个对吧？。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 134.4,
+   "emotion": "平静",
+   "emotionEvidence": "画面中右侧男子口型与台词吻合，神态平和，讨论老板维权的初衷。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 99,
+   "start": 1501.91,
+   "end": 1521.91,
+   "text": "当事人如果要是说不不追究的那啥了，但是这个老板肯定没毛病。完了之后呢，还有就是不不带老板的野牛呃，一共就撤了四把，就按四把算吧啊，撤了四把，就四把，老板的野牛都没带出来是吗？对对，咋说嗯也按一把10块呗，我还一把10块，还有一个就是呃订单没有打完，为啥打手给老板拉黑了，就是到时候给老板拉黑这一趴我不太不太了解这个情况呃。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 144.3,
+   "emotion": "平静",
+   "emotionEvidence": "画面中左侧男子开口说明细节，语气平和，列举了撤下的四把钥匙和费用计算。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 100,
+   "start": 1521.91,
+   "end": 1541.91,
+   "text": "应该是打手应该是给老板免单了吧，应该不是拉黑吧，是单子已经免了是吗？就就打就是有一个打手单方面点了免单啊，就是这个打手给咱免单，免单完了拉黑了是这样吗？哥具体我也不太清楚，你问一下这个那个打手那边吧，反正我这边显示是拉黑的，然后订单也取消了哦，理解就把把这个订单全退了完了之后呢，给咱们拉黑了是吧？那你这样哈呃你这边俱乐部跟打。",
+   "gender": "混",
+   "speaker": "S2",
+   "f0": 162.7,
+   "emotion": "平静",
+   "emotionEvidence": "语气平缓，正在梳理事实，提到打手免单及拉黑情况，左侧男子在画面中点头回应。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 101,
+   "start": 1541.91,
+   "end": 1561.91,
+   "text": "说一下打手这边毕竟有这个功能，他确是可以拉黑，没毛病。但是呢你这个订单虽然取消了，但最起码一个道歉也没有，啥也没说，就直接给老板拉黑了。老板觉得体验不好。那最起码道个歉吧。对，应该的应该的应该的哥O行，那我综上所述算一下啊，688最起码免单啊。然后呢第二呢就是你这边四吧呃哥，就是中间给咱们那个呃中间就打手给咱们。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 132.7,
+   "emotion": "不满",
+   "emotionEvidence": "指出打手虽然拉黑没问题，但订单取消后连个道歉都没有，老板体验不好，语气带有指责意味。",
+   "emotionConfidence": 0.8,
+   "basis": "文本"
+  },
+  {
+   "i": 102,
+   "start": 1561.91,
+   "end": 1581.91,
+   "text": "之后后面还玩了几局啊，这是最后一把吗？不是中途的吧啊，中途的是吧？难道打手都犟嘴了，咱咱们也咱们也不换人吗？就是还是要跟他玩，然后打就剩剩下打完我我我我我在中途也讲了，我说你们状态看起来不太行，要不换一个打手换一组打手吧。然后他们就说没事的哥，我把你们把这个单子打完，我们再走OK这这是那个状态不行的时候，就说犟嘴的。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 148.9,
+   "emotion": "平静",
+   "emotionEvidence": "画面中该男子（右）一直在叙述，表情自然，语速平缓；左侧男子（左）在倾听并配合点头。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 103,
+   "start": 1581.91,
+   "end": 1601.91,
+   "text": "对我就是犟水之后才说的，我是就是委婉一点说嘛，我说他们状态不行啊，就状态不行，咱们也没有找客服是吧？呃，我找了客服，我说你这两个打手好像状态不行，要不换一组，那个客服去联系打手，打手说没问题，老也没换啊，就还是那句话，咱们毕竟是作为消费者，不用说是要不换一组，就直接说下一批下一批就行了。毕竟这也是维护咱们。你看咱们中间对吧？中间出现了这个降水，但咱们还应。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 152.2,
+   "emotion": "平静",
+   "emotionEvidence": "文本内容叙述找客服联系打手的经过；画面中右侧男子嘴部动作连贯，神态自然，左侧男子倾听。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 104,
+   "start": 1601.91,
+   "end": 1621.91,
+   "text": "头皮打了几十把，打完了几十把再回头把这个点给他投诉了，那其实也不合理。因为毕竟中间咱都犟嘴了，已经体验不好了，咱也不用说考虑他的面子，直接一句话就换就行了。你看中间打了十几把，打了几十把，完了，打完了在中间投诉，再投诉中间的事，对吧？这可能也就是打完了再投诉，其实可能本身上他觉得有点那啥了。就可能说咱在中间要如果要是不合理的话，就是直接那啥了。好吧，我看一下。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 124.1,
+   "emotion": "其他",
+   "emotionEvidence": "画面字幕显示'就是直接那啥了好吧'、'老板打手在医院'，男子表情严肃地分析投诉流程的不合理性，并在最后看向左侧男子确认。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 105,
+   "start": 1621.91,
+   "end": 1641.91,
+   "text": "呃，打手联系上了吗？老板打手在医院，打手在医院啊，对，在医院好像不是说我们搞剧本的那打手也在医院吗？就这就是联系的他，就是联系的他。那这样哈，首先第一呢，老板要求这个退一赔三呢，是这样的，就是哥，因为毕竟这个确实影响有点大，我们之前也被点名，我也确实不不好搞这个退一赔三。因为我这可能没有那个权限。但是不管打说呢，我知道咱这肯定是体验不好了。老板，我也觉得是老。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 150.4,
+   "emotion": "紧张",
+   "emotionEvidence": "男子提到'退一赔三'时表示'影响有点大'、'我不好搞'，强调自己'没有权限'，画面中他神情显得较为严肃，向左侧男子解释困难。",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 106,
+   "start": 1641.91,
+   "end": 1661.91,
+   "text": "说这个退一赔三也是计划，对吧？对不对？哥？对对对，你看这样，那咱就退一赔三。这事如果要是当然我这边也不是说唯一的解决办法，我毕竟是个平台，我平台的话肯定是要保护消费者的，但有的权限我可能没有。如果我给的这个结果，当然我这会一会给个结果，我给的结果也也不一定对。如果要是觉得我这退我给我确实给不了退一赔三，但咱们这也可以去找因为我上面还有一个，我只是说在俱乐部上面一个帮咱结协调。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 145.8,
+   "emotion": "平静",
+   "emotionEvidence": "画面中右侧男子手势配合语言，字幕对应“但有的权限我可能没有”等解释性文字。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 107,
+   "start": 1661.91,
+   "end": 1681.91,
+   "text": "那这样哈，第一呢退一赔三这个肯定做不到，但是肯定会有其他的。第二呢就是加这个俱乐部的停业30天。就目前来讲，就每个俱乐部他毕竟是个公司主体。就像你说的，为啥很多这个俱乐部说飞飞不了啊，其实也不是那么好飞的，因为毕竟都有协议在，他也是一个公司嘛，都是按照条例来的。如果这个水浒俱乐部他他触犯了某些这个条例，他经常触犯，或者说踩到红线了，对吧？他这个俱乐部才会被整体才会。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 133.6,
+   "emotion": "平静",
+   "emotionEvidence": "画面中该男子表情自然，语气平稳地解释关于退一赔三和停业的相关规定。",
+   "emotionConfidence": 0.95,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 108,
+   "start": 1681.91,
+   "end": 1701.91,
+   "text": "协议，要不然他就可以受法律保护嘛。停业呢，包括停业他也是有个相关的标准，他要违反了哪些内容，他在停业。你就比如说搁咱们在这搁在水浒就点了一单，咱就停业30天。哎，说不定咱们再点一单，哎，觉得水浒没毛病了，对吧？因为毕竟有不同的打手，有不同的时候，还有不同的单子，说不定咱这也不能说按照一一个订单来判断整个整个俱乐部。所以我你看这样，我们这边呢就暂时就是退一赔三。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 139.1,
+   "emotion": "平静",
+   "emotionEvidence": "男子持续说话，手势配合语言，左侧男子在此期间有轻微动作（低头）。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 109,
+   "start": 1701.91,
+   "end": 1721.91,
+   "text": "做不了嘛？但老板也理解。第二呢，停业30天，这边我给他一个监测。如果咱们这边再去他那边下单，再出现一些问题。完了之后呢，再来找我，我们到时候就可以说差不多就可以那啥了。停业。你看这样行吗？OKOK行，那加上第三点，老板又要求说是咱的诉求就是要求飞升这两个打手，并且把双击给到老板是这样的那个飞升打手呢，这个俱乐部一般飞升有两个途径。第一呢就是俱乐部这边有相关条例。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 128.2,
+   "emotion": "平静",
+   "emotionEvidence": "画面中右侧男子口型与台词吻合，他在陈述解决方案和条例（如'停业30天'，'飞升打手'），语速均匀，左侧男子听时低头。",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 110,
+   "start": 1721.91,
+   "end": 1741.91,
+   "text": "比如说如果俱乐部说了，给老板顶顶嘴就开除。那么这个按照相关条例是可以开除。那水浒这边你们是有没有这个条例啊，暂时暂时没有这么严重的条例，只是说我先罚款警告吧。如果屡教不敢的话，就会进行飞行处理。OK行，那这样哈，这是他们俱乐部这边，但还是平台也对打手也有监管内容。比如说打手，如果要是骂了老板，他如果骂老板，比如说搞黄色走私单，这些我们也有自己的标准。如果。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 145.6,
+   "emotion": "平静",
+   "emotionEvidence": "字幕显示“走私单这些我们也有自己的标准”，画面中右侧男子在陈述，左侧男子主要在聆听",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 111,
+   "start": 1741.91,
+   "end": 1761.91,
+   "text": "他也能拿到，也有的话，我们也一定开除。但目前来讲，可能说对于平台上来讲，他可能没有没有涉及到这个开出点。来，我问一下水浒。就目前老板投诉的这个小巨人里面有没有涉及到开除和双击给到老板这一点，目前投诉的点暂时没有没有想过先能直接到飞升和双击的出发。呃，那这样哥，因为目前呢我也知道就是咱们要飞升这个打手的原因是因为这个打手背后背。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 132.9,
+   "emotion": "平静",
+   "emotionEvidence": "字幕显示“我 问一下水浒。就目前老板投诉的这个小巨人里面有没有涉及到开除和双击...”，画面右侧男子手势较多，正在主导询问",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 112,
+   "start": 1761.91,
+   "end": 1781.91,
+   "text": "区取我背后屈区我和李米，是这个意思，对吧？对的，老板咱说白了直播间呢，咱也不用说别的，有一说一啊，老板是为了我和李米好，为啥呀？因为老板投诉的就是说这个打手背后屈求我，所以要费事。哎，你看如果我当事人如果不追究老板这边这个这个打手是不是也就不用被处理了。当然我只是说这个道理啊，但是有一说一老板的心意我领了。然后这个事就交给我。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 142.9,
+   "emotion": "平静",
+   "emotionEvidence": "画面中右侧男子在 29:31 至 29:43 持续说话，表情认真；左侧男子在 29:41 点头表示认同。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 113,
+   "start": 1781.91,
+   "end": 1801.91,
+   "text": "毕竟背后区区我我这个当事人呢其实咋说呢？有的时候也不是很在意这个，因为毕竟我是个公众人我，就让大家来说吧，无非就是说我是剧本。那你要说我搞开庭，我说的是直播开庭啊，直播开庭你要说是我搞剧本，那你可以随便来捶我谁收过我的钱，谁拿过我的剧本，谁跟我说那啥搞过开庭的剧本，你直接自己来爆发作品就行了，没问题，对吧？我还给你钱啊，这一点就是我我倒是不是很在意。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 146.0,
+   "emotion": "平静",
+   "emotionEvidence": "面部表情平和，字幕内容关于‘不在意剧本’和‘直播开庭’的自我辩解",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 114,
+   "start": 1801.91,
+   "end": 1821.91,
+   "text": "因为很多人就觉得我是剧本，这一点就是我再怎么解释，他们都会觉得就相当于打手这边他就这样说，我也不能说是控制眼，毕竟言论自由嘛。我这边可能说不是很在意。完了之后李米我也不知道莉米一会儿给他发个消息，应该也是不在在意这个事情。但是不管咋说呢？老板这边是热心肠，那我这边我觉得没毛病。那个老板肯定也是觉得打手这个说唱说这个话也不不合适。完了呢，让打手给老板道个歉，你看行吗？追黄当然当然没问题。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 135.5,
+   "emotion": "其他",
+   "emotionEvidence": "字幕提到‘让打手给老板道个歉’，表情较为严肃，似乎在陈述流程",
+   "emotionConfidence": 0.7,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 115,
+   "start": 1821.91,
+   "end": 1841.91,
+   "text": "应该的应该的对，肯定的。行。然后呢最开始你们水浒给老板，就老板来投诉到你们这个俱乐部，你最开始给老板的方案是啥呀？呃，最开始第一版方案给的是免单加罚款500加呃4名打手全部质检，然后再加四封手写道歉信哦，就相当于是这个最开始给的方案是这个第一退退款。第二再给老板补500块钱。然后我刚看了一下平台是给老板退款，然后再给。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 144.8,
+   "emotion": "平静",
+   "emotionEvidence": "男子正对镜头讲述事件经过，表情自然。",
+   "emotionConfidence": 0.9,
+   "basis": "画面+文本"
+  },
+  {
+   "i": 116,
+   "start": 1841.91,
+   "end": 1861.91,
+   "text": "老板补700块钱，然后老板都没接受嘛。对对对都没接受嘛？都没接受完了之后来这里开庭嘛。但目前来讲我看了一下，其实老板的诉求退一赔三，停业30天加飞升两个打手。其实我刚刚跟老板说老板都能理解。嗯，那退一赔三这个没有了，停业30天，这个交给我好吧。如果他再出现，老板也是热心肠，想让我监督水浒没毛病吧。水浒没毛病，人家也是为你好，对，理解理解，感谢哥。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 132.6,
+   "emotion": "平静",
+   "emotionEvidence": "画面显示右侧男子在说话，字幕提到老板诉求和退一赔三等细节；他在整理案情。",
+   "emotionConfidence": 0.85,
+   "basis": "画面+文本"
+  },
+  {
+   "i": 117,
+   "start": 1861.91,
+   "end": 1881.91,
+   "text": "呃那个批评指导，感谢。因为我们我也表个态吧。就是呃我们定竞呢呃刚入住东东一个多月，也是非常感谢东哥呃东京这个平台给我们的机会和流量，给我们一口饭吃。但是我们也是小店，很多做的不好和没有完善的地方犯的错我们都认挨打我们立正。我们接受平台和东哥这边给的一切的解决方案和处理结果。然后我们回去呢也会继续加强对打手的培训，争取以后不不给东哥惹这种麻烦，不来麻烦。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 144.5,
+   "emotion": "委屈",
+   "emotionEvidence": "画面中左侧男子低头、表情严肃，字幕显示“定竞”、“小店”、“挨打立正”、“接受处理结果”。",
+   "emotionConfidence": 0.95,
+   "basis": "画面+文本"
+  },
+  {
+   "i": 118,
+   "start": 1881.91,
+   "end": 1901.91,
+   "text": "然后再次最后再给法门道个歉呃，实在是抱歉，不好意思，给您造成了不好的体验。然后我们这边全力配合平台解决问题。然后给东哥也给灵米电金给老大哥我们的前辈都道个歉说，不好意思，实在是打手这些确实是不当不当发言不当发言啊，不好意思实在抱歉。okK行，你看啊，这样哈，第一个订单不用给老板退，也不用说是免的，这单已经免了是吧？对，已经免掉了，已经免掉。那已经免。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 139.3,
+   "emotion": "平静",
+   "emotionEvidence": "文本内容包含“给法门道个歉”、“全力配合平台解决问题”、“确实是不当发言”，画面中31:31.25至31:33.75显示戴眼镜男子在说话，面部表情较为严肃/诚恳",
+   "emotionConfidence": 0.85,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 119,
+   "start": 1901.91,
+   "end": 1921.91,
+   "text": "O行，因为是这样，按照道理来讲，单不用退，你给老板单子打完，并且中间免30%给老板退回去。相当于是你情绪部分，可能说那个体验方面可能有点做的不好嘛。嗯，对的，那你这样一个订单的30%大概多少钱？呃688的，我算700嘛，37210算20块钱。然后你看这样哈，这个老板这边订单已经免了完了之后给老板就中间还是给老板这边第一顶嘴了，顶嘴确实犟了个嘴。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 144.1,
+   "emotion": "平静",
+   "emotionEvidence": "语气平缓地在计算金额并陈述事实，对应画面中右侧男子说话的状态。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 120,
+   "start": 1921.91,
+   "end": 1941.91,
+   "text": "老板这边可能也体验不好，有点情绪，对吧？体验不好。第二呢就是说有几把不带包完了之后呢，再加上那个啥那个开一手包，可能没问老板完了之后呢，还有就是说没有给老板带野牛回来啊，然后那个带卡给老板开卡了吗？开卡他们是有能开就开了。比如说他们到总裁，刚刚您的片段也看了，他说哥您先跟我躲总裁一下，都开了，他们能到的地方都开了，只是有时候他们落地就死了，或者没打过有些地。",
+   "gender": "混",
+   "speaker": "S2",
+   "f0": 138.9,
+   "emotion": "平静",
+   "emotionEvidence": "继续列举问题点（不带包、开一手包、没带野牛），语气客观。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 121,
+   "start": 1941.91,
+   "end": 1961.91,
+   "text": "去去都没去到，就开不了哥，但是他们的卡都是齐的，对卡都对齐了的。呃，理解卡都齐的，对吧？只有的没有机会开不了，对，没有机会去开或者还没到那就死了。行，理解，那这样哈，第一订单全免，第二给老板补偿200块钱，不管咋说的，这是浪费时间了。你看这样行吗？应该的高应该的应该的主要是啥？主要是其实中间这个事，老板纯是热心肠，他想帮忙，想帮帮我这。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 151.0,
+   "emotion": "平静",
+   "emotionEvidence": "台词中'应该的高应该的'等附和语，画面中左侧男子点头或张嘴回应。",
+   "emotionConfidence": 0.7,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 122,
+   "start": 1961.91,
+   "end": 1981.91,
+   "text": "处理那个罪魁祸首嘛。但实际上这个我这边容也非常感谢老板好吧，你看这样行吗？哥，OK没毛病，你看咱哥也咱也主要是啥，老板也不是为了钱来的，我要不管说是啥，老板只是有个交代，有个交代，那真没毛病。你看老板在你这点个单，呃老板在你这下了个单688的单，投诉了技术差，投诉了找借口，投诉了态度不好犟嘴，投诉了打法猥琐。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 134.3,
+   "emotion": "平静",
+   "emotionEvidence": "语气平稳，列举了老板投诉的具体原因（技术差、态度不好等），并感谢对方",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 123,
+   "start": 1981.91,
+   "end": 2001.91,
+   "text": "投诉了不带包，投诉了开一手包，投诉了能不能呃投诉了不带老板解牛，投诉了不带老板房卡，投诉了打手那个说我和说礼品，然后投诉了打手拉黑，投诉了你10个点。我还是那句话，老板要是说不对你们俱乐部有感情，压根人家就都走了一个一点都不投诉。嗯，对对对，这是肯定的这是对吧？对，如果给你投诉出来了，能发现问题，能发现是能发现10个点儿的问。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 144.4,
+   "emotion": "平静",
+   "emotionEvidence": "在33:16.25左右点头并说“嗯，对对对”，附和对方观点",
+   "emotionConfidence": 0.8,
+   "basis": "文本(对对对)+画面(点头动作)"
+  },
+  {
+   "i": 124,
+   "start": 2001.91,
+   "end": 2021.91,
+   "text": "你就能给掉10个点。如果他一点都不投诉呢。对，那都是隐患。对，感谢哥感谢哥帮我们找到问题，感谢哥对吧？嗯，所以我觉得没毛病。这10点投诉这几点完了之后给他都处理了。好嘞好嘞，哥好嘞哥可以吗？可以可以，我这边我这边都全力配合，我这边全力配合。行，你看这样哥这边其实也不是为了钱来的，要不然他也不可能投诉1点，对吧？人还是说为了感情来的，为了一个态度来的那现在第一给老板。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 143.3,
+   "emotion": "平静",
+   "emotionEvidence": "文本提到“没毛病”“全力配合”，画面中两人口型在变动，但无法区分具体谁说了“给老板”部分",
+   "emotionConfidence": 0.5,
+   "basis": "文本"
+  },
+  {
+   "i": 125,
+   "start": 2021.91,
+   "end": 2041.91,
+   "text": "歉嗯，好嘞，不好意思哥不好意实在不好意思，给您造成不好的体验。是我们这边对打手的培训和管理还不够严谨。呃，希望如果您再愿意相再愿意相信我们再来一次，我一定会给给您安排更好的打手给您服务好。OK第二就是啥找打手给老板也道个歉，老板真不是说啥那个不讲理的人，人过来体验的，毕竟消费来了，对吧？嗯O老板都来了，你还得感谢人家哥呢，人家不给你投诉。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 128.3,
+   "emotion": "平静",
+   "emotionEvidence": "画面中未见明显激烈情绪，右侧男子正在陈述处理方案",
+   "emotionConfidence": 0.4,
+   "basis": "文本"
+  },
+  {
+   "i": 126,
+   "start": 2041.91,
+   "end": 2061.91,
+   "text": "连问题都发现不了，你这还有打手能开一手包，能不带包，带了不给老板呢？对对吧？连老板的野牛都不带回去，那这都是点啊，都给你点出来了。对，应该的对，你得感谢老大哥呢，对，感谢哥，然后打手的道歉信，还是我还是会安排，还是会安排500次以上。OK行，没毛病，你看哥这样行吗？大家也不用说啥了啊，哥真是没毛病。因为啥他也是为了一为了水浒俱乐部。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 139.6,
+   "emotion": "调侃",
+   "emotionEvidence": "画面里他在说话，语气带有责备但也带着一种“你看你该感谢别人”的调侃意味（根据文本'你这还有打手...'推断语气）",
+   "emotionConfidence": 0.6,
+   "basis": "画面+文本"
+  },
+  {
+   "i": 127,
+   "start": 2061.91,
+   "end": 2081.91,
+   "text": "为了打手，为了店长啊，三为了我和李米行，你看哥这样行吗？OK然后我还有一点啊，就是那个说剧本的那个打手不能出诚信视频吗？哦，对，咱这还有对，还有个诉求是要求这个打手出澄清视频是吧？因为他不是说你是剧本吗？哦，咱们是想让他出澄清视频，是澄清我这边是吧？对啊哦，理解老板啊，你看哥到现在为止还是热心肠，他还是说。",
+   "gender": "混",
+   "speaker": "S2",
+   "f0": 154.1,
+   "emotion": "不满",
+   "emotionEvidence": "右侧男子语气较为激动，表情严肃；左侧男子在部分时刻低头",
+   "emotionConfidence": 0.7,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 128,
+   "start": 2081.91,
+   "end": 2096.54,
+   "text": "想要帮我说话，那这一点吧，就是哥，你看这样我这我这一点我去跟打手沟通行吗？这毕竟我我也感谢你，这个也是帮我发现了这个问题，你看这样行吗？哥OK行行行，我我来找他那个俱乐部那个名字叫啥，打手名字叫啥呀？呃叫小雨。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 143.5,
+   "emotion": "不满",
+   "emotionEvidence": "右侧男子询问“打手名字叫啥”，语气带着追责",
+   "emotionConfidence": 0.7,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 129,
+   "start": 2096.91,
+   "end": 2116.91,
+   "text": "O哥放心哈，这事我我来找他麻烦，我会找他麻烦的。然后李米也会找他麻烦。OKO行行行，非常感谢啊非常感谢哥。然后还有就是水浒泥也该培训培训，该开会开会，有的老板的枪都要带回去的。对，应该的应该的OK行，那要不这样先，OK行行行好，拜拜拜，耽误哥时间啊。哥也不是为了啥，这主要是解决问题来的。哥也现在也满满意。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 143.8,
+   "emotion": "平静",
+   "emotionEvidence": "男子正对着镜头说话，语气缓和，画面中左侧男子点头或保持静止",
+   "emotionConfidence": 0.8,
+   "basis": "文本+画面"
+  },
+  {
+   "i": 130,
+   "start": 2116.91,
+   "end": 2134.03,
+   "text": "也解决完了。你但凡老铁我要处理，处理不好了，哥肯定都开卖说了。主要是啥，我说的都是真的，老板真不是为了钱来的，人老板对吧？都来花钱了，是不会图这点钱吗？都来东东的会图这点钱吗？还是那句话，哥肯定哥局非常大的，只是说实在是生气，咱换位思考下，那陪玩能有十多个点的问题，那谁花钱谁不烧心啊。如果是你们你们也一样会投诉的。",
+   "gender": "男",
+   "speaker": "S2",
+   "f0": 135.8,
+   "emotion": "不满",
+   "emotionEvidence": "画面中右侧男子正在激动地解释，表情严肃，字幕显示他正在用“你们也会投诉的”来论证花钱的人（老板）生气是正常的。",
+   "emotionConfidence": 0.9,
+   "basis": "文本+画面"
+  }
+ ],
+ "events": [
+  {
+   "type": "解释",
+   "start": 0.0,
+   "end": 35.83,
+   "u": [
+    0,
+    1
+   ],
+   "who": [
+    "左侧黑衣男子",
+    "右侧戴眼镜男性"
+   ],
+   "summary": "右侧男性陈述订单经过，包括总局数、撤离局数和炸单局数。",
+   "context": "unknown",
+   "quotes": [
+    "刘旭东的直播全是剧本",
+    "订单是一共打了32把，然后总共是撤离了4把",
+    "那我先讲一下事情经过吧...总共是撤离了4把，炸单了26把"
+   ],
+   "visual": [
+    "左侧男子全程占据视觉主导，右侧眼镜男子在00:16左右短暂低头/侧身倾听",
+    "右侧男性持续说话，画面出现对应的数据字幕"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 0,
+   "id": "e1"
+  },
+  {
+   "type": "调侃",
+   "start": 0.0,
+   "end": 15.4,
+   "u": [
+    0
+   ],
+   "who": [
+    "左侧黑衣男子"
+   ],
+   "summary": "左侧男子提到“懂得都懂”并带出关于竞争对手老板的暗示性词汇时，右侧男子露出一丝似笑非笑的表情。",
+   "context": "unknown",
+   "quotes": [
+    "懂得都懂"
+   ],
+   "visual": [
+    "00:16.25画面格子里，左侧男子面带浅笑，右侧眼镜男子嘴角上扬，两人互动较为轻松"
+   ],
+   "confidence": 0.7,
+   "needsContext": true,
+   "window": 0,
+   "id": "e2"
+  },
+  {
+   "type": "质疑",
+   "start": 35.83,
+   "end": 75.83,
+   "u": [
+    2,
+    3
+   ],
+   "who": [
+    "右侧戴眼镜男性",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子指出对方“号商下班”的借口很荒谬，因为号商是24小时营业的。",
+   "context": "打手中途提出换人且态度不好",
+   "quotes": [
+    "我认为他态度不太好...没有哈弗币的理由...他主页我看了...其实我...感觉的出来",
+    "现在的号商已经下班了",
+    "我就觉得这个借口比较扯"
+   ],
+   "visual": [
+    "右侧男性表情严肃，似乎在向左侧男性解释自己的判断",
+    "01:11.25 字幕显示‘现在的号商已经下班了’，男子语气肯定",
+    "01:13.75 字幕显示‘我就觉得这个借口比较扯’"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 1,
+   "id": "e3"
+  },
+  {
+   "type": "铺垫",
+   "start": 55.83,
+   "end": 75.83,
+   "u": [
+    3
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子叙述自己凌晨在网吧因打手无法更换账号（租不到号）而被要求等待的背景。",
+   "context": "unknown",
+   "quotes": [
+    "因为当时已经是凌晨3,4点了",
+    "我本来就是在网吧里面玩"
+   ],
+   "visual": [
+    "01:03.75 字幕显示‘因为当时已经是凌晨3,4点了’",
+    "01:06.25 字幕显示‘我本来就是在网吧里面玩’"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 2,
+   "id": "e4"
+  },
+  {
+   "type": "质疑",
+   "start": 75.83,
+   "end": 135.83,
+   "u": [
+    4,
+    5,
+    6
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "男子向旁边的人详细列举了自己在游戏中遇到的两组“打手”队友的问题，包括欺骗、态度差、不听从指挥以及装备缺失等",
+   "context": "男子似乎是在整理投诉材料或向客服/主持人复述遭遇",
+   "quotes": [
+    "我认为他欺骗我了",
+    "多次与我犟嘴",
+    "多次未带红包，未带左轮"
+   ],
+   "visual": [
+    "男子全程主视线下沉或放空，似乎在回忆细节，左侧男子在认真倾听"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 3,
+   "id": "e5"
+  },
+  {
+   "type": "解释",
+   "start": 75.83,
+   "end": 95.83,
+   "u": [
+    4
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子说明第一组打手的问题已获售后确认是欺骗，并评价第二组打手刚换过来态度尚可。",
+   "context": "unknown",
+   "quotes": [
+    "确确实实是骗我了",
+    "刚刚换过来的时候就是态度还可以"
+   ],
+   "visual": [
+    "01:23.75 字幕‘就是他们售后嘛’",
+    "01:28.75 字幕‘刚刚换过来的时候就是态度还可以’"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 2,
+   "id": "e6"
+  },
+  {
+   "type": "解释",
+   "start": 115.83,
+   "end": 155.83,
+   "u": [
+    6,
+    7
+   ],
+   "who": [
+    "unknown"
+   ],
+   "summary": "说话人列举游戏中队友未带装备及未分配物资的多个细节",
+   "context": "前因unknown，似乎是在复盘对局或控诉队友",
+   "quotes": [
+    "多次未带红包",
+    "依旧开一手包",
+    "会问我说哥"
+   ],
+   "visual": [
+    "左侧男子在02:11.25摸头",
+    "右侧男子在02:03.75捂脸"
+   ],
+   "confidence": 0.8,
+   "needsContext": true,
+   "window": 4,
+   "id": "e7"
+  },
+  {
+   "type": "质疑",
+   "start": 135.83,
+   "end": 175.83,
+   "u": [
+    7,
+    8
+   ],
+   "who": [
+    "unknown"
+   ],
+   "summary": "陈述者列举了队友（打手）在游戏中的多项失职行为，包括未带出高价值装备、未提供全图房卡等。",
+   "context": "unknown",
+   "quotes": [
+    "没有将我的装备和枪械带出去",
+    "多次未开全图的房卡"
+   ],
+   "visual": [
+    "画面中左侧男子主要保持倾听姿态，右侧男子在部分时间点（如02:33, 02:48）口型与字幕内容相符。"
+   ],
+   "confidence": 0.8,
+   "needsContext": true,
+   "window": 5,
+   "id": "e8"
+  },
+  {
+   "type": "回应",
+   "start": 175.83,
+   "end": 211.13,
+   "u": [
+    9,
+    10,
+    11
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子转述'利米电竞'指责'刘旭东'直播全是剧本的言论，并表达自己因喜欢对方直播而下单却被辱骂的委屈，最后质问对方是否有实质证据。",
+   "context": "unknown",
+   "quotes": [
+    "厘米电竞的直播全是剧本，让我避雷li米电竞，不要去利米电竞下单",
+    "结果没想到他就这样侮辱我的偶像",
+    "我说你有没有实质性的证据"
+   ],
+   "visual": [
+    "右侧男子全程主诉，左侧男子聆听且表情从平静转为略微惊讶/关切"
+   ],
+   "confidence": 0.85,
+   "needsContext": true,
+   "window": 6,
+   "id": "e9"
+  },
+  {
+   "type": "冲突",
+   "start": 175.83,
+   "end": 182.16,
+   "u": [
+    9
+   ],
+   "who": [
+    "unknown"
+   ],
+   "summary": "陈述者指控第二组打手辱骂他人，并声称对方直播内容全是剧本。",
+   "context": "接在之前的游戏失误指控之后。",
+   "quotes": [
+    "第二组打手...刘旭东的直播全是剧本"
+   ],
+   "visual": [
+    "右侧男子在02:53-02:58时段面部表情显得较为严肃，字幕显示相关冲突内容。"
+   ],
+   "confidence": 0.75,
+   "needsContext": true,
+   "window": 5,
+   "id": "e10"
+  },
+  {
+   "type": "调侃",
+   "start": 203.14,
+   "end": 233.52,
+   "u": [
+    11,
+    12
+   ],
+   "who": [
+    "画面右侧戴眼镜男子",
+    "画面左侧黑衣短发男子"
+   ],
+   "summary": "右侧男子笑着向左侧男子转述“刘旭东”被指“全是剧本”的言论，左侧男子听后做出了捂脸扶额的无奈反应。",
+   "context": "unknown",
+   "quotes": [
+    "真是就是当时都给我看笑了",
+    "你下单过立米电竞吗？"
+   ],
+   "visual": [
+    "03:33.75 左侧男子用手捂住额头/眼睛"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 7,
+   "id": "e11"
+  },
+  {
+   "type": "解释",
+   "start": 233.52,
+   "end": 253.52,
+   "u": [
+    13
+   ],
+   "who": [
+    "画面右侧戴眼镜男子",
+    "左侧黑衣短发男子"
+   ],
+   "summary": "左侧男子帮'东哥'澄清，说明该俱乐部的售后服务无需刷礼物，只需两块钱或完全不用钱。",
+   "context": "承接上个事件的反驳",
+   "quotes": [
+    "我觉得的的话就是那其他电竞是不是也可以说你们水浒电竞全是剧本",
+    "咱们这个售后并不是需要刷礼物才能上麦",
+    "我要帮东哥澄清一下，确确实实不用刷钱也可以上麦了",
+    "我总共售后了不到7天",
+    "就是那个抢项卖我花了2块钱"
+   ],
+   "visual": [
+    "03:51.25 右侧男子身体前倾，表情认真",
+    "03:53.75 左侧男子点头",
+    "画面04:03.75-04:13.75期间，左侧男子处于主要发言状态，向右侧同伴解释情况。"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 7,
+   "id": "e12"
+  },
+  {
+   "type": "解释",
+   "start": 253.52,
+   "end": 313.52,
+   "u": [
+    14,
+    15,
+    16
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子向左侧男子详细讲述自己与“东哥”（刘旭东）的一场游戏纠纷，从澄清未刷钱，到被拉黑取消订单，再到联系客服和表达不满。",
+   "context": "unknown",
+   "quotes": [
+    "就是这个抢项里卖我花2块钱，所以说我要帮东哥澄清一下",
+    "结果就是他们走了之后，这个打手立马把我拉黑了，然后把我的订单取消了",
+    "我的重点是要飞身这个打手。"
+   ],
+   "visual": [
+    "右侧男子全程处于讲述状态，左侧男子在大部分时间（如04:38.75）处于倾听状态，未做明显干扰。"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 9,
+   "id": "e13"
+  },
+  {
+   "type": "调侃",
+   "start": 253.52,
+   "end": 273.52,
+   "u": [
+    14
+   ],
+   "who": [
+    "左侧黑衣短发男子"
+   ],
+   "summary": "左侧男子开玩笑表示连两块钱都不用花，避免被人说他们连两块钱也要刷礼物。",
+   "context": "承接上一条关于不用花钱的澄清",
+   "quotes": [
+    "两块钱其实也不用说",
+    "要不然他又说刷两块钱也要刷了"
+   ],
+   "visual": [
+    "画面04:18.75左侧男子露出笑容，右侧男子在04:16.25配合点头回应。"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 8,
+   "id": "e14"
+  },
+  {
+   "type": "铺垫",
+   "start": 293.52,
+   "end": 313.52,
+   "u": [
+    16
+   ],
+   "who": [
+    "左侧穿黑T恤的短发男子"
+   ],
+   "summary": "左侧男子向右侧男子吐槽投诉体验，称对方道歉但平台售后只赔付650元，且一直未解决“毒瘤打手”的核心问题。",
+   "context": "unknown",
+   "quotes": [
+    "我联系了平台售后嘛，平台售后给我的方案就是只是把这个500块钱变成了600块钱，然后到最后是给变成了650块钱，就是6500个钻石吗？"
+   ],
+   "visual": [
+    "05:01.25-05:08.75 左侧男子持续讲述，右侧男子倾听并偶尔做手势回应"
+   ],
+   "confidence": 0.85,
+   "needsContext": false,
+   "window": 10,
+   "id": "e15"
+  },
+  {
+   "type": "质疑",
+   "start": 313.52,
+   "end": 330.99,
+   "u": [
+    17,
+    18
+   ],
+   "who": [
+    "右侧穿黑T恤戴眼镜的男子",
+    "左侧穿黑T恤的短发男子"
+   ],
+   "summary": "右侧男子质疑左侧男子是否在“演剧本”，左侧男子反问对方，两人陷入“是不是剧本”的连环互怼。",
+   "context": "左侧男子的投诉内容（如600变650）略显荒诞或巧合，引发了右侧男子的“剧本论”。",
+   "quotes": [
+    "难道是刘旭东真的有剧本吗？",
+    "那我回答你一个问题，你是剧本吗？",
+    "就问你到底是不是剧本？我目前来说不是啥意思啊？"
+   ],
+   "visual": [
+    "05:16.25 右侧男子双手抱头，表现出一种“被你绕进去”的无奈；05:26.25 两人均大笑，气氛从紧张转向调侃。"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 10,
+   "id": "e16"
+  },
+  {
+   "type": "质疑",
+   "start": 322.81,
+   "end": 372.76,
+   "u": [
+    18,
+    19,
+    20
+   ],
+   "who": [
+    "右侧戴眼镜男子",
+    "左侧黑衣男子"
+   ],
+   "summary": "右侧男子质疑左侧男子与“水浒电竞”是否有剧本，左侧男子解释只联系过售后，并强调自己确实下了单，对此事感到无奈",
+   "context": "unknown",
+   "quotes": [
+    "就问你到底是不是剧本？",
+    "我从始至终就只有售他们售后售后部门联系过我",
+    "就是我也真的下了当呀"
+   ],
+   "visual": [
+    "右侧男子手指左侧男子，字幕显示“水浒电竞给你塞钱了”、“就问你到底跟水浒到底有没有搞剧本”",
+    "左侧男子看着前方，字幕显示“不那你到”、“应该不是”"
+   ],
+   "confidence": 0.7,
+   "needsContext": false,
+   "window": 11,
+   "id": "e17"
+  },
+  {
+   "type": "争论",
+   "start": 352.76,
+   "end": 396.31,
+   "u": [
+    20,
+    21,
+    22,
+    23
+   ],
+   "who": [
+    "左侧男子",
+    "右侧男子"
+   ],
+   "summary": "左侧男子反复质问右侧男子关于“是否剧本”的问题，右侧男子以微笑回应“不是”，左侧男子对对方的身份和留存表示质疑。",
+   "context": "左侧男子称联系过平台售后，但对方未给出明确方案，因此对目前的情况（是否是剧本）产生强烈怀疑。",
+   "quotes": [
+    "你到底是不是我问你这个是不是剧本",
+    "反正目前在我这边不是剧本",
+    "那就不是肯定不是"
+   ],
+   "visual": [
+    "左侧男子在06:18时表情激动，身体前倾",
+    "右侧男子在06:21时面带微笑，表现从容"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 12,
+   "id": "e18"
+  },
+  {
+   "type": "调侃",
+   "start": 383.41,
+   "end": 419.54,
+   "u": [
+    23,
+    25,
+    26,
+    27,
+    28
+   ],
+   "who": [
+    "左侧短发男子",
+    "右侧长发男子"
+   ],
+   "summary": "左侧男子不断调侃右侧男子是“剧本”，并开玩笑说对方名字像“狗都不去飘柔”，右侧男子则无奈地解释名字是后来改的。",
+   "context": "左侧男子似乎在对右侧男子进行某种“审问”或打趣，关于对方的直播内容（APP/剧本）和名字。",
+   "quotes": [
+    "你这个是不是剧本",
+    "咱们去掉符号，你的名字叫狗都不去飘柔",
+    "我事后了，我才改了这个名字",
+    "我屁啊"
+   ],
+   "visual": [
+    "左侧男子表情生动，一直在说话",
+    "右侧男子在06:58.75时身体前倾，似乎被逗乐或感到无奈",
+    "字幕显示两人互动的具体内容"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 13,
+   "id": "e19"
+  },
+  {
+   "type": "调侃",
+   "start": 420.02,
+   "end": 423.3,
+   "u": [
+    29
+   ],
+   "who": [
+    "左侧短发黑衣男子"
+   ],
+   "summary": "左侧男子用‘狗都不去’的梗调侃对方来这里的动机。",
+   "context": "unknown",
+   "quotes": [
+    "知道我今天来的，老板狗都不。"
+   ],
+   "visual": [
+    "左侧男子表情戏谑，右侧男子似乎在聆听或准备反驳。"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 14,
+   "id": "e20"
+  },
+  {
+   "type": "解释",
+   "start": 423.95,
+   "end": 443.95,
+   "u": [
+    30
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子详细列出针对消费者和俱乐部的具体赔偿诉求，包括退一赔三、停业整顿等。",
+   "context": "针对左侧男子的调侃，右侧男子用具体的‘业务逻辑’进行回应。",
+   "quotes": [
+    "要求打手自证。",
+    "第二赔偿320"
+   ],
+   "visual": [
+    "右侧男子语气平稳地列举条款，字幕同步显示。"
+   ],
+   "confidence": 0.95,
+   "needsContext": false,
+   "window": 14,
+   "id": "e21"
+  },
+  {
+   "type": "误解",
+   "start": 443.95,
+   "end": 447.92,
+   "u": [
+    31
+   ],
+   "who": [
+    "左侧短发黑衣男子"
+   ],
+   "summary": "左侧男子对右侧男子提到的‘漂柔’（谐音梗）表示质疑，随后右侧男子肯定自己确实消费过。",
+   "context": "承接上文的索赔内容，左侧男子抓住了话中的关键词。",
+   "quotes": [
+    "为什么你名字叫狗都不去漂柔啊",
+    "我当然是在漂柔消费过"
+   ],
+   "visual": [
+    "左侧男子表情从调侃转为略带疑惑的惊讶。"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 14,
+   "id": "e22"
+  },
+  {
+   "type": "回应",
+   "start": 448.92,
+   "end": 449.48,
+   "u": [
+    32
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子对着左侧男子（或镜头扮演的老板角色）做出发出歉意的动作。",
+   "context": "unknown",
+   "quotes": [
+    "哎呀不好意思啊，老板"
+   ],
+   "visual": [
+    "右侧男子双手合十，做出求饶或礼貌打招呼的姿态。"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 14,
+   "id": "e23"
+  },
+  {
+   "type": "回应",
+   "start": 450.25,
+   "end": 458.13,
+   "u": [
+    33,
+    34,
+    35,
+    36
+   ],
+   "who": [
+    "左侧黑色短袖男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "左侧男子提及不好的体验，右侧男子道歉，左侧男子解释充值卡的情况。",
+   "context": "两人正在复盘或解决某个售后问题",
+   "quotes": [
+    "哎，就有不好的体验。",
+    "抱歉。",
+    "没，今天没处理好，我就去票入充卡了，没毛病没毛病。"
+   ],
+   "visual": [
+    "07:31.25 左侧男子双手合十",
+    "07:36.25 画面字幕显示'没毛病没毛病'"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 15,
+   "id": "e24"
+  },
+  {
+   "type": "解释",
+   "start": 459.17,
+   "end": 499.17,
+   "u": [
+    37,
+    38
+   ],
+   "who": [
+    "右侧戴眼镜男子",
+    "左侧男子"
+   ],
+   "summary": "右侧男子（自报店长身份）详细解释了关于打手、账号租用及资金不足的前因后果。",
+   "context": "右侧男子作为客服或管理方介入调解，开始陈述事实经过。",
+   "quotes": [
+    "okK行，来水浒店就你这边说什么情况？呃，我这边简单说一下，首先不好意思，跟老板先说句不好意思。因为我那个我是店长...",
+    "首先先说号的事吧... 他这个号是租的他朋友的号... 打手是号没钱",
+    "他这个号是租的他朋友的号",
+    "租的是个现金号",
+    "几百万的启动资金",
+    "所以他当时剩了上剩个六七百万"
+   ],
+   "visual": [
+    "07:41.25 画面字幕显示'水浒电竞你这边说什么情况'",
+    "07:53.75 画面字幕显示'我们前面的送手炸单'",
+    "08:08.75-08:11.25 两人都在低头",
+    "08:11.25-08:18.75 左侧男子抬头进行讲解",
+    "08:28.75 左侧男子仍在说话，右侧男子低头"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 15,
+   "id": "e25"
+  },
+  {
+   "type": "解释",
+   "start": 499.17,
+   "end": 579.17,
+   "u": [
+    39,
+    40,
+    41,
+    42
+   ],
+   "who": [
+    "左侧黑色短袖男子",
+    "右侧戴眼镜男子",
+    "左侧黑衣短发男子",
+    "左侧短发黑衣男子"
+   ],
+   "summary": "解释方针对老板投诉的“野牛卡”问题给出理由，称为了打稳所以拆下了配件。",
+   "context": "unknown",
+   "quotes": [
+    "号也没钱了，就这么跟板板说",
+    "那个打手他自己用的那个商行，就是个12点到24点营业的商行",
+    "没有给板板代打引流啊",
+    "没有开卡以及他们打法这些东西",
+    "我们做的不好地方我们改",
+    "这个我看录屏和相实的录屏是"
+   ],
+   "visual": [
+    "左侧男子在08:48-08:56期间说话，神情认真",
+    "右侧男子在08:51.25调整眼镜，在08:58.75抓头发，似乎在组织语言或表示无奈",
+    "左侧男子一直在说话，神态比较轻松",
+    "右侧男子托腮或侧头认真听，手扶眼镜",
+    "09:33.75 字幕显示“也不是做解释的意思”，男子在陈述原因。"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 17,
+   "id": "e26"
+  },
+  {
+   "type": "质疑",
+   "start": 579.17,
+   "end": 619.17,
+   "u": [
+    43,
+    44
+   ],
+   "who": [
+    "左侧短发黑衣男子"
+   ],
+   "summary": "逐条列举/复述老板的投诉点，包括“技住差”、“找借口”、“不带包”、“态度不好”、“打法猥琐”、“开一手包”等。",
+   "context": "unknown",
+   "quotes": [
+    "第一，老板投诉的是32把车了四把... 第二呢... 说你们技住差",
+    "第四点态度不好犟嘴... 第五点打法猥琐... 多次开一手包"
+   ],
+   "visual": [
+    "09:41.25 至 09:58.75 画面字幕依次滚动出投诉的第一、二、三、四、五、七、八、九点，左侧男子对应讲述。"
+   ],
+   "confidence": 0.85,
+   "needsContext": false,
+   "window": 19,
+   "id": "e27"
+  },
+  {
+   "type": "解释",
+   "start": 599.17,
+   "end": 639.17,
+   "u": [
+    44,
+    45
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子向对方详细列举了关于“开包”、“不给房卡”以及“打手拉黑老板”等投诉点，并确认这些问题的存在。",
+   "context": "前文讨论的8点投诉中",
+   "quotes": [
+    "我说过了，开一手包，但是那个每次打手都会问能不能拿背甲啥的，都还是会开",
+    "第八点不给老板开房卡",
+    "打手骂人，说我这边搞剧本...不清不楚的关系",
+    "打手直接给老板拉黑了"
+   ],
+   "visual": [
+    "右侧男子正在对着镜头说话，左侧男子在听。画面字幕依次显示提到的投诉点。"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 20,
+   "id": "e28"
+  },
+  {
+   "type": "回应",
+   "start": 619.17,
+   "end": 679.17,
+   "u": [
+    45,
+    46,
+    47
+   ],
+   "who": [
+    "右侧戴眼镜男子",
+    "左侧黑衣男子"
+   ],
+   "summary": "两人讨论订单未打完及赔偿问题，左侧男子代表平台/公司方承认在打手服务质量把控上的不足，并向对方道歉。",
+   "context": "unknown",
+   "quotes": [
+    "你不要说是老板那边瞎胡说八道了，对吧？有那说明老板说的这些确实有",
+    "赔偿方案是罚款500嘛",
+    "给版本道歉，实在不好意思",
+    "只要版本体验不好，我们都认，就是我们打手不做，就是我们没有对打手的服务质量，培训和把控做的不够完善"
+   ],
+   "visual": [
+    "10:33.75 字幕显示'你不要说是老板那边瞎胡说八道了，对吧？'",
+    "10:43.75 字幕显示'赔偿方案是罚款500嘛'",
+    "10:48.75 字幕显示'提供了呢关于不带包'",
+    "10:58.75 字幕显示'啊当然我不是不是说辩解啊'"
+   ],
+   "confidence": 0.8,
+   "needsContext": true,
+   "window": 21,
+   "id": "e29"
+  },
+  {
+   "type": "解释",
+   "start": 659.17,
+   "end": 679.17,
+   "u": [
+    47
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子就版本导致的不好体验进行道歉和归因，承认是打手服务质量把控不够，并开始复盘订单具体情况。",
+   "context": "unknown",
+   "quotes": [
+    "版造成不好的游戏体验一定是我们的错。这个给版本道歉，实在不好意思。"
+   ],
+   "visual": [
+    "右侧男子在11:03.75有手扶眼镜的动作，11:06.25嘴巴微张似乎在说话"
+   ],
+   "confidence": 0.7,
+   "needsContext": true,
+   "window": 22,
+   "id": "e30"
+  },
+  {
+   "type": "解释",
+   "start": 679.17,
+   "end": 699.17,
+   "u": [
+    48
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子继续分析交易结果，指出688退了、版本没亏钱，并确认打手没有撒谎，只是因为没新号而无法继续。",
+   "context": "接上一轮对订单价格的询问",
+   "quotes": [
+    "因为相当于进度没变。",
+    "占损合适应该是没亏的。",
+    "他没有撒谎。",
+    "1688退的688退了...",
+    "只是说打手没有再去想办法再弄一个新号"
+   ],
+   "visual": [
+    "11:21.25至11:23.75左侧男子侧脸看向右侧，右侧男子低头似乎在回忆或思考数据",
+    "11:33.75 画面中右侧男子手指托着下巴，神情专注。"
+   ],
+   "confidence": 0.7,
+   "needsContext": true,
+   "window": 22,
+   "id": "e31"
+  },
+  {
+   "type": "质疑",
+   "start": 699.17,
+   "end": 739.17,
+   "u": [
+    49,
+    50
+   ],
+   "who": [
+    "unknown",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "针对“打手态度不好、犟嘴”的指控，右侧男子进行反驳，认为只是打手想获取更多信息，不构成“犟嘴”。",
+   "context": "前面似乎有关于打手态度的指控",
+   "quotes": [
+    "来下一个态度不好犟嘴了吗？",
+    "这叫犟嘴吗？"
+   ],
+   "visual": [
+    "11:56.25 画面中出现第三个男子，似乎在旁听或准备发言。"
+   ],
+   "confidence": 0.6,
+   "needsContext": true,
+   "window": 23,
+   "id": "e32"
+  },
+  {
+   "type": "其他",
+   "start": 719.17,
+   "end": 739.17,
+   "u": [
+    50
+   ],
+   "who": [
+    "左侧黑衣男子"
+   ],
+   "summary": "黑衣男子试图通过复述之前的场景（打手与大师的对话）来解释为什么认为那是“犟嘴”，并询问对方确认是不是这个片段。",
+   "context": "unknown",
+   "quotes": [
+    "打手会说先不这么打，我们先拿一下信息...大师就会说呃先不走先不走",
+    "这这叫犟嘴吗？"
+   ],
+   "visual": [
+    "12:01.25 男子身体前倾做手势",
+    "12:08.75 男子低头看桌面，似乎在核对信息"
+   ],
+   "confidence": 0.7,
+   "needsContext": true,
+   "window": 24,
+   "id": "e33"
+  },
+  {
+   "type": "其他",
+   "start": 739.17,
+   "end": 759.17,
+   "u": [
+    51
+   ],
+   "who": [
+    "左侧黑衣男子"
+   ],
+   "summary": "黑衣男子（或对话中的另一人）打断了解释，建议直接去问老板要录屏或具体的时间点，不用再费口舌描述。",
+   "context": "对上一段解释的回应",
+   "quotes": [
+    "不要你觉得你直接问老板大概犟嘴是什么时候",
+    "把录屏发过来"
+   ],
+   "visual": [
+    "12:23.75 男子看着前方说话，姿态较放松"
+   ],
+   "confidence": 0.7,
+   "needsContext": false,
+   "window": 24,
+   "id": "e34"
+  },
+  {
+   "type": "解释",
+   "start": 759.17,
+   "end": 779.17,
+   "u": [
+    52
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子解释在游戏中被要求不开枪但又要打两个敌人的矛盾情况。",
+   "context": "左侧男子正在复盘“犟嘴”的具体片段。",
+   "quotes": [
+    "打手是说让我在他们两个没死之前都不允许开枪",
+    "我说你确定吗？那你们两个死了，我开枪还有什么作用呢"
+   ],
+   "visual": [
+    "12:43.75 字幕显示‘打手就叫我别开枪’",
+    "12:48.75 字幕显示‘两个没死之前都不允许开枪’"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 25,
+   "id": "e35"
+  },
+  {
+   "type": "冲突",
+   "start": 779.17,
+   "end": 819.17,
+   "u": [
+    53,
+    54
+   ],
+   "who": [
+    "左侧黑发男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "左侧男子通过查录屏指控右侧男子（疑似游戏角色“水浒”）在“开一手包”和红包问题上说谎，并因右侧男子在讲话时打断而与其发生冲突。",
+   "context": "两人似乎在复盘某场游戏或对局，左侧掌握证据（录屏）",
+   "quotes": [
+    "最主要犟嘴的地方是在在哪里？就是在于他开一手包的地方。",
+    "我问他开没开，他说没开，最后查了那我看了个录屏，他确实开了",
+    "闭嘴，你刚刚这个店长讲话的时候，我们又插一句嘴吧"
+   ],
+   "visual": [
+    "13:01.25-13:06.25 左侧男子说话，字幕显示指控内容（“他说可以吧”、“最后查了那”）",
+    "13:08.75 左侧男子激动指责（字幕“就他 一直跟我强嘴说他没开”）",
+    "13:11.25 字幕出现人名/代号“那个水浒”",
+    "13:21.25 左侧男子反驳对方辩解（字幕“我没有插一嘴啊吧”）"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 26,
+   "id": "e36"
+  },
+  {
+   "type": "质疑",
+   "start": 779.17,
+   "end": 799.17,
+   "u": [
+    53
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子质疑对方“既不让开枪又要打死”的行为逻辑，并指出对方后来承认开了一手包（作弊）。",
+   "context": "承接上一段关于不开枪的讨论。",
+   "quotes": [
+    "最主要犟嘴的地方是在在哪里？就是在于他开一手包的地方",
+    "我问他开没开，他说没开，最后查了那我看了个录屏，他确实开了"
+   ],
+   "visual": [
+    "12:51.25 字幕显示‘我说你确定吗’",
+    "12:56.25 字幕显示‘那我要是不开抢...意义是什么’"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 25,
+   "id": "e37"
+  },
+  {
+   "type": "解释",
+   "start": 799.17,
+   "end": 819.17,
+   "u": [
+    54
+   ],
+   "who": [
+    "左侧黑衣男子"
+   ],
+   "summary": "左侧男子复述并解释了店长关于“带红包但未分配”的立场，指出店长认为即便带了道具但没给老板等于没带。",
+   "context": "关于游戏服务中红包分配争议的讨论。",
+   "quotes": [
+    "那么这个店长估计是看录屏... 那么他这个店长估计是看录屏，就是他可能很多把都带了红包，但是他并没有给我"
+   ],
+   "visual": [
+    "13:31.25至13:38.75，左侧男子侧头看向右侧，处于说话状态。"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 27,
+   "id": "e38"
+  },
+  {
+   "type": "回应",
+   "start": 829.69,
+   "end": 869.69,
+   "u": [
+    56,
+    57
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子就之前的游戏体验不佳（打手死亡、未给到位）及侮辱性言论向对方致歉，并询问对方是否接受“打手飞诚”作为解决方案，同时确认是否还需要停业。",
+   "context": "前文未提供，推测是针对直播中的负面反馈或投诉进行的回应。",
+   "quotes": [
+    "打手没服务好老板，这个给您抱歉",
+    "一定要飞诚这两个打手",
+    "那个俱乐部停业30天还需要吗？"
+   ],
+   "visual": [
+    "右侧男子一直占据主要话语权，表情略带歉意",
+    "左侧男子全程倾听，无打断动作"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 28,
+   "id": "e39"
+  },
+  {
+   "type": "结果",
+   "start": 829.69,
+   "end": 849.69,
+   "u": [
+    56
+   ],
+   "who": [
+    "unknown（推测为店长）"
+   ],
+   "summary": "服务方（推测）承认打手未能及时服务，表示歉意，并要求发送录屏片段。",
+   "context": "左侧男子陈述完毕后的反馈。",
+   "quotes": [
+    "如果呃也也认是我们做的不好... 这个给您抱歉，嗯，不好意思。"
+   ],
+   "visual": [
+    "13:51.25至13:58.75，左侧男子停止说话，低头或看屏幕，表情平静。"
+   ],
+   "confidence": 0.75,
+   "needsContext": true,
+   "window": 27,
+   "id": "e40"
+  },
+  {
+   "type": "解释",
+   "start": 869.69,
+   "end": 889.69,
+   "u": [
+    58
+   ],
+   "who": [
+    "右侧戴眼镜男子",
+    "右侧戴眼镜黑衣男子"
+   ],
+   "summary": "右侧男子解释“退一赔三”与平台规则“赔200”之间的理解差异，并确认对方已接受处理结果。",
+   "context": "承接上一段的诉求确认。",
+   "quotes": [
+    "欺骗消费者就是骗人和欺诈的不一样",
+    "后面我也接受了",
+    "者呃是骗人和欺诈的不一样，就是他是不是欺骗欺骗消费了",
+    "咱们最开始的诉求是退一赔三，加俱乐部停业30天"
+   ],
+   "visual": [
+    "男子语气平缓，像是在做结案陈词",
+    "右侧男子说话，左侧男子托腮聆听，字幕显示法律术语"
+   ],
+   "confidence": 0.85,
+   "needsContext": false,
+   "window": 28,
+   "id": "e41"
+  },
+  {
+   "type": "调侃",
+   "start": 889.69,
+   "end": 929.69,
+   "u": [
+    59,
+    60
+   ],
+   "who": [
+    "右侧戴眼镜男子",
+    "左侧穿黑衣短发男子",
+    "右侧戴眼镜黑衣男子"
+   ],
+   "summary": "右侧男子调侃有人（'大将军'）坐他旁边是为了找证据，并展示后台工单数据来证明没有剧本。",
+   "context": "unknown",
+   "quotes": [
+    "他要是看到我后台这都是剧本，估计听里开心死",
+    "我靠全是工单兄弟",
+    "是不是剧本，那其实就比较有意思了"
+   ],
+   "visual": [
+    "右侧男子指着屏幕（15:11.25）",
+    "画面切到表格界面（15:16.25）",
+    "右侧男子说话，左侧男子托腮，表情略显惊讶或无奈（托腮动作）"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 30,
+   "id": "e42"
+  },
+  {
+   "type": "调侃",
+   "start": 929.69,
+   "end": 958.59,
+   "u": [
+    61,
+    62
+   ],
+   "who": [
+    "右侧西装男子"
+   ],
+   "summary": "右侧男子在直播中讲述第三方（刘旭东）来合肥找证据并试图“开庭”的经历，并用提供美食和异性来“软禁”对方的方式进行了戏谑性吐槽。",
+   "context": "unknown",
+   "quotes": [
+    "懂了他为啥一定要坐我旁边，他就找证据来了",
+    "他说晚上给我开庭",
+    "要吃的有喝的，吃的有美女要美女给美女"
+   ],
+   "visual": [
+    "15:33.75 右侧男子嘴角上扬",
+    "15:41.25 左侧男子（听者）微笑",
+    "15:46.25 字幕显示“啊惯用伎俩”配合讲述"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 31,
+   "id": "e43"
+  },
+  {
+   "type": "笑点",
+   "start": 929.69,
+   "end": 949.69,
+   "u": [
+    61
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子吐槽刘旭东执着要‘开庭’找证据，劝对方喝酒玩乐乐不思蜀，两人相视大笑",
+   "context": "紧接上文关于'大将军'找证据的话题",
+   "quotes": [
+    "我就请他吃饭喝酒",
+    "刘旭东你啥时候开庭了"
+   ],
+   "visual": [
+    "15:25.25左右，左侧男子在笑，右侧男子表情生动"
+   ],
+   "confidence": 0.98,
+   "needsContext": false,
+   "window": 30,
+   "id": "e44",
+   "deep": {
+    "verdict": "refine",
+    "summary": "右侧男子吐槽刘旭东执着要‘开庭’找证据，劝对方喝酒玩乐乐不思蜀，两人相视大笑",
+    "confidence": 0.98,
+    "start": 929.69,
+    "end": 958.59
+   }
+  },
+  {
+   "type": "调侃",
+   "start": 960.67,
+   "end": 966.04,
+   "u": [
+    63,
+    64
+   ],
+   "who": [
+    "左侧黑衣年轻男子",
+    "右侧黑衣中年男子"
+   ],
+   "summary": "左侧男子疑似开玩笑称“没胸”，右侧男子回应说自己手放那儿了是不是被摸了，双方气氛轻松。",
+   "context": "unknown",
+   "quotes": [
+    "没胸。",
+    "我手放这儿了，咋了，你摸了。"
+   ],
+   "visual": [
+    "左侧男子开怀大笑，身体前倾",
+    "右侧男子配合调侃语境做出肢体动作"
+   ],
+   "confidence": 0.8,
+   "needsContext": true,
+   "window": 32,
+   "id": "e45"
+  },
+  {
+   "type": "解释",
+   "start": 975.53,
+   "end": 995.53,
+   "u": [
+    67
+   ],
+   "who": [
+    "右侧黑衣中年男子"
+   ],
+   "summary": "右侧男子严肃回应直播间观众关于“带节奏”的言论，要求商家注销账号，并表示自己喜欢带节奏但希望出事时能被支持。",
+   "context": "unknown",
+   "quotes": [
+    "带处罚商家就注册注销东东账号，别带节奏了。",
+    "你们带节奏，你让老板咋说呀？",
+    "平时我看你直播我也喜欢带对吧？"
+   ],
+   "visual": [
+    "右侧男子面对镜头，表情严肃认真"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 32,
+   "id": "e46"
+  },
+  {
+   "type": "意外",
+   "start": 995.53,
+   "end": 1035.53,
+   "u": [
+    68,
+    69
+   ],
+   "who": [
+    "戴眼镜男子",
+    "穿黑色棉服的站立男子"
+   ],
+   "summary": "直播进行到一半时，有一名男子进入画面，戴眼镜男子对此表示惊讶并继续与对方交流。",
+   "context": "男子刚刚在直播中承认错误并道歉。",
+   "quotes": [
+    "来人了",
+    "我找个甲用一下"
+   ],
+   "visual": [
+    "16:46 画面左侧出现站立的黑衣人",
+    "16:48 画面下方出现游戏界面及字幕'来人了'"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 33,
+   "id": "e47"
+  },
+  {
+   "type": "质疑",
+   "start": 1015.53,
+   "end": 1035.53,
+   "u": [
+    69
+   ],
+   "who": [
+    "直播主",
+    "游戏内队友"
+   ],
+   "summary": "直播主抱怨队友没有帮他开箱子，而是等他自己开了才拿背甲。",
+   "context": "unknown",
+   "quotes": [
+    "我刚刚不是说了，这个包让我开",
+    "不能等我开了再拿吗"
+   ],
+   "visual": [
+    "17:01.25画面中角色在室内，17:08.75画面中队友似乎已经打开了物资箱"
+   ],
+   "confidence": 0.7,
+   "needsContext": true,
+   "window": 34,
+   "id": "e48"
+  },
+  {
+   "type": "质疑",
+   "start": 1035.53,
+   "end": 1085.61,
+   "u": [
+    70,
+    73
+   ],
+   "who": [
+    "黑发女性"
+   ],
+   "summary": "女性玩家质问队友（被称呼为'哥'或'大哥'）在刚才的战斗中，为什么没有帮她开启经手包（或类似战术道具/机制），而是拿了敌人（露娜）打死后的背甲。",
+   "context": "unknown",
+   "quotes": [
+    "我外了一个无名修脚的",
+    "现在可以回答了吗",
+    "我是说这个露娜打死为什么要拿"
+   ],
+   "visual": [
+    "画面中玩家在室内移动，视角切换查看环境。"
+   ],
+   "confidence": 0.8,
+   "needsContext": true,
+   "window": 35,
+   "id": "e49"
+  },
+  {
+   "type": "回应",
+   "start": 1035.53,
+   "end": 1055.53,
+   "u": [
+    70
+   ],
+   "who": [
+    "直播主"
+   ],
+   "summary": "直播主解释队友当时在帮他加枪，并再次强调队友拿了背甲的行为让他困惑。",
+   "context": "队友之前的行为导致直播主不满",
+   "quotes": [
+    "他当时在帮我加枪",
+    "为什么不帮我开经一手包"
+   ],
+   "visual": [
+    "17:18.75画面中直播主拿着长枪，可能对应台词中的'加枪'"
+   ],
+   "confidence": 0.7,
+   "needsContext": true,
+   "window": 34,
+   "id": "e50"
+  },
+  {
+   "type": "争论",
+   "start": 1065.61,
+   "end": 1125.61,
+   "u": [
+    73,
+    74,
+    75
+   ],
+   "who": [
+    "右下位口罩男性",
+    "左下位男性"
+   ],
+   "summary": "右下位男性反驳“开包”指控，辩称该行为是提前询问过对方的，并转移话题讨论“打手”素质及索要辱骂视频。",
+   "context": "unknown",
+   "quotes": [
+    "万一那对无名直接上来，我没法打呀",
+    "就算打不过也是你菜吧",
+    "这不是犟嘴吗"
+   ],
+   "visual": [
+    "游戏画面中显示狙击镜瞄准状态，字幕滚动显示对话内容。"
+   ],
+   "confidence": 0.95,
+   "needsContext": false,
+   "window": 36,
+   "id": "e51",
+   "deep": {
+    "verdict": "refine",
+    "summary": "右下位男性反驳“开包”指控，辩称该行为是提前询问过对方的，并转移话题讨论“打手”素质及索要辱骂视频。",
+    "confidence": 0.95,
+    "start": 1105.61,
+    "end": 1145.61
+   }
+  },
+  {
+   "type": "质疑",
+   "start": 1105.61,
+   "end": 1125.61,
+   "u": [
+    75
+   ],
+   "who": [
+    "左侧黑衣男子"
+   ],
+   "summary": "左侧男子指责对方之前开包并辱骂，要求对方提供相关视频",
+   "context": "unknown",
+   "quotes": [
+    "下回能不能别开我的一手包了",
+    "就是说辱骂我们的"
+   ],
+   "visual": [
+    "18:38.75 左侧男子神情严肃",
+    "18:43.75 两人均视线向下，似乎在展示或查看材料"
+   ],
+   "confidence": 0.75,
+   "needsContext": false,
+   "window": 37,
+   "id": "e52"
+  },
+  {
+   "type": "解释",
+   "start": 1105.61,
+   "end": 1125.61,
+   "u": [
+    75
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子回应称自己确实开过包，但说明自己已发送过视频，并解释打手态度问题",
+   "context": "左侧男子的质疑",
+   "quotes": [
+    "当时确实是开了个包",
+    "我上面已经发了哥"
+   ],
+   "visual": [
+    "18:51.25 右侧男子有明显说话口型"
+   ],
+   "confidence": 0.7,
+   "needsContext": false,
+   "window": 37,
+   "id": "e53"
+  },
+  {
+   "type": "调侃",
+   "start": 1125.61,
+   "end": 1145.61,
+   "u": [
+    76
+   ],
+   "who": [
+    "左侧黑衣男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "两人话题转换，讨论游戏玩家“min咪”以及是否点外卖/配娃，语气变得轻松",
+   "context": "之前的争执告一段落",
+   "quotes": [
+    "min咪就是众所周知了",
+    "你们也会点配娃吗？"
+   ],
+   "visual": [
+    "18:53.75 画面切回游戏界面，右下角视频小窗显示两人表情放松",
+    "18:58.75 两人姿态比较随意"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 37,
+   "id": "e54"
+  },
+  {
+   "type": "质疑",
+   "start": 1145.61,
+   "end": 1165.61,
+   "u": [
+    77
+   ],
+   "who": [
+    "左侧长发男性"
+   ],
+   "summary": "左侧男性质疑刘旭东直播存在剧本，并非其声称的那样",
+   "context": "两人正在讨论游戏主播",
+   "quotes": [
+    "但是刘旭东不是说没有剧本吗？",
+    "我就是听他讲了这个你们是剧本"
+   ],
+   "visual": [
+    "左侧男性正在说话",
+    "右侧女性在听"
+   ],
+   "confidence": 0.85,
+   "needsContext": false,
+   "window": 38,
+   "id": "e55"
+  },
+  {
+   "type": "结果",
+   "start": 1158.75,
+   "end": 1166.75,
+   "u": [],
+   "who": [
+    "unknown（游戏玩家）"
+   ],
+   "summary": "玩家在游戏中遭遇伏击（开屏特别假），最终导致“撤离失败”",
+   "context": "结合男性之前提到“看他就多的，他有些那种开屏就特别特别假”",
+   "quotes": [
+    "开屏就特别特别假",
+    "撤离失败"
+   ],
+   "visual": [
+    "19:11.25画面中出现敌人",
+    "19:16.25画面中角色倒地",
+    "19:18.75出现红色‘撤离失败’字样"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 38,
+   "id": "e56"
+  },
+  {
+   "type": "解释",
+   "start": 1165.61,
+   "end": 1185.61,
+   "u": [
+    78
+   ],
+   "who": [
+    "穿白T恤短发男子"
+   ],
+   "summary": "男子向女子解释某“厘米电竞”的人虽然被说“飞升”（退圈/被封等），但依然在接单赚钱，引用“一周赚70万”的例子说明对方并未真正“飞走”。",
+   "context": "讨论游戏内某个知名玩家的状态",
+   "quotes": [
+    "就是搞剧本那些就是表面上说给他飞升...一周赚70万...也没飞升"
+   ],
+   "visual": [
+    "男子边说边做手势",
+    "画面展示游戏角色和仓库"
+   ],
+   "confidence": 0.85,
+   "needsContext": false,
+   "window": 39,
+   "id": "e57"
+  },
+  {
+   "type": "解释",
+   "start": 1185.61,
+   "end": 1246.46,
+   "u": [
+    79,
+    80,
+    81
+   ],
+   "who": [
+    "右下角小窗男子"
+   ],
+   "summary": "主播在打游戏的间隙，向观众解释并评论某位游戏主播（'开庭'）的直播风格、剧本以及热度",
+   "context": "unknown",
+   "quotes": [
+    "我靠，李米怎么就排第一啊",
+    "哎我就觉得他们开D挺有意思的"
+   ],
+   "visual": [
+    "主播小窗内人物在说话，主画面持续进行射击游戏"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 40,
+   "id": "e58"
+  },
+  {
+   "type": "意外",
+   "start": 1185.61,
+   "end": 1205.49,
+   "u": [
+    79
+   ],
+   "who": [
+    "戴白色耳机黑长发女子",
+    "穿白T恤短发男子"
+   ],
+   "summary": "女子看到该玩家的排位/排行榜信息后感到惊讶，确认该玩家排名很高（排第一），并指出其人气是被“炒上去的”（因“开庭”事件）。",
+   "context": "验证男子所说的该玩家状态",
+   "quotes": [
+    "他他就在首页啊...李米怎么就排第一啊...很多人气很高的，很多都是被炒上去的啊"
+   ],
+   "visual": [
+    "画面切至“枪声俱乐部”活动页面",
+    "女子露出惊讶表情"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 39,
+   "id": "e59"
+  },
+  {
+   "type": "调侃",
+   "start": 1226.46,
+   "end": 1246.46,
+   "u": [
+    81
+   ],
+   "who": [
+    "左下角摄像头中的男性"
+   ],
+   "summary": "主播一边打游戏一边评论另一位主播的直播行为，认为其带有剧本性质但能维护老板权益。",
+   "context": "正在进行的直播闲聊环节",
+   "quotes": [
+    "我就觉得他们开D挺有意思的，因为他维护老板权益嘛",
+    "有些是剧本，有些可能是真的"
+   ],
+   "visual": [
+    "左下角摄像头中男性在说话，手势配合，游戏画面在背景中持续进行。"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 41,
+   "id": "e60"
+  },
+  {
+   "type": "调侃",
+   "start": 1246.46,
+   "end": 1279.42,
+   "u": [
+    82,
+    84,
+    85,
+    86,
+    87
+   ],
+   "who": [
+    "左侧黑衣男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "两人围绕顾客改名、以前在“飘柔”消费的事进行轻松调侃，左侧男子打趣右侧男子或顾客",
+   "context": "左侧男子似乎认识或刚发现对方之前是“飘柔”的常客",
+   "quotes": [
+    "老板在飘柔叫啥呀",
+    "他要开你尸兄弟"
+   ],
+   "visual": [
+    "左侧男子摊手、侧头看人，两人同时大笑",
+    "右侧男子托腮"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 42,
+   "id": "e61"
+  },
+  {
+   "type": "解释",
+   "start": 1246.46,
+   "end": 1266.44,
+   "u": [
+    82
+   ],
+   "who": [
+    "左下角摄像头中的男性"
+   ],
+   "summary": "主播分析该主播搞流量的手段，并提及自己与该主播（或其关联的“飘柔”）有交易往来。",
+   "context": "承接上一句关于剧本的讨论",
+   "quotes": [
+    "观众就喜欢，你可发现他成场直播都是10万加",
+    "哥，你是从那个飘柔那边过来的是吧？就之前没在飘柔下单是吧？"
+   ],
+   "visual": [
+    "男性继续对着摄像头说话，游戏画面中出现开镜和移动动作。"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 41,
+   "id": "e62"
+  },
+  {
+   "type": "解释",
+   "start": 1281.91,
+   "end": 1321.91,
+   "u": [
+    88,
+    89
+   ],
+   "who": [
+    "左侧黑衣眼镜男子",
+    "右侧黑衣眼镜男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "左侧男子确认对方是第一次下单（第一单），右侧男子确认并解释之前的消费是礼物，且刚经历了信号卡顿。",
+   "context": "unknown",
+   "quotes": [
+    "就哥咱这儿这这这一单是那个第一次来东东电竞下单是吧？",
+    "对是第一单，是这个，是一个订单",
+    "之前消费是给是一个送的礼物",
+    "不好意思，刚刚那抖音卡了",
+    "第一次来东东电竞下单是吧",
+    "充值了消费了131块钱"
+   ],
+   "visual": [
+    "21:46.25：画面字幕'对第一单是'，左侧男子点头确认。",
+    "21:51.25：画面字幕'是一个送的礼物'，右侧男子做出解释状。",
+    "21:53.75：左侧男子摸脸，显示'对'。",
+    "画面恢复平静坐姿",
+    "右侧男子面向左侧说话，字幕对应"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 43,
+   "id": "e63"
+  },
+  {
+   "type": "质疑",
+   "start": 1321.91,
+   "end": 1341.91,
+   "u": [
+    90
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子指责对方行为像剧本，表示要联系打手，否则直接处理",
+   "context": "unknown",
+   "quotes": [
+    "我看看是不是剧本啊",
+    "联系不到就直接处理吧"
+   ],
+   "visual": [
+    "右侧男子皱眉，字幕显示质疑内容；左侧男子点头（22:13.75）表示同意"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 44,
+   "id": "e64"
+  },
+  {
+   "type": "解释",
+   "start": 1361.91,
+   "end": 1441.91,
+   "u": [
+    92,
+    93,
+    94,
+    95
+   ],
+   "who": [
+    "右侧戴眼镜男子",
+    "左侧黑发年轻男子",
+    "unknown"
+   ],
+   "summary": "戴眼镜男子向托腮男子解释关于订单体验、罚款标准以及打手态度问题的处理逻辑。",
+   "context": "unknown",
+   "quotes": [
+    "这个打手确实声音盖过老板了",
+    "让老板觉得体验不好",
+    "就比如说这个",
+    "没有带老板的房卡",
+    "没有问老板能不能开一手包",
+    "搞得老板体验不好"
+   ],
+   "visual": [
+    "右侧男子一直在说话，左侧男子保持托腮姿势并偶尔点头",
+    "左侧男子在23:11-23:13时段有闭眼或闭嘴听讲的反应",
+    "左侧男子摸下巴，似乎在举例思考",
+    "右侧男子低头看手机",
+    "左侧男子托腮，表情平静专注",
+    "右侧男子面对镜头说话，有轻微手势"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 46,
+   "id": "e65"
+  },
+  {
+   "type": "回应",
+   "start": 1421.91,
+   "end": 1461.91,
+   "u": [
+    95,
+    96
+   ],
+   "who": [
+    "左侧黑衣男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "戴眼镜男子解释因部分游戏未带包导致的罚款细则，黑衣男子表示接受该结果",
+   "context": "unknown",
+   "quotes": [
+    "没毛病哥没毛病",
+    "没事我们也就按按板报说的来吧"
+   ],
+   "visual": [
+    "24:11.25 画面中戴眼镜男子抬头陈述，字幕显示“没事我们也就按按板报说的来吧”"
+   ],
+   "confidence": 0.8,
+   "needsContext": true,
+   "window": 48,
+   "id": "e66"
+  },
+  {
+   "type": "解释",
+   "start": 1461.91,
+   "end": 1541.91,
+   "u": [
+    97,
+    98,
+    99,
+    100
+   ],
+   "who": [
+    "右侧西装男子",
+    "左侧黑衣羽绒服男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "两人讨论老板维权的初衷，并确认关于未打完订单中撤下的四把“野牛”（应为某种物品）及打手免单拉黑的情况。",
+   "context": "unknown",
+   "quotes": [
+    "高级售后给的50块",
+    "打手确实也一直没有说那个问老板开一手包",
+    "如果要是我跟那个李米都不追究，其实也无所谓",
+    "但毕竟这个对吧",
+    "一共就撤了四把",
+    "应该是打手应该是给老板免单了吧"
+   ],
+   "visual": [
+    "24:33.75 字幕：对就如直接不问问开的活",
+    "24:41.25 字幕：这个事情其实是问我和当事人嘛",
+    "24:43.75 字幕：其实也无所谓",
+    "右侧男子在25:03.75和25:11.25处低头看手机，像是在查看订单详情。",
+    "左侧男子在25:08.75处看着右侧男子，似乎在听其说明。"
+   ],
+   "confidence": 0.85,
+   "needsContext": true,
+   "window": 49,
+   "id": "e67"
+  },
+  {
+   "type": "质疑",
+   "start": 1521.91,
+   "end": 1561.91,
+   "u": [
+    100,
+    101
+   ],
+   "who": [
+    "右侧眼镜男子"
+   ],
+   "summary": "右侧男子梳理事件经过，指出打手在免单后拉黑对方且未道歉，提出对老板体验的不满，并开始计算相关费用。",
+   "context": "左侧男子（老板）可能在此前提到了被拉黑或订单取消的情况，右侧男子作为第三方（或客服）进行解释并评价。",
+   "quotes": [
+    "应该不是拉黑吧，是单子已经免了是吗？",
+    "啥也没说，就直接给老板拉黑了",
+    "最起码道个歉吧"
+   ],
+   "visual": [
+    "25:38.75 - 25:46.25 画面中右侧男子眉头微皱，手势指向左侧或比划着说话，左侧男子侧头聆听，表情略显严肃。"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 51,
+   "id": "e68"
+  },
+  {
+   "type": "解释",
+   "start": 1561.91,
+   "end": 1621.91,
+   "u": [
+    102,
+    103,
+    104
+   ],
+   "who": [
+    "右侧戴眼镜男子",
+    "右侧戴银色边框眼镜穿深色外套男子"
+   ],
+   "summary": "右侧男子详细解释在与“打手”（代练或游戏辅助）交易过程中，因打手状态不好提出换人未果，且未找客服处理的过程。",
+   "context": "unknown",
+   "quotes": [
+    "我说你们状态看起来不太行",
+    "咱们也没有找客服是吧",
+    "我找了客服，我说你这两个打手好像状态不行",
+    "直接一句话就换就行了",
+    "其实可能本身上他觉得有点那啥了",
+    "打手在医院啊，对，在医院...就这就是联系的他"
+   ],
+   "visual": [
+    "26:13.75 右侧男子手势指向前方",
+    "26:23.75 左侧男子似乎在插话",
+    "26:26.25 右侧男子做出强调的手势",
+    "画面中男子正在讲述，字幕显示“那个客服去联系打手”、“就直接说下一批下一批就行了”、“打完了再投诉”等。",
+    "右侧男子说话并侧头确认左侧男子的信息"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 52,
+   "id": "e69"
+  },
+  {
+   "type": "回应",
+   "start": 1621.91,
+   "end": 1641.91,
+   "u": [
+    105
+   ],
+   "who": [
+    "右侧戴银色边框眼镜穿深色外套男子"
+   ],
+   "summary": "针对左侧男子提出的退一赔三要求，右侧男子表示因影响大且权限不足难以直接满足，但承认体验不好。",
+   "context": "左侧男子要求退一赔三（文本中提及'老板要求'）",
+   "quotes": [
+    "影响有点大，我们之前也被点名，我也确实不不好搞这个退一赔三。因为我这可能没有那个权限"
+   ],
+   "visual": [
+    "右侧男子眉头微皱，语气显得有难处"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 54,
+   "id": "e70"
+  },
+  {
+   "type": "解释",
+   "start": 1641.91,
+   "end": 1681.91,
+   "u": [
+    106,
+    107
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子解释了关于“退一赔三”诉求的处理方案，说明因权限限制无法全额满足，但会采取俱乐部停业30天的惩罚措施。",
+   "context": "左侧男子似乎在向右侧男子咨询或投诉某个俱乐部（水浒俱乐部）的问题。",
+   "quotes": [
+    "退一赔三这个肯定做不到，但是肯定会有其他的。",
+    "加这个俱乐部的停业30天。",
+    "如果这个水浒俱乐部他触犯了某些这个条例...他这个俱乐部才会被整体才会。"
+   ],
+   "visual": [
+    "右侧男子主要进行长篇解释，左侧男子作为倾听者偶尔有反应。",
+    "字幕逐句对应右侧男子的发言内容。"
+   ],
+   "confidence": 0.85,
+   "needsContext": false,
+   "window": 55,
+   "id": "e71"
+  },
+  {
+   "type": "结果",
+   "start": 1641.91,
+   "end": 1661.91,
+   "u": [
+    106
+   ],
+   "who": [
+    "右侧戴银色边框眼镜穿深色外套男子"
+   ],
+   "summary": "右侧男子以平台身份承诺协调，如果无法退一赔三则指引去找上级机构。",
+   "context": "退一赔三诉求难以解决",
+   "quotes": [
+    "我毕竟是个平台，我平台的话肯定是要保护消费者的...但咱们这也可以去找因为我上面还有一个"
+   ],
+   "visual": [
+    "右侧男子面部被打码（马赛克遮挡眼睛），试图缓和局面"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 54,
+   "id": "e72"
+  },
+  {
+   "type": "回应",
+   "start": 1661.91,
+   "end": 1721.91,
+   "u": [
+    107,
+    108,
+    109
+   ],
+   "who": [
+    "右侧黑衣戴眼镜长刘海男子"
+   ],
+   "summary": "戴眼镜男子详细解释了为何“退一赔三”无法立即执行，提出“停业30天”作为替代方案，并承诺监测后续订单质量，最后引入关于“飞升打手”的第三点诉求。",
+   "context": "左侧男子提出了“退一赔三”和“飞升打手”的诉求。",
+   "quotes": [
+    "那这样哈，第一呢退一赔三这个肯定做不到",
+    "第二呢停业30天，这边我给他一个监测",
+    "如果咱们这边再去他那边下单，再出现一些问题...停业"
+   ],
+   "visual": [
+    "右侧男子一直坐在椅子上侃侃而谈，左侧男子在28:16之后明显低下头",
+    "画面右侧男子表情严肃但平静，没有愤怒情绪"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 56,
+   "id": "e73"
+  },
+  {
+   "type": "解释",
+   "start": 1701.91,
+   "end": 1761.91,
+   "u": [
+    109,
+    110,
+    111
+   ],
+   "who": [
+    "右侧戴眼镜的中年男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "戴眼镜男子解释俱乐部对于打手的监管条例（如骂老板、走私单等开除标准），并询问投诉是否直接涉及开除。",
+   "context": "对话中提及“老板也理解”、“咱们这边再去他那边下单”，推测正在处理一起消费纠纷。",
+   "quotes": [
+    "做不了嘛？但老板也理解",
+    "这个俱乐部一般飞升有两个途径",
+    "如果打手，如果要是骂了老板...这些我们也有自己的标准",
+    "比如说打手，如果要是骂了老板...我们也一定开除",
+    "就目前老板投诉的这个小巨人里面有没有涉及到开除和双击"
+   ],
+   "visual": [
+    "右侧男子一直在说话，使用手势辅助说明",
+    "左侧男子低头听讲，偶尔抬眼看对方",
+    "右侧男子持续说话，伴有手势",
+    "左侧男子安静聆听"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 57,
+   "id": "e74"
+  },
+  {
+   "type": "回应",
+   "start": 1761.91,
+   "end": 1781.91,
+   "u": [
+    112
+   ],
+   "who": [
+    "左侧黑衣年轻男子"
+   ],
+   "summary": "左侧黑衣男子确认自己是被投诉的一方，承认老板是为了他们好，并表示愿意接手处理此事。",
+   "context": "戴眼镜男子确认打手背后曲求（投诉）的原因",
+   "quotes": [
+    "有一说一啊，老板是为了我和李米好...然后这个事就交给我"
+   ],
+   "visual": [
+    "左侧黑衣男子抬头，表情显得稍显无奈但配合，点头示意"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 58,
+   "id": "e75"
+  },
+  {
+   "type": "解释",
+   "start": 1761.91,
+   "end": 1781.91,
+   "u": [
+    112
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子回应“老板”关于其被背后投诉的关切，称若当事人不追究则投诉者可免于处理，并表态将此事交由自己处理。",
+   "context": "直播互动中回应直播间“老板”的维护言论。",
+   "quotes": [
+    "有一说一啊，老板是为了我和李米好，为啥呀？",
+    "如果当事人如果不追究老板这边这个这个打手是不是也就不用被处理了",
+    "然后这个事就交给我"
+   ],
+   "visual": [
+    "右侧男子在 29:31 开始陈述，左侧男子在 29:41 配合点头。"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 59,
+   "id": "e76"
+  },
+  {
+   "type": "调侃",
+   "start": 1781.91,
+   "end": 1801.91,
+   "u": [
+    113
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子以开玩笑的口吻回应关于“直播搞剧本”的质疑，自称作为公众人物不在乎，并鼓励质疑者找证据爆料。",
+   "context": "承接前文对自己身份的讨论。",
+   "quotes": [
+    "毕竟我是个公众人我，就让大家来说吧，无非就是说我是剧本",
+    "那你要说我搞开庭...那你可以随便来捶我",
+    "谁收过我的钱，谁跟我说那啥搞过开庭的剧本"
+   ],
+   "visual": [
+    "右侧男子在 29:53 至 29:58 期间说话语气轻快，表情生动。"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 59,
+   "id": "e77"
+  },
+  {
+   "type": "解释",
+   "start": 1781.91,
+   "end": 1801.91,
+   "u": [
+    113
+   ],
+   "who": [
+    "右侧男子"
+   ],
+   "summary": "右侧男子解释自己不在意别人认为是剧本，并强调直播开庭的开放性。",
+   "context": "讨论关于直播争议或误会",
+   "quotes": [
+    "无非就是说我是剧本...直播开庭你要说是我搞剧本"
+   ],
+   "visual": [
+    "右侧男子面向镜头说话，左侧男子侧耳倾听"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 60,
+   "id": "e78"
+  },
+  {
+   "type": "结果",
+   "start": 1801.91,
+   "end": 1821.91,
+   "u": [
+    114
+   ],
+   "who": [
+    "右侧男子"
+   ],
+   "summary": "右侧男子提出解决方案，要求相关方道歉并询问是否可行。",
+   "context": "回应之前的质疑",
+   "quotes": [
+    "让打手给老板道个歉，你看行吗？"
+   ],
+   "visual": [
+    "右侧男子表情认真，强调‘老板这边是热心肠’"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 60,
+   "id": "e79"
+  },
+  {
+   "type": "解释",
+   "start": 1821.91,
+   "end": 1861.91,
+   "u": [
+    115,
+    116
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "穿西装的男子解释了“水浒”事件的处理方案，提到第一版方案因老板不接受导致开庭，以及老板目前“退一赔三”的诉求。",
+   "context": "unknown",
+   "quotes": [
+    "最开始给老板的方案是啥呀",
+    "其实老板的诉求是退一赔三",
+    "老板也是热心肠",
+    "目前来讲我看了一下...停业30天...其实我刚刚跟老板说老板都能理解"
+   ],
+   "visual": [
+    "右侧男子在描述，左侧男子侧身倾听。",
+    "右侧男子在讲解案情",
+    "左侧男子在倾听"
+   ],
+   "confidence": 0.8,
+   "needsContext": true,
+   "window": 61,
+   "id": "e80"
+  },
+  {
+   "type": "质疑",
+   "start": 1821.91,
+   "end": 1841.91,
+   "u": [
+    115
+   ],
+   "who": [
+    "左侧男子"
+   ],
+   "summary": "左侧男子询问最开始给出的具体投诉方案。",
+   "context": "深入调查或确认细节",
+   "quotes": [
+    "你最开始给老板的方案是啥呀？"
+   ],
+   "visual": [
+    "左侧男子身体前倾，发问姿态"
+   ],
+   "confidence": 0.85,
+   "needsContext": false,
+   "window": 60,
+   "id": "e81"
+  },
+  {
+   "type": "解释",
+   "start": 1861.91,
+   "end": 1921.91,
+   "u": [
+    117,
+    118,
+    119
+   ],
+   "who": [
+    "左侧黑衣男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "左侧男子代表“定竞”店铺表态，承认打手（店员）不当发言的错误，感谢平台机会并致歉。",
+   "context": "左侧男子因店员问题被平台处理",
+   "quotes": [
+    "犯的错我们都认挨打我们立正",
+    "实在是打手这些确实是不当发言",
+    "再次最后再给法门道个歉...确实是不当不当发言",
+    "单不用退...中间免30%给老板退回去",
+    "第一顶嘴了"
+   ],
+   "visual": [
+    "左侧男子低头，情绪低落",
+    "字幕显示道歉和反思内容",
+    "31:31.25 右侧男子说话，字幕显示道歉内容",
+    "31:46.25 右侧男子继续解释，字幕显示“中间免30%给老板退回去”"
+   ],
+   "confidence": 0.95,
+   "needsContext": false,
+   "window": 62,
+   "id": "e82"
+  },
+  {
+   "type": "解释",
+   "start": 1901.91,
+   "end": 1961.91,
+   "u": [
+    119,
+    120,
+    121
+   ],
+   "who": [
+    "右侧戴眼镜男子",
+    "左侧后方坐着的短发男子"
+   ],
+   "summary": "右侧男子向左侧男子详细解释订单免退的原因、补偿金额以及关于装备卡（卡都齐但没机会开）的情况。",
+   "context": "unknown",
+   "quotes": [
+    "按照道理来讲，单不用退",
+    "补偿200块钱",
+    "卡都对齐了的",
+    "没有机会去开或者还没到那就死了",
+    "去去都没去到，就开不了哥",
+    "第二给老板补偿200块钱"
+   ],
+   "visual": [
+    "右侧男子持续说话",
+    "字幕显示关于订单和卡的讨论内容",
+    "左侧后方男子偶尔点头或做出回应姿态",
+    "32:33.75 字幕显示'第二给老板补偿200块钱'",
+    "32:36.25 字幕显示'应该的高'"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 64,
+   "id": "e83"
+  },
+  {
+   "type": "解释",
+   "start": 1961.91,
+   "end": 2021.91,
+   "u": [
+    122,
+    123,
+    124
+   ],
+   "who": [
+    "戴圆框眼镜男子",
+    "左侧短发男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "戴眼镜男子向左侧同伴解释，虽然老板投诉了10个点（技术、态度等），但感谢老板没直接走人而是给反馈，认为这是为了感情和态度，并表示会全力配合处理",
+   "context": "老板之前下了688的单并投诉了多项问题",
+   "quotes": [
+    "投诉了打手那个说我和说礼品，然后投诉了打手拉黑，投诉了你10个点。",
+    "老板要是说不对你们俱乐部有感情，压根人家就都走了一个一点都不投诉。",
+    "感谢哥帮我们找到问题",
+    "这10点投诉这几点完了之后给他都处理了",
+    "人还是说为了感情来的，为了一个态度来的",
+    "给我们这边对打手的培训和管理还不够严谨"
+   ],
+   "visual": [
+    "33:03.75男子举手表示否定或列举",
+    "33:21.25男子双手张开手掌，对应提及的“10个点”数量",
+    "画面左侧男子（33:31）和右侧男子（33:43）轮流发言，神情相对平和"
+   ],
+   "confidence": 0.9,
+   "needsContext": false,
+   "window": 66,
+   "id": "e84"
+  },
+  {
+   "type": "调侃",
+   "start": 1961.91,
+   "end": 1981.91,
+   "u": [
+    122
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "男子列举老板投诉他的理由，包括技术差、态度不好和打法猥琐，带有幽默感。",
+   "context": "unknown",
+   "quotes": [
+    "投诉了技术差",
+    "投诉了找借口",
+    "投诉了态度不好犟嘴",
+    "投诉了打法猥琐"
+   ],
+   "visual": [
+    "32:56.25 字幕显示'投诉了找借口'",
+    "33:00.00 字幕显示'688的单'",
+    "男子在说话时伴有手势"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 65,
+   "id": "e85"
+  },
+  {
+   "type": "调侃",
+   "start": 2021.91,
+   "end": 2041.91,
+   "u": [
+    125
+   ],
+   "who": [
+    "左侧短发男子",
+    "右侧戴眼镜男子"
+   ],
+   "summary": "一人发表“感谢客户不投诉”的言论，引发画面中人的尴尬反应。",
+   "context": "承接上文关于客户投诉的分析",
+   "quotes": [
+    "你还得感谢人家哥呢，人家不给你投诉",
+    "老板真不是啥那个不讲理的人"
+   ],
+   "visual": [
+    "33:58左侧男子露出略显尴尬或调侃的笑容，配合言语中的讽刺意味",
+    "33:53右侧男子低头"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 67,
+   "id": "e86"
+  },
+  {
+   "type": "解释",
+   "start": 2021.91,
+   "end": 2041.91,
+   "u": [
+    125
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子向左侧男子（店长/老板）解释对打手的处罚及道歉事宜",
+   "context": "unknown",
+   "quotes": [
+    "老板说白了你还得感谢人家哥呢",
+    "打手的道歉信，还是我还是会安排"
+   ],
+   "visual": [
+    "右侧男子手持麦克风正在说话",
+    "左侧男子托腮倾听"
+   ],
+   "confidence": 0.8,
+   "needsContext": false,
+   "window": 68,
+   "id": "e87"
+  },
+  {
+   "type": "调侃",
+   "start": 2041.91,
+   "end": 2061.91,
+   "u": [
+    126
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "右侧男子吐槽打手连老板的包都不带回去，讽刺对方服务不周",
+   "context": "接上文打手服务不周的讨论",
+   "quotes": [
+    "你这还有达手能开一手包，能不带包，带了不给老板呢",
+    "你得感谢了哥呢"
+   ],
+   "visual": [
+    "右侧男子表情生动，做出指责/调侃的口型",
+    "左侧男子此时低头，似有尴尬或沉思"
+   ],
+   "confidence": 0.7,
+   "needsContext": false,
+   "window": 68,
+   "id": "e88"
+  },
+  {
+   "type": "冲突",
+   "start": 2061.91,
+   "end": 2096.54,
+   "u": [
+    127,
+    128
+   ],
+   "who": [
+    "右侧男子",
+    "左侧男子"
+   ],
+   "summary": "右侧男子提出由自己去联系“打手”（名为小雨）沟通并找其麻烦以解决问题，左侧男子表示感谢并同意，同时双方约定对“水浒泥”进行培训和开会。",
+   "context": "右侧男子指责左侧男子是“剧本”，要求解决",
+   "quotes": [
+    "为了打手，为了店长啊，三为了我和李米行",
+    "你看这样行吗",
+    "打手名字叫啥呀"
+   ],
+   "visual": [
+    "右侧男子表情严肃，手指动作；左侧男子低头看手机，偶尔抬头回应"
+   ],
+   "confidence": 0.95,
+   "needsContext": true,
+   "window": 69,
+   "id": "e89",
+   "deep": {
+    "verdict": "refine",
+    "summary": "右侧男子提出由自己去联系“打手”（名为小雨）沟通并找其麻烦以解决问题，左侧男子表示感谢并同意，同时双方约定对“水浒泥”进行培训和开会。",
+    "confidence": 0.95,
+    "start": 2081.91,
+    "end": 2116.91
+   }
+  },
+  {
+   "type": "解释",
+   "start": 2096.91,
+   "end": 2134.03,
+   "u": [
+    129,
+    130
+   ],
+   "who": [
+    "右侧戴眼镜男子"
+   ],
+   "summary": "戴眼镜男子向另一位男子保证会处理问题，并解释投诉的起因是因为对服务不满，而非为了钱。",
+   "context": "一场关于解决服务纠纷或投诉的沟通",
+   "quotes": [
+    "O哥放心哈，这事我我来找他麻烦",
+    "我说的都是真的，老板真不是为了钱来的",
+    "那陪玩能有十多个点的问题，那谁花钱谁不烧心啊",
+    "如果是你们你们也一样会投诉的"
+   ],
+   "visual": [
+    "右侧男子全程主导对话，身体前倾",
+    "左侧男子在 35:16.25 处有抬手/伸手的动作",
+    "右侧男子在00:31.53处开始说“如果是你们”，手势加重，左侧男子此时抬头看右侧"
+   ],
+   "confidence": 0.9,
+   "needsContext": true,
+   "window": 70,
+   "id": "e90"
+  },
+  {
+   "type": "回应",
+   "start": 2096.91,
+   "end": 2116.91,
+   "u": [
+    129
+   ],
+   "who": [
+    "左侧男子"
+   ],
+   "summary": "左侧男子表示会去解决此事，并提到“李米”也会找他麻烦",
+   "context": "右侧男子的施压",
+   "quotes": [
+    "O哥放心哈，这事我我来找他麻烦，我会找他麻烦的。然后李米也会找他麻烦。"
+   ],
+   "visual": [
+    "左侧男子低头看手机，随后抬头"
+   ],
+   "confidence": 0.7,
+   "needsContext": true,
+   "window": 69,
+   "id": "e91"
+  }
+ ],
+ "deep": [
+  {
+   "ok": true,
+   "id": "e89",
+   "verdict": "refine",
+   "type": "冲突",
+   "start": 2081.91,
+   "end": 2116.91,
+   "u": [
+    128,
+    129
+   ],
+   "summary": "右侧男子提出由自己去联系“打手”（名为小雨）沟通并找其麻烦以解决问题，左侧男子表示感谢并同意，同时双方约定对“水浒泥”进行培训和开会。",
+   "emotion": "",
+   "emotionEvidence": "",
+   "visual": [
+    "2085.54-2094.54画面中，右侧戴眼镜男子说话，左侧黑衣男子倾听并回应",
+    "2095.54-2099.54画面切至电脑屏幕，显示聊天界面，右下角小窗可见两人头像",
+    "台词中明确提到“打手名字叫啥呀”“呃叫小雨”"
+   ],
+   "confidence": 0.95,
+   "emotionVerdict": "",
+   "why": "原判断中“要求左侧男子去联系”及“出澄清视频”均不准确。台词明确是右侧男子主动提出“我我来找他那个俱乐部...打手名字叫啥”以及“这事我我来找他麻烦”，且未提及“澄清视频”，而是沟通与找麻烦。",
+   "meta": {
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 288,
+     "prompt_tokens": 1625,
+     "total_tokens": 1913,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "image_tokens": 992
+     }
+    },
+    "seconds": 5.04,
+    "prompt": "u1",
+    "sheet": "<REPO>\\tools\\_s3\\longrun\\df66008f3fa7\\sheets\\deep_2085.5.jpg",
+    "event": "439f3dd465a4"
+   },
+   "cached": true,
+   "eventId": "e89",
+   "eventType": "冲突"
+  },
+  {
+   "ok": true,
+   "id": "e36",
+   "verdict": "confirm",
+   "type": "冲突",
+   "start": 799.17,
+   "end": 826.35,
+   "u": [
+    54,
+    55
+   ],
+   "summary": "左侧男子指责右侧男子在“开一手包”问题上说谎（称查录屏后证明其开过），并因右侧男子在店长（左侧男子）讲话时插嘴而与其发生冲突，指责对方不懂规矩。",
+   "emotion": "愤怒、指责",
+   "emotionEvidence": "台词中出现“闭嘴”、“又插一句嘴吧”等严厉的呵斥词汇，语气具有攻击性。",
+   "visual": [
+    "13:01-13:21 左侧男子（黑衣，短发）表情严肃，眉头微皱，身体前倾，正在向镜头外（右侧）说话，神情带有指责意味。",
+    "13:22-13:46 右侧男子（戴眼镜）表情较为平静，但眼神直视左方，似乎在认真听对方的指控并准备回应。"
+   ],
+   "confidence": 0.9,
+   "emotionVerdict": "愤怒、指责",
+   "why": "通过台词和画面确认了冲突的两个层面：一是事实层面的指控（查录屏证明右侧男子“开一手包”），这是争执的核心导火索；二是行为层面的冲突（左侧男子指责右侧男子“插嘴”，使用“闭嘴”命令式口吻，表明双方正在进行激烈的言语对抗。",
+   "meta": {
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 324,
+     "prompt_tokens": 1742,
+     "total_tokens": 2066,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "image_tokens": 992
+     }
+    },
+    "seconds": 7.77,
+    "prompt": "u1",
+    "sheet": "<REPO>\\tools\\_s3\\longrun\\df66008f3fa7\\sheets\\deep_0808.2.jpg",
+    "event": "01fdcb8aa7ad"
+   },
+   "cached": true,
+   "eventId": "e36",
+   "eventType": "冲突"
+  },
+  {
+   "ok": true,
+   "id": "e10",
+   "verdict": "refine",
+   "type": "冲突",
+   "start": 175.83,
+   "end": 182.16,
+   "u": [],
+   "summary": "陈述者指控第二组打手（提及鲁曼宁/利米电竞）辱骂他人，并声称刘旭东的直播全是剧本。",
+   "emotion": "指控",
+   "emotionEvidence": "陈述者使用“辱骂”、“全是剧本”等带有明显指责性质的词汇，字幕中亦显示相应指控内容。",
+   "visual": [
+    "画面中（02:53-02:58时段），右侧戴眼镜男子在陈述过程中眉头微皱，表情严肃。",
+    "屏幕下方同步显示字幕“第二组打手他辱骂你”、“他说刘旭东的直播全是剧本”、“还有立米电竞”等指控性文字。"
+   ],
+   "confidence": 0.95,
+   "emotionVerdict": "指控",
+   "why": "当前判断基本成立，但需要精炼。视频画面中男子确实在表达这一指控，且台词#u9中明确提到了“第二组打手”、“鲁曼宁”、“利米电竞”以及“刘旭东的直播全是剧本”这些具体的指控对象和内容。通过结合画面中字幕的实时展示和男子的陈述，可以确认冲突事件的核心内容是关于“直播剧本”的指控。",
+   "meta": {
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 294,
+     "prompt_tokens": 1706,
+     "total_tokens": 2000,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "image_tokens": 992
+     }
+    },
+    "seconds": 3.79,
+    "prompt": "u1",
+    "sheet": "<REPO>\\tools\\_s3\\longrun\\df66008f3fa7\\sheets\\deep_0172.8.jpg",
+    "event": "3642398c259b"
+   },
+   "cached": true,
+   "eventId": "e10",
+   "eventType": "冲突"
+  },
+  {
+   "ok": true,
+   "id": "e51",
+   "verdict": "refine",
+   "type": "争论",
+   "start": 1105.61,
+   "end": 1145.61,
+   "u": [
+    75,
+    76
+   ],
+   "summary": "右下位男性反驳“开包”指控，辩称该行为是提前询问过对方的，并转移话题讨论“打手”素质及索要辱骂视频。",
+   "emotion": "反驳、无奈",
+   "emotionEvidence": "右下位男性在听到质疑后，连续使用“问了的”、“跟咱们说了”等短句进行解释，并主动要求左下位男性展示对方辱骂视频以转移焦点。",
+   "visual": [
+    "左上角画面显示游戏内对话，包含“我没法打呀”、“就算打不过也是你菜吧”等指责性文字，与右下角男性的辩解形成对照",
+    "右下位男性（右一）在视频后半段（121格起）身体前倾，手势增多，强调“就是问了的”",
+    "左下位男性（左一）在114格后保持聆听姿态，并未在视频片段中直接开口反驳，主要由右下位男性发言"
+   ],
+   "confidence": 0.95,
+   "emotionVerdict": "反驳、无奈",
+   "why": "原判断认为右下位男性在“辩解开包”并指责对方“菜”，以及左下位男性“强烈反驳”，存在偏差。画面中指责对方“菜”的是左上角文字（推测为被讨论的第三人在游戏内的发言），而非视频中的左下位男性；且视频主要呈现的是右下位男性的解释（强调已询问对方）及试图通过讨论视频素材转移话题，而非单纯的“防止偷袭”辩护。",
+   "meta": {
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 375,
+     "prompt_tokens": 1692,
+     "total_tokens": 2067,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "image_tokens": 992
+     }
+    },
+    "seconds": 9.2,
+    "prompt": "u1",
+    "sheet": "<REPO>\\tools\\_s3\\longrun\\df66008f3fa7\\sheets\\deep_1114.6.jpg",
+    "event": "78c3869f2301"
+   },
+   "cached": true,
+   "eventId": "e51",
+   "eventType": "争论"
+  },
+  {
+   "ok": true,
+   "id": "e44",
+   "verdict": "refine",
+   "type": "笑点",
+   "start": 929.69,
+   "end": 958.59,
+   "u": [
+    61,
+    62
+   ],
+   "summary": "右侧男子吐槽刘旭东执着要‘开庭’找证据，劝对方喝酒玩乐乐不思蜀，两人相视大笑",
+   "emotion": "大笑, 开心",
+   "emotionEvidence": "画面中右侧男子在讲述到‘惯用伎俩’时开怀大笑（944.69s），左侧男子也面带笑容（945.69s）",
+   "visual": [
+    "944.69-945.69秒，右侧男子（讲者）头部后仰开怀大笑，左侧男子（听者）面露微笑，两人都处于明显的喜剧氛围中",
+    "938.69-943.69秒，右侧男子一边吐槽一边模仿刘旭东的执念，表情生动且带有调侃意味"
+   ],
+   "confidence": 0.98,
+   "emotionVerdict": "大笑, 开心",
+   "why": "原判断提到‘大将军’但画面字幕和台词均为‘刘旭东’，且原判断中‘15:25’的时间点属于视频前段（非当前拼图范围）。根据台词 #u61 #u62，核心内容是右侧男子笑刘旭东非要找证据开庭，建议他喝酒玩乐。",
+   "meta": {
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 318,
+     "prompt_tokens": 1578,
+     "total_tokens": 1896,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "image_tokens": 992
+     }
+    },
+    "seconds": 6.53,
+    "prompt": "u1",
+    "sheet": "<REPO>\\tools\\_s3\\longrun\\df66008f3fa7\\sheets\\deep_0938.7.jpg",
+    "event": "08c5688de5fb"
+   },
+   "cached": true,
+   "eventId": "e44",
+   "eventType": "笑点"
+  },
+  {
+   "ok": true,
+   "id": "e22",
+   "verdict": "refine",
+   "type": "误解",
+   "start": 443.95,
+   "end": 447.92,
+   "u": [],
+   "summary": "左侧男子确认曾在‘漂柔’消费过，右侧男子随即表示‘哎呀不好意思啊老弟’，并为不好的体验致歉。",
+   "emotion": "尴尬, 歉意",
+   "emotionEvidence": "#u32 #u34 台词中的道歉语；448.95帧左侧男子手掌摊开致歉动作，右侧男子（0446.95帧）听到对方肯定消费过后的反应",
+   "visual": [
+    "446.95：左侧男子（无眼镜）双手交握放在胸前，面带歉意",
+    "445.95：右侧男子（有眼镜）听到对方曾在漂柔消费过",
+    "448.95：左侧男子摊开手掌做致歉手势"
+   ],
+   "confidence": 0.9,
+   "emotionVerdict": "尴尬, 歉意",
+   "why": "原事件判断中'左侧男子表示质疑'不准确，画面中左侧男子（无眼镜）的台词#u31后半句为肯定的'我当然是在漂柔消费过'，没有质疑成分。原判断中'右侧男子肯定自己确实消费过'也不准确，消费过的是左侧男子。实际上，在左侧男子承认消费过之后，他随即转向道歉（'哎呀不好意思啊老弟'）。",
+   "meta": {
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 330,
+     "prompt_tokens": 1655,
+     "total_tokens": 1985,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "image_tokens": 986
+     }
+    },
+    "seconds": 6.27,
+    "prompt": "u1",
+    "sheet": "<REPO>\\tools\\_s3\\longrun\\df66008f3fa7\\sheets\\deep_0440.9.jpg",
+    "event": "d9e34de156eb"
+   },
+   "cached": true,
+   "eventId": "e22",
+   "eventType": "误解"
+  }
+ ],
+ "threads": [
+  {
+   "topic": "对‘刘旭东/利米电竞是剧本’的质疑与澄清",
+   "events": [
+    1,
+    9,
+    10,
+    55,
+    77,
+    78
+   ],
+   "arc": [
+    "提出指控",
+    "冲突",
+    "回应/澄清"
+   ],
+   "note": "从e1/e9首次提出‘全是剧本’的指控，到e55再次质疑，最后e77/e78由右侧男子（疑似被质疑方或关联方）以‘公众人物’身份回应，表示不在意并开放质证，完成从质疑到回应的闭环。",
+   "confidence": 0.85
+  },
+  {
+   "topic": "游戏打手服务质量纠纷及投诉处理",
+   "events": [
+    5,
+    6,
+    15,
+    21,
+    27,
+    39,
+    70
+   ],
+   "arc": [
+    "铺垫",
+    "冲突",
+    "结果"
+   ],
+   "note": "e5/e6列举打手欺骗和态度问题作为铺垫，e15/e21消费者提出具体赔偿诉求和不满，e27/e39平台方/店长介入解释并致歉，e70最终达成初步处理共识（退一赔三难满足但承认体验问题），是完整的维权处理链条。",
+   "confidence": 0.9
+  },
+  {
+   "topic": "‘开包/装备’争议与证据核实",
+   "events": [
+    8,
+    36,
+    37,
+    48,
+    51
+   ],
+   "arc": [
+    "质疑",
+    "冲突",
+    "解释"
+   ],
+   "note": "e8首先指控打手未带出装备，e36/e37通过查录屏具体化‘开一手包’的指控，e48/e51中双方就‘谁开的包’、‘是否提前询问’进行辩论和解释，围绕同一游戏机制争议展开。",
+   "confidence": 0.8
+  },
+  {
+   "topic": "调侃‘狗都不去飘柔’与身份误会",
+   "events": [
+    19,
+    20,
+    22
+   ],
+   "arc": [
+    "铺垫",
+    "冲突",
+    "结果"
+   ],
+   "note": "e19/e20左侧男子使用‘狗都不去飘柔’调侃右侧男子的动机，e22右侧男子对‘漂柔’名称表示疑惑并澄清消费史，左侧男子随后道歉或确认，语气从恶意调侃转向轻松和解。",
+   "confidence": 0.75
+  }
+ ],
+ "repeats": [
+  {
+   "phrase": "刘旭东的直播全是剧本",
+   "events": [
+    1,
+    10,
+    55
+   ],
+   "note": "该指控在不同时间段被反复提及，既是左侧男子的质疑点，也是右侧男子需要回应和澄清的核心矛盾，含义从单纯的指控转变为需要证据支持的辩论焦点。"
+  },
+  {
+   "phrase": "退一赔三",
+   "events": [
+    21,
+    41,
+    70,
+    71
+   ],
+   "note": "这是消费者核心诉求，前期是强硬要求，后期在e70/e71中转化为平台因权限无法直接满足，转而用‘停业整顿’替代的谈判结果。"
+  },
+  {
+   "phrase": "狗都不去飘柔",
+   "events": [
+    19,
+    20,
+    61
+   ],
+   "note": "该谐音梗/外号反复出现，最初作为调侃攻击手段，后期在e61变为轻松的背景调侃，语气明显软化。"
+  }
+ ],
+ "people": [
+  {
+   "window": 0,
+   "start": 0.0,
+   "end": 30.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色短袖T恤的短发年轻男子，坐姿较直",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧戴黑框眼镜、头发略长并扎起的小辫子男子，穿深色连帽卫衣",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 1,
+   "start": 30.0,
+   "end": 60.0,
+   "people": [
+    {
+     "desc": "左侧年轻男性，短发，黑色上衣",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧戴眼镜男性，黑色上衣",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 2,
+   "start": 60.0,
+   "end": 90.0,
+   "people": [
+    {
+     "desc": "左侧站立/坐姿男子，短发，黑色立领上衣",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧男子，戴细框眼镜，黑色上衣，坐在电脑前",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 3,
+   "start": 90.0,
+   "end": 120.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色高领短袖的短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧戴眼镜穿黑色开衫（内搭深色）的男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 4,
+   "start": 120.0,
+   "end": 150.0,
+   "people": [
+    {
+     "desc": "左侧穿黑衣短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜穿深色外套男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 5,
+   "start": 150.0,
+   "end": 180.0,
+   "people": [
+    {
+     "desc": "左侧短发男子，身穿黑色圆领卫衣/上衣",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧戴眼镜男子，身穿深色毛衣/外套",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 6,
+   "start": 180.0,
+   "end": 210.0,
+   "people": [
+    {
+     "desc": "左侧短发男子，身穿黑色长袖上衣",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧男子，戴金属框眼镜，身穿黑色T恤",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 7,
+   "start": 210.0,
+   "end": 240.0,
+   "people": [
+    {
+     "desc": "画面左侧的黑衣短发男子",
+     "seat": "左",
+     "count": 3,
+     "confidence": 0.9
+    },
+    {
+     "desc": "画面右侧戴黑框眼镜的黑/深色衣男子",
+     "seat": "右",
+     "count": 3,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 8,
+   "start": 240.0,
+   "end": 270.0,
+   "people": [
+    {
+     "desc": "左侧身穿黑色上衣的短发男子",
+     "seat": "左侧",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧身穿黑色上衣戴眼镜的短发男子",
+     "seat": "右侧",
+     "count": 1,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 9,
+   "start": 270.0,
+   "end": 300.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色短袖短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧穿黑色上衣戴眼镜短发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 10,
+   "start": 300.0,
+   "end": 330.0,
+   "people": [
+    {
+     "desc": "左侧穿黑T恤的短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧穿黑T恤戴眼镜的长发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 11,
+   "start": 330.0,
+   "end": 360.0,
+   "people": [
+    {
+     "desc": "左侧身穿黑色圆领短袖、短发的男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧身穿黑色连帽卫衣、戴眼镜、中长发的男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 12,
+   "start": 360.0,
+   "end": 390.0,
+   "people": [
+    {
+     "desc": "左侧男子，黑色短发，穿黑色上衣",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧男子，戴黑框眼镜，穿黑色西装内搭白衬衫",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 13,
+   "start": 390.0,
+   "end": 420.0,
+   "people": [
+    {
+     "desc": "左侧短发男子，穿着黑色T恤",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧长发戴眼镜男子，穿着黑色T恤",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 14,
+   "start": 420.0,
+   "end": 450.0,
+   "people": [
+    {
+     "desc": "左侧短发、穿黑色高领衫的男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧短发、戴黑框眼镜、穿黑色上衣的男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 15,
+   "start": 450.0,
+   "end": 480.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色短袖，短发（寸头）男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧戴黑框眼镜，黑色短发，穿黑色上衣男子",
+     "seat": "中",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 16,
+   "start": 480.0,
+   "end": 510.0,
+   "people": [
+    {
+     "desc": "左侧男子，黑色短发，穿着黑色短袖T恤，坐姿端正，表情平静",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧男子，戴黑框眼镜，短发，穿着黑色短袖T恤（领口有白边），经常低头看手或手机，偶尔抬头说话",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 17,
+   "start": 510.0,
+   "end": 540.0,
+   "people": [
+    {
+     "desc": "左侧穿着黑色短袖、短发男子，位于画面左侧",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜、穿着黑色T恤、中分发型男子，位于画面右侧，面前有TCL显示器",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 18,
+   "start": 540.0,
+   "end": 570.0,
+   "people": [
+    {
+     "desc": "左侧黑衣短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧黑衣戴眼镜短发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 19,
+   "start": 570.0,
+   "end": 600.0,
+   "people": [
+    {
+     "desc": "左侧短发，身穿黑色上衣男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧戴眼镜，身穿黑色上衣男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 20,
+   "start": 600.0,
+   "end": 630.0,
+   "people": [
+    {
+     "desc": "左侧穿黑衣短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧戴眼镜黑衣男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 21,
+   "start": 630.0,
+   "end": 660.0,
+   "people": [
+    {
+     "desc": "左侧男子，黑色上衣，短发，戴黑色耳机",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.8
+    },
+    {
+     "desc": "右侧男子，黑色上衣，短发，戴银框眼镜，佩戴耳挂",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.8
+    }
+   ]
+  },
+  {
+   "window": 22,
+   "start": 660.0,
+   "end": 690.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色圆领短袖T恤的短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧戴金属框眼镜、穿深色（黑/深蓝）外套内搭条纹衫的短发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 23,
+   "start": 690.0,
+   "end": 720.0,
+   "people": [
+    {
+     "desc": "左侧男子，短发，穿黑色上衣",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧男子，戴眼镜，黑发，穿深色上衣",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "中间位置男子，短发，穿黑色T恤，在11:56.25后出现在左侧男子旁边",
+     "seat": "中/左",
+     "count": 1,
+     "confidence": 0.6
+    }
+   ]
+  },
+  {
+   "window": 24,
+   "start": 720.0,
+   "end": 750.0,
+   "people": [
+    {
+     "desc": "左侧短发，穿黑色T恤的年轻男子（部分画面中背对镜头，可见后脑勺发型）",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜，穿黑色西装外套和深色内搭的男子（部分画面中侧身或背对镜头）",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 25,
+   "start": 750.0,
+   "end": 780.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色上衣短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜穿黑色上衣短发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 26,
+   "start": 780.0,
+   "end": 810.0,
+   "people": [
+    {
+     "desc": "左侧黑发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧戴眼镜男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 27,
+   "start": 810.0,
+   "end": 840.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色上衣的短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧戴眼镜穿黑色上衣的短发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 28,
+   "start": 840.0,
+   "end": 870.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色高领/圆领上衣、短发年轻男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜、短发、身穿深色上衣男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 29,
+   "start": 870.0,
+   "end": 900.0,
+   "people": [
+    {
+     "desc": "左侧黑发穿黑衣男子，短发，手托腮或自然摆放",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜穿黑衣男子，黑发，短发，正对镜头",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 30,
+   "start": 900.0,
+   "end": 930.0,
+   "people": [
+    {
+     "desc": "左侧穿黑衣短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧戴眼镜穿黑衣男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 31,
+   "start": 930.0,
+   "end": 960.0,
+   "people": [
+    {
+     "desc": "左侧穿黑T恤短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧穿黑西装内搭深色衣、戴眼镜男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 32,
+   "start": 960.0,
+   "end": 990.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色短袖，戴眼镜，短发年轻男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧穿黑色上衣，戴眼镜，短发中年男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 33,
+   "start": 990.0,
+   "end": 1020.0,
+   "people": [
+    {
+     "desc": "坐在椅子上、戴眼镜、黑色头发、穿黑色背心（肩上有白色条纹）的男子",
+     "seat": "中",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 34,
+   "start": 1020.0,
+   "end": 1050.0,
+   "people": [
+    {
+     "desc": "直播主(画面仅显示游戏界面和弹幕，无真人出镜，通过语音可知为正在说话的男性)",
+     "seat": "unknown",
+     "count": 1,
+     "confidence": 0.5
+    },
+    {
+     "desc": "游戏内队友(通过语音'哥'称呼，未直接露面，仅在游戏视角内以第三人称角色或语音互动)",
+     "seat": "游戏内",
+     "count": 1,
+     "confidence": 0.5
+    },
+    {
+     "desc": "游戏角色模型(画面左侧面板中显示的角色形象，穿着黑色战术服装，手持步枪)",
+     "seat": "屏幕左侧UI",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 35,
+   "start": 1050.0,
+   "end": 1080.0,
+   "people": [
+    {
+     "desc": "右下角视频流中可见一名黑发女性（面部模糊，看不清具体特征），推测为画面中正在语音的玩家之一",
+     "seat": "右下角",
+     "count": 1,
+     "confidence": 0.6
+    },
+    {
+     "desc": "游戏画面第一人称视角下的玩家",
+     "seat": "画面中央",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 36,
+   "start": 1080.0,
+   "end": 1110.0,
+   "people": [
+    {
+     "desc": "左下位男性，黑色T恤，短发，面对屏幕",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右下位男性，黑色T恤，戴黑色口罩，手持白色物品（可能是杯子或纸巾），面对屏幕",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 37,
+   "start": 1110.0,
+   "end": 1140.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色长袖、短发男子，坐在黑色电竞椅上",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧穿黑色外套、戴眼镜、中分发型男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 38,
+   "start": 1140.0,
+   "end": 1170.0,
+   "people": [
+    {
+     "desc": "右侧坐着的短发女性（主播），穿着深色上衣",
+     "seat": "右下",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "左侧坐着的长发男性（观众/连麦方），穿着深色外套",
+     "seat": "左下",
+     "count": 1,
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "window": 39,
+   "start": 1170.0,
+   "end": 1200.0,
+   "people": [
+    {
+     "desc": "画面右下角小窗内穿白T恤短发男子",
+     "seat": "右下角",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "画面右下角小窗内戴白色耳机黑长发女子",
+     "seat": "右下角",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 40,
+   "start": 1200.0,
+   "end": 1230.0,
+   "people": [
+    {
+     "desc": "右下角小窗内穿黑色卫衣的男子",
+     "seat": "右下",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 41,
+   "start": 1230.0,
+   "end": 1260.0,
+   "people": [
+    {
+     "desc": "游戏内第一人称视角（未显示实体人物）",
+     "seat": "主画面",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "画面左下角圆形摄像头区域显示的一男一女，男性戴眼镜，女性长发，位于主播位",
+     "seat": "左下角摄像头",
+     "count": 2,
+     "confidence": 0.85
+    }
+   ]
+  },
+  {
+   "window": 42,
+   "start": 1260.0,
+   "end": 1290.0,
+   "people": [
+    {
+     "desc": "画面左侧，穿黑色立领羽绒服/外套，黑色短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "画面右侧，戴银色圆框眼镜，穿黑色连帽卫衣/卫衣内搭，黑色短发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 43,
+   "start": 1290.0,
+   "end": 1320.0,
+   "people": [
+    {
+     "desc": "左侧穿黑衣，短发，戴粗黑框眼镜的男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧穿黑衣，短发，戴细金属框眼镜的男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 44,
+   "start": 1320.0,
+   "end": 1350.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色外套短发的男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜穿黑色上衣的男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 45,
+   "start": 1350.0,
+   "end": 1380.0,
+   "people": [
+    {
+     "desc": "左侧黑发年轻男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜中年男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 46,
+   "start": 1380.0,
+   "end": 1410.0,
+   "people": [
+    {
+     "desc": "左侧短发黑衣长发（扎起）男子，手托下巴",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜短发黑衣男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 47,
+   "start": 1410.0,
+   "end": 1440.0,
+   "people": [
+    {
+     "desc": "左侧黑色短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴透明眼镜黑发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 48,
+   "start": 1440.0,
+   "end": 1470.0,
+   "people": [
+    {
+     "desc": "左侧身穿深色外套、短发、无明显配饰的男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜、黑色短发、身穿深色外套的男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 49,
+   "start": 1470.0,
+   "end": 1500.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色羽绒服/外套，短发（寸头），手托腮",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧穿黑色西装，戴金属框眼镜，头发中分",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 50,
+   "start": 1500.0,
+   "end": 1530.0,
+   "people": [
+    {
+     "desc": "左侧身穿黑色羽绒服、短发的男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧身穿黑色衣服、戴眼镜的短发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 51,
+   "start": 1530.0,
+   "end": 1560.0,
+   "people": [
+    {
+     "desc": "左侧身穿黑色羽绒服、黑色短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧身穿黑色上衣、黑色短发戴眼镜男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 52,
+   "start": 1560.0,
+   "end": 1590.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色羽绒服的短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "右侧戴眼镜穿深色上衣的男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 53,
+   "start": 1590.0,
+   "end": 1620.0,
+   "people": [
+    {
+     "desc": "穿黑色羽绒服的短发男子",
+     "seat": "左侧",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "戴眼镜、穿黑色外套的短发男子",
+     "seat": "右侧",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 54,
+   "start": 1620.0,
+   "end": 1650.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色羽绒服短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴银色边框眼镜穿深色外套男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 55,
+   "start": 1650.0,
+   "end": 1680.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色连帽羽绒服，短发，表情严肃",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧穿深色西装，戴半框眼镜，短发，正在说话",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 56,
+   "start": 1680.0,
+   "end": 1710.0,
+   "people": [
+    {
+     "desc": "左侧黑衣短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧黑衣戴眼镜长刘海男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 57,
+   "start": 1710.0,
+   "end": 1740.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色连帽卫衣的年轻男子",
+     "seat": "左侧",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜穿黑色上衣的中年男子",
+     "seat": "右侧",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 58,
+   "start": 1740.0,
+   "end": 1770.0,
+   "people": [
+    {
+     "desc": "右侧戴眼镜男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "左侧黑衣年轻男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 59,
+   "start": 1770.0,
+   "end": 1800.0,
+   "people": [
+    {
+     "desc": "左侧男子，身穿黑色连帽羽绒服，发型较短，全程表情平静",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧男子，身穿黑色上衣，戴金属框眼镜，正在讲话",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 60,
+   "start": 1800.0,
+   "end": 1830.0,
+   "people": [
+    {
+     "desc": "左侧年轻男子，黑色短发，穿黑色连帽羽绒服",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧男子，戴金属框眼镜，黑色短发，穿黑色上衣（带logo）",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 61,
+   "start": 1830.0,
+   "end": 1860.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色羽绒服的年轻男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜穿深色西装的中年男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 62,
+   "start": 1860.0,
+   "end": 1890.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色羽绒服的年轻男子，短发",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "右侧戴眼镜的中年男子，黑色上衣",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  },
+  {
+   "window": 63,
+   "start": 1890.0,
+   "end": 1920.0,
+   "people": [
+    {
+     "desc": "右侧穿深色上衣戴眼镜短发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "左侧穿黑色羽绒服短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 64,
+   "start": 1920.0,
+   "end": 1950.0,
+   "people": [
+    {
+     "desc": "左侧穿黑衣短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜短发男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "左侧后方坐着的短发男子（黑色上衣）",
+     "seat": "左后",
+     "count": 1,
+     "confidence": 0.8
+    }
+   ]
+  },
+  {
+   "window": 65,
+   "start": 1950.0,
+   "end": 1980.0,
+   "people": [
+    {
+     "desc": "画面左侧，身穿黑色羽绒服，短发，无眼镜",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "画面右侧，身穿黑色羽绒服，戴眼镜，留有刘海",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 66,
+   "start": 1980.0,
+   "end": 2010.0,
+   "people": [
+    {
+     "desc": "戴圆框眼镜、短发男子，坐在黑色电竞椅上，面前有麦克风",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "穿黑色立领羽绒服（领口标有字母）的短发男子，坐在旁边",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 67,
+   "start": 2010.0,
+   "end": 2040.0,
+   "people": [
+    {
+     "desc": "左侧短发男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴眼镜男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 68,
+   "start": 2040.0,
+   "end": 2070.0,
+   "people": [
+    {
+     "desc": "左侧穿黑色羽绒服、短发、面部圆润的男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "右侧戴细框眼镜、黑色卫衣、短发的男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 69,
+   "start": 2070.0,
+   "end": 2100.0,
+   "people": [
+    {
+     "desc": "右侧男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.9
+    },
+    {
+     "desc": "左侧男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.9
+    }
+   ]
+  },
+  {
+   "window": 70,
+   "start": 2100.0,
+   "end": 2130.0,
+   "people": [
+    {
+     "desc": "画面左侧，黑色短发，身穿黑色羽绒服，未戴眼镜的男子",
+     "seat": "左",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "画面右侧，黑色中长发，戴黑框眼镜，身穿深色上衣的男子",
+     "seat": "右",
+     "count": 1,
+     "confidence": 1.0
+    },
+    {
+     "desc": "画面下方小窗口中出现的两名女子（仅在第1格显示）",
+     "seat": "屏幕内",
+     "count": 2,
+     "confidence": 1.0
+    }
+   ]
+  },
+  {
+   "window": 71,
+   "start": 2130.0,
+   "end": 2134.07,
+   "people": [
+    {
+     "desc": "画面左侧，穿黑色羽绒服，短发",
+     "seat": "左",
+     "count": 1,
+     "confidence": 0.95
+    },
+    {
+     "desc": "画面右侧，戴眼镜，深色头发，身体前倾",
+     "seat": "右",
+     "count": 1,
+     "confidence": 0.95
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "window": 0,
+   "items": [
+    {
+     "t": "00:00",
+     "what": "固定机位双分屏直播画面，两人在室内，背景有架子和装饰品，全程无明显镜头切换"
+    }
+   ]
+  },
+  {
+   "window": 1,
+   "items": [
+    {
+     "t": "00:31.25",
+     "what": "双人中景镜头，两人并排坐着，字幕显示“然后总共是撤离了4把”"
+    },
+    {
+     "t": "00:33.75",
+     "what": "右侧戴眼镜男性主要说话，字幕显示“炸弹衣26把”"
+    },
+    {
+     "t": "00:58.75",
+     "what": "画面维持双人中景，左侧男性偶尔点头或变换坐姿，字幕显示“因为...主页我看了”"
+    }
+   ]
+  },
+  {
+   "window": 2,
+   "items": [
+    {
+     "t": "01:00.00",
+     "what": "双人对分屏画面，左侧男子偶尔有动作，右侧男子主要对着镜头说话。"
+    }
+   ]
+  },
+  {
+   "window": 3,
+   "items": [
+    {
+     "t": "01:31.25-01:58.75",
+     "what": "固定机位双人对坐画面，背景为陈列架子，右上角持续显示时间码推进，两人位置始终未变"
+    }
+   ]
+  },
+  {
+   "window": 4,
+   "items": [
+    {
+     "t": "02:03.75",
+     "what": "右侧男子手扶额头，左侧男子侧头看对方"
+    },
+    {
+     "t": "02:11.25",
+     "what": "左侧男子抬手摸后脑勺，身体后仰"
+    },
+    {
+     "t": "02:28.75",
+     "what": "双人并排坐着，右侧男子微微前倾"
+    }
+   ]
+  },
+  {
+   "window": 5,
+   "items": [
+    {
+     "t": "02:31.25",
+     "what": "双人中景，左侧男子侧头，右侧男子面向镜头，字幕显示‘没有将我的装备...’"
+    },
+    {
+     "t": "02:43.75",
+     "what": "双人中景，左侧男子低头/视线向下，字幕显示‘我说就是能不能帮...’"
+    },
+    {
+     "t": "02:48.75",
+     "what": "双人中景，右侧男子正对镜头，字幕显示‘因为我主要是来吃卡的’"
+    },
+    {
+     "t": "02:58.75",
+     "what": "双人中景，右侧男子面部微侧，字幕显示‘第二组打手他辱骂’"
+    }
+   ]
+  },
+  {
+   "window": 6,
+   "items": [
+    {
+     "t": "03:01.25",
+     "what": "固定机位双人镜头，两人并排坐，背景为书架和装饰"
+    },
+    {
+     "t": "03:08.75",
+     "what": "画面稳定，左侧男子身体微微前倾，表情略显惊讶"
+    },
+    {
+     "t": "03:23.75",
+     "what": "镜头角度未变，右侧男子继续讲述，表情严肃"
+    }
+   ]
+  },
+  {
+   "window": 7,
+   "items": [
+    {
+     "t": "03:31.25",
+     "what": "左侧男子侧头看向左侧，表情平静"
+    },
+    {
+     "t": "03:33.75",
+     "what": "左侧男子用手捂住额头/眼睛，身体后仰，右侧男子看向左侧"
+    },
+    {
+     "t": "03:36.25",
+     "what": "左侧男子放开了手，头部微微低下"
+    },
+    {
+     "t": "03:38.75",
+     "what": "左侧男子侧身向右，看着右侧男子，右侧男子低头看桌面"
+    },
+    {
+     "t": "03:41.25",
+     "what": "左侧男子身体后仰，表情有些无奈"
+    },
+    {
+     "t": "03:43.75",
+     "what": "左侧男子看着前方，嘴微张"
+    },
+    {
+     "t": "03:46.25",
+     "what": "左侧男子看着右侧男子，右侧男子也在看着他"
+    },
+    {
+     "t": "03:48.75",
+     "what": "镜头略微拉近，右侧男子在说话"
+    },
+    {
+     "t": "03:51.25",
+     "what": "右侧男子继续说话，表情有些激动"
+    },
+    {
+     "t": "03:53.75",
+     "what": "左侧男子看着右侧，点头附和"
+    },
+    {
+     "t": "03:56.25",
+     "what": "右侧男子继续说话，身体微微前倾"
+    },
+    {
+     "t": "03:58.75",
+     "what": "左侧男子再次看着右侧，微微点头"
+    }
+   ]
+  },
+  {
+   "window": 8,
+   "items": [
+    {
+     "t": "04:00:00-04:30:00",
+     "what": "固定双人中景机位"
+    }
+   ]
+  },
+  {
+   "window": 9,
+   "items": [
+    {
+     "t": "04:30.00",
+     "what": "固定机位拍摄左侧黑衣男子和右侧戴眼镜男子的双人中景，两人同坐一排，背景为摆满杂物的架子。"
+    }
+   ]
+  },
+  {
+   "window": 10,
+   "items": [
+    {
+     "t": "05:01.25",
+     "what": "双人平视中景，两人坐于沙发上，背景有熊猫玩偶等装饰"
+    },
+    {
+     "t": "05:13.75",
+     "what": "双人平视中景，右侧男子抬手做手势，表情活跃"
+    },
+    {
+     "t": "05:16.25",
+     "what": "右侧男子双手抱头，身体后仰，呈现无奈或烦躁状态"
+    },
+    {
+     "t": "05:18.75",
+     "what": "镜头切至右侧男子近景/中景，他正对左侧男子说话"
+    },
+    {
+     "t": "05:26.25",
+     "what": "右侧男子大笑，画面呈现轻松氛围"
+    }
+   ]
+  },
+  {
+   "window": 11,
+   "items": [
+    {
+     "t": "05:31.25",
+     "what": "双人对坐中景，背景为展示架，右侧男子手持鼠标，画面下方有字幕"
+    }
+   ]
+  },
+  {
+   "window": 12,
+   "items": [
+    {
+     "t": "06:01.25",
+     "what": "画面包含左右两人，左侧男子说话，右侧男子表情平静。"
+    },
+    {
+     "t": "06:03.75",
+     "what": "画面包含左右两人，左侧男子说话，字幕显示质疑对方为何说应该不是剧本。"
+    },
+    {
+     "t": "06:06.25",
+     "what": "画面包含左右两人，右侧男子低头，左侧男子看着右侧男子说话。"
+    },
+    {
+     "t": "06:08.75",
+     "what": "画面包含左右两人，左侧男子托腮，似乎在聆听或思考。"
+    },
+    {
+     "t": "06:11.25",
+     "what": "画面包含左右两人，左侧男子托腮，字幕显示不知道为何这种人还留着。"
+    },
+    {
+     "t": "06:13.75",
+     "what": "画面包含左右两人，右侧男子抬头，表情略显严肃，左侧男子托腮。"
+    },
+    {
+     "t": "06:16.25",
+     "what": "画面包含左右两人，左侧男子托腮，字幕显示反正目前在我这边不是剧本。"
+    },
+    {
+     "t": "06:18.75",
+     "what": "画面包含左右两人，左侧男子说话，表情有些激动，字幕显示问到底是不是。"
+    },
+    {
+     "t": "06:21.25",
+     "what": "画面包含左右两人，右侧男子微笑，左侧男子看着他，字幕显示大将军觉得这个是不是剧本。"
+    },
+    {
+     "t": "06:23.75",
+     "what": "画面包含左右两人，右侧男子微笑，字幕显示那就不是。"
+    },
+    {
+     "t": "06:26.25",
+     "what": "画面包含左右两人，左侧男子说话，字幕显示我说的这个是不是剧本。"
+    },
+    {
+     "t": "06:28.75",
+     "what": "画面包含左右两人，左侧男子说话，字幕显示不是跟前面的是不是剧本。"
+    }
+   ]
+  },
+  {
+   "window": 13,
+   "items": [
+    {
+     "t": "06:30.00 – 07:00.00",
+     "what": "双人固定机位中景镜头，背景为摆满奖杯和装饰品的办公室，屏幕下方有滚动的字幕。"
+    }
+   ]
+  },
+  {
+   "window": 14,
+   "items": [
+    {
+     "t": "07:00",
+     "what": "固定机位双人中景镜头，两人并排坐在书架前的桌边，背景有大量奖杯、玩偶（包括一只熊猫）和红色礼盒。"
+    }
+   ]
+  },
+  {
+   "window": 15,
+   "items": [
+    {
+     "t": "07:30",
+     "what": "镜头固定在双人中景，背景为摆满奖牌和玩偶的架子，画面下方出现字幕"
+    }
+   ]
+  },
+  {
+   "window": 16,
+   "items": [
+    {
+     "t": "08:01.25",
+     "what": "双人对坐，右侧男子抬头说话，字幕显示“可提出给老板换一组打手”"
+    },
+    {
+     "t": "08:03.75",
+     "what": "双人对坐，右侧男子低头看手机，字幕显示“他是跟跟我们说”"
+    },
+    {
+     "t": "08:06.25",
+     "what": "双人对坐，右侧男子抬头，字幕显示“租的是个现金号”"
+    },
+    {
+     "t": "08:08.75",
+     "what": "双人对坐，两人都在低头，字幕显示“他每次都是跟他约定好”"
+    },
+    {
+     "t": "08:11.25",
+     "what": "双人对坐，左侧男子抬头说话，字幕显示“几百万的启动资金”"
+    },
+    {
+     "t": "08:13.75",
+     "what": "双人对坐，左侧男子说话，字幕显示“所以他当时剩了上剩个六七百万”"
+    },
+    {
+     "t": "08:16.25",
+     "what": "双人对坐，左侧男子低头，字幕显示“而且他们打手当时可能”"
+    },
+    {
+     "t": "08:18.75",
+     "what": "双人对坐，左侧男子抬头，字幕显示“也熬了一个大夜”"
+    },
+    {
+     "t": "08:21.25",
+     "what": "双人对坐，左侧男子说话，字幕显示“然后刚好号也没钱了”"
+    },
+    {
+     "t": "08:23.75",
+     "what": "双人对坐，左侧男子抬头，字幕显示“然后我们也是有相关”"
+    },
+    {
+     "t": "08:26.25",
+     "what": "双人对坐，左侧男子说话，字幕显示“就要跟正常跟老板”"
+    },
+    {
+     "t": "08:28.75",
+     "what": "双人对坐，左侧男子说话，字幕显示“呃不管是任何单”"
+    }
+   ]
+  },
+  {
+   "window": 17,
+   "items": [
+    {
+     "t": "08:31.25",
+     "what": "双人中景，左侧男子表情平静，右侧男子正在低头看屏幕"
+    },
+    {
+     "t": "08:38.75",
+     "what": "右侧男子抬头看向镜头，开始说话"
+    },
+    {
+     "t": "08:48.75",
+     "what": "左侧男子开始说话，右侧男子低头"
+    },
+    {
+     "t": "08:51.25",
+     "what": "左侧男子说话，右侧男子抬头调整眼镜"
+    },
+    {
+     "t": "08:53.75",
+     "what": "左侧男子持续说话，右侧男子抬头看着镜头"
+    },
+    {
+     "t": "08:56.25",
+     "what": "左侧男子说话，右侧男子低头，左手摸头"
+    },
+    {
+     "t": "08:58.75",
+     "what": "右侧男子说话（字幕显示），同时抬手抓头发"
+    }
+   ]
+  },
+  {
+   "window": 18,
+   "items": [
+    {
+     "t": "09:01.25",
+     "what": "双人画面，左侧男子说话"
+    },
+    {
+     "t": "09:06.25",
+     "what": "左侧男子说话，右侧男子手扶眼镜"
+    },
+    {
+     "t": "09:11.25",
+     "what": "右侧男子托腮，左侧男子手托下巴"
+    },
+    {
+     "t": "09:23.75",
+     "what": "右侧男子侧头听，左侧男子说话"
+    }
+   ]
+  },
+  {
+   "window": 19,
+   "items": [
+    {
+     "t": "09:30:00–10:00:00",
+     "what": "双人镜头，背景为摆满奖杯、奖牌和玩偶的展示架，画面包含烧录的时间码和实时字幕。"
+    }
+   ]
+  },
+  {
+   "window": 20,
+   "items": [
+    {
+     "t": "00:00 - 00:30",
+     "what": "画面持续显示视频通话界面，左侧为短发黑衣男子，右侧为戴眼镜黑衣男子。背景可见架子上的奖牌、玩偶和奖杯。"
+    }
+   ]
+  },
+  {
+   "window": 21,
+   "items": [
+    {
+     "t": "10:31.25",
+     "what": "画面为双人视频通话界面，背景有架子、玩偶和奖牌"
+    }
+   ]
+  },
+  {
+   "window": 22,
+   "items": [
+    {
+     "t": "11:01.25",
+     "what": "双人画面，右侧戴眼镜男子手扶镜框，背景有货架和奖杯摆件"
+    },
+    {
+     "t": "11:07.75",
+     "what": "双人画面，左侧男子侧身看向右侧男子"
+    },
+    {
+     "t": "11:18.75",
+     "what": "双人画面，右侧男子低头，左侧男子目视前方"
+    },
+    {
+     "t": "11:28.75",
+     "what": "双人画面，两人面部朝向基本一致"
+    }
+   ]
+  },
+  {
+   "window": 23,
+   "items": [
+    {
+     "t": "11:31.25",
+     "what": "双人镜头，左侧男子和右侧戴眼镜男子并排坐着，背景有架子和奖杯。"
+    },
+    {
+     "t": "11:56.25",
+     "what": "镜头中左侧多出现一名男子（或原位置变换），原本左侧黑衣男子在左，新出现男子在中间，戴眼镜男子在右。"
+    }
+   ]
+  },
+  {
+   "window": 24,
+   "items": [
+    {
+     "t": "12:01.25",
+     "what": "左侧男子身体前倾，右手做手势，似乎正在激动地解释或反驳。"
+    },
+    {
+     "t": "12:06.25",
+     "what": "镜头切换或调整，主要展示左侧男子的面部特写，他表情严肃。"
+    },
+    {
+     "t": "12:08.75",
+     "what": "画面转为侧面视角，左侧男子低头看桌面上的东西（可能是手机或资料），右侧男子坐在旁边。"
+    },
+    {
+     "t": "12:16.25",
+     "what": "正面视角，两人并排坐，左侧男子低头，右侧男子看向侧方。"
+    }
+   ]
+  },
+  {
+   "window": 25,
+   "items": [
+    {
+     "t": "12:31.25",
+     "what": "画面为左侧男子单人镜头，他在说话，字幕显示他在询问老板觉得哪里犟嘴。"
+    },
+    {
+     "t": "12:36.25",
+     "what": "画面切换到双人镜头，左侧男子侧头听右侧男子说话。"
+    },
+    {
+     "t": "12:39.17",
+     "what": "画面为右侧男子单人镜头，他开始讲述具体过程，字幕显示提到有恶秘的情况，让对方躲房间。"
+    },
+    {
+     "t": "12:53.75",
+     "what": "画面切回双人，右侧男子继续叙述，字幕提到如果不就开枪带刀玩的意义。"
+    },
+    {
+     "t": "12:58.75",
+     "what": "画面为左侧男子单人镜头，字幕显示他在进行总结或质问。"
+    }
+   ]
+  },
+  {
+   "window": 26,
+   "items": [
+    {
+     "t": "13:01.25",
+     "what": "双人中景，背景有熊猫玩偶，画面静止"
+    }
+   ]
+  },
+  {
+   "window": 27,
+   "items": [
+    {
+     "t": "13:31.25 - 13:58.75",
+     "what": "固定的双人中景镜头，两人位于桌前，背景可见奖牌和玩偶。"
+    }
+   ]
+  },
+  {
+   "window": 28,
+   "items": [
+    {
+     "t": "14:01.25",
+     "what": "镜头为中近景双人同框，两人并排坐着，背景为摆有玩偶和奖状的墙面，右侧男子正在说话。"
+    },
+    {
+     "t": "14:11.25",
+     "what": "画面保持不变，右侧男子低头或视线转移，左侧男子注视前方。"
+    },
+    {
+     "t": "14:28.75",
+     "what": "两人继续交谈，右侧男子抬头，面部表情较为严肃。"
+    }
+   ]
+  },
+  {
+   "window": 29,
+   "items": [
+    {
+     "t": "14:31.25",
+     "what": "右侧男子说话，左侧男子托腮聆听，背景为办公室摆满奖牌"
+    },
+    {
+     "t": "14:41.25",
+     "what": "右侧男子说话，左侧男子托腮，表情平静"
+    },
+    {
+     "t": "14:58.75",
+     "what": "右侧男子说话，左侧男子托腮，两人均在画面中"
+    }
+   ]
+  },
+  {
+   "window": 30,
+   "items": [
+    {
+     "t": "15:01.25",
+     "what": "双人中景，右侧男子在说话，左侧男子表情平静"
+    },
+    {
+     "t": "15:08.75",
+     "what": "双人中景，右侧男子继续说话，左侧男子听"
+    },
+    {
+     "t": "15:11.25",
+     "what": "双人中景，右侧男子指着电脑屏幕，左侧男子看着屏幕"
+    },
+    {
+     "t": "15:16.25",
+     "what": "画面切到电脑屏幕特写，显示一个有很多表格和数据的软件界面，右下角有直播画中画"
+    },
+    {
+     "t": "15:18.75",
+     "what": "切回双人中景，右侧男子身体前倾，笑着说话"
+    },
+    {
+     "t": "15:25.25",
+     "what": "双人中景，右侧男子微笑，左侧男子看向屏幕"
+    },
+    {
+     "t": "15:32.75",
+     "what": "双人中景，右侧男子继续说话，左侧男子在笑"
+    },
+    {
+     "t": "15:40.25",
+     "what": "双人中景，右侧男子看着前方说话"
+    }
+   ]
+  },
+  {
+   "window": 31,
+   "items": [
+    {
+     "t": "15:31.25",
+     "what": "双人中景，背景书架，右侧男子口型对应字幕“他就找证据来了”"
+    },
+    {
+     "t": "15:38.75",
+     "what": "右侧男子继续讲述，字幕显示“他说晚上给我开庭”"
+    },
+    {
+     "t": "15:51.25",
+     "what": "左侧男子面部表情放松，右侧男子口型对应“要吃的有喝的吃的”"
+    }
+   ]
+  },
+  {
+   "window": 32,
+   "items": [
+    {
+     "t": "16:01.25-16:13.75",
+     "what": "双人镜头，左侧男子大笑或前倾身体，右侧男子坐在电竞椅上，左侧男子在16:08.75左右身体大幅度前倾并侧身，似乎在开玩笑或躲避。"
+    },
+    {
+     "t": "16:16.25-16:28.75",
+     "what": "镜头切换至右侧男子单人特写，他面对镜头认真说话，左侧男子仅偶尔出现在画面边缘。"
+    }
+   ]
+  },
+  {
+   "window": 33,
+   "items": [
+    {
+     "t": "16:31.25",
+     "what": "男子坐在椅子上面对镜头，背景是陈列架。"
+    },
+    {
+     "t": "16:46.25",
+     "what": "画面左侧出现一名站立的人影，身穿黑色厚棉服/羽绒服。"
+    },
+    {
+     "t": "16:48.75",
+     "what": "画面切换为电脑游戏界面，全屏显示《CS:GO》地图画面，右下角有一个极小的男子摄像头窗口。"
+    }
+   ]
+  },
+  {
+   "window": 34,
+   "items": [
+    {
+     "t": "17:01.25",
+     "what": "游戏第一人称视角，左侧显示角色状态面板(穿着黑色战术服)，右侧显示游戏场景，角色处于室内。"
+    },
+    {
+     "t": "17:03.75",
+     "what": "视角转向游戏内的物资箱/柜子。"
+    },
+    {
+     "t": "17:06.25",
+     "what": "视角移动到较为空旷的走廊或房间内。"
+    },
+    {
+     "t": "17:08.75",
+     "what": "视角看到远处有敌方或队友角色模型。"
+    },
+    {
+     "t": "17:11.25",
+     "what": "视角对准一个打开的门，可以看到门外的物资箱。"
+    },
+    {
+     "t": "17:13.75",
+     "what": "回到角色状态面板界面。"
+    },
+    {
+     "t": "17:16.25",
+     "what": "角色状态面板界面，可以看到已拾取的装备。"
+    },
+    {
+     "t": "17:18.75",
+     "what": "第一人称视角，角色手持一把长枪，似乎在观察周围环境。"
+    },
+    {
+     "t": "17:21.25",
+     "what": "视角看到一个挂在墙上的物品(可能是护甲)。"
+    },
+    {
+     "t": "17:23.75",
+     "what": "视角在一个房间内，看到地上的物品。"
+    },
+    {
+     "t": "17:26.25",
+     "what": "第一人称视角，角色似乎在查看手中的枪械。"
+    },
+    {
+     "t": "17:28.75",
+     "what": "视角转向一个类似控制台或终端的设备。"
+    }
+   ]
+  },
+  {
+   "window": 35,
+   "items": [
+    {
+     "t": "17:31",
+     "what": "游戏画面从昏暗的室内场景（可能是走廊或房间）开始，屏幕下方字幕显示'我外了一个无名修脚的'。"
+    },
+    {
+     "t": "17:38",
+     "what": "玩家视角移动，画面中出现了一个蓝色的背甲，字幕显示'两个'（结合台词可能指捡到两个背甲或某种道具）。"
+    },
+    {
+     "t": "17:43",
+     "what": "字幕显示'上把了'，画面中玩家似乎在等待或移动。"
+    },
+    {
+     "t": "17:46",
+     "what": "画面切至通过圆筒状物体（可能是望远镜或管道）向外看的视角，字幕显示'那现在可以回答了吗'。"
+    },
+    {
+     "t": "17:53",
+     "what": "画面切回第一人称持枪视角，字幕显示'我没有甲完全接不了的'。"
+    },
+    {
+     "t": "17:56",
+     "what": "玩家视角朝向墙壁，字幕显示'我说前面的包我就没怪你'。"
+    },
+    {
+     "t": "17:58",
+     "what": "玩家视角移动，字幕显示'我是说这个露娜打死为什么要拿'。"
+    }
+   ]
+  },
+  {
+   "window": 36,
+   "items": [
+    {
+     "t": "18:00:00",
+     "what": "画面布局为上方游戏直播画面（FPS第一人称视角，多为狙击镜画面），右上方有滚动弹幕，下方并排显示两名玩家的摄像头。屏幕底部有黄色滚动字幕。"
+    }
+   ]
+  },
+  {
+   "window": 37,
+   "items": [
+    {
+     "t": "18:31.25",
+     "what": "游戏内第一人称视角画面，准星指着一个门"
+    },
+    {
+     "t": "18:33.75",
+     "what": "游戏内角色检视画面，显示持枪角色"
+    },
+    {
+     "t": "18:36.25",
+     "what": "双人视频通话画面，左侧黑衣短发男子和右侧戴眼镜男子并排坐着，背景为陈列架"
+    },
+    {
+     "t": "18:38.75",
+     "what": "双人视频通话画面，两人都看向屏幕方向"
+    },
+    {
+     "t": "18:41.25",
+     "what": "双人视频通话画面，右侧戴眼镜男子略微抬头"
+    },
+    {
+     "t": "18:43.75",
+     "what": "双人视频通话画面，两人视线向下"
+    },
+    {
+     "t": "18:46.25",
+     "what": "双人视频通话画面，两人视线向下"
+    },
+    {
+     "t": "18:48.75",
+     "what": "双人视频通话画面，左侧黑衣男子略微侧头"
+    },
+    {
+     "t": "18:51.25",
+     "what": "双人视频通话画面，右侧戴眼镜男子开口说话，口型可见"
+    },
+    {
+     "t": "18:53.75",
+     "what": "游戏界面物品展示，右下角有两人视频通话小窗口"
+    },
+    {
+     "t": "18:56.25",
+     "what": "游戏界面物品展示，右下角有两人视频通话小窗口"
+    },
+    {
+     "t": "18:58.75",
+     "what": "游戏界面物品展示，右下角有两人视频通话小窗口"
+    }
+   ]
+  },
+  {
+   "window": 38,
+   "items": [
+    {
+     "t": "19:00:00",
+     "what": "画面为游戏直播界面，主画面为射击游戏（暗区突围），底部有两个摄像头画面展示两人对话"
+    },
+    {
+     "t": "19:16.25",
+     "what": "游戏画面显示角色倒地，随后在19:18.75弹出红字提示“撤离失败”"
+    }
+   ]
+  },
+  {
+   "window": 39,
+   "items": [
+    {
+     "t": "19:31.25",
+     "what": "游戏大厅界面，三个游戏角色站立，右下角有双人摄像头直播画面，男子做手势解说"
+    },
+    {
+     "t": "19:41.25",
+     "what": "游戏角色变为单人特写，背景有仓库界面"
+    },
+    {
+     "t": "19:56.25",
+     "what": "画面切换至游戏内的“枪声俱乐部”排行榜活动页面，展示了“99R保888W”字样"
+    }
+   ]
+  },
+  {
+   "window": 40,
+   "items": [
+    {
+     "t": "20:01.25",
+     "what": "游戏角色选择界面，右下角显示主播小窗"
+    },
+    {
+     "t": "20:06.25",
+     "what": "游戏第一人称视角，进入沙漠地图，右下角显示主播小窗"
+    }
+   ]
+  },
+  {
+   "window": 41,
+   "items": [
+    {
+     "t": "20:31.25",
+     "what": "游戏画面显示第一人称视角在沙漠地图（Mirage）建筑区移动，手持武器。"
+    },
+    {
+     "t": "20:41.25",
+     "what": "画面中显示一把带花纹的刀（爪子刀），视角处于静止或缓慢移动状态。"
+    },
+    {
+     "t": "20:48.75",
+     "what": "游戏角色使用高倍镜瞄准远处目标（B点方向），画面出现开镜动作。"
+    },
+    {
+     "t": "20:58.75",
+     "what": "游戏画面剧烈晃动，显示角色正在移动或换弹，随后视角压低。"
+    }
+   ]
+  },
+  {
+   "window": 42,
+   "items": [
+    {
+     "t": "21:01:25",
+     "what": "画面切入单人特写（右侧戴眼镜男子），背景屏幕显示直播界面。字幕：就之前在飘柔下单是吧"
+    },
+    {
+     "t": "21:06:25",
+     "what": "右侧男子托腮思考，左侧男子侧头看向他。字幕：嗯理解"
+    },
+    {
+     "t": "21:11:25",
+     "what": "左侧男子笑并摊手（或做手势），右侧男子歪头笑。字幕：哈哈哈"
+    },
+    {
+     "t": "21:13:75",
+     "what": "左侧男子指着前方/镜头方向说话。字幕：这个你想叫什么就叫什么啊老板"
+    },
+    {
+     "t": "21:16:25",
+     "what": "左侧男子侧头看向右侧男子，表情生动。字幕：老板在飘柔叫啥呀"
+    },
+    {
+     "t": "21:18:75",
+     "what": "左侧男子继续侧头看着右侧，似乎在调侃。字幕：他要开你尸兄弟"
+    },
+    {
+     "t": "21:21:25",
+     "what": "左侧男子手摸头/抓头发，右侧男子低头摸头/扶眼镜。字幕：私讯信我啊"
+    },
+    {
+     "t": "21:23:75",
+     "what": "恢复双人平视角度。左侧男子开口说话。字幕：第一次来东东电竞下单是吧"
+    }
+   ]
+  },
+  {
+   "window": 43,
+   "items": [
+    {
+     "t": "21:31.25",
+     "what": "双人固定机位，背景为货架。画面主要跟随对话节奏进行轻微缩放，左侧男子偶尔有低头动作。"
+    }
+   ]
+  },
+  {
+   "window": 44,
+   "items": [
+    {
+     "t": "22:00.00",
+     "what": "双人近景固定机位，背景为置物架，桌上有玩偶"
+    }
+   ]
+  },
+  {
+   "window": 45,
+   "items": [
+    {
+     "t": "22:31.25",
+     "what": "双人对坐画面，右侧男子在说话，左侧男子表情略显呆滞。"
+    },
+    {
+     "t": "22:53.75",
+     "what": "左侧男子抬手摸下巴，开始说话。"
+    }
+   ]
+  },
+  {
+   "window": 46,
+   "items": [
+    {
+     "t": "23:00.00 – 23:30.00",
+     "what": "双人同框，近景/中景，无切镜，背景为书架与玩偶"
+    }
+   ]
+  },
+  {
+   "window": 47,
+   "items": [
+    {
+     "t": "23:31.25",
+     "what": "双人同框镜头，男子在办公室背景（可见奖牌、玩偶）前对话"
+    }
+   ]
+  },
+  {
+   "window": 48,
+   "items": [
+    {
+     "t": "00:00",
+     "what": "画面为双人镜头，右侧男子面对镜头说话，左侧男子在旁倾听。字幕显示“但是你不给老板”"
+    },
+    {
+     "t": "00:03",
+     "what": "左侧男子侧头看向右侧男子。字幕显示“但这个确实是怎么说呢”"
+    },
+    {
+     "t": "00:06",
+     "what": "右侧男子低头看桌面或手中物体。字幕显示“中间是有几把是没有带的吗”"
+    },
+    {
+     "t": "00:08",
+     "what": "左侧男子身体前倾，视线看向右侧男子。字幕显示“有有的个那么两三把吧”"
+    },
+    {
+     "t": "00:11",
+     "what": "右侧男子抬头，双手似乎放在桌面上。字幕显示“没事我们也按按板报说的来吧”"
+    },
+    {
+     "t": "00:13",
+     "what": "左侧男子低头。字幕显示“就罚对”"
+    },
+    {
+     "t": "00:16",
+     "what": "右侧男子抬头看着镜头方向，似乎在确认。字幕显示“就是一局没带就是10块钱”"
+    },
+    {
+     "t": "00:18",
+     "what": "右侧男子身体后靠，双手交叉或放在腿上。字幕显示“ok一局没带10块钱OK”"
+    },
+    {
+     "t": "00:21",
+     "what": "左侧男子抬头看向右侧男子。字幕显示“5局是吗”"
+    },
+    {
+     "t": "00:23",
+     "what": "右侧男子低头。字幕显示“这个标准是”"
+    },
+    {
+     "t": "00:26",
+     "what": "右侧男子再次抬头。字幕显示“然后还有就是开一手包这个”"
+    },
+    {
+     "t": "00:28",
+     "what": "左侧男子转头看向右后方（背对镜头方向）。字幕显示“一直没有说那个问老板”"
+    }
+   ]
+  },
+  {
+   "window": 49,
+   "items": [
+    {
+     "t": "24:31.25",
+     "what": "镜头固定，显示左侧黑衣寸头男子与右侧西装男子并排坐在桌前，背景有货架和摆件"
+    }
+   ]
+  },
+  {
+   "window": 50,
+   "items": [
+    {
+     "t": "25:01.25",
+     "what": "画面展示两名男子并排坐着的近景，两人均在观看或听手机，右侧男子在部分帧中低头看手机。"
+    }
+   ]
+  },
+  {
+   "window": 51,
+   "items": [
+    {
+     "t": "25:31.25",
+     "what": "双人对坐中景，背景为陈列奖牌和玩偶的置物架，左侧男子神情平静，右侧男子正在说话。"
+    }
+   ]
+  },
+  {
+   "window": 52,
+   "items": [
+    {
+     "t": "26:01.25",
+     "what": "双人中景，左侧男子身体稍微前倾，右侧男子在说话"
+    },
+    {
+     "t": "26:23.75",
+     "what": "双人中景，左侧男子张嘴说话，右侧男子注视左侧男子"
+    }
+   ]
+  },
+  {
+   "window": 53,
+   "items": [
+    {
+     "t": "26:31.25-26:58.75",
+     "what": "全程固定机位的双人正面镜头，无明显切镜，人物位于室内，背景可见陈列柜、熊猫玩偶及奖牌。"
+    }
+   ]
+  },
+  {
+   "window": 54,
+   "items": [
+    {
+     "t": "27:01.25",
+     "what": "双人中景镜头，右侧男子面对镜头说话"
+    },
+    {
+     "t": "27:18.75",
+     "what": "画面持续，右侧男子侧脸看左侧，左侧男子低头或看手机"
+    },
+    {
+     "t": "27:26.25",
+     "what": "左侧男子的眼部被黑色马赛克像素点遮挡（打码处理）"
+    }
+   ]
+  },
+  {
+   "window": 55,
+   "items": [
+    {
+     "t": "27:31.25",
+     "what": "中景双人镜头，两人并排坐着。右侧男子说话，字幕显示“但有的权限我可能没有”。"
+    },
+    {
+     "t": "27:36.25",
+     "what": "镜头基本固定，右侧男子继续陈述，提到给结果不一定对。"
+    },
+    {
+     "t": "27:41.25",
+     "what": "画面字幕“退一赔三这个肯定做不到”，右侧男子解释平台处理权限。"
+    },
+    {
+     "t": "27:56.25",
+     "what": "右侧男子解释“水浒俱乐部”触犯条例的问题，左侧男子偶尔点头或插话。"
+    }
+   ]
+  },
+  {
+   "window": 56,
+   "items": [
+    {
+     "t": "28:00:00",
+     "what": "双人中景，背景为办公室环境，两人都坐着，右侧男子主要面对镜头。"
+    }
+   ]
+  },
+  {
+   "window": 57,
+   "items": [
+    {
+     "t": "28:31",
+     "what": "双机位对话场景。两人坐在办公桌前，背景架子上有玩偶（熊猫、狗等）和文件。左侧男子大部分时间低着头或看左下方，偶尔抬头。右侧男子面向左侧，正在说话，有手势。"
+    }
+   ]
+  },
+  {
+   "window": 58,
+   "items": [
+    {
+     "t": "29:01.25",
+     "what": "双人中近景，右侧男子正在说话"
+    },
+    {
+     "t": "29:13.75",
+     "what": "左侧黑衣男子手扶头部，神情显得有些苦恼或疲惫"
+    }
+   ]
+  },
+  {
+   "window": 59,
+   "items": [
+    {
+     "t": "29:31 - 29:58",
+     "what": "画面为固定的双人对切中近景，两人并排坐着，背景为摆放杂物的黑色置物架。右侧男子为主讲人，左侧男子为听众。"
+    }
+   ]
+  },
+  {
+   "window": 60,
+   "items": [
+    {
+     "t": "30:01.25",
+     "what": "双人在室内，右侧男子说话，字幕显示‘啊这一点就是我我倒是不是很在意’"
+    },
+    {
+     "t": "30:08.75",
+     "what": "右侧男子继续说话，左侧男子侧头倾听"
+    },
+    {
+     "t": "30:11.25",
+     "what": "字幕出现‘Lily一会我给他发个消息’，右侧男子看向镜头方向"
+    },
+    {
+     "t": "30:13.75",
+     "what": "右侧男子说话，字幕‘老板这边是热心肠’"
+    },
+    {
+     "t": "30:18.75",
+     "what": "右侧男子说话，字幕‘这个说唱说这个话也不不合适’"
+    },
+    {
+     "t": "30:21.25",
+     "what": "右侧男子点头，字幕‘当然当然没问题’"
+    },
+    {
+     "t": "30:23.75",
+     "what": "左侧男子开口，字幕‘然后呢最开始你们水浒给老板’"
+    },
+    {
+     "t": "30:26.25",
+     "what": "左侧男子继续说话，字幕‘就是老板来投诉到你们这个俱乐部’"
+    },
+    {
+     "t": "30:28.75",
+     "what": "右侧男子抬头回应，字幕‘呃最开始第一版方案给的是免单’"
+    }
+   ]
+  },
+  {
+   "window": 61,
+   "items": [
+    {
+     "t": "30:30.00",
+     "what": "双人全景，两人面对面坐在沙发上，背景为陈列柜"
+    }
+   ]
+  },
+  {
+   "window": 62,
+   "items": [
+    {
+     "t": "31:00.00 - 31:30.00",
+     "what": "固定机位双人中景，左侧黑衣男子和右侧眼镜男子坐在桌前，背景为摆满装饰品的货架。"
+    }
+   ]
+  },
+  {
+   "window": 63,
+   "items": [
+    {
+     "t": "31:30-32:00",
+     "what": "固定中景镜头，画面包含左侧黑衣男子和右侧戴眼镜男子及两人背后的置物架"
+    }
+   ]
+  },
+  {
+   "window": 64,
+   "items": [
+    {
+     "t": "00:00 - 00:28",
+     "what": "固定镜头拍摄三人，右侧戴眼镜男子主要在说话，左侧和后方男子倾听"
+    }
+   ]
+  },
+  {
+   "window": 65,
+   "items": [
+    {
+     "t": "32:31.25 - 33:00.00",
+     "what": "全程为固定的双人中景机位，背景是办公环境，有书架和装饰物。"
+    }
+   ]
+  },
+  {
+   "window": 66,
+   "items": [
+    {
+     "t": "33:01.25",
+     "what": "双机位画面，右侧戴眼镜男子正在说话，左侧黑衣男子注视"
+    },
+    {
+     "t": "33:03.75",
+     "what": "右侧戴眼镜男子右手举起，五指张开做手势"
+    },
+    {
+     "t": "33:08.75",
+     "what": "左侧黑衣男子嘴巴微张，似乎在附和或插话"
+    },
+    {
+     "t": "33:13.75",
+     "what": "右侧戴眼镜男子继续说话，表情认真"
+    },
+    {
+     "t": "33:16.25",
+     "what": "左侧黑衣男子点头，似乎在确认刚才的话语"
+    },
+    {
+     "t": "33:18.75",
+     "what": "右侧戴眼镜男子双手合十或置于嘴前，强调语气"
+    },
+    {
+     "t": "33:21.25",
+     "what": "右侧戴眼镜男子再次举起双手，展示手掌（对应字幕“10个点”）"
+    },
+    {
+     "t": "33:26.25",
+     "what": "右侧戴眼镜男子用手指指向自己的眼角/眼镜框"
+    }
+   ]
+  },
+  {
+   "window": 67,
+   "items": [
+    {
+     "t": "33:00",
+     "what": "中景镜头，两名男子并排坐在办公桌前，桌上有证书和玩偶"
+    },
+    {
+     "t": "33:48",
+     "what": "镜头特写右侧男子侧脸/后脑勺，展示其姿态"
+    }
+   ]
+  },
+  {
+   "window": 68,
+   "items": [
+    {
+     "t": "34:01.25",
+     "what": "双人中景，左侧男子托腮，右侧男子手持麦克风说话"
+    },
+    {
+     "t": "34:08.75",
+     "what": "左侧男子低头，右侧男子说话"
+    },
+    {
+     "t": "34:16.25",
+     "what": "右侧男子表情平静，点头示意"
+    },
+    {
+     "t": "34:28.75",
+     "what": "右侧男子身体前倾，左手托腮思考"
+    }
+   ]
+  },
+  {
+   "window": 69,
+   "items": [
+    {
+     "t": "00:00",
+     "what": "右侧男子说话，左侧男子低头"
+    },
+    {
+     "t": "00:20",
+     "what": "右侧男子说话，左侧男子抬头回应"
+    },
+    {
+     "t": "00:40",
+     "what": "画面切换至电脑桌面和聊天记录，展示对话内容"
+    }
+   ]
+  },
+  {
+   "window": 70,
+   "items": [
+    {
+     "t": "35:01.25",
+     "what": "画面左侧为电脑屏幕（显示聊天界面与软件面板），右下角小窗口内两名女子比手势，主画面为两名男子对话"
+    },
+    {
+     "t": "35:03.75",
+     "what": "镜头特写两名男子面部，男子戴眼镜，左侧男子表情平静"
+    }
+   ]
+  },
+  {
+   "window": 71,
+   "items": [
+    {
+     "t": "35:30",
+     "what": "镜头为双人中景，左侧黑衣男子主要看手机，右侧戴眼镜男子面向镜头正在说话。字幕显示关于“陪玩”的讨论。"
+    },
+    {
+     "t": "35:33",
+     "what": "画面无明显机位切换，右侧男子继续说话并做手势，左侧黑衣男子偶尔抬头看右侧或看手机。"
+    }
+   ]
+  }
+ ],
+ "uncertain": [
+  {
+   "window": 0,
+   "items": [
+    "u1中提到的“15滴血”具体游戏机制无法通过画面确认",
+    "右侧戴眼镜男子在整个片段中主要作为倾听者，未发言，无法判断他对左侧观点的具体态度（同意或反对）"
+   ]
+  },
+  {
+   "window": 1,
+   "items": [
+    "左侧年轻男性的具体反应（他主要在听，是否有细微的情绪波动不确定）"
+   ]
+  },
+  {
+   "window": 2,
+   "items": [
+    "左侧男子在 01:25.25 插入的具体话语仅靠口型推测，可能只是在附和或催促（字幕显示‘东哥...说重点’）",
+    "具体的游戏场景（如提到的‘大红’）背景细节无法从画面确认"
+   ]
+  },
+  {
+   "window": 3,
+   "items": [
+    "左侧黑衣男子的具体身份（是同行、主持还是普通观众）在画面中无法确证，但根据其倾听且未打断的状态，暂判为倾听者"
+   ]
+  },
+  {
+   "window": 4,
+   "items": [
+    "台词 #u6 和 #u7 的具体说话人无法从静态画面确定，可能是左侧男子在陈述，也可能是右侧男子",
+    "视频内容涉及游戏（提到红包、左轮、背甲、野牛等），属于游戏实况解说或复盘"
+   ]
+  },
+  {
+   "window": 5,
+   "items": [
+    "无法确定具体是谁在说话（#u7-#u9），画面主要呈现双人静态互动，右侧男子口型与字幕时间点的匹配度中等，但左侧男子并未明显开口的画面证据。",
+    "字幕中提及的‘刘旭东’在画面中未出现，仅作为台词内容存在。"
+   ]
+  },
+  {
+   "window": 6,
+   "items": [
+    "左侧短发男子在此期间没有明显的嘴部动作或台词，无法确定其具体身份或内心想法，推测为听众或搭档",
+    "具体提到的'刘旭东'、'利米电竞'是画面中人物指代的第三方，画面中并未出现这些人",
+    "左侧男子在03:16.25左右出现的惊讶表情（张嘴），可能是对'侮辱偶像'这一言论的即时反应"
+   ]
+  },
+  {
+   "window": 7,
+   "items": [
+    "画面中出现的具体人名（刘旭东、东东哥、水浒电竞、立米电竞）均源自语音转写文本，画面本身无法确认。"
+   ]
+  },
+  {
+   "window": 8,
+   "items": [
+    "台词中提到的'东哥'的具体身份，画面中仅有两名男子，无法判断'东哥'是否是画面中的人或第三方。"
+   ]
+  },
+  {
+   "window": 9,
+   "items": [
+    "左侧黑衣男子的具体身份和职业。"
+   ]
+  },
+  {
+   "window": 10,
+   "items": [
+    "左侧男子具体投诉的“飞身打手”或“要死宝”的具体背景含义不明，可能是游戏术语。"
+   ]
+  },
+  {
+   "window": 11,
+   "items": [
+    "左侧男子的真实情绪可能更偏向于‘尴尬’，因为他在回应质疑时显得不太自信（‘应该不是’）"
+   ]
+  },
+  {
+   "window": 12,
+   "items": [
+    "具体讨论的“东东”平台是什么",
+    "“大将军”的具体身份和背景",
+    "左侧男子和右侧男子具体的身份关系"
+   ]
+  },
+  {
+   "window": 13,
+   "items": [
+    "#u24的说话人无法确定，画面中两人都在做动作，且台词过短。",
+    "左侧男子的具体意图是单纯的逗乐还是在直播节目中的某种环节设定，仅凭30秒切片只能判断为调侃。"
+   ]
+  },
+  {
+   "window": 14,
+   "items": [
+    "'漂柔'的具体指代地点或梗的出处，推测为直播间内的特定黑话或谐音。",
+    "左侧男子提到的‘打手飞升开除’是否为直播间设定的惩罚环节，无法从画面直接判断。"
+   ]
+  },
+  {
+   "window": 15,
+   "items": [
+    "#u36 'O。' 的说话人无法确定，可能是一声附和或打字音",
+    "两人具体的身份（如谁是老板，谁是顾客）基于'我是店长'推断，但未明确左侧男子的角色"
+   ]
+  },
+  {
+   "window": 16,
+   "items": [
+    "台词#u38开头部分（07:59-08:08）的说话人未完全确定，但根据08:08后的画面切换，主要陈述者确认为左侧男子",
+    "右侧男子在08:01.25提到的“换一组打手”是否与左侧男子后续解释有直接因果关系（即谁提出了换人）无法单凭画面判断，但左侧男子确实在解释此情况"
+   ]
+  },
+  {
+   "window": 17,
+   "items": [
+    "#u39和#u40的说话人不确定，画面中没有明显的嘴部动作完全匹配该时段，可能是背景音或左侧男子的前置解释。",
+    "两人具体的身份（是客服、打手还是平台方）在画面中无法通过衣着确认，只能根据台词推测是在向老板（板板）解释情况。"
+   ]
+  },
+  {
+   "window": 18,
+   "items": [
+    "台词中提到具体的游戏术语（如炸了、落地、开卡、野牛、配件），推测是在讨论游戏代练或陪玩相关的争议，但具体游戏名称未提及",
+    "“板白”可能是对方ID或昵称"
+   ]
+  },
+  {
+   "window": 19,
+   "items": [
+    "无法确切判断左侧男子是在宣读对方投诉，还是在进行自我辩解（从语境看更像是在复述投诉内容）。",
+    "画面中右侧戴眼镜男子全程几乎无反应或发言，具体情绪无法判断。"
+   ]
+  },
+  {
+   "window": 20,
+   "items": [
+    "台词中提到的“东哥”具体指代画面中的哪一个人无法确定。",
+    "第44句末尾说话人似乎在整理思绪（“第这是第几点啊？”），可能暗示记忆或逻辑上的短暂卡顿。"
+   ]
+  },
+  {
+   "window": 21,
+   "items": [
+    "左侧男子具体身份（是公司员工还是客服），仅通过画面衣着无法确定。",
+    "'版本'一词可能是口语中的口误（如'老板'或'玩家'）或者是特定语境下的称呼，此处按原话记录。"
+   ]
+  },
+  {
+   "window": 22,
+   "items": [
+    "台词转写中夹杂了左侧男子的问题（如“688订单打完了吗”），但在30秒画面切片中难以完全区分两句台词中两人的具体对话轮次切换时间点，主要说话人判断为右侧男子基于主导性叙述。"
+   ]
+  },
+  {
+   "window": 23,
+   "items": [
+    "11:56.25 出现的第三个男子具体身份不明（是打手本人还是另外的解说/当事方）。",
+    "台词中提到的“打手”、“版本”具体指代的人或游戏角色无法从单帧画面确认。",
+    "左侧黑衣男子在此期间主要处于聆听状态，是否插话无法从台词中确认。"
+   ]
+  },
+  {
+   "window": 24,
+   "items": [
+    "由于台词转写中未标注具体声源，无法100%确定每一句是左侧男子还是右侧男子说的，根据画面中左侧男子动作较多（手势、低头看物），倾向于认为他是主要描述事件的人。",
+    "右侧男子在大部分关键动作画面中处于背对或侧对状态，难以判断其口型与台词的对应关系。"
+   ]
+  },
+  {
+   "window": 25,
+   "items": [
+    "台词中提到的‘恶秘’和‘背角ok’属于游戏术语，无法从画面确认为通用词汇。"
+   ]
+  },
+  {
+   "window": 26,
+   "items": [
+    "右侧戴眼镜男子是否为文字中提到的“店长”或游戏角色“水浒”，还是左侧在转述第三人",
+    "两人是共同对局后的互怼，还是左侧作为第三方在向右侧（可能是店长的代表）投诉"
+   ]
+  },
+  {
+   "window": 27,
+   "items": [
+    "台词 #u56 的具体说话人身份（推测为店长本人或客服代表，画面中未出现）。",
+    "13:39.17-13:48.75 期间左侧男子具体陈述的内容与画面动作的精确对应。"
+   ]
+  },
+  {
+   "window": 28,
+   "items": [
+    "左侧黑衣男子的具体身份（是受委屈的消费者还是另一方负责人）无法从画面直接确认，根据台词推测可能是消费者或受害者，但台词未直接标明。",
+    "左侧男子在 u58 段落中是否插话（如确认“对啊”），画面中其嘴部动作不明显，暂归为未知。"
+   ]
+  },
+  {
+   "window": 29,
+   "items": [
+    "左侧男子在14:38.75附近是否短暂出画或换镜头（拼图显示他始终在左侧，只是部分格子被遮挡或视线未聚焦）",
+    "关于“后台剧本”的具体内容，画面中未展示，仅通过台词推测"
+   ]
+  },
+  {
+   "window": 30,
+   "items": [
+    "左侧黑衣男子的具体反应（除了笑和听，是否有其他细微表情）",
+    "背景中提到的'刘旭东'和'大将军'具体指代的人（画面中无法确认是否就是这两人之一，根据对话推测可能是在聊第三方，或者左侧的人就是被调侃的对象之一，但台词中右侧自称刘旭东，所以左侧可能是大将军或旁观者）"
+   ]
+  },
+  {
+   "window": 31,
+   "items": [
+    "台词中提到的“刘旭东”和“开庭”具体指代何种业务背景（法律纠纷或内部梗）画面中无直接视觉线索。"
+   ]
+  },
+  {
+   "window": 32,
+   "items": [
+    "台词#u63和#u64具体由谁说出，因为画面中两人都可能发声，但根据字幕位置和动作倾向，暂判为互动。",
+    "台词#u65和#u66的内容逻辑不通，疑似语音识别错误，且无法确定说话人。",
+    "“东东账号”和“东哥”的具体身份，画面中无明确标识。"
+   ]
+  },
+  {
+   "window": 33,
+   "items": [
+    "u67 的完整语境：'东东账号'具体指代什么，可能是平台昵称，也可能是其他含义。",
+    "u69 中'背甲'是指游戏内的装备，还是现实生活中的防具？结合画面 16:48 出现的 CS 游戏画面，推测是游戏装备。",
+    "u69 中说话的人（'哥'）具体是谁，是刚才进画面的黑衣人吗？"
+   ]
+  },
+  {
+   "window": 34,
+   "items": [
+    "画面中未直接显示直播主本人的面部表情，情绪判断主要基于台词语气和字幕。",
+    "画面中未直接显示'队友'，队友是通过语音提及的。",
+    "游戏内的具体行为和物资箱的归属关系只能从语音推断。"
+   ]
+  },
+  {
+   "window": 35,
+   "items": [
+    "由于画质和角度原因，右下角视频流中的女性具体身份和队友关系无法确认。",
+    "游戏具体的'经手包'机制不明确，只能根据字幕和台词推测是指某种战术道具或物资。"
+   ]
+  },
+  {
+   "window": 36,
+   "items": [
+    "左下位男性的具体游戏角色身份",
+    "右下位男性手持的白色物体具体为何物"
+   ]
+  },
+  {
+   "window": 37,
+   "items": [
+    "具体是哪个游戏（画面看像和平精英/PUBG相关）",
+    "打手和背甲具体指代的游戏内物品或术语",
+    "min咪 是否真实存在的游戏玩家还是特定梗",
+    "点配娃 的具体含义"
+   ]
+  },
+  {
+   "window": 38,
+   "items": [
+    "无法确切区分#u76中部分台词具体是由左侧男性还是右侧女性发出的，但根据#u77#u78的连贯性，推测是左侧男性在主导这个话题的吐槽",
+    "右侧女性的反应比较平静，看不出具体情绪，可能只是听对方说话"
+   ]
+  },
+  {
+   "window": 39,
+   "items": [
+    "具体的“李米”或“厘米”指代的具体游戏ID无法从画面中确认",
+    "“开庭”和“飞升”的具体圈内梗含义需结合更多上下文"
+   ]
+  },
+  {
+   "window": 40,
+   "items": [
+    "台词中提到的'李米'或'开庭'具体指代哪位公众人物无法从画面确认",
+    "台词中的部分语音转写（如'飞神'、'动词'）可能存在误差，依据画面推测讨论的是游戏圈内幕"
+   ]
+  },
+  {
+   "window": 41,
+   "items": [
+    "无法确认摄像头中两人是情侣、夫妻还是合作关系，只能描述为男性戴眼镜、女性长发。",
+    "台词中提到的“D”、“飘柔”具体指代何人/何事无法仅通过画面确认。"
+   ]
+  },
+  {
+   "window": 42,
+   "items": [
+    "由于没有音频，具体哪句台词由谁说的（特别是#u85和#u88的归属）主要根据画面字幕出现的嘴型和口型推测，存在一定不确定性。",
+    "‘飘柔’是店铺名还是品牌名无法确定，此处按台词原意保留。"
+   ]
+  },
+  {
+   "window": 43,
+   "items": [
+    "左侧男子具体在询问关于'厘米电竞'视频录制的动机，但画面中未能清晰看到关于视频制作的动作，只能听到语音提及。"
+   ]
+  },
+  {
+   "window": 44,
+   "items": [
+    "台词中提到的“东哥”、“打手”的具体身份无法从画面确认，画面中仅有两人。"
+   ]
+  },
+  {
+   "window": 45,
+   "items": [
+    "u91的说话人分配，由于音频转写无法精准切分两人声音，暂无法确定谁说了'对的对的对的'等回应语。",
+    "画面背景中的'水浒'相关物品（如'水浒'字样摆件）是否与台词中的'水浒俱乐部'有确切关联，画面仅能确认背景有类似摆件。"
+   ]
+  },
+  {
+   "window": 46,
+   "items": [
+    "左侧男子在台词中的具体发言内容不确定，画面中看起来主要处于倾听状态",
+    "这段对话的具体上下文（比如是否正在一起观看回放视频）基于台词推测"
+   ]
+  },
+  {
+   "window": 47,
+   "items": [
+    "具体是谁在说话（右侧男子看起来像是在主导对话/做决定，但无法完全确认声画同步性）",
+    "讨论的具体背景（推测为直播/游戏行业的主播与老板之间的纠纷处理）"
+   ]
+  },
+  {
+   "window": 48,
+   "items": [
+    "具体是谁没带包、谁是被罚的打手，画面中无更多信息判断，根据语境推测黑衣男子可能为被解释/被罚款方",
+    "“刘旭东”是具体人名，无法从画面中得知其身份"
+   ]
+  },
+  {
+   "window": 49,
+   "items": [
+    "台词中提到的“我”具体指代画面中哪一位，或者是画面外的第三人（左侧男子）",
+    "左侧男子在整个过程中是否有插话（画面主要动嘴的是右侧男子）",
+    "关于“老板”、“李米”等具体人物身份无法从画面判断"
+   ]
+  },
+  {
+   "window": 50,
+   "items": [
+    "台词中提到的'李米'、'哥'、'打手'等具体指代不明，可能是当事人或第三方，画面无法确认身份。",
+    "'野牛'的具体含义不确定，可能是某种物品名称、游戏术语或打字错误，画面中未见实物，无法判断。"
+   ]
+  },
+  {
+   "window": 52,
+   "items": [
+    "左侧男子具体插话的内容无法从单一定格画面完全确认，只能判断其在参与对话",
+    "关于“打手”的具体背景故事（为何拉黑、为何不道歉）主要依赖台词，画面仅为两人对话场景"
+   ]
+  },
+  {
+   "window": 53,
+   "items": [
+    "具体谈论的是哪款游戏或哪项具体服务（文中提到的“打手”推测为代打，但不确定）。"
+   ]
+  },
+  {
+   "window": 54,
+   "items": [
+    "左侧黑衣男子的具体表情在视频后期被打码遮挡，无法确认其面对拒绝时的具体情绪反应",
+    "左侧男子的台词未在文本中单独列出，推测他是投诉方'老板'"
+   ]
+  },
+  {
+   "window": 55,
+   "items": [
+    "左侧黑衣男子的具体身份，是否真的是消费者或投诉者。",
+    "右侧男子的确切职务，虽然自称平台协调人，但画面中无法核实。"
+   ]
+  },
+  {
+   "window": 56,
+   "items": [
+    "左侧男子的具体诉求细节（如“双击”的具体含义）未完全展示，根据文本推测是与“飞升”相关的诉求。"
+   ]
+  },
+  {
+   "window": 57,
+   "items": [
+    "不确定左侧男子在28:46-28:58期间是否说了什么话，画面中主要口型动态在右侧男子，但台词文本未明确区分两人（默认全为右侧一人）。",
+    "背景里的玩偶具体身份不明。"
+   ]
+  },
+  {
+   "window": 58,
+   "items": [
+    "左侧黑衣男子具体是“打手”还是“老板方”的人选：根据台词“老板是为了我和李米好”，黑衣男子似乎代表的是被处理的一方（被投诉的打手），但画面中他表现得很配合，且戴眼镜男子在询问他。"
+   ]
+  },
+  {
+   "window": 59,
+   "items": [
+    "李米（台词中提及）的具体身份及在画面中是否存在。",
+    "直播间“老板”的具体身份。",
+    "两人具体的现实关系，仅从画面无法确定。"
+   ]
+  },
+  {
+   "window": 60,
+   "items": [
+    "左侧男子具体身份（可能是提问者/主播/同事）",
+    "提到的‘Lily’和‘水浒’具体指代何人"
+   ]
+  },
+  {
+   "window": 61,
+   "items": [
+    "u115中提到的“老板”具体指代哪位客户（未出镜）。",
+    "左侧黑衣男子是否参与了发言（画面中主要听，无法确定是否有未转写台词）。"
+   ]
+  },
+  {
+   "window": 62,
+   "items": [
+    "左侧男子的具体身份是店主还是店员无法从画面确切判断，但台词称“我们是小店”，推测为管理方",
+    "“定竞”是店名还是人名根据语境推测为店铺名"
+   ]
+  },
+  {
+   "window": 63,
+   "items": [
+    "左侧黑衣男子在此窗口内没有明显说话动作，其具体身份及与右侧男子的关系未知"
+   ]
+  },
+  {
+   "window": 64,
+   "items": [
+    "左侧后方男子是否有口述台词（画面中嘴部动作不明显，主要依据右侧男子的转述进行判断）",
+    "关于‘老板’的具体指代（是现实人物还是游戏/虚拟角色，画面中无法确认）"
+   ]
+  },
+  {
+   "window": 65,
+   "items": [
+    "左侧黑衣男子具体的发言内容在文字转写中不太明显，主要体现为附和（如'应该的'）。",
+    "背景中具体的办公场所身份无法通过画面细节确证，仅描述为办公环境。"
+   ]
+  },
+  {
+   "window": 66,
+   "items": [
+    "左侧黑衣男子在33:08.75时的口型对应的是“嗯”还是具体台词，主要依据是他在该时间段有张嘴动作且语境是附和"
+   ]
+  },
+  {
+   "window": 67,
+   "items": [
+    "具体是谁发表了#u124中的分析部分，画面口型较难逐字对应",
+    "具体是谁说了#u125中的“你还得感谢人家哥呢”，左侧男子的表情更像是听到这句话后的反应"
+   ]
+  },
+  {
+   "window": 68,
+   "items": [
+    "台词#u125的说话人不确定，虽然画面里右侧男子在说话，但#u125时间跨度较大（20秒），且内容涉及道歉信安排，可能是左侧（老板）在回应或右侧在总结",
+    "左侧男子是否为店长的身份无法从画面确认，仅能根据台词内容推测"
+   ]
+  },
+  {
+   "window": 69,
+   "items": [
+    "“打手”、“李米”具体指代不明",
+    "两人之间的具体关系不明",
+    "34:53.75 之后画面切换为聊天记录，可能是用于证据展示"
+   ]
+  },
+  {
+   "window": 70,
+   "items": [
+    "两名男子具体的现实身份（文本中提到的“O哥”对应谁无法从画面确定，推测戴眼镜者可能是服务提供方，左侧者是投诉方）",
+    "第1格画面中电脑屏幕上小窗口内两名女子的具体内容与状态"
+   ]
+  },
+  {
+   "window": 71,
+   "items": [
+    "无法确定左侧男子此时是否完全在听，因为他大部分时间在看手机，可能只是处于分心状态，并非完全不在意。"
+   ]
+  }
+ ],
+ "coverage": {
+  "analyzedWindows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71
+  ],
+  "pendingWindows": [],
+  "failedWindows": [],
+  "note": "pending 是优先级低、尚未花模型钱的窗口；再跑一次会自动续上"
+ },
+ "cost": {
+  "calls": 0,
+  "promptTokens": 0,
+  "completionTokens": 0,
+  "wallSeconds": 41.2,
+  "lifetime": {
+   "calls": 83,
+   "promptTokens": 164909,
+   "completionTokens": 71789,
+   "modelSeconds": 923.6
+  }
+ }
+}

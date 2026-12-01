@@ -1,0 +1,441 @@
+{
+  "stamp": "20261128-225748",
+  "total_s": 7.01,
+  "passed": 12,
+  "failed": 1,
+  "cases": [
+    {
+      "case": "1 视频旋转 15°",
+      "ok": true,
+      "detail": "长轴实测 14.99°，目标 15°（±2°），渲染 0.11s",
+      "angle": 14.99,
+      "target": 15,
+      "render_s": 0.11
+    },
+    {
+      "case": "1 视频旋转 45°",
+      "ok": true,
+      "detail": "长轴实测 45.00°，目标 45°（±2°），渲染 0.11s",
+      "angle": 45.0,
+      "target": 45,
+      "render_s": 0.11
+    },
+    {
+      "case": "2 视频位置/缩放关键帧",
+      "ok": true,
+      "detail": "三点中心/尺寸与 compose.layer_rect 对照：[[-0.5, -0.5, -1.0, -0.78], [-0.5, -0.5, -1.0, -1.0], [-0.5, -0.5, -1.0, -0.78]]，渲染 0.15s",
+      "points": [
+        {
+          "t": 0.2,
+          "bbox": [
+            198,
+            249,
+            323,
+            290
+          ],
+          "got": [
+            260.5,
+            269.5,
+            125,
+            41
+          ],
+          "expect": [
+            261.0,
+            270.0,
+            126.0,
+            41.77777777777778
+          ],
+          "rect": {
+            "x": 93,
+            "y": 176,
+            "w": 336,
+            "h": 188,
+            "opacity": 1.0,
+            "rotate": 0.0
+          },
+          "delta": [
+            -0.5,
+            -0.5,
+            -1.0,
+            -0.78
+          ]
+        },
+        {
+          "t": 1.8,
+          "bbox": [
+            390,
+            240,
+            569,
+            299
+          ],
+          "got": [
+            479.5,
+            269.5,
+            179,
+            59
+          ],
+          "expect": [
+            480.0,
+            270.0,
+            180.0,
+            60.0
+          ],
+          "rect": {
+            "x": 240,
+            "y": 135,
+            "w": 480,
+            "h": 270,
+            "opacity": 0.4,
+            "rotate": 0.0
+          },
+          "delta": [
+            -0.5,
+            -0.5,
+            -1.0,
+            -1.0
+          ]
+        },
+        {
+          "t": 3.4,
+          "bbox": [
+            480,
+            231,
+            713,
+            308
+          ],
+          "got": [
+            596.5,
+            269.5,
+            233,
+            77
+          ],
+          "expect": [
+            597.0,
+            270.0,
+            234.0,
+            77.77777777777777
+          ],
+          "rect": {
+            "x": 285,
+            "y": 95,
+            "w": 624,
+            "h": 350,
+            "opacity": 1.0,
+            "rotate": 0.0
+          },
+          "delta": [
+            -0.5,
+            -0.5,
+            -1.0,
+            -0.78
+          ]
+        }
+      ],
+      "render_s": 0.15
+    },
+    {
+      "case": "2b 视频透明度关键帧",
+      "ok": true,
+      "detail": "1.8s 白块亮度 / 0.2s 亮度 = 0.403，目标 0.400（0.33–0.47）",
+      "ratio": 0.403
+    },
+    {
+      "case": "3 转场 dissolve 三点",
+      "ok": true,
+      "detail": "meta start=1.4s dur=0.6s preview=True；1.4s RGB=[254.0, 0.0, 0.0] 1.7s=[128.0, 9.0, 126.0] 2.0s=[0.0, 0.0, 255.0]，渲染 0.24s",
+      "meta": {
+        "active": true,
+        "type": "dissolve",
+        "xfade": "dissolve",
+        "name": "叠化",
+        "duration": 0.6,
+        "prevId": "c3",
+        "start": 1.4,
+        "family": "dissolve",
+        "preview": true,
+        "reason": ""
+      },
+      "rgb": {
+        "1.4": [
+          254.10000610351562,
+          0.0,
+          0.0
+        ],
+        "1.7": [
+          127.69999694824219,
+          8.800000190734863,
+          126.0
+        ],
+        "2.0": [
+          0.0,
+          0.0,
+          255.5
+        ]
+      },
+      "render_s": 0.24
+    },
+    {
+      "case": "3 转场 fade 三点",
+      "ok": true,
+      "detail": "meta start=1.4s dur=0.6s preview=True；1.4s RGB=[254.0, 0.0, 0.0] 1.7s=[128.0, 0.0, 127.0] 2.0s=[0.0, 0.0, 255.0]，渲染 0.20s",
+      "meta": {
+        "active": true,
+        "type": "fade",
+        "xfade": "fade",
+        "name": "淡入淡出",
+        "duration": 0.6,
+        "prevId": "c3",
+        "start": 1.4,
+        "family": "dissolve",
+        "preview": true,
+        "reason": ""
+      },
+      "rgb": {
+        "1.4": [
+          254.10000610351562,
+          0.0,
+          0.0
+        ],
+        "1.7": [
+          127.69999694824219,
+          0.0,
+          127.0
+        ],
+        "2.0": [
+          0.0,
+          0.0,
+          255.5
+        ]
+      },
+      "render_s": 0.2
+    },
+    {
+      "case": "3 转场 wipeleft 三点",
+      "ok": true,
+      "detail": "meta start=1.4s dur=0.6s preview=True；1.4s RGB=[254.0, 0.0, 0.0] 1.7s=[127.0, 0.0, 127.0] 2.0s=[0.0, 0.0, 255.0]；左半 [252.0, 0.0, 0.0] 右半 [1.0, 0.0, 254.0]，渲染 0.20s",
+      "meta": {
+        "active": true,
+        "type": "wipeleft",
+        "xfade": "wipeleft",
+        "name": "左擦",
+        "duration": 0.6,
+        "prevId": "c3",
+        "start": 1.4,
+        "family": "wipe",
+        "preview": true,
+        "reason": ""
+      },
+      "rgb": {
+        "1.4": [
+          254.10000610351562,
+          0.0,
+          0.0
+        ],
+        "1.7": [
+          126.5,
+          0.0,
+          127.0999984741211
+        ],
+        "2.0": [
+          0.0,
+          0.0,
+          255.5
+        ]
+      },
+      "render_s": 0.2
+    },
+    {
+      "case": "3b 不支持预览的转场不静默降级",
+      "ok": true,
+      "detail": "preview=False family=unsupported；中间帧 RGB=[128.0, 0.0, 127.0]（不是纯色硬切），渲染 0.21s",
+      "meta": {
+        "active": true,
+        "type": "pixelize",
+        "xfade": "pixelize",
+        "name": "像素化",
+        "duration": 0.6,
+        "prevId": "c3",
+        "start": 1.4,
+        "family": "unsupported",
+        "preview": false,
+        "reason": ""
+      }
+    },
+    {
+      "case": "4 音频增益 2.0/4.0 与限幅",
+      "ok": true,
+      "detail": "1.0→-21.07dB，2.0→-15.05dB(+6.02)，4.0→-9.03dB(+12.04)，4.0 峰值 0.5155（限幅 0.97）",
+      "rows": [
+        {
+          "volume": 1.0,
+          "rms_db": -21.07,
+          "peak": 0.1286,
+          "render_s": 0.13,
+          "delta_db": 0.0
+        },
+        {
+          "volume": 2.0,
+          "rms_db": -15.05,
+          "peak": 0.2578,
+          "render_s": 0.13,
+          "delta_db": 6.02
+        },
+        {
+          "volume": 4.0,
+          "rms_db": -9.03,
+          "peak": 0.5155,
+          "render_s": 0.13,
+          "delta_db": 12.04
+        }
+      ]
+    },
+    {
+      "case": "5 音量关键帧 0→1→0.3",
+      "ok": false,
+      "detail": "0.1s=-43.76dB 1.0s=-21.64dB 1.88s=-30.02dB（相对 -8.38dB，目标约 -10dB）",
+      "values": {
+        "0.1": -43.76,
+        "0.5": -28.36,
+        "1.0": -21.64,
+        "1.5": -24.84,
+        "1.88": -30.02
+      },
+      "render_s": 0.16
+    },
+    {
+      "case": "6 字幕四样式位置/尺寸",
+      "ok": true,
+      "detail": "逐项：[{\"s\": \"常规\", \"cx\": -0.5, \"edge\": -5, \"h\": 53, \"ok\": true}, {\"s\": \"描边\", \"cx\": -1.5, \"edge\": -2, \"h\": 58, \"ok\": true}, {\"s\": \"大字花字\", \"cx\": 0.5, \"edge\": 16, \"h\": 121, \"ok\": true}, {\"s\": \"多行\", \"cx\": -2.0, \"edge\": -5, \"h\": 185, \"ok\": true}]",
+      "rows": [
+        {
+          "style": "常规",
+          "bbox": [
+            753,
+            942,
+            1166,
+            995
+          ],
+          "text_box": {
+            "style": "subtitle",
+            "align": 2,
+            "row": 2,
+            "col": 1,
+            "marginV": 80,
+            "fontSize": 51,
+            "padTop": 0,
+            "padBottom": 80,
+            "canvas": [
+              1920,
+              1080
+            ]
+          },
+          "render_s": 0.26,
+          "edge_delta": -5,
+          "cx_delta": -0.5,
+          "h": 53,
+          "ink": 0.6101,
+          "ok": true
+        },
+        {
+          "style": "描边",
+          "bbox": [
+            751,
+            940,
+            1166,
+            998
+          ],
+          "text_box": {
+            "style": "subtitle",
+            "align": 2,
+            "row": 2,
+            "col": 1,
+            "marginV": 80,
+            "fontSize": 51,
+            "padTop": 0,
+            "padBottom": 80,
+            "canvas": [
+              1920,
+              1080
+            ]
+          },
+          "render_s": 0.27,
+          "edge_delta": -2,
+          "cx_delta": -1.5,
+          "h": 58,
+          "ink": 0.7819,
+          "ok": true
+        },
+        {
+          "style": "大字花字",
+          "bbox": [
+            740,
+            276,
+            1181,
+            397
+          ],
+          "text_box": {
+            "style": "hook",
+            "align": 8,
+            "row": 0,
+            "col": 1,
+            "marginV": 260,
+            "fontSize": 110,
+            "padTop": 260,
+            "padBottom": 0,
+            "canvas": [
+              1920,
+              1080
+            ]
+          },
+          "render_s": 0.29,
+          "edge_delta": 16,
+          "cx_delta": 0.5,
+          "h": 121,
+          "ink": 0.7733,
+          "ok": true
+        },
+        {
+          "style": "多行",
+          "bbox": [
+            833,
+            810,
+            1083,
+            995
+          ],
+          "text_box": {
+            "style": "subtitle",
+            "align": 2,
+            "row": 2,
+            "col": 1,
+            "marginV": 80,
+            "fontSize": 51,
+            "padTop": 0,
+            "padBottom": 80,
+            "canvas": [
+              1920,
+              1080
+            ]
+          },
+          "render_s": 0.28,
+          "edge_delta": -5,
+          "cx_delta": -2.0,
+          "h": 185,
+          "ink": 0.4946,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "case": "7 保存/重开保留旋转/关键帧/转场",
+      "ok": true,
+      "detail": "rotate=22.0 kf.x=2 transition=wipeleft active=True"
+    },
+    {
+      "case": "8 真实工程 37–43s 转场窗口",
+      "ok": true,
+      "detail": "中间帧与转场前平均差 24.5，与转场后 23.4（硬切时前者应≈0）；meta={'active': True, 'type': 'fade', 'xfade': 'fade', 'name': '淡入淡出', 'duration': 0.5, 'prevId': 'c2', 'start': 2.5, 'family': 'dissolve', 'preview': True, 'reason': ''}；渲染 1.55s",
+      "diff_before": 24.45,
+      "diff_after": 23.41
+    }
+  ]
+}

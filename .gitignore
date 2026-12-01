@@ -1,6 +1,7 @@
 # ── 参考 / 逆向 / 对标资料：不进仓库，也不随发行包走 ──────────────
-# 整个 docs 都是研究 / 对标 / 逆向笔记，公开仓库一律不收
-docs/
+# docs 里的报告 / 证据 / 验证产物全部公开；只排除第三方参考资料与商业软件解包
+docs/reference/
+docs/chatcut_ui/
 app/skills/catalog.json
 app/skills/catalog.json.bak
 docs/**/*.zip
@@ -41,3 +42,9 @@ dist/*.exe
 *.refcut
 *.chatcutproject
 out_*/
+
+# ── 公开的证据与工程文件：doc 目录下的产物不受上面的通用忽略规则影响 ──
+!docs/**/*.refcut
+!docs/**/*.log
+!docs/**/*.bak
+!docs/**/*.bak-*

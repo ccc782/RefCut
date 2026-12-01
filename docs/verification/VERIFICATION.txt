@@ -1,0 +1,61 @@
+RefCut 模板扩容 · 验证记录
+时间：2026-11-24
+
+一、新增模板（3 个，目录即插即用）
+  - quote-card / refcut-quote-card / 3.4s
+  - countdown / refcut-countdown / 3.0s
+  - stat-hit / refcut-stat-hit / 2.8s
+
+二、修改文件（1 个，已备份）
+  原文件：C:\CLuda\RefCut\app\templates\hook-title\src\index.html
+  备份：  C:\CLuda\RefCut\app\templates\hook-title\src\index.html.bak-20261124
+  改动：duration 由变量改为字面量 3.0（模板列表能读到真实时长）；
+        末尾增加 ?p_xxx= 与 #t= 读取（没有 Playwright 时 Chrome 命令行也能正确出帧）。
+
+三、实测（本机，Edge 无头 + 项目自带 motionrender）
+  1) 4 个模板全部 kind=template，integrity=True，hasFrame=True
+  2) 逐帧渲染：hook-title 18 帧 / quote-card 20 帧 / countdown 18 帧 / stat-hit 17 帧，均有多帧差异（非静止）
+  3) template_to_project：3 个新模板均成功生成工程 + composition.html
+  4) pack -> read_manifest -> verify_integrity：quote-card.motion 5697 字节，integrity=True
+  5) 端到端 render_motion_clip：stat-hit 2 秒 960x540 24fps -> mp4 21169 字节
+  6) 无 Playwright 的 CLI 退路：stat-hit 用 ?p_value=42&p_label=本场杀数#t=2.2 截图，
+     输出与默认参数不同（15091 -> 16965 字节），画面确认显示 42 / 本场杀数
+
+四、截图
+  - countdown-landscape.png  141270 字节
+  - countdown-portrait.png  152316 字节
+  - quote-card-landscape.png  132207 字节
+  - quote-card-portrait.png  145498 字节
+  - stat-hit-landscape.png  21906 字节
+  - stat-hit-portrait.png  21465 字节
+
+五、回滚
+  powershell -ExecutionPolicy Bypass -File C:\CLuda\RefCut\docs\verification\ROLLBACK-hook-title.ps1
+  新增模板回滚：直接删除 app/templates/quote-card、countdown、stat-hit 三个目录
+
+六、新增文件 SHA-256
+  2dba91a82a6e675dc132e6bd3c6636a552047776d619877148bb8734351b8728  templates\quote-card\guide.json
+  652d4f74e6807f022b68e38f754957971e7b1cc34898fb283b50318b93ba15a6  templates\quote-card\licenses\TEMPLATE-LICENSE.txt
+  b623905a3251a05f21656409c858f4d746ff5b1b87eb41c8c410fa03eaa12fc4  templates\quote-card\motion.json
+  19ee7c18317ba405574b5f58562b16834a2ad5881407465c909db6385ad77a54  templates\quote-card\params.schema.json
+  43638baa203f32e4d89b4b06817b2202a96068e0c5dde2e2580dd83a074ef7c2  templates\quote-card\presets\demo.json
+  33a04e0125a3361f36c07715c083ed990c5221312fc7ed556ce8c404f5c77922  templates\quote-card\previews\cover.svg
+  e5ea21fcd623b316f8c0c38e5c957fc25e0ab2893d5c7cbae4f24c64647a55b8  templates\quote-card\src\index.html
+  d10719554b67c79629af98ac83ffa16252110070efe430f041d87c2047072343  templates\countdown\guide.json
+  652d4f74e6807f022b68e38f754957971e7b1cc34898fb283b50318b93ba15a6  templates\countdown\licenses\TEMPLATE-LICENSE.txt
+  a8baa17fc2efc0e9dd3ae68c2df2d22e072a6c2a9240d0e2d66c64fa55316a07  templates\countdown\motion.json
+  141185f61460c5d214a2db040d47e93d90fb07f39e4e98337fa0a2fae913f6f2  templates\countdown\params.schema.json
+  f3b0168e574b07bd856df8ba062ba471188bfc91693f6d03b03beb225fa4db3b  templates\countdown\presets\demo.json
+  3e103c4188b6589d9579e79f93c5beb08741c7fd861527a00da2e35db17230f6  templates\countdown\previews\cover.svg
+  ac3a9c8e6008c459c860fff3e1c8b6a38c290129f428ed83d0250cf55d071276  templates\countdown\src\index.html
+  b20d460f0c2f32dc296a330dd926982346e51c7cf57c7f0d5130bc8764a4958e  templates\stat-hit\guide.json
+  652d4f74e6807f022b68e38f754957971e7b1cc34898fb283b50318b93ba15a6  templates\stat-hit\licenses\TEMPLATE-LICENSE.txt
+  7fc2a866174f930124c7e7378302e22a37f9d6c6630422f880d8e19d240cc187  templates\stat-hit\motion.json
+  ca02de31d45d55769e357bf6430699c96e20ba342d5440dfa0aa6bcfe9faf6d5  templates\stat-hit\params.schema.json
+  08fa74bc65f204063fa2f253aaf7cff2378b4b30ad274f59f5ae204eb0b7a513  templates\stat-hit\presets\demo.json
+  6d0b6eeef8422f4fb42e6b949f832ab35f5e808cef38090b149e48d874bce464  templates\stat-hit\previews\cover.svg
+  c1755780ef18e9d4774cd7e443e3c49cd2318da35b6f7078e61d9981882e6537  templates\stat-hit\src\index.html
+
+七、修改后 hook-title SHA-256
+  d6c3513c2947eca68be2c270accde1d8bb2c067cd5ea4094fb5045e8b08125e3  templates\hook-title\src\index.html
+  原始备份 SHA-256：56f5ecef423698f9c82ddc9d8ae2fb471fc621cfe8fc3cefcc5e30a9a36833c7

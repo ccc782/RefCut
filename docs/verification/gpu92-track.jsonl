@@ -1,0 +1,3 @@
+{"ts": 1796053577.995, "taskName": "track.matchTemplate", "requestedDevice": "cpu", "actualDevice": "cpu", "gpuName": "AMD Radeon RX 7650 GRE", "gpuMemoryUsed": -1, "gpuMemorySource": "unreadable", "gpuMemoryTotal": 4095, "executionTime": 0.0, "fallbackReason": "默认 CPU：跟踪以解码为主，OpenCL 需逐帧上传且首次编译内核；REFCUT_TRACK_OCL=1 可强制复测", "opencvCuda": false}
+{"ts": 1796053578.813, "taskName": "track.matchTemplate", "requestedDevice": "gpu:opencl", "actualDevice": "cpu", "gpuName": "AMD Radeon RX 7650 GRE", "gpuMemoryUsed": -1, "gpuMemorySource": "unreadable", "gpuMemoryTotal": 4095, "executionTime": 0.0, "fallbackReason": "OpenCL 未明显更快（2.72ms vs CPU 1.39ms），按 CPU 执行", "cpuMs": 1.395, "oclMs": 2.723, "roi": [196, 196]}
+{"ts": 1796053579.089, "type": "session-end", "tasks": 2}

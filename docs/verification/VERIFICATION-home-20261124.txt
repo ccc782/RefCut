@@ -1,0 +1,113 @@
+RefCut 首页 / 左栏 / 浅色时间线 验证记录
+时间: 2026-11-24 18:2x (Asia/Shanghai)
+验证方式: 本地 http.server + Playwright Chromium, 视口 2560x1392 / 1500x940 / 1200x760
+页面错误: 0 条 pageerror
+
+一、空状态「最近」整段隐藏
+- state.recent = []
+- #rail-recent.hidden = true
+- getComputedStyle(#rail-recent).display = none
+- #recent-list.textContent = ""（没有「还没有工程」占位）
+
+二、有项目时「最近」显示
+- 写入 4 条本机最近工程
+- #rail-recent.hidden = false
+- 4 行 .recent-row 正常渲染
+
+三、首页卡片点击
+- 点击第一张「清理口播」
+- #home-input.value = "用「清理口播」的方式处理这条片子。"
+- #home-send.classList.contains("ready") = true
+
+四、工作台尺寸（2560x1392，实测 getBoundingClientRect）
+- 左栏 rail: x=0 w=264
+- AI 面板: x=264 w=780.625 h=1350
+- 媒体池: x=1044.625 w=550.078 h=837
+- 预览: x=1594.703 w=965.297 h=837
+- 时间线: x=1044.625 y=866.859 w=1515.375 h=525.141（38.9%，与 ChatCut 基准 867/525 一致）
+- 工具栏: h=34
+- 标签列: w=170
+- AI 八宫格: 8 个 .ai-chip
+
+五、浅色时间线
+- #timeline backgroundColor = rgb(252,252,251)
+- .lane backgroundColor = rgb(252,252,251)
+- CSS 变量: --tl-track-bg #fcfcfb / --tl-side-panel-bg #f6f5f3 / --tl-grid rgba(0,0,0,.09)
+- 视频片段 #4f93c9 / 音频 #7dbb8f / 字幕 #916755
+
+六、媒体池空状态
+- #mp-foot.hidden = true
+- 有素材时 renderMedia() 会移除 hidden
+
+七、连接器浮层
+- #agent-modal .agent-pop rect: x=276 y=54 w=400 h=146
+- 贴在左栏右侧，不居中；点空白处关闭
+
+八、项目弹窗
+- 2 条最近工程 → 2 行 .pj-row
+- 点击每行 × 后 rows=0，rail-recent.hidden=true
+
+九、截图
+- docs/verification/home-empty-2560-v3.png
+- docs/verification/home-recent-2560-v3.png
+- docs/verification/home-card-click-2560.png
+- docs/verification/editor-light-2560-v3.png
+- docs/verification/home-agent-pop-2560-v3.png
+- docs/verification/projects-modal-1500.png
+- docs/verification/home-1500.png
+- docs/verification/home-1200.png
+
+十、改动文件
+- app/web/index.html
+- app/web/style.css
+- app/web/app.js
+- docs/ChatCut-界面基准.md
+- docs/交接文档.md
+
+十一、回滚
+- Copy-Item app\web\index.html.bak-home-20261124-182007 app\web\index.html -Force
+- Copy-Item app\web\style.css.bak-home-20261124-182007 app\web\style.css -Force
+- Copy-Item app\web\app.js.bak-home-20261124-182007 app\web\app.js -Force
+
+十二、未做 / 已知
+- 面板标题栏已核对：ChatCut 实际就是纯文字（AI / 媒体池·素材库·文字稿 / 预览），不是 LED 标签；LED 样式属于时间线轨道标签，已完成。
+- 首页模板缩略图目前是 CSS 渐变色块 + 播放点，不是实拍图；结构、尺寸、交互已对齐。
+- 工作台时间线高度 38.9% = 525px，已重新截图确认。\n- 空时间线默认缩放 18px/s，刻度 00:00 → 01:10，与 ChatCut 基准一致；空轨道显示 V1 标签。
+
+十三、2026-11-24 18:5x 补充验证（左栏行高 + 时间线轨道标签）
+基准图: docs/reference/chatcut-editor-default.png（2560x1392）
+页面错误: 0 条 pageerror
+
+左栏（实测 getBoundingClientRect）
+- rail-head: y=42 h=48（顶格，与基准 42..90 一致）
+- 5 个导航按钮: y=90/121/152/183/214，h=30（基准文字中心 105/135.5/165.5/195.5/225.5）
+- rail-recent: y=268（空则 hidden，不占位）
+
+时间线轨道标签（空工程）
+- .tl-label.v: x=1044.6 y=1052.9 w=169 h=104（基准 1052..1156）
+- .badge: x=1054.6 y=1065.9 w=28 h=18，圆角 5，#588fc0（基准 1055..1082 / 1065..1082）
+- 图标: fx/眼睛/垃圾桶，12px，x=1098.6/1120.6/1142.6（基准中心 1104/1126/1149）
+- 空时间线在刻度下留 119px 空带，再出 V1；与基准 V1 y=1052 对齐
+
+功能
+- 垃圾桶 → bridge op remove_track；空轨道可删，有片段时拒绝并 toast，可撤销
+- fx → 聚焦 AI 输入框并填入「给 V1 轨道加一个效果：」
+- 眼睛 → 原显示/隐藏逻辑不变
+
+连接器浮层（按用户基准图重测）
+- .agent-pop: x=276 y=96 w=400 h=130（基准：左栏右侧、头部下方、约 400×130）
+- 标题行 + 「连接任意 Agent」；第二行 Agent 胶囊 + 「确认」并排，不再单独占一行
+- 空「最近」: #rail-recent.hidden=true，display=none，textContent=""（整段不占位）
+
+截图
+- docs/verification/home-final-2560-v3.png
+- docs/verification/editor-final-2560-v3.png
+- docs/verification/home-agent-pop-2560-final.png
+
+改动文件（本轮追加）
+- app/web/index.html（新增 #i-fx 图标）
+- app/web/style.css（左栏 48/30/24；时间线标签 28x18 / 104 轨道 / 119 空带）
+- app/web/app.js（轨道标签图标与 remove_track 调用）
+- app/core/doc.py（remove_track）
+- app/webapp.py（remove_track 接口）
+

@@ -1,0 +1,85 @@
+{
+ "enabled": true,
+ "vendor": "amd",
+ "gpus": [
+  {
+   "name": "GameViewer Virtual Display Adapter",
+   "vramBytes": 0,
+   "driver": "15.6.5.199"
+  },
+  {
+   "name": "AMD Radeon RX 7650 GRE",
+   "vramBytes": 4293918720,
+   "driver": "32.0.21030.2001"
+  }
+ ],
+ "cuda": {
+  "torch": {
+   "installed": false,
+   "reason": "No module named 'torch'"
+  },
+  "ctranslate2": {
+   "version": "4.8.5",
+   "cudaDevices": 0
+  },
+  "onnxruntime": {
+   "version": "1.24.4",
+   "providers": [
+    "DmlExecutionProvider",
+    "CPUExecutionProvider"
+   ]
+  },
+  "opencv": {
+   "version": "5.0.0",
+   "cudaDevices": 0
+  }
+ },
+ "vram": {
+  "known": false,
+  "reason": "无 nvidia-smi（AMD/Intel 无法读出已用显存）"
+ },
+ "ffmpeg": {
+  "path": "<REPO>\\app\\bin\\ffmpeg.exe",
+  "hwaccels": [
+   "cuda",
+   "vaapi",
+   "dxva2",
+   "qsv",
+   "d3d11va",
+   "d3d12va",
+   "amf"
+  ],
+  "hardwareEncoders": {
+   "h264_amf": true,
+   "h264_nvenc": false,
+   "h264_qsv": false
+  },
+  "encoderReasons": {
+   "h264_amf": "",
+   "h264_nvenc": "nc @ 000001e46a685440] Terminating thread with error: Invalid argument\r\n[out#0/null @ 000001e46a60fe80] Nothing was written into output file, because at least one of its streams received no packets.\r\n",
+   "h264_qsv": "sv @ 0000025dee054fc0] Terminating thread with error: Invalid argument\r\n[out#0/null @ 0000025dedfdf280] Nothing was written into output file, because at least one of its streams received no packets.\r\n"
+  }
+ },
+ "policy": {
+  "videoEncoder": "h264_amf",
+  "videoEncoderReason": "GPU 优先（实测编码速度约 3 倍）",
+  "decode": "按每个文件做 3 秒 CPU/硬件微基准，自动选快的一方",
+  "asr": {
+   "device": "cpu",
+   "computeType": "int8",
+   "reason": "ctranslate2 未检测到 CUDA 设备（4.8.5）"
+  },
+  "onnxProviders": [
+   "DmlExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "onnxReason": "",
+  "opencv": {
+   "available": false,
+   "devices": 0,
+   "reason": "OpenCV 5.0.0 无 CUDA 设备"
+  }
+ },
+ "logFile": "<USERPROFILE>\\AppData\\Local\\RefCut\\logs\\gpu-tasks.jsonl",
+ "taskCount": 0
+}

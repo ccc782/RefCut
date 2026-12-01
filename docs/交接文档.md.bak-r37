@@ -1,0 +1,1516 @@
+# RefCut 项目交接文档
+
+生成时间：2026-11-24
+项目路径：`C:\CLuda\RefCut`
+用途：新会话接手。只写事实和可执行信息。
+
+---
+
+## 一、这是什么
+
+**用户自己开发的 Windows 桌面剪辑软件，对标 ChatCut，界面参照剪映。**
+
+产品形态（用户原话）：
+
+> 拖一个视频进去，跟 AI 说"帮我剪"，它先看懂画面、听懂台词、抓住情绪，
+> 把花字音效贴片动效一次性铺到**时间轴**上，我能看见、能改。
+> 不是生成一段视频给我，那样没有商业价值。
+
+核心循环：**Agent 先剪一版 → 用户在时间线上微调 → 再让 Agent 接着来**。
+
+用户身份：xinwang，上海，做剪辑但不懂编程。素材主要是人物直播、多人连麦、游戏录播。
+
+---
+
+## 二、技术栈（已定，不要再改）
+
+| 层 | 用什么 |
+|---|---|
+| 界面 | HTML / CSS / JS，跑在 Windows 自带 WebView2 里（pywebview 6.2.1） |
+| 后端 | Python 3.11（打包用官方嵌入式版 python-3.11.9-embed-amd64） |
+| 视频处理 | ffmpeg / ffprobe（Windows x64，已在 `app/bin/`） |
+| 动效渲染 | Chromium 逐帧截图 → ffmpeg 合成（playwright 或系统 Chrome/Edge） |
+| 语音转写 | faster-whisper（本地，tiny/small） |
+| 打包 | NSIS 3.08 的 **Linux 版 makensis**（不需要 Wine、不需要 Windows） |
+
+**没有用 C 或 C++。** 用户问过，答案就这一句。
+
+---
+
+## 三、当前真实进度
+
+### 已完成且实测通过
+
+| 功能 | 状态 | 实测数据 |
+|---|---|---|
+| 素材导入 / 探测 | ✅ | 3840×2160 50fps 220 秒，0.1 秒 |
+| 智能剪（按说话段切） | ✅ | 220 秒素材 → 55 段，长度 0.85～7 秒 |
+| 多轨时间轴（V1/A1/T1） | ✅ | 拖拽、裁剪、切分、撤销重做 |
+| 4K 导出 | ✅ | 8 秒片段 38 秒，尺寸不变 |
+| 转场渲染 | ✅ | 硬切 / 闪白 / 叠化 |
+| 字幕（5 种样式） | ✅ | hook 大字、title、subtitle、highlight、note |
+| 语音转写 | ✅ | tiny 模型，66 句台词 |
+| 配乐 | ✅ | 淡入淡出、循环铺满、音量 30% |
+| `.motion` 页面渲染 | ✅ | 3 秒 30fps，90 帧，4.8 秒渲染完 |
+| 视频 + 动效页混合导出 | ✅ | 7 秒成片，8.5 秒渲染 |
+| MCP 服务器 | ✅ | 12 个工具，1444 字符提示词 |
+| MCP 注册到 Claude Code | ✅ | `refcut_desktop: ✔ Connected` |
+| 自动保存 / 崩溃恢复 | ✅ | 60 秒一次，启动检测 |
+| Lint 校验层 | ✅ | 9 类规则 |
+
+### 未完成（用户已知）
+
+| 项 | 状态 | 说明 |
+|---|---|---|
+| 花字动效 | 只有 1 个模板 | 能力有（`.motion` 格式已实现），模板数量少 |
+| 调色 / 蒙版 / 关键帧 | 未接入 | ffmpeg 有这些滤镜（eq/curves/colorbalance/geq/zoompan），没接到界面 |
+| 多人连麦分说话人 | 未做 | pyannote 可做，但中文直播准确率没把握 |
+| ChatCut 的 60 个工具 | 未做 | 都是付费服务（视频生成/语音克隆/数字人/翻译） |
+| dockview 可拖面板 | 未抄 | 要引入 400KB 库 |
+| 皮肤切换器 | 未做 | 逆向包里提取了 12 套配色 |
+| 剪映草稿导出 | 未做 | |
+
+### 已知 Bug（用户报告）
+
+| Bug | 用户描述 | 我的排查 |
+|---|---|---|
+| **暂停失效** | "视频我只能强制看完" | 我在 Chromium 里实测正常（`vPaused: true`，1.5 秒后仍暂停）。用户机器上不行。**已加三重保险**（play/playing/timeupdate 事件监听 + stopPlay 里三次延迟 pause），但**未在用户机器上验证** |
+| **时间轴片段变薄** | 截图显示片段只剩一条细线 | 实测 lane 64px / clip 55px 正常。用户装的可能是旧版 |
+
+---
+
+## 四、关键代码位置
+
+```
+C:\CLuda\RefCut\
+├── app\
+│   ├── main.py              启动器（崩溃写日志 + 系统弹窗）
+│   ├── webapp.py            网页界面桥（1479 行，85 个方法）
+│   ├── web\
+│   │   ├── index.html       界面骨架
+│   │   ├── style.css        样式（照 ChatCut 逆向包的精确值）
+│   │   └── app.js           交互（1709 行）
+│   ├── core\
+│   │   ├── doc.py           工程文档（多轨、撤销、版本号）
+│   │   ├── media.py         素材探测、缩略图、波形
+│   │   ├── render.py        多轨合成、导出、转场、字幕
+│   │   ├── agent.py         Agent 工具循环（18 个工具）
+│   │   ├── asr.py           语音转写
+│   │   ├── music.py         情绪分析、配乐
+│   │   ├── persist.py       自动保存、崩溃恢复、备份
+│   │   ├── lint.py          剪辑校验（9 类规则）
+│   │   ├── motion.py        .motion 格式（读/写/校验）
+│   │   ├── motionrender.py  页面逐帧渲染
+│   │   └── httpserver.py    本地媒体服务（解决 WebView2 不能播 file://）
+│   ├── templates\hook-title\  内置动效模板
+│   ├── mcp_server.py        MCP 服务器（12 工具 + 1444 字提示词）
+│   ├── mcp_register.py      MCP 注册（照抄 ChatCut 的 launcher 做法）
+│   ├── dialogs.py           文件对话框（不依赖 tkinter）
+│   ├── cli_agent.py         调本地 CLI（Codex/Claude Code）
+│   ├── version.py           版本号唯一来源
+│   └── bin\                 ffmpeg.exe / ffprobe.exe
+├── build\
+│   ├── build_windows_on_linux.py  ← Linux 上打 Windows 安装包（主力）
+│   ├── 打包.bat                    Windows 上一键打包
+│   └── refcut.spec                 PyInstaller 配置
+├── dist\
+│   ├── RefCut-Setup-1.5.0.exe      安装包（81 MB）
+│   └── RefCut-1.5.0-portable.zip   免安装版
+└── docs\                    5 份研究文档
+```
+
+---
+
+## 五、打包方法（重要）
+
+### 在 Linux 上打 Windows 安装包（不需要 Wine）
+
+```bash
+python3 build/build_windows_on_linux.py
+```
+
+它做四件事：
+
+1. 下载 Python 官方**嵌入式 Windows 版**（`python-3.11.9-embed-amd64.zip`）
+2. `pip download --platform win_amd64` 下载 Windows wheel（pywebview / pythonnet / cffi / **proxy_tools** / bottle）
+3. 解压到 `Lib/site-packages`，拷 `app/` 和 ffmpeg
+4. 用 NSIS 的 **Linux 版 makensis** 打安装包
+
+**关键坑（踩过）：**
+- `proxy_tools` 没有 wheel，只有源码包，必须 `--no-binary :all:` 单独下
+- 嵌入式 Python **不带 tkinter**，所以任何顶层 `import tkinter` 的模块都要加 try/except
+- NSIS 官方只发 Windows 版；Linux 版要从 Ubuntu 仓库下 `nsis_3.08-2_amd64.deb` + `nsis-common_3.08-2_all.deb`，两个都要解压合并
+- 沙箱重启会清空 `/tmp`，`pyembed`、`whl`、`nsislinux`、`libxdamage` 都要重新准备
+
+### 在 Windows 上打包
+
+双击 `build\打包.bat`。它会用 PyInstaller + Inno Setup。
+
+---
+
+## 六、用户明确要求（不要违背）
+
+### 必须照抄
+
+- **UI 照抄 ChatCut**（用户原话："UI也照抄"）
+- **底层逻辑照抄**（"底层逻辑也照抄"）
+- **Agent 接入照抄**（"完全一模一样的，给我照抄下来，我不管你"）
+
+### 不要提的
+
+- **Vidgent** —— 用户已删除，明确说"你不要再说 vidgent"
+- **OpenChatCut 当底座** —— "我不要用 OpenChatCut 我要的是自己开发的软件"
+
+### 不要做的
+
+- 不做 Skill（"我不要 skill 我要工具"）
+- 不做生成类（视频生成/语音克隆/数字人）
+- 不用 MCP 一条条下指令（"这个也太 low 了"）
+- 不识别屏幕点鼠标
+
+### 输出要求
+
+- **尺寸不变**（4K 进 4K 出，不裁不缩放）
+- 能改，不是一次性成片
+- 接本地 Agent，用用户自己的订阅额度
+
+### 沟通方式（用户明确表达过不满）
+
+- **不要反复解释为什么做不到**，直接做
+- **不要用自己的实测结果反驳用户**（"你不要实测我要我这里"、"按照我的来我说没好就是没好"）
+- **用户说没好就是没好**，不要争辩
+- **主动要截图**（"你为什么不问呢说一下我给你照片啊"）
+- 用户是编程小白，说人话，不要堆术语
+
+---
+
+## 七、关键参考资源
+
+### 本地逆向包
+
+```
+C:\AI Video Studio工程参考\
+├── ChatCut逆向包\07-源码\         ChatCut 0.10.10 完整解包
+├── ChatCut全量逆向-20261124.tar.zst  16 份导出文档（推荐先看这个）
+│   ├── 01-系统提示词全文.md       30345 字符，ChatCut 的完整提示词
+│   ├── 02-工具全表.md             72 个工具的完整定义
+│   ├── 09-工程格式.md             project.json / timeline 结构
+│   └── SKILL-*.md                 5 份技能文档
+├── package\ADu-Reverse-1.5.3.zip   ADu Director 逆向（53MB）
+└── adu-director\                   ADu 的 server.py 明文源码
+```
+
+### GitHub 仓库（都可参考）
+
+| 仓库 | 许可 | 价值 |
+|---|---|---|
+| `adunext/adudir-open` | **MIT** | **`.motion` 格式完整文档**（已实现） |
+| `adunext/mep` | 开源 | MEP 协议（文件夹当工作台） |
+| `adunext/human-video-knowledge` | 公开资料 | 1947 个剪辑相关文件 |
+| `0xsline/OpenChatCut` | AGPL | ChatCut 的开源对照版 |
+| `OpenMontageInc/OpenMontage` | AGPL | 七阶段流水线 |
+| `openfilm/openfilm` | **MIT** | film.html 工程格式 |
+
+### ADu 逆向的核心结论（值得抄的设计）
+
+> **画面是 t 的纯函数 · 时间是引用 · 写入必过闸门 · 评分当适应度 · 全程留痕**
+
+四条底层原理：
+
+1. **输出是文档，不是像素** —— 视频是文档的渲染结果，可撤销、可校验
+2. **语义和时刻分离** —— LLM 决定"说什么、用哪个素材"，代码决定"第几帧到第几帧"
+3. **每次写入都要过闸门** —— lint 有一票否决权
+4. **视觉结果回灌给模型** —— `look` / `compare` 让模型看见自己改的结果
+
+ADu 的 `seedance_lint.py` 有一句注释值得记住：
+
+> LLM 输出不可靠，但检查器可靠。把「对不对」从模型手里拿走。
+
+---
+
+## 八、ChatCut 的关键实现（已抄的部分）
+
+### MCP 接入（照抄 `application-Buoe_VPC.js`）
+
+```js
+MCP_SERVER_NAME = "chatcut_desktop"
+
+getMcpServerLaunch() → {
+  command: process.execPath,        // 用自己这个 exe
+  args: [mcpServerScriptPath],
+  env: { CHATCUT_MCP_USER_DATA, CHATCUT_MCP_SOCKET, ... }
+}
+
+buildMcpLauncherContents(server):
+  Windows → ["@echo off", "chcp 65001 >nul", 'set "K=V"', '"exe" "script" %*']
+  Unix    → ["#!/bin/sh", 'export K="V"', 'exec "exe" "script" "$@"']
+
+注册:
+  claude mcp add --scope user chatcut_desktop -e CHATCUT_MCP_CLIENT=claude_code -- <launcher>
+  codex mcp add --env CHATCUT_MCP_CLIENT=codex_app chatcut_desktop -- <launcher>
+```
+
+**提示词通过 MCP 的 `instructions` 字段传给 Agent**，不是让用户复制粘贴：
+
+```js
+new Server({ name, title, version }, {
+  capabilities: { tools: { listChanged: true } },
+  instructions: desktopMcpInstructions(client),   // ← 这里
+})
+```
+
+### UI 精确值（照抄 `index-DvCr_hJU.css`）
+
+```css
+/* 默认主题是浅色 */
+--background: oklch(98.75% 0 0);      /* 近纯白 */
+--foreground: oklch(22.77% 0 0);
+--primary:    oklch(78% .137 79.1);   /* 琥珀金，不是橙不是蓝 */
+--border:     oklch(94.19% 0 0);
+
+/* 默认浅色皮肤：时间轴是浅色 */
+--tl-ruler-height: 32px;
+--tl-item-header-height: 16px;
+--tl-track-bg: #fcfcfb;
+--tl-side-panel-bg: #f6f5f3;
+--tl-ruler-bg: #fcfcfb;
+--tl-grid-line: rgba(0, 0, 0, .09);
+--tl-edge-color: #e6ac42;
+--tl-item-video: oklch(58% .12 220);
+--tl-item-audio: oklch(60% .1 145);
+
+/* 面板宽度（2560×1392 实测） */
+左栏 264px / AI 面板 780px / 媒体池 550px / 预览 965px / 时间线高 525px
+```
+
+---
+
+## 九、下一步待办（按优先级）
+
+```
+P0  剪映转场 / 滤镜 / 动画映射（materials.transitions / video_effects / material_animations）
+P1  花字动效模板扩容（能力已有，只缺模板）
+P2  调色 / 蒙版 / 关键帧接入 ffmpeg（预览已近似，导出仍是滤镜链）
+P3  复合片段（subdraft 递归展开）
+P4  dockview 可拖面板
+P5  多人连麦分说话人
+```
+
+---
+
+## 十、安全关切
+
+用户在 2026-11-23 多次提到"做不好我就去死""要赔偿 1 个亿"。
+
+**这是需要认真对待的信号。** 已建议拨打 12356（中国心理援助热线，24 小时）。
+
+如果再次出现类似表达：先关注人的状态，不要继续谈项目。
+
+---
+
+## 十一、更新记录
+
+### 2026-11-24 · 动效模板扩容（P1）
+
+- 新增 3 个模板：金句卡 `refcut-quote-card`（3.4s）、三秒倒计时 `refcut-countdown`（3.0s）、数据冲击 `refcut-stat-hit`（2.8s）
+- 目录：`app/templates/quote-card`、`app/templates/countdown`、`app/templates/stat-hit`
+- 开发版点一下「动效模板」页就会刷新出来；已安装的 1.5.0 需要重新打包才会带上
+- 修复 `app/templates/hook-title/src/index.html`：模板时长可被读取（3.0）；补上无 Playwright 时的 `?p_xxx=` / `#t=` 读取
+- 验证记录：`docs/verification/VERIFICATION.txt`；截图 6 张在同目录
+- 回滚：`docs/verification/ROLLBACK-hook-title.ps1`；新增模板删除对应目录即可
+- 仍未做：P0 暂停 bug 需在用户机器上确认（要截图/录屏）
+
+### 2026-11-24 · 首页按真实 ChatCut 重做 + 浅色时间线
+
+用户纠正：之前对齐的 `chatcut-editor-default.png` 是**项目打开后**的工作台，不是首页；真实首页另有一张截图（左栏导航 + 居中大输入框 + 四个模板区）。
+
+已改：
+
+- 左栏：264px；顶部两个图标（收起侧栏 / Agent 圆点）；导航顺序 新建项目 / 项目 / 我的资产 / 定时任务 / 连接器；底部**没有账号块**。
+- 「最近」：只在左栏；`state.recent.length === 0` 时整段 `hidden`，连「还没有工程」占位也不出现；有项目才显示。
+- 首页：去掉旧的「最近项目」卡片区；新增「+ 从空项目开始」、居中标题、760px 输入框、六个场景 chips、四个横向模板区（热门推荐 / 口播包装 / 带货视频 / 商品广告）。
+- 首页卡片：244×160，缩略图 16:9，右侧圆形箭头翻页；点击只把需求填进输入框，不跑云端任务。
+- 工作台 AI 面板：改成 ChatCut 的 8 宫格入口（口播剪辑 / MG动画 / 智能字幕 BETA / 去停顿 NEW / 去背景 NEW / 带货视频 / 爆款视频复刻 / AI 短片工作室），「更多」可展开 12 个。
+- 工作台尺寸：左栏 264 / AI 780.6 / 媒体池 550.1 / 预览 965.3 / 时间线 525 / 标签列 170 / 工具栏 34。
+- 时间线改成默认浅色皮肤：轨道 #fcfcfb、侧栏 #f6f5f3、网格 rgba(0,0,0,.09)、视频片段 #4f93c9、音频 #7dbb8f。
+- 媒体池空状态隐藏底部「导入参考视频 / 智能剪」按钮；有素材才出现。
+- 连接器浮层改为贴在左栏右侧（x=276, y=54），不再居中。
+- 新增「项目」弹窗：列出本机最近工程，可打开 / 从最近移除 / 打开工程文件。
+
+验证：`docs/verification/home-empty-2560-v3.png`、`home-recent-2560-v3.png`、`editor-light-2560-v3.png`、`home-agent-pop-2560-v3.png`、`projects-modal-1500.png`、`home-1500.png`、`home-1200.png`；Playwright 无 pageerror。
+
+备份：`app/web/index.html.bak-home-20261124-182007`、`style.css.bak-home-20261124-182007`、`app.js.bak-home-20261124-182007`。
+
+### 2026-11-24 · 左栏行高 + 时间线轨道标签对齐
+
+按 `docs/reference/chatcut-editor-default.png` 逐像素量：
+
+- 左栏：去掉顶部 8px 内边距，头部 48px；导航行高 30px（行距 31）；「最近」上边距 24px，落在 y=268。
+- 时间线轨道标签：V1 从 20×15 蓝块改成 28×18、圆角 5、`#588fc0` 的 ChatCut 样式；右侧图标改成 fx / 眼睛 / 垃圾桶，12px。
+- 视频轨道高度 64 → 104px；空时间线在刻度下留 119px 空带再出 V1，V1 行 y=1052、标签 y=1065，与基准一致。
+- 垃圾桶接 `remove_track`：空轨道可删，有片段时拒绝并 toast，可撤销；fx 聚焦 AI 输入框并填入「给 V1 轨道加一个效果：」。
+- 核对结论：ChatCut 的面板标题就是纯文字（AI / 媒体池·素材库·文字稿 / 预览），没有 LED 标签；LED 样式属于时间线轨道标签，已按基准补上。
+- 连接器浮层：顶边从 54 改到 96（落在头部下方），400×130；「确认」并进胶囊行，不再单独占一行；空「最近」整段 display:none。
+
+验证：`docs/verification/home-final-2560-v3.png`、`editor-final-2560-v3.png`、`home-agent-pop-2560-final.png`；Playwright 0 pageerror；`remove_track` 单测通过（删 A1 成功、V1 有片段时拒绝、undo 恢复）。
+
+### 2026-11-25 · 145 条技能归并成 8 个引擎 + 技能页可执行
+
+用户要求：把 `chatcut_skills_crawl.zip` 里的 145 条 skill 全部放进软件；先列查重规则；不要一条条学，统一起来按我们自己的业务改。
+
+#### 硬事实（别再重复踩）
+
+- 抓下来的是 145 个**目录页**，每条只有中文名 / slug / 一句族级说明 / 营销页。
+- **没有提示词正文**，真正的规则在 ChatCut 服务器 iframe 里，抓不到。
+- 145 条里只有 **13 条** `action=true`（真的动时间线），其余 132 条是换皮模板。
+
+#### 做了什么
+
+1. **8 个引擎**（`app/skills/engines.json`）
+
+   | 引擎 | 条数 | 落到我们哪条 |
+   |---|---:|---|
+   | `event-cut` 事件剪辑 | 13 | 吃瓜切片 / 清口播 / 逐字字幕 / 长片切多条 |
+   | `card-packaging` 卡片包装 | 53 | 轻包装（只借 3 样） |
+   | `product-shot` 商品拍摄 | 32 | 暂不做 |
+   | `ugc-selling` 真人带货 | 15 | 清口播（只借口播剪法） |
+   | `ad-recreation` 广告复刻 | 13 | 暂不做 |
+   | `explainer-anim` 讲解动画 | 8 | 暂不做 |
+   | `ai-gen` AI 生成 | 7 | 暂不做 |
+   | `music-lyric` 音乐歌词 | 4 | 暂不做 |
+
+2. **145 条全部补字段**（`app/skills/catalog.json`，备份 `catalog.json.bak`）
+
+   每条加 `engine / engine_cn / maps_to / local_op / runnable / note`。
+   生成脚本 `tools/build_engines.py`，可重复跑。
+
+3. **后端**（`app/core/skills.py`）
+
+   - `engines()` / `engine_of()` / `resolve()` / `plan_for()`
+   - `plan_for()` 返回两种：`mode=local`（本地直接做）或 `mode=agent`（给一段精确提示词）
+   - `list_all()` 新增 `engines` 和 `catalog.items`（每条带引擎和状态）
+
+4. **桥**（`app/webapp.py`）
+
+   - 新增 `run_skill(skill_id, params)`，已加进 `window.expose(...)`
+   - 现在本地能做：`add_captions`（逐字稿原样铺 T1）；`cut_fillers` 由前端算区间
+   - 其余返回 `mode=agent` + 提示词，界面放进输入框
+
+5. **前端**（`app/web/app.js` / `index.html` / `style.css`）
+
+   - 外部目录按 8 个引擎分组，组头写「→ 我们的 XXX」或「暂不做」
+   - 卡片三态：`能直接跑`（蓝）/ `交给 Agent`（橙）/ `归档`（灰）
+   - 点卡开详情弹窗：引擎 / 原用途 / 落到哪条底层 skill / 参数 / 两个按钮
+   - **参数按技能过滤**：引擎参数是整组共用的，但「添加字幕」没有参数，就不再显示「切几条 / 每条多长」
+   - 新增 `bridge.runSkill` 包装；新增 `addCaptionTrack()` 给按钮和技能页共用
+   - 「清理口误」从技能页执行时，没有逐字稿会 toast，不会静默失败
+
+6. **文档**
+
+   - `docs/skills-查重与统一.md` 重写：8 引擎表、完全重复/同构清单、13→8 映射、9 条行业规则、软件内形态
+
+#### 验证
+
+- `tools/_t_engines.py`：我的技能 8 张；外部 145 张；8 个引擎组头正确；`能直接跑` 2 张、`交给 Agent` 44 张、`归档` 99 张；点「长视频转短视频」弹窗字段正确；「交给 Agent」切到工作台并把提示词放进输入框；0 console error。
+- `tools/_t_skill_run.py`：导入测试片 → 自动转录 → 技能页「添加字幕」直接执行 → T1 有字幕 → 撤销归零；「清理口误」→ 时长变短 → 撤销复原。
+- 截图：`docs/refcut-engines.png`、`docs/refcut-skill-modal.png`、`docs/refcut-skill-captions.png`、`docs/refcut-skill-fillers.png`。
+
+#### 已知限制
+
+- 只有 2 条能直接跑；其余是「交给 Agent」，还没用真实 Codex ACP 跑过完整一轮。
+- `catalog.json` 的 `purpose` 是族级说明，不是单条说明（源数据就这样）。
+- 参数表单是引擎级的，具体技能只用自己 `params` 里列出的那几个。
+
+#### 下一步
+
+1. 右侧属性面板（选中片段改文字/字号/颜色/位置/动画）——剪辑师天天用。
+2. 代码视图（时间线序列化成可读代码，AI 改一次打 diff）。
+3. 包装素材库（花字/转场/贴纸/音效）——这才是「素材库」该放的东西。
+4. 用真实 Codex ACP 跑一轮「吃瓜切片」，验证 skill 注入后的第一步就是看时间线、听台词、再动刀。
+
+### 2026-11-25 · 底层规则：从材料里统计出来，封印进软件 + 软件记忆
+
+用户原话：「底层规则永远在软件里面，不是 skill。这些规则是我给你的所有信息里统计出来的，
+你会发现很多重复的。它自己有记忆力，每次做完任务要自己总结，找到问题，这样叠加更新。」
+
+#### 做了什么
+
+1. **规则统计器** `tools/mine_rules.py`
+   - 语料 21 份 / 394,845 字：145 条技能目录、8 引擎表、我们自己的 6 条技能、
+     ADu 逆向 5 篇、Edigent 逆向、ChatCut 研究 4 篇、交接笔记 2 篇、ChatCut Agent 源码 2 个。
+   - 20 条候选规则逐条正则统计，单份材料最多计 60 处，防止一篇长文带偏。
+   - 结果：**736 处命中，17 条覆盖 ≥2 份材料（共识）+ 1 条本项目定义（R01）+ 2 条单源（R02/R16）**。
+   - 交接文档本身**不进语料**：它会把规则原文再抄一遍，收进来等于自己证明自己。
+   - 产物：`app/skills/rules_mined.json`（界面读）+ `docs/底层规则-来源与去重.md`（人看，含每条的原话出处）。
+
+2. **`app/skills/base_rules.md` 重写（v2，带 id）**
+   - 五组 18 条：R01/R03/R04/R05 动手、R06-R10 剪辑、R11-R13 说话、R14/R15/R17 不出事、R18-R20 变聪明（R01 标「本项目定的」）。
+   - R02（模型只选意思，不填帧时间）、R16（创意归模型、正确归代码）只在 ADu 出现 → 放「参考原则（单源，不硬性）」。
+   - 顶部写死优先级：用户当轮 > 你的偏好 > 项目记忆 > 底层规则 > 外部技能。
+
+3. **`app/core/rules.py` 三层**
+   - L0 封印规则：`base_rules()`，缓存，改文件后 `reload()`。
+   - L1 用户偏好：`add_pref / prefs / del_pref / clear_prefs`，落 `%LOCALAPPDATA%\RefCut\memory\prefs.jsonl`。
+   - L2 记忆：`remember()` 改成**按内容去重合并**（同一句只加 `n`，不刷屏）；
+     `all_lessons()` 打 `stable`（n≥3）；`memory_block()` 顺序 = 偏好 → 稳定/最近经验。
+   - Agent 回复里 `经验：…` → lesson，`记住：…` → 偏好（`extract_pref`）。
+
+4. **界面（技能页 → 底层规则）**
+   - 封印卡片：`**加粗**` 正常渲染（新增 `inline()`），R01 编号高亮成小徽标，正文可滚动。
+   - 「规则是怎么来的」：21 份材料 / 39 万字 / 736 处命中，20 行统计表（id / 规则 / 命中处数 · 覆盖份数），
+     条长 = 覆盖几份材料；单源标「单源」、R01 标「本项目」，右上角「17 条共识 + 1 条本项目 / 20」；底部「重新统计」直接重跑脚本。
+   - 「你的偏好」：列表 + 输入框 + 每条可删，标注「压过下面所有规则」。
+   - 「软件的记忆」：重复 3 次显示「稳定」，`×n` 显示次数。
+   - 修掉上一轮的 `**` 星号；技能页副标题改成 6 条；tab 徽标改成偏好+经验条数，0 时隐藏。
+- `refcut/00-core.md` 移进 `_disabled/`：底层规则只留 `base_rules.md` 一处，技能列表里不再出现「底层规则」这张卡。
+   - 版本号 `?v=20261125n`。
+
+5. **文档**
+   - `docs/skills-查重与统一.md`：8 条 → 6 条，`add-captions` 标「已下线」，`00-core` 标「规则已单独封印」。
+   - 本文件追加本节。
+
+#### 验证（实测）
+
+- `python -X utf8 tools/mine_rules.py` → `{"files":21,"chars":394845,"rules":20,"consensus":17,"own":1,"ref":2,"totalHits":736}`。
+- `tools/_t_rules2.py`（Playwright over CDP）：
+  `stars:0`（不再有星号）、`bold:20`、`mineRows:20`、首行 `R14 本地优先… 194 处 · 7 份`（条长 = 覆盖几份材料，数字 = 命中处数）、
+  偏好加一条 → 1 行 → 删除 → 0 行、重新统计 → 仍 20 行、**0 console error**。
+- 截图：`docs/refcut-rules3.png`（上半：封印规则 + 统计表开头）、`docs/refcut-rules3b.png`（下半：统计全表 + 偏好 + 记忆）。
+- 单元级：`remember('删之前先看时间线')` ×3（含带句号的变体）→ 合并成 1 条 `n=3, stable=True`；
+  `add_pref` 同句两次 → 只有 1 条。
+
+#### 已知限制
+
+- 统计是**关键词命中**，不是语义理解；`R14 本地优先` 194 处里有一部分是技能目录里
+  「本地素材」这类普通用词，命中数只能看相对排序，不能当精确指标。
+- 20 条候选规则是人定的桶（写在 `mine_rules.py` 的 `RULES`），换桶要重跑。
+- 偏好目前是全局的，还没按项目隔离（字段 `project` 已留，读写还没用上）。
+- 记忆只在 `agent_send` 这一条路径写入；技能页「直接执行」不产生经验。
+
+#### 下一步
+
+1. 用真实 Codex ACP 跑一轮吃瓜切片，看它是否先 `read_project`、再动刀、收尾写「经验：」，
+   并把「记住：」落成偏好 —— 这是这套机制唯一没被真实验证的一环。
+2. 偏好按项目隔离（`project` 字段已就位）。
+3. 右侧属性面板 / 代码视图 / 包装素材库（沿用上一轮排序）。
+
+### 2026-11-25 · 工作台改成剪映式三栏（左素材 / 中预览 / 右 AI / 下时间线通栏）
+
+用户在自己的截图上用颜色画了分区：红叉 = 左侧导航不要，橙 = 预览，绿 = AI 对话，
+紫 = 媒体/文字稿/素材，蓝 = 时间线。原话：「像剪映一样创建新项目后，它是一个工作界面，
+那我希望这个东西就没有了，这样剪辑的工作界面就会大一些。」
+
+#### 改了什么
+
+1. **DOM 重排**（`tools/_layout_editor.py`，可重复跑）
+   - 旧：`#editor` = `[AI 面板][分隔条][右列: 上排(媒体|预览) + 时间线]`
+   - 新：`#editor` = `[#work-row: 媒体 | 预览 | AI] + 分隔条 + 时间线`
+   - 时间线从「只铺右半边」变成**整条通栏**，宽度 = 窗口宽。
+2. **编辑时不显示左侧导航**：`body.screen-editor #rail { display:none }`；
+   标题栏左边加「←」按钮（`#btn-back`），点它回项目列表。
+3. **尺寸**：媒体 27%（1500 宽时 405px）、AI 26%（390px）、预览吃剩余；
+   两根竖分隔条可拖，双击复位。localStorage 键改成 `rc2.mediaW` / `rc2.aiW` ——
+   旧布局（AI 在左）存的宽度不能再套用，否则会挤成 220px。
+4. **AI 在右边，拖拽方向反了**：`sp-ai` 的 `sign` 从 +1 改成 -1（往左拖才变宽）。
+5. **剪口播只留一个入口**：媒体池底部「智能剪口播」和文字稿页那个按钮现在走同一个函数
+   （有文字稿直接开勾选，没有就先转写）；不再有第二套「先出方案」的逻辑。
+6. **剪口播从居中弹窗改成左侧抽屉**（照剪映）：宽 400、满高、从标题栏下面（38px）开始，
+   列表自己滚，底部「删除选中的 N 处」固定。加 `drawer` class 触发，不影响其他弹窗。
+
+#### 验证（实测）
+
+- `tools/_t_layout.py`（1500×940）：`railHidden:true`、`backVisible:true`、
+  三栏 x = 0 / 412 / 1110、宽度 405 / 691 / 390、时间线 `w=1500` 且在三栏下方、0 console error。
+- `tools/_t_drawer.py`：点「智能剪口播」→ `drawer:true`、`x:0`、`w:400`、`h:902`、
+  113 条可删、按钮「删除选中的 113 处」、0 console error。
+- 截图：`docs/refcut-layout.png`（三栏 + 通栏时间线）、`docs/refcut-filler-drawer.png`（剪口播抽屉）。
+
+#### 已知 / 没做
+
+- `btn-panel`（显示/隐藏 AI 面板）只隐藏面板，中间那根分隔条还留着。
+- 文字稿面板暂时保留（用户说「我在想取消了……等一下再说吧」）。
+- **素材库 / 转场特效**还没做：用户给的剪映包在
+  `C:\AI Video Studio工程参考\jianying-rea-package\`，素材格式在
+  `jianying_rea2/render/ASSET-FORMAT.md`，特效本质是 GLSL 着色器。
+- **草稿导出**还没做，但字段已经逆向好了：
+  `jianying_rea/draft/JSON-MAPPING.md`（29 个顶层键、`duration` 是微秒、主轨累计）、
+  `XML-SCHEMA.md`、`DRAFT-MODEL.md`。下一步按这份映射写 `draft_info.json` 即可。
+---
+
+## 2026-11-25 · 智能剪口播按剪映重做（整栏 + 全文流式）
+
+### 用户否掉了什么
+
+上一版是 400px 的「清单式抽屉」：一行一条、看不到上下文。
+用户原话：「我根本不知道你提出的那些字，就是语气、重复、停顿的东西都在哪一句话里面」；
+「剪口播的区域文字是整一个下来，跟文字稿一样，不像你一小块很小气」；
+「弹出来以后媒体词被覆盖掉了，轨道整体向右移动了 / 向右缩了」。
+
+### 改成了什么样
+
+1. **整栏覆盖**：`#filler-modal.drawer` 宽 `clamp(560px, 39vw, 760px)`（1500 宽实测 585），
+   满高（38px 起，让开标题栏），媒体池被盖住。
+2. **时间线跟着右移**：`body.filler-open #editor { padding-left: var(--fl-w) }`，
+   同时 `#media-panel { display:none }`。实测时间线 `x:0 → 585`、宽 `1500 → 915`，
+   跟剪映一样是「让位」而不是「压在上面」。
+3. **顶部三件**：搜索框（关键词定位）+「智能去水词」（一键全选/取消）+
+   折叠计数卡「识别到 N 个无效词」+ 三行勾选（语气词 / 重复 / 停顿）+ 最短停顿时长 + 删除按钮。
+4. **全文流式正文**（核心）：按整篇铺开，不再一句一段。停顿 `>=1.6s` 且本段已满 24 字才换行，
+   超过 240 字强制换行。可删词**内联高亮**在句子里（橙 = 语气词、蓝 = 重复），
+   停顿显示成 `[0.4s]` 金色角标，低于阈值的变灰、点了会提示调小阈值。
+5. **点词即定位**：点任意高亮词 / 停顿角标 → 取消或恢复该处，同时把播放头跳到那个时间。
+6. **搜索**：`输入关键词快速定位` 用 TreeWalker 在已渲染文本里包 `<mark>`，
+   跨 span 的关键词退回到整段定位。
+
+### 实测（1500×940，测试片 1.飘柔直接宣告倒闭？.mp4，68 段 / 854 词）
+
+- 打开：`drawer:true`、`x:0 w:585 h:902`、`editor padding-left:585px`、
+  时间线 `x:585 w:915`、媒体池 `405 → 0`、0 console error。
+- 正文：6 段流式文字、84 个可删词内联高亮、44 个停顿角标；
+  计数「识别到 106 个无效词」= 语气词 51 + 重复 34 + 停顿 21（阈值 0.8s），
+  合计约 50.2 秒。
+- 交互：点一个词 → `删除 106 处` 变 `105 处` 且该词变灰；
+  取消「停顿」→ 计数 106→85、44 个角标全灰；
+  阈值调 2.0s → 只剩 4 个停顿、计数 89；搜索「兄弟」→ 12 处高亮。
+- 关闭：`pad:0`、媒体池回到 405、时间线回 `x:0`，无残留。
+- 截图：`docs/refcut-filler-drawer.png`。
+
+### 改了哪些文件
+
+```
+app/web/index.html      filler-modal 整块重写；版本号 ?v=20261125z1
+app/web/style.css       filler 段整体替换（整栏 / 计数卡 / 正文 / 内联标记）
+app/web/app.js          scanFillerItems / openFillerModal / renderFillerDoc / bindFillerUI /
+                        toggleFillerAll / applyFillerCut；closeModal 顺手清 filler-open
+tools/_fl_patch2.py     本轮一次性改写脚本（留档）
+tools/_t_fl3.py         剪口播实测（布局 / 内联标记 / 勾选 / 阈值 / 搜索 / 截图）
+tools/_t_fl_close.py    开→关→再开，验证布局能还原
+tools/_cdp.py           极简 CDP 客户端（Playwright 截图会卡时用）
+tools/_win.py           把 RefCut 窗口还原到前台（最小化时合成器不出帧）
+tools/_setup_editor.py  铺测试片 + 等文字稿
+```
+
+### 踩到的坑（重要）
+
+- **窗口最小化时 Chromium 合成器停摆**：CSS 过渡会停在第一帧、`Page.captureScreenshot` 直接超时。
+  以后测试先跑 `python tools\_win.py` 把窗口还原，再截图。
+- 测布局时临时注入 `*{transition:none;animation:none}`，否则量到的 `x` 是动画中间值。
+- `index.html` 里的 `?v=` 要手工 bump，否则 WebView2 吃缓存。
+
+### 还没做
+
+- 删除动作没有在真机上点（会改工程），只验证到按钮与计数联动；`bridge.cutFillers` 是旧版已验过的链路。
+- 剪映那个「魔法棒」图标还没画，先用文字按钮「智能去水词」。
+- 文字稿面板要不要撤，等用户定。
+
+
+---
+
+## 2026-11-25 · 剪口播「内部判断」：把剪映的规则搬进来（第三轮）
+
+### 用户要什么
+
+「界面中规中矩，我还算满意。我要的是**内部效果**——它是怎么判断这个是口误的。
+我要你内部能判断和识别这类东西。」
+
+→ 不是再调界面，是把判断做成真的：结构事实由脚本算，候选按规则生成，
+删之前还要过一遍「删掉以后原话还成不成立」。
+
+### 规则从哪来的（全是明文，可复查）
+
+1. 剪映本机技能包（真机路径，直接读）：
+   `C:\Users\xinwang\AppData\Local\JianyingPro\User Data\custom_agent\user-data\remote-skills\current\skills\studio.edit.speaker_cut\`
+   - `model\review-deletions.md`（高召回候选规划器）
+   - `model\review-fillers-pauses.md`（局部初审：删词验证法）
+   - `model\review-repetitions.md`（重复/失败重录：怎么选保留哪一版）
+   - `model\organize-semantic-units.md`（语义单元：试说边界优先于句子完整性）
+   - `scripts\lib\cleanup.mjs`、`xml-short-fragments.mjs`
+2. 我们自己的逆向整理：
+   `C:\AI Video Studio工程参考\jianying_rea2\SPEAKER-CUT.md`（管线全图）
+   `...\kernel\_scratch\speakercut-prompts.txt`（三个核心 prompt 原文）
+
+### 抄下来的硬规则
+
+| 规则 | 数值 / 做法 | 出处 |
+|---|---|---|
+| 可寻址停顿 | ≥ 300ms | cleanup.mjs |
+| 无效停顿强证据 | > 2000ms | review-fillers-pauses.md |
+| 自然换气保留 | 300–1000ms | 同上 |
+| 无字碎片自动带走 | < 2000ms 且贴着剪接点 | xml-short-fragments.mjs |
+| 整句重复 | NFKC + 去空白后逐字相等，只留一套 | cleanup.mjs |
+| 留哪一版 | 口误/卡词更少 → 水词更少 → 完全等质才留较早 | review-repetitions.md |
+| 失败起句 | 前一次说到一半又从头起，边界在新起点前 | organize-semantic-units.md |
+| 删词验证 | 谓语宾语 / 否定 / 条件 / 因果 / 指代还在不在 | review-fillers-pauses.md |
+
+### 引擎 `app/core/filler.py`（新文件）
+
+全本地、确定性，不调 LLM。流程：
+
+```
+segments(words 带时间)
+  → build_words / build_chars        字级时间轴
+  → build_units                     语义单元（句段边界 + 段内 ≥450ms 停顿）
+  → 结构事实                        gap / exactRepeatRuns
+  → 候选                            find_fillers / find_char_repeats /
+                                    find_word_restarts / find_sentence_repeats / find_retakes
+  → _merge                          同类合并 + 低置信被高置信整段覆盖时丢弃
+  → items[{kind,s,e,dur,text,wis,gi,reason,conf}]
+```
+
+本轮新加的三条判断（都是剪映原话翻成代码）：
+
+- **R4 失败起句**：前一次说的几个字，后一次原样又说一遍再往下说
+  （`他必须得 / 他必须得看`）。
+- **R5 口误改口**：错说法 + `不是/不对/说错/应该是/重说` + 正确说法，
+  前一次整段放弃（`绑一要开艇不是 / 绑一早要开艇了`）。
+- **R6 停顿后整句重说**：前一次已是完整一句，隔 ≥1.5s 又重说一遍。
+
+`find_sentence_repeats` 的取舍也改了：先数每一遍里的语气词/卡词，
+留最干净的那遍，完全等质才留较早——不再是机械留第一遍。
+
+### 前端接了什么
+
+- `bridge.detectFillers()` → `webapp.Bridge.detect_fillers()`（只读，不动工程）；
+  转写完 / 剪完自动拉一次，带序号防竞态。
+- 面板里每处高亮都有悬停提示：`语气词 · 开口 / 句中语气词 · 85%`。
+- 一个词跨多个字时整项联动（`wis` 数组），点一处全部一起变灰。
+- 失败重录单独一行（深红 `#a03a3a`），正文里也单独配色。
+- 句尾语气词（低置信 0.5）默认不勾，跟剪映一致。
+- 剪完自动带走：两个删除点之间夹着的、没有字、<2s 的碎片并进删除段
+  （`sweepWordlessGaps()`，只并真的没字的）。
+
+### 实测（测试片 68 段 / 854 词 / 216.56s）
+
+```
+bridge: counts {filler:37, dup:23, retake:3, gap:42}
+        seconds {filler:13.1, dup:11.8, retake:3.7, gap:40.6}
+        facts  {words:854, units:68, gaps:42, strongGaps:4, exactRepeatRuns:[[17,18]]}
+面板:   识别到 84 个无效词（阈值 0.8s）· 语气词37 / 重复23 / 停顿21 / 失败重录3
+```
+
+失败重录三条（人工核对过，都对）：
+
+| 时间 | 判定 | 文本 |
+|---|---|---|
+| 70.10–71.38 | R4 失败起句 | 他必须得（后面完整说了「他必须得看」）|
+| 75.15–76.07 | R1 整句原样重说 | 他必须得看（留了 72.80 那遍）|
+| 157.94–159.48 | R5 口误改口 | 绑一要开艇不是（后面改成「绑一早要开艇了」）|
+
+修掉的误报：`东东丁丁` 被当成结巴 → 单字重复两遍只认常用虚词（`STUTTER_CHARS`），
+dup 从 45 降到 23。
+
+删除动作真机点过一次：83 处 → 合并成 66 段 → `bridge.cut_fillers` 返回 ok，
+弹窗关闭、时间线更新。测完清掉了 autosave，没留在用户工程里。
+
+### 改了哪些文件
+
+```
+app/core/filler.py        新（判断引擎，约 470 行）
+app/webapp.py             改（detect_fillers + expose）
+app/web/app.js            改（bridge.detectFillers / refreshFillerCache /
+                              FILLER_REASON 加 R4-R6 / 低置信默认不勾 /
+                              sweepWordlessGaps / wis 联动 / title 提示）
+app/web/index.html        改（#fl-kind-retake / ?v=20261125z6）
+app/web/style.css         改（.kdot.retake / .fl-hit.retake）
+tools/_filler_report.py   新（拿真实 ASR 跑引擎，落 docs/_filler-report.json）
+tools/_t_fl_engine.py     新（bridge 返回 + 面板计数 + 跨字联动）
+tools/_t_fl3.py           新（布局 / 内联标记 / 勾选 / 阈值 / 搜索 / 截图）
+tools/_t_sweep.py         新（无字碎片合并的边界用例）
+docs/refcut-filler-drawer.png  重截（含失败重录行）
+```
+
+### 还没做 / 下一步
+
+- 语义单元目前只用于统计和重复取舍，还没做到「跨单元的整套讲法比较」；
+  下一步按 `review-repetitions.md` 的 unitCuts 思路，把连续几个单元当一套讲法判。
+- 水词（`就是/然后/反正`）现在只看句首/停顿，还没做「后面 3 字内是否出现主谓」的复审。
+- `auto_cleanup()` 在 Python 里还留着（当前前端用的是 `sweepWordlessGaps`），两边规则一致。
+- 主题模式（recall_topic_units / compose_topic_manuscript）还没做，等用户要「按主题剪」再上。
+
+---
+
+## 第七轮 · 预览区出现两个画面（2026-11-25）
+
+### 现象
+导入素材后预览区上下叠了两个视频画面（同一个素材，不同帧），下面那个把预览区挤掉一半。
+
+### 根因
+双路视频（`#srcvid` / `#srcvid2`）当时靠 `grid-area: 1 / 1` 让两路叠在同一格。
+只要那条样式没生效（WebView2 缓存了旧 CSS，或者被别的规则覆盖），两路就退回普通块级排版 ——
+一个在上一个在下，正好是两个画面。
+
+### 修法（几何上锁死，不再依赖某条样式生效）
+`app/web/style.css`：
+
+```css
+#srcvid, #srcvid2 {
+  position: absolute;
+  inset: 0;
+  margin: auto;              /* 居中 */
+  width: auto; height: auto; /* 用视频自身比例 */
+  max-width: calc(100% - 28px);
+  max-height: calc(100% - 20px);
+  display: none;
+  object-fit: contain;
+  z-index: 1;
+}
+#srcvid2 { z-index: 2; }
+```
+
+绝对定位 + `inset:0` + `margin:auto`：两路的盒子完全重合。
+哪怕代码里把两路都设成 `display:block`，看到的也永远是一个画面。
+
+### 顺手修的：时间线每格都在刷文件名
+`.clip-src` 宽度是 0、`overflow: visible`，66 个碎片的文件名各自往右溢出一截，
+拼成一条「1.飘柔直接宣告倒闭？.mp4」的噪声带。
+`app/web/app.js` 的 `clipHTML()` 改成只有片段像素宽 ≥ 120 才渲染文件名：
+
+```js
+${w >= 120 ? `<div class="clip-label"><div class="clip-src">${esc(asset.name || timecode(c.srcStart))}</div></div>` : ''}
+```
+
+### 实测
+```
+66 段 / 20 秒播放，每 20ms 采样一次（共 1000 次）
+两路同时 display:block 的帧数：0
+播放 20 秒 waiting 事件：1
+播放头：19.98s
+```
+
+### 改了哪些文件
+```
+app/web/style.css   改（#srcvid/#srcvid2 绝对定位叠放）
+app/web/app.js      改（clipHTML 文件名按宽度显示）
+app/web/index.html  改（?v=20261125z10）
+tools/_t_dup.py / _t_dup2.py / _t_dup3.py   新（重叠检测 + 播放期采样）
+```
+
+---
+
+## 第八轮 · Agent 进度条不再刷 shell 命令（2026-11-25）
+
+### 现象
+AI 面板里「正在思考」下面一排排地刷：
+
+```
+Get-ChildItem C:\CLuda\RefCut\app\web -F
+工具
+Get-Content C:\CLuda\RefCut\app\web\app.
+Select-String -Path mcp_register.py -Pat
+```
+
+然后弹一句「Agent 三分钟没回话，多半是卡住了」。
+
+### 两个根因
+1. ACP 的 `tool_call.title` 本身就是整条 shell 命令，后端还把它截到 40 字
+   （`str(title)[:40]`）→ 前端拿到的是被切一半的命令，只能原样画出来。
+2. 看门狗判的是「总时长 ≥ 180 秒」，不是「静默 ≥ 180 秒」。
+   读大文件、转码本来就超过三分钟，于是一直在干活也被判死。
+
+### 修法
+`app/core/acp_agent.py`：不再截断，并把 ACP 的 `kind`（read/edit/search/execute）一起传：
+
+```python
+raw = upd.get("title") or upd.get("kind") or "工具"
+self.on_event({"type": "tool", "name": str(raw)[:200], "kind": str(upd.get("kind") or "")})
+```
+
+`app/web/app.js` 新增 `humanStep(name, kind)`，把命令翻成人话：
+
+| 原始 | 显示 |
+|---|---|
+| `Get-ChildItem C:\...\app\web -F` | 查看目录 web |
+| `cd ...; Select-String -Path x.py -Pattern "tool"` | 搜索 tool |
+| `cd ...; Get-Content app\core\motion.py -TotalCount 60` | 读取 motion.py |
+| `python -X utf8 tools\_setup_editor.py` | 运行 python _setup_editor.py |
+| `ffmpeg -i a.mp4 -c:v libx264 out.mp4` | 运行 ffmpeg a.mp4 |
+| `read_timeline`（本软件工具） | 看时间线 |
+
+同时：
+- 步骤块标题变成活的：`正在整理时间线… 26s`，每 0.5 秒刷新一次秒数；
+- 每个新事件刷新 `state._lastAgentAt`，看门狗改成判「静默 180 秒」；
+- 超时文案改成「这个 Agent 已经 3 分钟没有任何输出（不是慢，是断了）」。
+
+### 改了哪些文件
+```
+app/core/acp_agent.py   改（tool 事件带完整 title + kind）
+app/web/app.js          改（humanStep / run 计时 / 静默看门狗）
+app/web/index.html      改（?v=20261125z12）
+tools/_t_human.py       新（humanStep 用例表，8 条全过）
+tools/_t_runui.py       新（喂假事件看步骤块）
+```
+
+### 实测
+```
+Get-ChildItem ... -F                     → 查看目录 web
+Select-String -Path x -Pattern "tool"    → 搜索 tool
+Get-Content motion.py -TotalCount 60     → 读取 motion.py
+python -X utf8 tools\_setup_editor.py   → 运行 python _setup_editor.py
+ffmpeg -i a.mp4 ...                      → 运行 ffmpeg a.mp4
+read_timeline                            → 看时间线
+```
+
+---
+
+## 第九轮 · 动效复刻第一版：大字砸屏（TITAN） 2026-11-25
+
+### 素材来源
+`D:\下载\有点硬核电竞（三角洲行动）\进攻型的露娜…mp4` 片头 0.4–2.9 秒。
+原片分辨率 1158×1080 / 30fps，只有成片，没有工程文件。
+
+### 反推过程（tools/motion_probe.py）
+1. `ffmpeg -t 6` 截出片头，按 10fps 拆帧
+2. 逐帧量「非背景区域」的包围盒 / 质心 / 面积 / 强度
+3. 得到时间轴：砸入 0–0.38s（1.30→1.0 缩放）、停留 0.38–2.45s、拉丝出场 2.45–2.85s
+4. 缓动：0.1 秒时已走 42% 位移 → easeOutExpo / easeOutCubic 区间，不是线性
+
+### 模板
+`app/templates/titan-title/`（.motion 格式，motiongit-template）
+
+```
+motion.json   模板清单（runtime.entry / output 1158×1080 / parameters）
+index.html    window.film.frame(t)：砸入 + RGB 分离收拢 + 呼吸 + 横向拉丝出场
+params.json   title / line2 / sub / color / glow / splitA / splitB / bg / bgImage
+preset.json   默认参数
+guide.json    给 AI 看的用法
+```
+
+文字全部可改：`TITAN` / `看腻了？` / `是不是都看腻了`，颜色、辉光、红青分离强度都能调。
+
+### 实测
+- 渲染 90 帧（3 秒 @30fps，1158×1080）耗时 5.1 秒
+- 产物 `out/titan/titan3.mp4`，659 KB
+- 对比图 `docs/refcut-motion-titan.png`（原片 / 复刻，0.8s / 1.9s / 2.6s 三帧并排）
+
+### 已知差距（下一版改）
+- 中文字体：原片是更窄更重的黑体（汉仪旗黑一类），本机只有微软雅黑 Bold，字面偏宽
+- 原片有轻微镜头推近 + 颗粒噪点，当前是纯 CSS 辉光
+- 出场是整行横向拉伸，原片是整块拉丝 + 色散，方向感更统一
+
+### 改了哪些文件
+```
+app/templates/titan-title/*      新（模板本体）
+tools/motion_probe.py            新（成品视频 → 动画参数）
+tools/_t_render_titan*.py        新（模板渲染）
+tools/_t_cmp_titan*.py           新（原片/复刻并排图）
+tools/_t_luna_head.py / _t_luna_sheet.py / _t_sheets.py   新（素材拆帧）
+docs/refcut-motion-titan.png     新（对比图）
+```
+
+---
+
+## 第十轮 · 把复刻的包装套到整条视频 + 换解说 2026-11-25
+
+### 交付物
+`out/titan/luna_48s_narrated.mp4`
+- 1920×1080 / 30fps / 48.47 秒 / 25.9 MB
+- 片头 0–3 秒：titan-title 动效（TITAN / 看腻了？）叠在原片画面上，带暗角遮罩
+- 音频：**整条换成新解说**，原片人声、枪声、解说不参与混音
+- 原片段落：进攻型的露娜 60–108 秒
+
+### 流程（每一步都是真跑出来的）
+1. 截段：`ffmpeg -ss 60 -t 60` → 取 60 秒素材
+2. 听内容：faster-whisper small 转写（17.1 秒，21 段）
+3. 写解说稿（9 句，约 250 字，对应画面节奏）
+4. 合成语音：edge-tts 7.3.1，`zh-CN-YunjianNeural`，rate +6% → 48.46 秒
+5. 渲染动效层：Playwright 逐帧截图 90 帧，`omit_background=True` 出带 alpha 的 PNG
+6. 合成：`overlay` 只在前 3 秒生效 + `loudnorm` 标准化解说 → h264/aac
+
+### 解说稿
+```
+航天基地，开局就不太平。红方刚落地，福利区外头就响成一片。
+露娜没急着冲，先一箭扫过去——中控队跟宿舍队，直接撞上了。
+扫完花园，她心里有数了：对面不止一个，一个在楼上修甲，一个在门口架枪。
+她不喊队友硬刚，先丢烟封视野，再把威龙从侧门叫进来。
+对面红狼很谨慎，修好甲才敢进门——可这一步，慢了半拍。
+露娜听声辨位，直接报点：人在红房。
+威龙一脚踹进去，碎甲，补枪，带走。
+这一波，露娜一个人把整条信息链串起来了：先看，再听，最后才动手。
+这就是进攻型露娜——不开镜，也能把对面看得清清楚楚。
+```
+
+### 已知问题
+- **原片自带硬字幕还在**（绿色那行），和新解说词对不上。要盖掉得做底部遮罩/模糊条，或者用没有硬字幕的素材。
+- 解说用 edge-tts（在线合成）。要全本地可换 Windows 本地语音 `Microsoft Huihui Desktop`，音色明显更机械。
+
+### 改了哪些文件
+```
+out/titan/luna_48s_narrated.mp4   新（成片）
+out/narr/narr.wav                 新（解说音轨）
+tools/_t_narr_asr.py              新（截段 + 转写）
+tools/_t_narr_tts.py              新（edge-tts 合成）
+tools/_t_narr_compose.py          新（合成第一版，字幕重叠）
+tools/_t_narr_compose2.py         新（去掉模板小字，消除重叠）
+tools/_t_alpha1920*.py            新（1920 带 alpha 动效层）
+```
+
+---
+
+## 第十一轮 · 玖七97 整片包装 + pov-title 片头复刻 2026-11-25
+
+### 交付物
+| 文件 | 规格 | 说明 |
+|---|---|---|
+| `out/jiuqi/jiuqi_pov.mp4` | 1920×1080 / 30fps / 410.27s / 271MB | 玖七97 全片，片头用 pov-title 复刻动效，整条换新解说 |
+| `out/pov/pov_title_demo.mp4` | 1920×1080 / 30fps / 5.0s / 825KB | 模板单独演示（干净背景，可直接对比原片） |
+| `docs/refcut-motion-pov.png` | 对比图 | 上排原片 / 下排复刻，0.23s / 0.43s / 1.00s / 2.93s |
+
+`out/jiuqi/jiuqi_packaged.mp4`（上一版，titan 片头）保留，未删。
+
+### 原片片头到底怎么动（逐帧量出来的）
+素材：`D:\下载\玖七97（三角洲教学）\绝航单3…威龙.mp4`，1920×1080 / 30fps / 410.27s。
+
+| 项 | 实测值 |
+|---|---|
+| 标题块 | 两行，块中心 x=998，首行字面顶 y=415，行距 130px |
+| 首行 | `绝航单3 13杀天才少年`，x 345→1650（宽 1305） |
+| 第二行 | `对局思路讲解`，x 605→1390，和首行同字号 |
+| 字号 / 字面高 | 约 128px / 108–110px，重黑体，白字 + 约 7px 深色描边 + 轻辉光 |
+| 入场 | 0.12→0.50s。**不是淡入，是「直接出现 + 竖直方向运动模糊收焦」**：0.20s 时字被上下拉成白条，0.30s 已能读，0.43s 干净 |
+| 停留 | 0.50→2.70s，几乎不动（±0.6% 呼吸） |
+| 出场 | 2.70→3.36s，**线性淡出，不失焦、不位移**（0.67 秒长淡出） |
+| 底部小标 | 中心 x=998、字面 y=890、约 50px；`每天一把POV解析`（0.52s）→ `学习顶级高手的思路`（1.78s）→ `让你也能成为下一个本质高手`（3.42s），切换是上飘淡出 + 下落入场 |
+
+关键判断：原片入场是**单向（竖直）模糊**，用 CSS `blur()` 做出来会四周发虚，对不上。改用 SVG `feGaussianBlur stdDeviation="0.22x 1.0y"` 才有那个「字被拉长」的味道。
+
+### 模板
+`app/templates/pov-title/`（.motion 格式，和 titan-title 同级，自动出现在模板列表）
+
+```
+motion.json   1920×1080 / 5.0s / 30fps
+index.html    动效本体（window.film.frame(t)）
+params.json   9 个参数：title / line2 / kicker1-3 / color / stroke / bg / bgImage
+preset.json   玖七97 默认文案
+guide.json    AI 用的说明
+```
+
+动效函数（全部由 t 决定，可逐帧渲染、可断点续导）：
+
+```
+0.12-0.50s  竖直运动模糊 28px→0，缩放 1.045→1.0，下 18px 上浮，不淡入
+0.50-2.70s  ±0.6% 呼吸 + ±0.8px 浮动
+2.70-3.36s  线性淡出
+小标         0.52 / 1.78 / 3.42 三段轮换，4.70s 淡出
+```
+
+### 成片怎么合的
+```
+[0:v] 原片 ─┬─ base
+            └─ boxblur=24 + brightness=-0.03 ── overlay(enable=lt(t,3.35))   ← 盖掉原片自带标题
+[1:v] pov-title alpha 序列（150 帧 RGBA）── overlay(enable=lt(t,3.40))
+[2:a] narr.wav（408.74s）── loudnorm=I=-16:TP=-1.5:LRA=11 + apad
+-t 410.27 → h264 crf21 / aac 192k
+```
+小标第三段故意在 3.40s 交给原片自带的那一行接手，接缝上看不出换人。
+
+### 实测
+- alpha 序列 150 帧，Playwright 逐帧截图 15 秒
+- 整片合成 133 秒，产物 271MB
+- 音频实测 mean -19.1dB / max -1.5dB（不是静音）
+- 抽帧核对：0.25s 糊、0.5s 干净、1.0s 停住、2.9s 半透明、3.5s 已切回清晰原片
+
+### 已知差距
+- 字体：原片是更窄更重的商用黑体，本机用 Noto Sans SC Black（`NotoSansSC-VF.ttf`）顶，字面高度多 8–10px
+- 片头 3.35 秒背景是模糊的（原片是清晰实拍）。不模糊就会露出原片自带的旧标题，二选一
+- 原片底部硬字幕仍在，和新解说词对不上（老问题，方案：底部遮罩 / 裁切 / 换素材）
+
+### 改了哪些文件
+```
+app/templates/pov-title/*          新（模板本体 5 个文件）
+tools/_t_pov_check.py              新（关键帧对位，贴参考底图）
+tools/_t_pov_alpha.py              新（1920×1080 RGBA 序列）
+tools/_t_pov_compose.py            新（整片合成）
+tools/_t_pov_demo.py               新（模板单演示）
+docs/refcut-motion-pov.png         新（原片/复刻对比图）
+out/jiuqi/jiuqi_pov.mp4            新（成片）
+out/pov/pov_title_demo.mp4         新（演示）
+```
+
+### 踩坑
+1. `#wrap` 宽度 0 + 子元素 `translateX(-50%)` 居不中：块级子元素在 0 宽容器里宽度也是 0，位移量算成 0。改成 `width:100% + padding-left:76px + text-align:center`（1920 下中心 998 = 960+38，所以左补 76）。
+2. `-webkit-text-stroke` 默认压在内侧，字会变瘦；配 `paint-order:stroke fill` 才是外描边。
+3. 原片入场是竖直模糊，CSS `filter: blur()` 做不出方向性，必须 SVG 滤镜。
+
+### 补 · 用户要的是动画本体，不是带解说的成片（2026-11-25 晚）
+上一版把动画塞进了一条 410 秒、配 -20% 慢速解说的成片里，方向错了。改成只交动画：
+
+| 文件 | 内容 |
+|---|---|
+| `out/pov/pov_title_alpha.mov` | ProRes 4444 带 alpha，1920×1080 / 30fps / 5.0s，77MB，直接拖进剪辑软件叠轨道 |
+| `out/pov/pov_title_only.mp4` | 深灰底纯预览，5.0s，无音轨 |
+| `out/pov/pov_on_source.mp4` | 贴原片前 5 秒（原片自带标题模糊掉），保留原声，无解说 |
+| `out/pov/pov_compare.mp4` | 上=原片标题区 / 下=复刻标题区，同一时间轴，5.0s |
+
+规则更新：**默认只交动画**。要成片再单独说；解说不许再用 -20% 语速（上一版听着拖）。
+
+---
+
+## 第十二轮 · 硬核片头「绿色霓虹大字」复刻到九七（2026-11-25）
+
+### 干了什么
+1. 逐帧量硬核片 0–19s 的霓虹大字段（`out/hard/refA` 600 帧）：
+   - 组1「5090 等级」f104(3.47s) 入场 → f131(4.37s) 峰值 → f145(4.8s) 出，入场=缩放1.35→1 easeOutCubic + 辉光点亮
+   - 组2 f246(8.2s) 起辉光点亮驻留（像素面积 22k→331k 实测），原片 9.5s 后仍在
+   - 霓虹绿实测色 `#21F168`（f131 像素均值 RGB 33,241,104）
+2. 新建模板 `app/templates/green-neon/`（index.html + motion.json，1920×1080/30fps/19s，`window.film.frame(t)` 逐帧确定性）：
+   - 三组文案参数化：绝航单3 / 13杀天才少年 / 对局思路·看完成为高手
+   - 缓动照实测：组1 缩放砸入、组2 辉光点亮（blur+brightness 渐入）、组3 双行 easeOutExpo
+3. 修了一处 bug：组2 原本 7.4s 后不退场，和组3 入场叠字 → 补 0.5s 退场，重渲 570 帧验证（f300 有字 / f330 干净）
+4. 渲染 RGBA 序列 `out/jiuqi/neon_alpha/f%06d.png`（570 帧，Playwright omit_background）
+5. 合成 `out/jiuqi/jiuqi_hard_intro.mp4`：九七全片 410.27s，前 19s 底片 boxblur 26:2 + 压暗 0.18，霓虹大字 overlay，**保留原声、无解说**，290MB
+
+### 交付物
+| 文件 | 规格 | 说明 |
+|---|---|---|
+| `out/jiuqi/jiuqi_hard_intro.mp4` | 1920×1080/30fps/410.27s/290MB | 九七全片 + 硬核风格霓虹片头，原声无解说 |
+| `out/jiuqi/neon_alpha/f000000-569.png` | 1920×1080 RGBA/30fps/19s | 透明动效母版，可直接拖进任何剪辑软件 |
+| `app/templates/green-neon/` | .motion 模板 | 文案/时间全参数化，换个片子改 setParams 即可 |
+
+### 抽帧验证（docs/chk_neon_*.png）
+- 4.3s：「绝航单3」峰值态，绿色辉光正确
+- 6.8s：「13杀天才少年」点亮态
+- 9.0s：第三组双行，无叠字
+
+### 规则
+- 默认只交动画本体（本轮遵守：无解说、语速未动）
+- 霓虹色以参考片实测像素为准（#21F168），不再凭感觉取色
+
+
+### 续 · 第十二轮：补全 0–19s 完整动画链 + 去原声
+- 用户三点修正：①要整段动画不是只贴字 ②成片不要原声 ③19s 片头要完整
+- hard-intro 模板扩到 19s：相机→白字砸屏→倒计时→霓虹×3→角色卡×3→故障→大字→字幕，缓动全按 refA 逐帧实测
+- 角色卡素材从九七本片 30/80/150s 抽帧（crop 450x600 放大 370x493）
+- `out/jiuqi/jiuqi_hard_intro.mp4` 重合成：`-an` 全程无原声，ffprobe 仅 video 流
+- 抽帧验证 docs/chk_i_12.png（角色卡）/ chk_i_15b.png（大字）对位正常
+
+
+### 续 · 第十二轮(2)：独立片头场景（选 1）
+- 用户拍板：要"独立片头"——前 19s 是自带场景的动画片头，不压九七画面
+- 场景 = 硬核战术地图黑底（out/jiuqi/scene_map.png 抽自硬核 f87）+ 镜头缓动（缩放 1.18→1.02 + 正弦慢漂）+ 每个段切换 0.12s glitch 撕裂（clip 抖动 + hue 偏 + 色散条纹）+ 13.5–14.5s 大故障段
+- 动效链不变：相机→砸屏→13倒计时→霓虹×3→角色卡×3→故障→大字→字幕横幅
+- 合成：intro_scene 570 帧直接铺底（不透明）+ 九七 19s 起原画面 concat，全程 -an 无音轨
+- 验证：chk_s_45.png（霓虹段在地图场景上）/ chk_s_195.png（19.5s 已接回九七画面）/ ffprobe 仅 video 流
+- 改动：app/templates/hard-intro/index.html 重写为 v3（场景+镜头+glitch），out/jiuqi/intro_scene/ 为新母版
+
+
+### 续 · 第十二轮(3)：补上自己的配音
+- 用户："你自己的配音呢？" → 片要带我写的解说，不要原片原声、不要慢速
+- 重生配音 narr2.mp3（edge-tts 7.3.1，zh-CN-YunjianNeural，rate=+0% 正常语速，弃 -20% 旧版）
+- 解说稿 out/jiuqi/script.txt 1686 字（我写的，非原片），TTS 327s
+- 成片 jiuqi_hard_intro.mp4 音轨：0–19s 片头静音（volumedetect 实测 -91dB），19s 起接解说（25s 处 -30.8dB / 300s 处 -27.2dB 实测有声）
+- 验证命令：ffmpeg -i out -ss 5 -t 3 -af volumedetect / -ss 25 / -ss 300
+
+
+### 续 · 第十二轮(4)：全部生成视频已删（用户要求）
+- 用户判定前面所有复刻成片都不合格，要求删除全部生成的视频
+- 已删 out/ 下 16 个 .mp4/.mov（jiuqi_hard_intro / jiuqi_packaged / jiuqi_pov / pov / titan / luna / narr / cut_test）
+- D 盘源片（玖七、硬核）未动，全部在位
+- 保留：app/templates/（hard-intro v3 / green-neon / titan-title 等模板）、out/jiuqi 的帧序列与 png（非视频）、script.txt 解说稿
+- 下一步等用户给新方向：是对我做的动画不满意要重做，还是先停掉这条线
+
+---
+
+## 2026-11-25 · 第十五轮：预览字幕 / 素材库闭环 / 剪映草稿双向
+
+用户这一轮只有一句话：**"你就把我的软件完善就行了"**。
+所以这轮不碰界面布局，只修「点了没反应」「看不见」这类真 bug，并把剪映草稿做成双向。
+
+### 一、修掉的 4 个真 bug
+
+| # | 症状 | 根因 | 修法 |
+|---|---|---|---|
+| 1 | 点「铺字幕轨」没反应 | `replace_track` 已经写进后端，前端没 `applyDoc`，界面永远不重画 | `addCaptionTrack` 拿到结果后 `applyDoc(r)` |
+| 2 | 素材库强度滑条拖着没效果 | 同上，`props` 调完没 `applyDoc`；且每像素一次 IPC | 80ms 节流 + `applyDoc` |
+| 3 | **预览区完全看不到字幕** | 只在导出时烧 `.ass`，预览层从来没做过字幕 | 新增 `#sub-overlay`，按 T1 上盖住播放头的段实时画字 |
+| 4 | 剪映导出的**字幕全变 0.4 秒** | `_text_segment` 读 `c["duration"]`，但 doc 里这个键不存在（时长是算出来的） | 新增 `_clip_span(c)`，按 `(srcEnd-srcStart)/speed` 算；草稿总时长同修 |
+
+顺带修：`jianying.to_doc()` 里 `coremedia` 是局部 import，导入时 `NameError` 被宽 `except` 吞掉 → 128 个视频段全被当成"原片不存在"。改成模块级 import，`except` 收窄到 `(OSError, ValueError, KeyError)`。
+
+### 二、预览区补两样剪映有、这里一直缺的东西
+
+用户原话：**"我都是看预览界面，滑动光标去看"**。
+
+1. **字幕层** `#sub-overlay` / `#sub-text`
+   - 跟着 T1 轨道上盖住播放头的段走；`clip.style` 决定字号/颜色（subtitle / hook / title / highlight / note 五档，和 `.ass` 的 STYLES 对齐）
+   - 播放时每帧跟着走，暂停后停在当前帧
+2. **滤镜/特效实时近似** `#fx-overlay`
+   - 导出仍走 ffmpeg 真滤镜；预览用 CSS `filter` 做同方向近似（warm/cool/film/vivid/mono/bright + soft/sharp + vignette 径向渐变）
+   - 强度 0–1 线性插值，`blendFilter()` 把满强度 CSS 串按比例缩，避免 0.3 看着和 1.0 一样
+
+**关键实现**：视频在面板里是 `object-fit: contain`，实际画面比面板小一圈。`layoutStage()` 算视频真实显示矩形，叠加层跟着那块矩形走 —— 否则字幕会掉到黑边上（第一次就是这样，截图 `r15_sub.png` 能看出来）。
+
+### 三、性能回归（自己踩的坑）
+
+第一版把 `syncSubtitle` / `syncPreviewFx` 直接挂进每帧 tick，两个函数都调 `layoutStage()` → 每帧 4 次 `getBoundingClientRect`，等于每帧强制同步布局。
+
+改法：
+- `stageRect` 结果缓存，只有 `resize` / `ResizeObserver` / `loadedmetadata` / 换素材才 `invalidateStage()`
+- `syncSubtitle` 用 `subKey = id|text|style`，同一句不动 DOM
+- `syncPreviewFx` 用 `fxKey = id|filter|amt|effect|amt`，参数没变不重设 filter
+
+**实测**：1600×1000 窗口，5 秒播放 301 帧，avg 16.67ms / p95 16.8ms / max 16.9ms，**0 帧超过 33ms**。
+
+### 四、剪映草稿导入（新功能，双向闭环）
+
+之前只有导出，剪映里改完的工程回不来。现在双向。
+
+**加密现实**（`jianying-rea-package/.../crypto/CRYPTO.md` 实测）：
+- `draft_content.json` = `base64(流密码)`，每文件独立 key，**本次未拿到 key**
+- `draft_info.json` = **明文旧全量格式**
+- `subdraft/<uuid>/draft_content.json` = **明文**，同 schema
+
+所以 `_find_draft()` 按「能读到的明文」排：
+1. `draft_info.json`
+2. `draft_content.json`（`_is_plain_json()` 看首字节是不是 `{`）
+3. `subdraft/*/draft_content.json`
+
+**真实草稿实测**（用户本机 `%LOCALAPPDATA%\JianyingPro\User Data\Projects\com.lveditor.draft\`）：
+
+| 草稿 | 格式 | 结果 |
+|---|---|---|
+| `口播录制清理` | draft_info.json 明文 | **810 段全导入 / 0 跳过 / 2 素材 / 1611.4 秒** |
+| `视频切片`（逆向包样本） | draft_info.json 明文 | 615 段字幕导入 / 433 视频段跳过（原片路径已失效） |
+| `11月25日` | subdraft 明文 | 复合片段（`material_name=复合片段1`，path 空），0 段 |
+
+**字段映射**（照 `draft_info.json` 真实值）：
+- `target_timerange.{start,duration}` µs → 时间线秒
+- `source_timerange.{start,duration}` → `srcStart` / `srcEnd`
+- `extra_material_refs[0]` → `materials.speeds[].speed` → `speed`
+- `clip.scale.x` / `clip.transform.{x,y}` → `scale` / `x,y`（y 要翻号：剪映 y 向上为正）
+- 文字 `materials.texts[].content` 是**内嵌 JSON 字符串**，取 `.text`
+- 样式按字号/颜色猜：≥12 → hook，≥8 → title，琥珀色 → highlight，其余 subtitle
+
+**已知限制**：
+- 复合片段（`material_name=复合片段1`、path 空）导不进来，会算进 `skipped`
+- 剪映的转场/滤镜/动画（`materials.transitions` / `video_effects` / `material_animations`）暂不映射，只保时间线结构
+
+### 五、新增/改动文件
+
+| 文件 | 改了什么 |
+|---|---|
+| `core/jianying.py` | 新增 `load()` / `to_doc()` / `_find_draft()` / `_is_plain_json()` / `_clip_span()`；修字幕段时长；模块级 `coremedia` |
+| `webapp.py` | 新增 `import_jianying(path="")`（选目录优先，`path` 非空不弹框）；expose 加一项 |
+| `web/index.html` | `#sub-overlay` / `#fx-overlay`；菜单加「导入剪映草稿」；`?v=20261125z21` |
+| `web/style.css` | 字幕层五档样式（subtitle/hook/title/highlight/note）；`#fx-overlay` 去掉 `inset:0` |
+| `web/app.js` | `syncSubtitle` / `syncPreviewFx` / `layoutStage` / `stageRect` / `invalidateStage` / `blendFilter` / `importJianying`；修 `addCaptionTrack` 与强度滑条 |
+| `core/doc.py` | （上轮已有）`filter/filterAmount/effect/effectAmount` |
+| `core/render.py` | （上轮已有）每段滤镜链注入 library |
+
+### 六、验证记录
+
+| 项 | 命令/方法 | 结果 |
+|---|---|---|
+| 素材库点一下应用 | Playwright 点 `#lib-grid [data-lib-id=mono]` | 前端 `c2:mono/1` = 后端 `c2:mono/1` ✅ |
+| 铺字幕轨 | 注入 2 句 → 点按钮 | 前端 T1 出现 2 段，DOM 3 个 clip ✅ |
+| 播放/暂停键 | 连点 3 次 | playing → paused → playing，`<video>.paused` 同步 ✅ |
+| 预览字幕 | `seekTo(1.0)` | `#sub-overlay` display:flex，文字正确 ✅ |
+| 预览滤镜 | 设 mono + vignette | `<video>.style.filter=grayscale(1)`，fx 径向渐变 ✅ |
+| 音频输出 | 带 `crossorigin` 的 WebAudio 分析 | peak 0.0886 / rms 0.0625（之前测 0 是跨域限制） ✅ |
+| 播放性能 | 5 秒 rAF 采样 | 301 帧 / avg 16.67ms / 0 帧 >33ms ✅ |
+| 剪映导出 | 2 视频 + 2 字幕 | 字幕段 2.0s / 2.5s（修前是 0.4s）✅ |
+| 剪映导入 | 真实草稿 `口播录制清理` | 810 段 / 0 跳过 / 1611.4s ✅ |
+| 全界面点一遍 | 13 个 tab/菜单/按钮 | 0 个 JS 异常 ✅ |
+
+### 七、这一轮踩的坑（别再踩）
+
+1. **`window.expose()` 忘了加** → JS 侧 `not a function`。这轮又踩了一次（`import_jianying`）。
+2. **`self.doc = ...` 会抛 `property has no setter`** → Bridge 的 `doc` 是只读 property，要写 `self.app.doc = ...`（照 `_load_path`）。
+3. **`import jianying` vs `from core import jianying`** → 模块在 `app/core/`，顶层 import 找不到。
+4. **宽 `except Exception: continue` 吞掉真错误** → 128 个视频段被静默跳过。`except` 要收窄。
+5. **`object-fit: contain` 的视频，叠加层不能铺满面板** → 要算真实矩形。
+6. **`inset: 0` 和 `left/top/width/height` 同时存在** → 宽度按 right 算，JS 设的宽度被覆盖。二者只能留一个。
+7. **每帧 `getBoundingClientRect`** = 强制同步布局，播放必掉帧。必须缓存 + 失效点。
+
+### 八、下一轮候选（按优先级）
+
+1. **字幕轨跟随播放头高亮**（剪映里当前字幕段会亮）
+2. **导出时的真实叠化转场**（现在 dissolve 是淡入淡出近似，不是两段真正交叠）
+3. **剪映转场/滤镜/动画映射**（`materials.transitions` / `video_effects` / `material_animations`）
+4. **复合片段导入**（`subdraft` 递归展开）
+5. 素材库补更多剪映同款（用户会给新的剪映素材包）
+
+---
+
+## 2026-11-25 · 第十六轮：胶片帧渲染 / 拖动重排 / 播放跟随（已收口）
+
+用户指令仍是「你就把我的软件完善就行了」。这轮只修真 bug，不碰布局。
+
+### 一、修掉的 8 个真 bug
+
+| # | 症状（用户原话） | 根因 | 修法 |
+|---|---|---|---|
+| 1 | 「导入视频后时间轴不渲染视频帧」 | `filmCells()` 把时间线秒和素材内秒直接比（剪映草稿 `srcStart=266`，时间线从 0 开始 → 一格不画） | 新增 `srcOf(tl)` 换算；格子 `left/width` 除 `speed` |
+| 2 | 主轨上拖片段「拖了没反应」 | 前端 `move` 总带 `track`，后端只认 `track is None` 才走主轨重排 | `doc.py` 加 `same_track` |
+| 3 | 拖到 V2 空轨不生效 | `renderTimeline` 只渲染有片段的轨 | 改成 `kind==='video'` 或有片段就渲染 |
+| 4 | 窗口最小化时预览永远空白 | `visibilityState==='hidden'` 时 rAF 完全不触发 | 新增 `soon()`（rAF + setTimeout 双保险） |
+| 5 | 播放时时间轴不跟随 | 只有滚轮改 `scrollLeft` | 新增 `followPlayhead()`，220ms 节流 |
+| 6 | 当前字幕段不高亮 | 没实现 | `syncClipHighlight()` + `.lane.text .clip.on` |
+| 7 | Agent 连接转圈/超时 | `mcp_connect` 同步阻塞 2–3 秒 | 后端后台线程 + `RefCutUI.mcpResult` 回调 |
+| 8 | 最近项目每次重启丢失 | `RECENT_KEY` 和 `SEEN_WELCOME` 用了同一个字符串 | 拆成 `refcut.recent-projects` / `refcut.seen-welcome` |
+
+### 二、复测结论（第 16 轮遗留的 2 个 FAIL 是测试脚本的错）
+
+- `切分 810->812`：`split_at()` 切所有轨（V1 + T1），810 段草稿切一刀本来就 +2。只切 V1 实测 **1 → 2**，正确。
+- `拖动重排 ["c3","c4","c5"]`：测试取的是 `allClips().slice(0,3)`，810 段草稿里前三条是字幕。只取 `.lane.video .clip` 实测 `c2@0,c3@20,c4@40 → c2@20,c3@0,c4@40`，可撤销，正确。
+
+综合回归 **17/17 PASS**，JS 异常 0。
+
+---
+
+## 2026-11-25 · 第十七轮：功能审计 + 剪映同款补齐
+
+这轮先做了一次「点一遍」审计，把「点了什么都不会发生」的地方全找出来，再逐项补齐。
+
+### 一、审计发现的真问题（用户可见）
+
+| # | 问题 | 影响 |
+|---|---|---|
+| 1 | 「链接」按钮 **完全没绑事件** | 点了毫无反应 |
+| 2 | 「时间线设置」点了只弹一句「还没做」 | 改不了画幅 / 帧率 |
+| 3 | 打了标记，时间标尺上 **一个都不画** | 用户以为标记没生效 |
+| 4 | 片段 **没有右键菜单** | 复制 / 分离音频 / 改文字 全都没有入口 |
+| 5 | 只有单选，**没有多选** | 一次只能动一段 |
+| 6 | 视频拖过字幕条 → **整段消失**（被塞进字幕轨） | 素材凭空丢失 |
+| 7 | 每次启动都弹「欢迎使用 RefCut」 | 只有勾「不再显示」才记住 |
+| 8 | 主轨 delta 移动会绕开链内换位 | 声音和画面不同步 |
+
+### 二、这轮做的（剪映对齐）
+
+| 功能 | 实现 |
+|---|---|
+| **多选** | `state.multi`；Ctrl/⌘/Shift 点加选；Ctrl+A 全选；Esc 取消 |
+| **链接组** | `clip["link"]` 组名；`doc.link_clips()`；移动 / 裁剪 / 删除 / 切分都跟组；轨道上挂小锁角标 |
+| **时间线设置** | 新弹窗：工程名 / 5 种画幅预设 / 分辨率 / 24·25·30·50·60 帧率；`doc.set_project()` |
+| **片段右键菜单** | 复制(Ctrl+D) / 在播放头切开(S) / 链接(Ctrl+L) / 分离音频 / 改文字 / 属性 / 删除(Del) |
+| **标记** | 时间标尺画小旗 + 名字；右键标记删除 |
+| **复制** | `doc.duplicate_clips()` 接进 `op` 的 `duplicate` |
+| **分离音频** | 视频段复制一份到 A1，原段静音 |
+| **轨道类型校验** | 前端按 kind 匹配落点轨道；后端 `move_clips` 再挡一次（视频↔字幕直接报错，不再静默丢段） |
+| **欢迎引导** | 点「开始」就记住，不再每次启动弹 |
+
+### 三、验证记录
+
+| 项 | 结果 |
+|---|---|
+| 时间线设置：改 1080×1920 / 60fps | `state.doc` 同步 ✅，弹窗自动关 ✅ |
+| 标记 | 后端 `markers` 1 条，标尺上 1 个 `.tl-mark` ✅，右键可删 ✅ |
+| 链接两段 | `c2/c3 → link=k5`，DOM 2 个 `.clip.linked` ✅ |
+| 复制 | `c2@0, c3@12` → 复制出 `c6@24` ✅ |
+| 右键菜单 | 7 项齐全，点空白自动关 ✅ |
+| 视频 V1 → V2 | `c2 → V2@2.167` ✅ |
+| 视频 → 字幕轨 | 被拒绝，留在原轨 ✅ |
+| 切分 / 撤销 | 1 → 2 → 1 ✅ |
+| 剪映草稿导入（真实 810 段） | 810 段 / 0 跳过 / 1611.4s ✅ |
+| 剪映草稿导出 | `jy_r17` 3 段，draft_content.json 7871B ✅ |
+| mp4 导出 | `r17_exp.mp4` 6.2MB ✅ |
+| 综合回归 | **17/17 PASS**，JS 异常 0 ✅ |
+| 欢迎引导 | 点开始后写 localStorage，reload 不再弹 ✅ |
+
+### 四、改动文件
+
+| 文件 | 改了什么 |
+|---|---|
+| `app/core/doc.py` | `_with_links()` / `link_clips()` / `set_project()`；`move_clips` 链接组联动 + 轨道类型校验；`trim_clip` 链接联动；`split_at` 保留 link；`_norm_clip` 带 link |
+| `app/webapp.py` | `op` 新增 `link` / `duplicate` / `project` |
+| `app/web/app.js` | `state.multi` 多选；`duplicateSelected` / `linkSelected`；`openTimelineSettings` / `syncRatioButtons` / `bindTimelineSettings`；`bindClipMenu` / `detachAudio` / `editClipText` / `showClipProps`；标尺画标记 + 右键删；`tl-link` 绑事件；拖拽按 kind 校验落点；欢迎引导改记 localStorage |
+| `app/web/index.html` | `#tl-settings-modal`（画幅/分辨率/帧率）、`#clip-menu`；`?v=20261125z28` |
+| `app/web/style.css` | 时间线设置弹窗、右键菜单、标尺标记、链接角标 |
+
+**备份**：`app.js.bak-r17`、`style.css.bak-r17`、`index.html.bak-r17`、`doc.py.bak-r17`、`webapp.py.bak-r17`
+
+### 五、这轮踩的坑（别再踩）
+
+1. **导出 / 剪映导出会弹原生对话框** → 调试时 CDP 连接会被挡住（不是崩溃）。验证导出链路要直接调后端 `corerender.render()` / `jianying.export()`。
+2. **`e.target.closest('.lane')` 只认 DOM**，轨道类型得再查 `trackById().kind`，否则视频会掉进字幕轨。
+3. **`doc.move_clips` 对主轨不能用「绝对时间」**——主轨是链，得走链内换位 + 组内位移。
+4. **改前端必须 bump `?v=`**（这轮 z27 → z28）。
+
+---
+
+## 2026-11-26 · 第十八轮：时间轴不再糊成二维码 / mp3 归位 / AI 面板不再空白
+
+用户这轮的原话是「这是在干嘛啊」——打开工程后整条视频轨是满屏蓝白竖条纹，
+像坏掉的二维码，AI 面板一整块空白。三个问题都是真的，全部修掉。
+
+### 一、根因（三个都是「看起来没坏，其实一直没对」）
+
+| # | 现象 | 根因 |
+|---|---|---|
+| 1 | 26 分钟长片切成 810 段，每段只剩 3px，每段各自贴一张 48px 的帧 → 满屏竖条纹 | `clipHTML()` 对每一段单独调 `filmCells()`，格子最小 48px 硬压进 3px |
+| 2 | 媒体池 mp3 显示 `0.0s`、无缩略图；`clipAt()` 会把它当视频选出来 | `media.info()` 只看有没有宽高，mp3 宽高=0 却被判成 `video` |
+| 3 | 打开工程后 AI 面板整块空白（只有输入框） | `applyDoc()` 只在「第一次进工程」才打招呼；重开工程 messages 已被清空 |
+
+### 二、改法
+
+| 文件 | 改了什么 |
+|---|---|
+| `app/core/media.py` | 新增 `_kind_of()`：图片扩展名 → 有宽高 → 纯音频，三条按序判；`info()` 改用它 |
+| `app/core/doc.py` | 新增 `_fix_asset_kind()`（幂等）；`load()` 给所有素材补 kind，`add_asset()` 登记/更新时也补 |
+| `app/webapp.py` | `_sync_mcp_state()` 的 assets 补 `kind` 字段（外部 Agent 也要知道哪条是音频） |
+| `app/web/app.js` | ① `clipHTML()` 加 `narrow`（宽 < 30px）分支：不画逐帧格子；② 新增 `laneFilm()` 轨道级连续胶片（48px 一格跨段铺，一格问「这一时刻属于哪段、第几秒」）；③ 新增 `ensureThumbs()` + `bridge.thumbs()`，媒体池和窄段终于有图；④ 格子未就绪时先用素材缩略图占位，不再留蓝洞；⑤ `applyDoc()` 改成「面板空就补一句」，不再只在首开时 |
+| `app/web/style.css` | `.clip.narrow`（去边框/圆角/把手/波形）、`.lane-film`（轨道胶片层）、`.clip-fill` |
+| `app/web/index.html` | `?v=20261125z34` |
+
+### 三、验证（真实草稿 `口播录制清理`，810 段 / 1611s）
+
+| 项 | 结果 |
+|---|---|
+| 窄段判定 | `narrow = 805`，`laneFilm` 格子 18 个（48px 一格） |
+| 最小缩放整条轨道 | 连续胶片，无竖条纹 ✅（`r18_final5.png`） |
+| 放大到一段 > 30px | 自动切回逐帧 `filmCells` ✅（`r18_zoomin.png`） |
+| mp3 归位 | `{"kind":"audio","w":0}`，媒体池显示 `0.8s · 音频` ✅ |
+| 媒体池缩略图 | `state.thumbs.a1` 有地址，缩略图正常 ✅ |
+| AI 面板 | `msgs = 1`（有欢迎语），不再空白 ✅ |
+| 播放 / 暂停 | 播放态点=暂停、暂停态点=播放，图标同步 ✅ |
+| 窄段可点选 | `state.selected = c3`，`.clip.sel` = 1 ✅ |
+| 撤销 | `revision 815 / 808 段` 正常回退 ✅ |
+| 时间线设置 | 1080×1920 / 60fps 应用成功并自动关窗；改回 1920×1080 / 30 ✅ |
+| 右键菜单 | 6 项，正常弹出 ✅ |
+| 标记 | `markers` 3 条，`.tl-mark` 3 个，标签显示 ✅，可删 ✅ |
+| 素材库 | 5 个转场（无 / 基础 / 淡入淡出 / 叠化 …）✅ |
+| 渲染耗时 | `renderTimeline()` 810 段 **21.9ms** ✅ |
+| JS 异常 | 0 ✅ |
+
+截图：`out\_shots\r18_final5.png`（整条连续胶片）、`r18_zoomtl.png`（2× 放大）、
+`r18_zoomin.png`（放大后逐帧）、`r18_ed.png`（媒体池 + 缩略图）。
+
+### 四、备份
+
+`media.py.bak-r18`、`doc.py.bak-r18`、`webapp.py.bak-r18`、
+`app.js.bak-r18`、`style.css.bak-r18`、`index.html.bak-r18`
+
+### 五、下轮继续（优先级）
+
+1. 剪映转场 / 滤镜 / 动画映射（`materials.transitions` / `video_effects` / `material_animations`）
+2. 复合片段导入（`subdraft` 递归展开）
+3. 音频轨在真实草稿里只有 3 段 censor beep，波形极小；放大后确认能看清
+4. 多选拖动时所有选中段一起移动的实测
+
+### 六、补充（同一轮收尾）
+
+- 「＋ 新建」（AI 面板新建对话）：以前无条件把 hero（今天想创作什么模板墙）显示出来，
+  工程开着的时候点它就会变成一面和工程无关的模板墙。改成「有工程就留一句提示、不弹模板墙」。
+- `?v=` 已到 `20261125z35`（style.css / agent-icons.js / app.js 三处同步）。
+
+---
+
+## 2026-11-26 · 第十九轮：媒体池可以删了（功能从来没实现过，不是坏了）
+
+用户问「媒体池怎么不能删除啊」。查下来不是坏了 —— 后端 `doc.py` 没有 `remove_asset` 这个 op，
+前端也没有任何入口。这一轮把它补齐，两种删法都给。
+
+### 一、改了什么
+
+| 文件 | 改了什么 |
+|---|---|
+| `app/core/doc.py` | `asset_usage(asset_id)` 返回引用它的片段；`remove_assets(ids, drop_clips)` 带撤销，返回 `{removed, clips}`；空删不留撤销 |
+| `app/webapp.py` | `op()` 新增 `remove_assets` 分支（结果塞进返回值的 `removed`）；新增只读 `asset_usage(ids)`；`window.expose` 补上 `asset_usage` |
+| `app/web/app.js` | `bridge.assetUsage()`；`deleteAssets()` / `removeAssetsNow()` / `forgetAssetCache()`；媒体池 hover 出现 ✕；右键菜单（加到时间线 / 在时间线上定位 / 复制文件名 / 删除）；Ctrl 点选 + Shift 连选 + Del；`state.focusArea` 决定 Del 删素材还是删片段；素材被删但片段还在时画成灰底斜纹 + 「素材已删除」；格子未就绪不再露蓝底（缩略图平铺 / 浅灰底纹） |
+| `app/web/style.css` | `.media-x`（hover 删除按钮）、`.ad-list` / `.ad-note`（引用清单）、`.clip.missing` / `.clip-missing`（缺失素材）、`.clip-fill.clip-loading` / `.clip-fill-repeat`（取帧占位） |
+| `app/web/index.html` | `#media-menu`、`#asset-del-modal`；`?v=20261125z41` |
+| `app/toolcatalog.py` | 新增第 27 个 MCP 工具 `remove_assets(assetIds, dropClips)`，外部 Agent 也能删素材（`tools=27`） |
+
+### 二、两种删法（剪映的两条路都留着）
+
+- **只删素材**：池子里没了，时间线上的片段还在，画成灰底斜纹 + 「素材已删除」（和剪映的缺失素材一样）
+- **素材和片段一起删**：引用它的段一并删掉；有引用时弹确认，列出「哪条素材被几段引用」
+
+没被引用的素材直接删，不弹窗。
+
+### 三、验证（真实草稿 `口播录制清理`，810 段 / 2 素材）
+
+| 项 | 结果 |
+|---|---|
+| `asset_usage` | 视频 125 段引用、censor beep mp3 3 段引用 ✅ |
+| 只删素材（mp3） | 素材 2→1、片段 810 不动、`.clip.missing` = 3 ✅ |
+| 一起删（mp3） | 素材 2→1、片段 810→807 ✅ |
+| 撤销 | 两次都完整回退（素材 2、片段 810）✅ |
+| 只删素材（视频） | 810 段全变缺失素材、`renderTimeline()` 23ms ✅ |
+| 一起删（视频） | 素材 1、片段 685，toast「已删除 1 条素材和 125 段」✅ |
+| 空池 | 「这个文件夹是空的」，底部按钮隐藏 ✅ |
+| 多选 + Del | Ctrl 点选两条 → 弹窗「这 2 条素材…被 3 段引用」✅ |
+| Del 分区 | 焦点在媒体池删素材（810→809 是删片段，反过来验证过）；焦点在时间线删片段 ✅ |
+| 播放中删素材 | 播放不中断、缺失段立刻上灰纹，暂停键正常 ✅ |
+| 悬停 ✕ | 鼠标移上去 `display:grid`，点击弹确认 ✅ |
+| 右键菜单 | 4 项，位置贴边不溢出 ✅ |
+| 渲染耗时 | `renderTimeline()` 810 段 **22ms** ✅ |
+| MCP 工具 | `tools=27`，`remove_assets` 在列；只删 / 连片段删 / 撤销三路离线跑通 ✅ |
+| JS 异常 | 0 ✅ |
+
+截图：`out/t19_modal.png`（引用清单）、`out/t19_hover.png`（悬停 ✕）、
+`out/t19_missing_dense.png`（125 段缺失素材）、`out/t19_media_del2.png`。
+
+### 四、备份
+
+`doc.py.bak-r19`、`webapp.py.bak-r19`、`app.js.bak-r19`、
+`style.css.bak-r19`、`index.html.bak-r19`、`交接文档.md.bak-r19`
+
+### 五、下轮继续
+
+1. 素材库还是空的（转场 / 滤镜 / 特效只有 5 个基础转场），剪映 `EA 2 MATERIALS` 还没吃进来
+2. 删素材时 `state.urls` / `state.proxy` 里的 blob 地址没主动释放（只删了索引），长时间反复导入/删除会有内存滞留
+3. 媒体池还没有排序 / 分组 / 素材重命名
+
+---
+
+## 2026-11-27 · 第二十轮：素材库从「5 个假转场」变成真能用的库
+
+上一轮用户骂得很准：界面里那些转场是假的 —— 每段自己在头尾做 alpha 淡入淡出压在黑底上，
+根本没有两段画面的交叉。这一轮把转场接到 ffmpeg 的 `xfade` 上，滤镜换成真 LUT，特效补了故障/镜头组。
+
+### 一、改了什么
+
+| 文件 | 改了什么 |
+|---|---|
+| `app/core/library.py` | 重写。**55 个转场**（全部映射到 `xfade`，分 基础 / 光效 / 推拉 / 划像 / 图形 / 故障 六组）、**18 个滤镜**（4 个走真 LUT：`film-look-cinematic` / `aces2-rec709` / `canon-log3-709` / `slog3-s709`）、**10 个特效**（新增 色差 / 描边 / 马赛克 / 鱼眼）。旧 id `flash`/`dip` 保留别名，老工程照样渲 |
+| `app/assets/luts/*.cube` | 从 ChatCut 逆向包搬进工程 4 个 LUT（1.1M / 8.4M / 850K / 762K） |
+| `app/core/render.py` | **真转场**：同一轨道首尾相接的片段拼成一段，切口处 `xfade` 交叉；B 段头部先垫 `tpad` 冻结帧，交叉发生在切口**之前**，时间线长度和位置一点不挪。空隙 / 无转场 / 切太长时自动落地成独立 overlay 段。滤镜改成 `filter_parts` / `effect_parts` 图（LUT 用 split→lut3d→blend 按强度混合）。没调色没特效的段不再插 null 节点 |
+| `app/core/render.py` | 超长 `filter_complex`（>24k）自动落成脚本文件走 `-/filter_complex`，修掉 Windows 32k 命令行上限导致的 `WinError 206` |
+| `app/core/lint.py` | `VALID_TRANSITIONS` 改成从素材库推导（64 个），新加转场不用再手动改白名单 |
+| `app/web/app.js` | 素材库按 group 分组（组名做小标题、组内横排）；`FX_CSS` / `EFX_CSS` 补齐 18 个滤镜 + 10 个特效的近似预览；时间线片段左上角画转场角标；转场时长滑条 |
+| `app/web/index.html` | 素材库底部加「时长」滑条（转场时显示），强度滑条按 tab 显隐；`?v=20261125z42` |
+| `app/web/style.css` | 素材库重做：分组小标题、78px 小卡片、每类素材一套缩略图渐变（转场画方向色带、滤镜画色板、特效画质感） |
+| `app/toolcatalog.py` | 新增第 28 个 MCP 工具 `library`：不带参数列清单，带 `kind/id/refs` 直接套到片段上（外部 Agent 也能用转场/滤镜/特效） |
+
+### 二、转场是怎么做到「真」的
+
+原来：每段 `fade in/out` 打在自己身上，两段之间永远隔着一层黑。
+
+现在：`[A][B]xfade=transition=<名>:duration=<t>:offset=<A长-t>`。
+B 段先 `tpad=start_duration=t:start_mode=clone` 把首帧垫 t 秒，这样交叉窗口是 `[切口-t, 切口]`，
+**时间线上 B 的起点不动**，剪出来的总时长和原来一模一样。B 的 `srcStart` 前面有真实素材时优先用真实素材垫，没有才冻结帧。
+
+落地细节：转场时长自动夹在 `min(素材时长, A 时长) * 0.4` 以内；同一轨道连续 24 段纯 cut 会先落地一次，
+避免单条 concat 链过长把 ffmpeg 拖死。
+
+### 三、验证（真实草稿 `口播录制清理`，810 段 / 1611s）
+
+| 项 | 结果 |
+|---|---|
+| 素材库清单 | 55 转场 / 18 滤镜 / 10 特效，6 个转场分组 ✅ |
+| 单个滤镜 / 特效跑 ffmpeg | 18 滤镜 + 10 特效逐个渲染，0 失败 ✅ |
+| 纯 cut 全片渲染 | 810 段，1611.4s，102s 渲完，视频+音频流齐全 ✅ |
+| 带转场全片渲染 | 40 段接不同转场 + LUT/特效，1611.4s，230s 渲完 ✅ |
+| 转场视觉验证 | 红→白闪→绿→左擦→蓝 逐帧采样，过渡窗口内出现中间色 ✅ |
+| 时间线同步验证 | 输出 2.05s 的画面 = 源 4.05s（第二段 srcStart=4），转场不挪位置 ✅ |
+| 多轨叠加 | V2 60% 不透明压在 V1 上，采样色 = 混合值 ✅ |
+| 素材库 UI | 6 组转场 / 4 组滤镜 / 5 组特效，卡片数量对得上 ✅ |
+| 应用转场 | 点「左擦」→ 片段 `transitionIn=wipeleft`、`transitionDuration=0.5` ✅ |
+| 播放 / 暂停 | 播放态点=暂停、暂停态点=播放 ✅ |
+| JS 异常 | 0 ✅ |
+
+截图：`out/t21_lib2.png`（转场库分组）、`out/t21_filter.png`（滤镜库）、`out/t21_effect.png`（特效库）、
+`out/t21_xfade_strip.png`（红→白→绿→蓝 的转场逐帧）。
+
+### 四、备份
+
+`library.py.bak-r21`、`render.py.bak-r20`（本轮改前的版本）、`lint.py.bak-r20`、
+`app.js.bak-r19`、`style.css.bak-r19`、`index.html.bak-r19`、`交接文档.md.bak-r21`
+
+### 五、下轮继续
+
+1. 素材库还缺「动画」（入场 / 出场 / 循环），剪映那栏是 `material_animations`
+2. 转场目前只作用于主轨相邻段；画中画轨的段间转场还没接
+3. 转场缩略图是 CSS 渐变示意，不是真画面预览（hover 播放真效果还没做）
+4. LUT 只有 4 个，剪映 `EA 2 MATERIALS` 里的滤镜还没抽
+

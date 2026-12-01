@@ -1,0 +1,1615 @@
+{
+  "project": "<REPO>\\dist\\RefCut-验证包\\多轨演示 飘柔直播切片.refcut",
+  "model": "ag/agnes-3.0-flash",
+  "acp": {
+    "seconds": 5.9,
+    "native": true,
+    "tools": true,
+    "session": "01a222e1-220d-7452-b36e-581d7d938c97"
+  },
+  "steps": {
+    "1_project": {
+      "ask": "用 read_project 看当前工程，只回答：几条轨道、几条片段、总时长多少秒。不要改任何东西。最多调 1 次工具。",
+      "before": {
+        "duration": 183.267,
+        "clips": 78,
+        "revision": 18
+      },
+      "seconds": 12.9,
+      "reply": "6 条轨道、78 个片段，总时长 183.3 秒。未做任何修改。",
+      "stop": "end_turn",
+      "cancelled": false,
+      "ok_agent": true,
+      "after": {
+        "duration": 183.267,
+        "clips": 78,
+        "revision": 18
+      },
+      "tool_log": [
+        {
+          "id": "call_55059109b9eb4adbb9cc07e0",
+          "name": "read_project",
+          "status": "completed"
+        }
+      ],
+      "mcp": [
+        {
+          "name": "read_project",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "detail": "reply='6 条轨道、78 个片段，总时长 183.3 秒。未做任何修改。' tools=['read_project']"
+    },
+    "2_understand": {
+      "ask": "看这段直播的台词，找出情绪最冲、最适合做切片的 3 个时间段。先 read_script 或 find_transcript，再回答；每段给起止秒和一句原话。最多调 4 次工具。",
+      "before": {
+        "duration": 183.267,
+        "clips": 78,
+        "revision": 18
+      },
+      "seconds": 8.3,
+      "reply": "整段看下来，情绪最冲的 3 个时间段：\n\n1. **0–5 秒**——开场就开炮：「来哪鸡巴有飘柔，咱也不用管飘柔了，对不对？将军。」脏字开头，冲突感最强，适合直接做切片开头钩子。\n2. **36–51 秒**——「大将军来我这儿要吃的有吃的，要喝的有喝的，要美女给美女，要男的给男的……他已经走不了了，兄弟。」语气最膨胀，「要美女给美女」是全场最炸的点。\n3. **187–197 秒**——和聪明彻底闹掰那段：「别扯犊子了，我他妈恨他一辈子纯小人……个子挺大，人挺小。」破口大骂 + 人身攻击，情绪最烈，适合做收尾爆点。\n\n经验：找切片点先看脏字和骂人句，情绪强度最高。",
+      "stop": "end_turn",
+      "cancelled": false,
+      "ok_agent": true,
+      "after": {
+        "duration": 183.267,
+        "clips": 78,
+        "revision": 18
+      },
+      "tool_log": [
+        {
+          "id": "call_675b5ebf06ef4247b072f3af",
+          "name": "read_script",
+          "status": "completed"
+        }
+      ],
+      "mcp": [
+        {
+          "name": "read_project",
+          "ok": true
+        },
+        {
+          "name": "read_script",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "detail": "used=['read_script'] ranges=['0', '5', '36', '51', '187', '197'] reply='整段看下来，情绪最冲的 3 个时间段：\\n\\n1. **0–5 秒**——开场就开炮：「来哪鸡巴有飘柔，咱也不用管飘柔了，对不对？将军。」脏字开头，冲突感最强，适合直接做切片开头钩子。\\n2. **36–51 秒**——「大将军来我这儿要吃的有吃的，要喝的有喝的，要美女给美女，要男的给'"
+    },
+    "3_edit": {
+      "ask": "把 V1 轨第二段（c3，40–136 秒）缩短 2 秒，然后让 V1 后面那段自动向前补齐。用 edit_item 改 c3 的 duration=94，再用 close_gaps(track=\"V1\")。只调这两个工具，改完直接说结果，不要 undo。",
+      "before": {
+        "duration": 183.267,
+        "clips": 78,
+        "revision": 18
+      },
+      "seconds": 8.3,
+      "reply": "已改好：第二段从 96 秒缩到 94 秒，后面那段自动前移 2 秒，总时长 181.3 秒。",
+      "stop": "end_turn",
+      "cancelled": false,
+      "ok_agent": true,
+      "after": {
+        "duration": 181.267,
+        "clips": 78,
+        "revision": 21
+      },
+      "tool_log": [
+        {
+          "id": "call_93677a95da314272b6036471",
+          "name": "edit_item",
+          "status": "completed"
+        },
+        {
+          "id": "call_da9bc61fa7d84812b19d6657",
+          "name": "close_gaps",
+          "status": "completed"
+        }
+      ],
+      "mcp": [
+        {
+          "name": "read_project",
+          "ok": true
+        },
+        {
+          "name": "read_script",
+          "ok": true
+        },
+        {
+          "name": "edit_item",
+          "ok": true
+        },
+        {
+          "name": "close_gaps",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "detail": "c3=94.00s c4.start=134.00s dur=181.27"
+    },
+    "4_package": {
+      "ask": "在 150 秒处加三样东西：1) 字幕“测试包装”，持续 3 秒（add_text）；2) 贴纸素材 a201 放到 V2 轨道 150 秒起、长 4 秒（add_clips，ranges 用 0–4）；3) 音效素材 a202 放到 A1 轨道 150 秒起、取原声 0–3 秒（add_clips）。三样都加完就停，不要检查、不要 undo。",
+      "before": {
+        "duration": 183.267,
+        "clips": 78,
+        "revision": 18
+      },
+      "seconds": 4.6,
+      "reply": "三样都加好了：字幕「测试包装」150 秒起 3 秒、贴纸 150 秒起 4 秒、音效 150 秒起 3 秒。",
+      "stop": "end_turn",
+      "cancelled": false,
+      "ok_agent": true,
+      "after": {
+        "duration": 183.267,
+        "clips": 81,
+        "revision": 21
+      },
+      "tool_log": [
+        {
+          "id": "call_d28e5d3813f0489b80515cef",
+          "name": "add_text",
+          "status": "completed"
+        },
+        {
+          "id": "call_92cbf54bef5447ab82bcc32c",
+          "name": "add_clips",
+          "status": "completed"
+        },
+        {
+          "id": "call_7e7fc38089b14042ac8102e1",
+          "name": "add_clips",
+          "status": "completed"
+        }
+      ],
+      "mcp": [
+        {
+          "name": "read_project",
+          "ok": true
+        },
+        {
+          "name": "read_script",
+          "ok": true
+        },
+        {
+          "name": "edit_item",
+          "ok": true
+        },
+        {
+          "name": "close_gaps",
+          "ok": true
+        },
+        {
+          "name": "add_text",
+          "ok": true
+        },
+        {
+          "name": "add_clips",
+          "ok": true
+        },
+        {
+          "name": "add_clips",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "detail": "text=['c207'] sticker=['c208'] sfx=['c209'] ui="
+    },
+    "5_selfcheck": {
+      "ask": "lint_check 自检并修复",
+      "seconds": 52.2,
+      "reply": "修好了：开头 0–2 秒那条字幕位置偏右、文字超出画布，已把它水平居中对齐，复查已 clean。\n\n经验：text-out-of-canvas 多为 x 偏移过界，改回 0.5 居中即可。",
+      "stop": "end_turn",
+      "tool_log": [
+        {
+          "id": "call_1b6c15c199d943dea6181201",
+          "name": "lint_check",
+          "status": "completed"
+        },
+        {
+          "id": "call_9ba5838148ec45cf98cd2a1a",
+          "name": "inspect_item",
+          "status": "completed"
+        },
+        {
+          "id": "call_61afa3bd871945aa8b90f807",
+          "name": "edit_item",
+          "status": "completed"
+        },
+        {
+          "id": "call_315e81b4306742f9b725113e",
+          "name": "lint_check",
+          "status": "completed"
+        }
+      ],
+      "mcp": [
+        {
+          "name": "read_project",
+          "ok": true
+        },
+        {
+          "name": "read_script",
+          "ok": true
+        },
+        {
+          "name": "edit_item",
+          "ok": true
+        },
+        {
+          "name": "close_gaps",
+          "ok": true
+        },
+        {
+          "name": "add_text",
+          "ok": true
+        },
+        {
+          "name": "add_clips",
+          "ok": true
+        },
+        {
+          "name": "add_clips",
+          "ok": true
+        },
+        {
+          "name": "lint_check",
+          "ok": true
+        },
+        {
+          "name": "inspect_item",
+          "ok": true
+        },
+        {
+          "name": "edit_item",
+          "ok": true
+        },
+        {
+          "name": "lint_check",
+          "ok": true
+        }
+      ],
+      "before": {
+        "x": 1.8,
+        "id": "c130"
+      },
+      "after": {
+        "x": 0.5,
+        "revision": 20
+      },
+      "ok": true,
+      "detail": "lint_tools=2 x=0.5 issues=0"
+    },
+    "6_continuous": {
+      "ask": "把 V1 第二段开头 3 秒剪掉（cut_ranges，时间线 40–43 秒），剪完用 lint_check 检查一遍；有问题就修，没问题就告诉我新的总时长。最多调 4 次工具。",
+      "before": {
+        "duration": 183.267,
+        "clips": 78,
+        "revision": 18
+      },
+      "seconds": 6.1,
+      "reply": "已剪掉第 40–43 秒，检查无问题，新总时长 180.3 秒。",
+      "stop": "end_turn",
+      "cancelled": false,
+      "ok_agent": true,
+      "after": {
+        "duration": 180.267,
+        "clips": 77,
+        "revision": 20
+      },
+      "tool_log": [
+        {
+          "id": "call_e55f968fe2ca4d54a93fcc39",
+          "name": "cut_ranges",
+          "status": "completed"
+        },
+        {
+          "id": "call_6068386c365e444a89ee3278",
+          "name": "lint_check",
+          "status": "completed"
+        }
+      ],
+      "mcp": [
+        {
+          "name": "read_project",
+          "ok": true
+        },
+        {
+          "name": "read_script",
+          "ok": true
+        },
+        {
+          "name": "edit_item",
+          "ok": true
+        },
+        {
+          "name": "close_gaps",
+          "ok": true
+        },
+        {
+          "name": "add_text",
+          "ok": true
+        },
+        {
+          "name": "add_clips",
+          "ok": true
+        },
+        {
+          "name": "add_clips",
+          "ok": true
+        },
+        {
+          "name": "lint_check",
+          "ok": true
+        },
+        {
+          "name": "inspect_item",
+          "ok": true
+        },
+        {
+          "name": "edit_item",
+          "ok": true
+        },
+        {
+          "name": "lint_check",
+          "ok": true
+        },
+        {
+          "name": "cut_ranges",
+          "ok": true
+        },
+        {
+          "name": "lint_check",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "detail": "tools=['cut_ranges', 'lint_check'] dur=180.27 (183.27) issues=0"
+    },
+    "7_cancel": {
+      "ok": true,
+      "seconds": 3.5,
+      "cancelled": true,
+      "cancel_reply": "停在这一步了。已经改过的都留在工程里，可以撤销。",
+      "alive": true,
+      "reply2": "总时长 183.3 秒。",
+      "detail": "cancelled=True alive=True reply2='总时长 183.3 秒。'"
+    }
+  },
+  "events": [
+    {
+      "type": "thinking",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "tool",
+      "name": "read_project",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "read_project",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "thinking",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "tool",
+      "name": "read_script",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "read_script",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "thinking",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "tool",
+      "name": "edit_item",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "edit_item",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "tool",
+      "name": "close_gaps",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "close_gaps",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "thinking",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "tool",
+      "name": "add_text",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "add_text",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "tool",
+      "name": "add_clips",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "add_clips",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "tool",
+      "name": "add_clips",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "add_clips",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "thinking",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "tool",
+      "name": "lint_check",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "lint_check",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "tool",
+      "name": "inspect_item",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "inspect_item",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "tool",
+      "name": "edit_item",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "edit_item",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "tool",
+      "name": "lint_check",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "lint_check",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "thinking",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "tool",
+      "name": "cut_ranges",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "cut_ranges",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "tool",
+      "name": "lint_check",
+      "status": "in_progress",
+      "ok": null
+    },
+    {
+      "type": "tool_done",
+      "name": "lint_check",
+      "status": null,
+      "ok": true
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "thinking",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "thinking",
+      "name": null,
+      "status": null,
+      "ok": null
+    },
+    {
+      "type": "delta",
+      "name": null,
+      "status": null,
+      "ok": null
+    }
+  ],
+  "mcp_calls": [
+    {
+      "id": "ca4b02d431c2",
+      "ok": true,
+      "name": "read_project",
+      "result": {
+        "ok": true,
+        "text": "# 多轨演示 飘柔直播切片\n画布 1280×720 · 30fps · 总长 183.3 秒 · 版本 r18\n轨道 6 条 · 片段 78 个 · 素材 3 个\n\n## 轨道\n- V1（video）3 段\n- V2（video）1 段\n- V3（video）1 段\n- A1（audio）1 段\n- A2（audio）1 段\n- T1（text）71 段\n\n## 片段\n……还有 78 个；要看某一段用 scope=local + from/to，或 find_clips。\n\n## 素材\n- a1  飘柔直接宣告倒闭？大将军扎根东东电竞！ 大将军来到东东电竞观摩开庭，吃住招待齐全乐不思蜀，扬言不回西安，主播调侃近乎收编，还爆出和大聪明彻底闹掰。@东东电竞.mp4  203.3s  [已转写]\n- a201  多轨贴纸.png  0.0s\n- a202  演示音乐.wav  60.0s\n\n## 标记\n- 0.00s 开场钩子\n- 95.13s 转折\n- 0.00s 开场\n- 40.00s 第一次转折\n- 120.00s 音乐切换",
+        "name": "多轨演示 飘柔直播切片",
+        "fps": 30.0,
+        "width": 1280,
+        "height": 720,
+        "duration": 183.267,
+        "revision": 18,
+        "scope": "overview",
+        "clipCount": 78,
+        "returnedClips": 0,
+        "assetCount": 3,
+        "trackCount": 6,
+        "tracks": [
+          {
+            "id": "V1",
+            "kind": "video",
+            "name": "V1",
+            "muted": false,
+            "hidden": false,
+            "locked": false,
+            "volume": 1.0,
+            "clipCount": 3
+          },
+          {
+            "id": "V2",
+            "kind": "video",
+            "name": "V2 贴纸",
+            "muted": false,
+            "hidden": false,
+            "locked": false,
+            "volume": 1.0,
+            "clipCount": 1
+          },
+          {
+            "id": "V3",
+            "kind": "video",
+            "name": "V3 画中画",
+            "muted": false,
+            "hidden": false,
+            "locked": false,
+            "volume": 1.0,
+            "clipCount": 1
+          },
+          {
+            "id": "A1",
+            "kind": "audio",
+            "name": "A1",
+            "muted": false,
+            "hidden": false,
+            "locked": false,
+            "volume": 1.0,
+            "clipCount": 1
+          },
+          {
+            "id": "A2",
+            "kind": "audio",
+            "name": "A2 氛围",
+            "muted": false,
+            "hidden": false,
+            "locked": false,
+            "volume": 1.0,
+            "clipCount": 1
+          },
+          {
+            "id": "T1",
+            "kind": "text",
+            "name": "T1",
+            "muted": false,
+            "hidden": false,
+            "locked": false,
+            "volume": 1.0,
+            "clipCount": 71
+          }
+        ],
+        "clips": [],
+        "assets": [
+          {
+            "id": "a1",
+            "name": "飘柔直接宣告倒闭？大将军扎根东东电竞！ 大将军来到东东电竞观摩开庭，吃住招待齐全乐不思蜀，扬言不回西安，主播调侃近乎收编，还爆出和大聪明彻底闹掰。@东东电竞.mp4",
+            "path": "<MEDIA_DIR>\\ytf\\飘柔直接宣告倒闭？大将军扎根东东电竞！ 大将军来到东东电竞观摩开庭，吃住招待齐全乐不思蜀，扬言不回西安，主播调侃近乎收编，还爆出和大聪明彻底闹掰。@东东电竞.mp4",
+            "duration": 203.267,
+            "width": 1280,
+            "height": 720,
+            "fps": 30.0,
+            "hasAudio": true,
+            "role": "",
+            "hasTranscript": true
+          },
+          {
+            "id": "a201",
+            "name": "多轨贴纸.png",
+            "path": "<REPO>\\dist\\RefCut-验证包\\多轨素材\\多轨贴纸.png",
+            "duration": 0.0,
+            "width": 720,
+            "height": 720,
+            "fps": 25.0,
+            "hasAudio": false,
+            "role": "",
+            "hasTranscript": false
+          },
+          {
+            "id": "a202",
+            "name": "演示音乐.wav",
+            "path": "<REPO>\\dist\\RefCut-验证包\\多轨素材\\演示音乐.wav",
+            "duration": 60.0,
+            "width": 0,
+            "height": 0,
+            "fps": 30.0,
+            "hasAudio": true,
+            "role": "",
+            "hasTranscript": false
+          }
+        ],
+        "markers": [
+          {
+            "id": "m128",
+            "t": 0.0,
+            "label": "开场钩子"
+          },
+          {
+            "id": "m129",
+            "t": 95.133,
+            "label": "转折"
+          },
+          {
+            "id": "m200",
+            "t": 0.0,
+            "label": "开场"
+          },
+          {
+            "id": "m201",
+            "t": 40.0,
+            "label": "第一次转折"
+          },
+          {
+            "id": "m202",
+            "t": 120.0,
+            "label": "音乐切换"
+          }
+        ],
+        "recentOps": [],
+        "tool": "read_project"
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": null
+      }
+    },
+    {
+      "id": "6a8a639808d3",
+      "ok": true,
+      "name": "read_script",
+      "result": {
+        "ok": true,
+        "text": "# 台词（删掉一行 = 删掉那句话）\n\n[00:00.00] （男）反正就是让他乐不思蜀就行了。\n[00:02.59] （男）现在也是坐在我旁边了，非常开心。现在就是。\n[00:05.72] （男）来哪鸡巴有飘柔，咱也不用管飘柔了，对不对？将军。\n[00:08.93] （男）管啥飘柔啊，在这天天陪我直播不停吗？我直播完了，礼物给你分一半。可以啊，你没毛病吧？毛病行，兄弟。\n[00:16.10] （女）真分两分。\n[00:18.12] （男）ok兄兄弟来通电通电全网啊，飘柔已倒闭。\n[00:22.10] （男）没什么好说的。\n[00:23.15] （女）老大已经老大已经在哎，我兄弟兄弟来了来了来了。这个说白了啊，现在已经在东东电竞待三天了，明天也不走，后天也不走啊。\n[00:34.09] （男）还是那句话已经乐不思蜀了。\n[00:36.14] （男）大将军来我这儿要吃的有吃的，要喝的有喝的，要美女给美女要要男的，要给男的，你知道吗？反正就是。\n[00:43.90] （男）说是来学学了，反正就是不走了，兄弟已经不走了。\n[00:48.64] （男）他已经走不了了，兄弟。\n[00:51.13] （女）没毛病吧。\n[00:52.27] （男）。\n[00:53.72] （男）啊，乐不思蜀了，已经。\n[00:56.48] （男）哎，没办法，兄弟们，主要是主要是人家来了东东电你发现东东丽气确实好。\n[01:04.11] （混）不想走了，感谢感谢悠悠XI送的抖音号啊，感谢感谢感谢羡慕吗？\n[01:10.08] （男）哎呀，我靠，都给他送。\n[01:11.91] （混）感谢蒙牛羡慕死狼，兄弟，羡慕死郎。\n[01:16.89] （男）现在已经那啥了。\n[01:18.94] （混）人过来学习了，一直大将军来了第一天就跟我说。\n[01:22.90] （男）哎，啥时候开庭啊，我在你旁边学习一下，本来我就寻思你赶紧走吧，我今天都不播了。\n[01:28.17] （男）结果我来一句，明天也行。\n[01:29.93] （女）反正就是他他必须得他必须得看。\n[01:35.68] （男）他必须得看全程观摩一下。哎呀。\n[01:38.85] （女）嗯。\n[01:40.26] （男）没毛病，来好吧。\n[01:42.88] （男）收边也不收边吗？兄弟，只要咱说白了。\n[01:46.67] （男）把他的主主要这个核心人物留在淮南也回不去了。老铁，这也回不去西安了。\n[01:52.82] （男）搞搞了，对吧？\n[01:54.11] （男）有软禁了，这差不多了，也就等于收边了。\n[01:58.00] （女）明天就回西安了，兄弟，哎呀，我去。\n[02:05.21] （男）我也没有说非法拘禁，只是说他来这玩的好，对吧？又有聊天的，又能喝又能吃，要啥给他啥，这个淮南留下了啊。\n[02:14.38] （男）不让他走了不让他走了。\n[02:18.20] （男）来来来来来来来。\n[02:20.97] （混）榜一要开庭，不是榜一咋又开庭了？\n[02:24.20] （男）来开庭的抢先连麦一下啊。\n[02:26.37] （男）少勺电竞那个事是吧？我去跟勺勺电竞打个电话。\n[02:30.88] （混）少少点睛开庭明星。\n[02:34.00] （男）哎呀，我兄弟哪个明星吧，你就说吧。\n[02:37.63] （男）少勺电睛是吧？\n[02:39.62] （男）我联系啊。\n[02:40.58] （女）喂，维哥。\n[02:42.06] （男）呃，来来直播间。\n[02:43.59] （男）感谢王子啊，感谢Z家电竞负责人，感谢感谢感谢感谢哦感谢。\n[02:47.55] （男）小小婷还来开庭吗？小小婷小小婷已经找不到这个人了，这大聪明是谁呀啊？\n[02:52.64] （混）这大聪明谁呀？应该是本人。\n[02:55.86] （男）这大聪明干啥呀？这大聪明还来吗？大聪明干啥呀？大聪明是他吗？我跟他发个消息啊，对了，我俩闹掰了，没微信啊，兄哥没微信了。\n[03:04.34] （男）那关系好啦。\n[03:07.06] （混）别扯犊子了，我他喝酒了，，我他妈恨他一辈子纯小人，你知道吗？\n[03:12.65] （男）找的脑脑子挺大，一个大挺大个儿。\n[03:15.73] （男）知道吗？个子挺大，人挺小。\n[03:18.69] （男）我不认识啊。\n[03:20.81] （女）。\n\n把你要删的行去掉，然后把完整内容用 apply_script 传回来。",
+        "script": "# 台词（删掉一行 = 删掉那句话）\n\n[00:00.00] （男）反正就是让他乐不思蜀就行了。\n[00:02.59] （男）现在也是坐在我旁边了，非常开心。现在就是。\n[00:05.72] （男）来哪鸡巴有飘柔，咱也不用管飘柔了，对不对？将军。\n[00:08.93] （男）管啥飘柔啊，在这天天陪我直播不停吗？我直播完了，礼物给你分一半。可以啊，你没毛病吧？毛病行，兄弟。\n[00:16.10] （女）真分两分。\n[00:18.12] （男）ok兄兄弟来通电通电全网啊，飘柔已倒闭。\n[00:22.10] （男）没什么好说的。\n[00:23.15] （女）老大已经老大已经在哎，我兄弟兄弟来了来了来了。这个说白了啊，现在已经在东东电竞待三天了，明天也不走，后天也不走啊。\n[00:34.09] （男）还是那句话已经乐不思蜀了。\n[00:36.14] （男）大将军来我这儿要吃的有吃的，要喝的有喝的，要美女给美女要要男的，要给男的，你知道吗？反正就是。\n[00:43.90] （男）说是来学学了，反正就是不走了，兄弟已经不走了。\n[00:48.64] （男）他已经走不了了，兄弟。\n[00:51.13] （女）没毛病吧。\n[00:52.27] （男）。\n[00:53.72] （男）啊，乐不思蜀了，已经。\n[00:56.48] （男）哎，没办法，兄弟们，主要是主要是人家来了东东电你发现东东丽气确实好。\n[01:04.11] （混）不想走了，感谢感谢悠悠XI送的抖音号啊，感谢感谢感谢羡慕吗？\n[01:10.08] （男）哎呀，我靠，都给他送。\n[01:11.91] （混）感谢蒙牛羡慕死狼，兄弟，羡慕死郎。\n[01:16.89] （男）现在已经那啥了。\n[01:18.94] （混）人过来学习了，一直大将军来了第一天就跟我说。\n[01:22.90] （男）哎，啥时候开庭啊，我在你旁边学习一下，本来我就寻思你赶紧走吧，我今天都不播了。\n[01:28.17] （男）结果我来一句，明天也行。\n[01:29.93] （女）反正就是他他必须得他必须得看。\n[01:35.68] （男）他必须得看全程观摩一下。哎呀。\n[01:38.85] （女）嗯。\n[01:40.26] （男）没毛病，来好吧。\n[01:42.88] （男）收边也不收边吗？兄弟，只要咱说白了。\n[01:46.67] （男）把他的主主要这个核心人物留在淮南也回不去了。老铁，这也回不去西安了。\n[01:52.82] （男）搞搞了，对吧？\n[01:54.11] （男）有软禁了，这差不多了，也就等于收边了。\n[01:58.00] （女）明天就回西安了，兄弟，哎呀，我去。\n[02:05.21] （男）我也没有说非法拘禁，只是说他来这玩的好，对吧？又有聊天的，又能喝又能吃，要啥给他啥，这个淮南留下了啊。\n[02:14.38] （男）不让他走了不让他走了。\n[02:18.20] （男）来来来来来来来。\n[02:20.97] （混）榜一要开庭，不是榜一咋又开庭了？\n[02:24.20] （男）来开庭的抢先连麦一下啊。\n[02:26.37] （男）少勺电竞那个事是吧？我去跟勺勺电竞打个电话。\n[02:30.88] （混）少少点睛开庭明星。\n[02:34.00] （男）哎呀，我兄弟哪个明星吧，你就说吧。\n[02:37.63] （男）少勺电睛是吧？\n[02:39.62] （男）我联系啊。\n[02:40.58] （女）喂，维哥。\n[02:42.06] （男）呃，来来直播间。\n[02:43.59] （男）感谢王子啊，感谢Z家电竞负责人，感谢感谢感谢感谢哦感谢。\n[02:47.55] （男）小小婷还来开庭吗？小小婷小小婷已经找不到这个人了，这大聪明是谁呀啊？\n[02:52.64] （混）这大聪明谁呀？应该是本人。\n[02:55.86] （男）这大聪明干啥呀？这大聪明还来吗？大聪明干啥呀？大聪明是他吗？我跟他发个消息啊，对了，我俩闹掰了，没微信啊，兄哥没微信了。\n[03:04.34] （男）那关系好啦。\n[03:07.06] （混）别扯犊子了，我他喝酒了，，我他妈恨他一辈子纯小人，你知道吗？\n[03:12.65] （男）找的脑脑子挺大，一个大挺大个儿。\n[03:15.73] （男）知道吗？个子挺大，人挺小。\n[03:18.69] （男）我不认识啊。\n[03:20.81] （女）。\n\n把你要删的行去掉，然后把完整内容用 apply_script 传回来。",
+        "count": 54,
+        "assetId": "a1",
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 2.0,
+            "text": "反正就是让他乐不思蜀就行了。",
+            "gender": "男",
+            "f0": 118
+          },
+          {
+            "start": 2.59,
+            "end": 5.14,
+            "text": "现在也是坐在我旁边了，非常开心。现在就是。",
+            "gender": "男",
+            "f0": 112
+          },
+          {
+            "start": 5.72,
+            "end": 8.41,
+            "text": "来哪鸡巴有飘柔，咱也不用管飘柔了，对不对？将军。",
+            "gender": "男",
+            "f0": 125
+          },
+          {
+            "start": 8.93,
+            "end": 15.56,
+            "text": "管啥飘柔啊，在这天天陪我直播不停吗？我直播完了，礼物给你分一半。可以啊，你没毛病吧？毛病行，兄弟。",
+            "gender": "男",
+            "f0": 137
+          },
+          {
+            "start": 16.1,
+            "end": 16.74,
+            "text": "真分两分。",
+            "gender": "女",
+            "f0": 250
+          },
+          {
+            "start": 18.12,
+            "end": 21.69,
+            "text": "ok兄兄弟来通电通电全网啊，飘柔已倒闭。",
+            "gender": "男",
+            "f0": 133
+          },
+          {
+            "start": 22.1,
+            "end": 22.61,
+            "text": "没什么好说的。",
+            "gender": "男",
+            "f0": 114
+          },
+          {
+            "start": 23.15,
+            "end": 33.63,
+            "text": "老大已经老大已经在哎，我兄弟兄弟来了来了来了。这个说白了啊，现在已经在东东电竞待三天了，明天也不走，后天也不走啊。",
+            "gender": "女",
+            "f0": 165,
+            "genderSpans": [
+              {
+                "start": 23.15,
+                "end": 31.65,
+                "gender": "女"
+              },
+              {
+                "start": 31.65,
+                "end": 33.63,
+                "gender": "男"
+              }
+            ]
+          },
+          {
+            "start": 34.09,
+            "end": 35.56,
+            "text": "还是那句话已经乐不思蜀了。",
+            "gender": "男",
+            "f0": 133
+          },
+          {
+            "start": 36.14,
+            "end": 43.31,
+            "text": "大将军来我这儿要吃的有吃的，要喝的有喝的，要美女给美女要要男的，要给男的，你知道吗？反正就是。",
+            "gender": "男",
+            "f0": 125
+          },
+          {
+            "start": 43.9,
+            "end": 47.06,
+            "text": "说是来学学了，反正就是不走了，兄弟已经不走了。",
+            "gender": "男",
+            "f0": 132
+          },
+          {
+            "start": 48.64,
+            "end": 50.66,
+            "text": "他已经走不了了，兄弟。",
+            "gender": "男",
+            "f0": 148
+          },
+          {
+            "start": 51.13,
+            "end": 51.88,
+            "text": "没毛病吧。",
+            "gender": "女",
+            "f0": 157
+          },
+          {
+            "start": 52.27,
+            "end": 52.89,
+            "text": "。",
+            "gender": "男",
+            "f0": 152
+          },
+          {
+            "start": 53.72,
+            "end": 55.68,
+            "text": "啊，乐不思蜀了，已经。",
+            "gender": "男",
+            "f0": 149
+          },
+          {
+            "start": 56.48,
+            "end": 63.28,
+            "text": "哎，没办法，兄弟们，主要是主要是人家来了东东电你发现东东丽气确实好。",
+            "gender": "男",
+            "f0": 129,
+            "genderSpans": [
+              {
+                "start": 56.48,
+                "end": 57.98,
+                "gender": "女"
+              },
+              {
+                "start": 57.98,
+                "end": 63.28,
+                "gender": "男"
+              }
+            ]
+          },
+          {
+            "start": 64.11,
+            "end": 69.55,
+            "text": "不想走了，感谢感谢悠悠XI送的抖音号啊，感谢感谢感谢羡慕吗？",
+            "gender": "混",
+            "f0": 184,
+            "genderSpans": [
+              {
+                "start": 64.11,
+                "end": 67.61,
+                "gender": "女"
+              },
+              {
+                "start": 67.61,
+                "end": 69.55,
+                "gender": "男"
+              }
+            ]
+          },
+          {
+            "start": 70.08,
+            "end": 71.48,
+            "text": "哎呀，我靠，都给他送。",
+            "gender": "男",
+            "f0": 139
+          },
+          {
+            "start": 71.91,
+            "end": 76.48,
+            "text": "感谢蒙牛羡慕死狼，兄弟，羡慕死郎。",
+            "gender": "混",
+            "f0": 165,
+            "genderSpans": [
+              {
+                "start": 71.91,
+                "end": 74.41,
+                "gender": "女"
+              },
+              {
+                "start": 74.41,
+                "end": 76.48,
+                "gender": "男"
+              }
+            ]
+          },
+          {
+            "start": 76.89,
+            "end": 78.18,
+            "text": "现在已经那啥了。",
+            "gender": "男",
+            "f0": 137
+          },
+          {
+            "start": 78.94,
+            "end": 82.34,
+            "text": "人过来学习了，一直大将军来了第一天就跟我说。",
+            "gender": "混",
+            "f0": 155
+          },
+          {
+            "start": 82.9,
+            "end": 87.69,
+            "text": "哎，啥时候开庭啊，我在你旁边学习一下，本来我就寻思你赶紧走吧，我今天都不播了。",
+            "gender": "男",
+            "f0": 116
+          },
+          {
+            "start": 88.17,
+            "end": 89.57,
+            "text": "结果我来一句，明天也行。",
+            "gender": "男",
+            "f0": 136
+          },
+          {
+            "start": 89.93,
+            "end": 94.72,
+            "text": "反正就是他他必须得他必须得看。",
+            "gender": "女",
+            "f0": 166
+          },
+          {
+            "start": 95.68,
+            "end": 98.29,
+            "text": "他必须得看全程观摩一下。哎呀。",
+            "gender": "男",
+            "f0": 145
+          },
+          {
+            "start": 98.85,
+            "end": 99.9,
+            "text": "嗯。",
+            "gender": "女",
+            "f0": 192
+          },
+          {
+            "start": 100.26,
+            "end": 102.51,
+            "text": "没毛病，来好吧。",
+            "gender": "男",
+            "f0": 146
+          },
+          {
+            "start": 102.88,
+            "end": 106.3,
+            "text": "收边也不收边吗？兄弟，只要咱说白了。",
+            "gender": "男",
+            "f0": 135
+          },
+          {
+            "start": 106.67,
+            "end": 112.3,
+            "text": "把他的主主要这个核心人物留在淮南也回不去了。老铁，这也回不去西安了。",
+            "gender": "男",
+            "f0": 121
+          },
+          {
+            "start": 112.82,
+            "end": 113.75,
+            "text": "搞搞了，对吧？",
+            "gender": "男",
+            "f0": 119
+          },
+          {
+            "start": 114.11,
+            "end": 116.74,
+            "text": "有软禁了，这差不多了，也就等于收边了。",
+            "gender": "男",
+            "f0": 107
+          },
+          {
+            "start": 118.0,
+            "end": 124.25,
+            "text": "明天就回西安了，兄弟，哎呀，我去。",
+            "gender": "女",
+            "f0": 193,
+            "genderSpans": [
+              {
+                "start": 118.0,
+                "end": 122.5,
+                "gender": "女"
+              },
+              {
+                "start": 122.5,
+                "end": 124.25,
+                "gender": "男"
+              }
+            ]
+          },
+          {
+            "start": 125.21,
+            "end": 132.89,
+            "text": "我也没有说非法拘禁，只是说他来这玩的好，对吧？又有聊天的，又能喝又能吃，要啥给他啥，这个淮南留下了啊。",
+            "gender": "男",
+            "f0": 132,
+            "genderSpans": [
+              {
+                "start": 125.21,
+                "end": 126.71,
+                "gender": "女"
+              },
+              {
+                "start": 126.71,
+                "end": 132.89,
+                "gender": "男"
+              }
+            ]
+          },
+          {
+            "start": 134.38,
+            "end": 135.93,
+            "text": "不让他走了不让他走了。",
+            "gender": "男",
+            "f0": 113
+          },
+          {
+            "start": 138.2,
+            "end": 139.74,
+            "text": "来来来来来来来。",
+            "gender": "男",
+            "f0": 131
+          },
+          {
+            "start": 140.97,
+            "end": 143.8,
+            "text": "榜一要开庭，不是榜一咋又开庭了？",
+            "gender": "混",
+            "f0": 150
+          },
+          {
+            "start": 144.2,
+            "end": 146.0,
+            "text": "来开庭的抢先连麦一下啊。",
+            "gender": "男",
+            "f0": 152
+          },
+          {
+            "start": 146.37,
+            "end": 149.34,
+            "text": "少勺电竞那个事是吧？我去跟勺勺电竞打个电话。",
+            "gender": "男",
+            "f0": 120
+          },
+          {
+            "start": 150.88,
+            "end": 153.25,
+            "text": "少少点睛开庭明星。",
+            "gender": "混",
+            "f0": 156
+          },
+          {
+            "start": 154.0,
+            "end": 156.76,
+            "text": "哎呀，我兄弟哪个明星吧，你就说吧。",
+            "gender": "男",
+            "f0": 123
+          },
+          {
+            "start": 157.63,
+            "end": 159.24,
+            "text": "少勺电睛是吧？",
+            "gender": "男",
+            "f0": 107
+          },
+          {
+            "start": 159.62,
+            "end": 160.19,
+            "text": "我联系啊。",
+            "gender": "男",
+            "f0": 102
+          },
+          {
+            "start": 160.58,
+            "end": 161.64,
+            "text": "喂，维哥。",
+            "gender": "女",
+            "f0": 166
+          },
+          {
+            "start": 162.06,
+            "end": 163.22,
+            "text": "呃，来来直播间。",
+            "gender": "男",
+            "f0": 143
+          },
+          {
+            "start": 163.59,
+            "end": 167.19,
+            "text": "感谢王子啊，感谢Z家电竞负责人，感谢感谢感谢感谢哦感谢。",
+            "gender": "男",
+            "f0": 137,
+            "genderSpans": [
+              {
+                "start": 163.59,
+                "end": 165.09,
+                "gender": "女"
+              },
+              {
+                "start": 165.09,
+                "end": 167.19,
+                "gender": "男"
+              }
+            ]
+          },
+          {
+            "start": 167.55,
+            "end": 172.26,
+            "text": "小小婷还来开庭吗？小小婷小小婷已经找不到这个人了，这大聪明是谁呀啊？",
+            "gender": "男",
+            "f0": 139
+          },
+          {
+            "start": 172.64,
+            "end": 174.89,
+            "text": "这大聪明谁呀？应该是本人。",
+            "gender": "混",
+            "f0": 148
+          },
+          {
+            "start": 175.86,
+            "end": 183.1,
+            "text": "这大聪明干啥呀？这大聪明还来吗？大聪明干啥呀？大聪明是他吗？我跟他发个消息啊，对了，我俩闹掰了，没微信啊，兄哥没微信了。",
+            "gender": "男",
+            "f0": 128,
+            "genderSpans": [
+              {
+                "start": 175.86,
+                "end": 177.36,
+                "gender": "女"
+              },
+              {
+                "start": 177.36,
+                "end": 183.1,
+                "gender": "男"
+              }
+            ]
+          },
+          {
+            "start": 184.34,
+            "end": 185.88,
+            "text": "那关系好啦。",
+            "gender": "男",
+            "f0": 133
+          },
+          {
+            "start": 187.06,
+            "end": 192.25,
+            "text": "别扯犊子了，我他喝酒了，，我他妈恨他一辈子纯小人，你知道吗？",
+            "gender": "混",
+            "f0": 143,
+            "genderSpans": [
+              {
+                "start": 187.06,
+                "end": 188.56,
+                "gender": "男"
+              },
+              {
+                "start": 188.56,
+                "end": 190.56,
+                "gender": "女"
+              },
+              {
+                "start": 190.56,
+                "end": 192.25,
+                "gender": "男"
+              }
+            ]
+          },
+          {
+            "start": 192.65,
+            "end": 195.19,
+            "text": "找的脑脑子挺大，一个大挺大个儿。",
+            "gender": "男",
+            "f0": 126
+          },
+          {
+            "start": 195.73,
+            "end": 197.46,
+            "text": "知道吗？个子挺大，人挺小。",
+            "gender": "男",
+            "f0": 127
+          },
+          {
+            "start": 198.69,
+            "end": 199.36,
+            "text": "我不认识啊。",
+            "gender": "男",
+            "f0": 134
+          },
+          {
+            "start": 200.81,
+            "end": 201.17,
+            "text": "。",
+            "gender": "女",
+            "f0": 166
+          }
+        ],
+        "tool": "read_script",
+        "revision": 18
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": null
+      }
+    },
+    {
+      "id": "f74ae4b9dc22",
+      "ok": true,
+      "name": "edit_item",
+      "result": {
+        "ok": true,
+        "text": "改了 c3。现在共 78 段，181.3 秒。",
+        "applied": [
+          "改了 c3"
+        ],
+        "ids": [],
+        "clipCount": 78,
+        "duration": 181.267,
+        "tool": "edit_item",
+        "revision": 20
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": null
+      }
+    },
+    {
+      "id": "2b4fc161ab5e",
+      "ok": true,
+      "name": "close_gaps",
+      "result": {
+        "ok": true,
+        "text": "接上了",
+        "duration": 181.267,
+        "tool": "close_gaps",
+        "revision": 21
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": "V1"
+      }
+    },
+    {
+      "id": "be148ee32be4",
+      "ok": true,
+      "name": "add_text",
+      "result": {
+        "ok": true,
+        "text": "加了字幕「测试包装」",
+        "ids": [
+          "c207"
+        ],
+        "tool": "add_text",
+        "revision": 19
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": "T1"
+      }
+    },
+    {
+      "id": "821cb7722060",
+      "ok": true,
+      "name": "add_clips",
+      "result": {
+        "ok": true,
+        "text": "加了 1 段",
+        "count": 1,
+        "ids": [
+          "c208"
+        ],
+        "tool": "add_clips",
+        "revision": 20
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": "V2"
+      }
+    },
+    {
+      "id": "30d5b8442b62",
+      "ok": true,
+      "name": "add_clips",
+      "result": {
+        "ok": true,
+        "text": "加了 1 段",
+        "count": 1,
+        "ids": [
+          "c209"
+        ],
+        "tool": "add_clips",
+        "revision": 21
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": "A1"
+      }
+    },
+    {
+      "id": "cb92ccd40e0b",
+      "ok": true,
+      "name": "lint_check",
+      "result": {
+        "ok": true,
+        "clean": false,
+        "count": 1,
+        "issues": [
+          {
+            "id": "c130",
+            "kind": "text-out-of-canvas",
+            "detail": "文字宽约 46% 画布，中心在 x=1.80"
+          }
+        ],
+        "text": "检查了 78 段，发现 1 个问题。\n- [text-out-of-canvas] c130：文字宽约 46% 画布，中心在 x=1.80",
+        "tool": "lint_check",
+        "revision": 19
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": null
+      }
+    },
+    {
+      "id": "48b9c0870e03",
+      "ok": true,
+      "name": "inspect_item",
+      "result": {
+        "ok": true,
+        "text": "c130：T1 0.0s 起，长 2.0s，取自原片 0.0s",
+        "item": {
+          "id": "c130",
+          "track": "T1",
+          "assetId": "",
+          "start": 0.0,
+          "srcStart": 0.0,
+          "srcEnd": 2.0,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 1.8,
+          "y": 0.5,
+          "text": "反正就是让他乐不思蜀就行了。",
+          "page": "",
+          "pageParams": {},
+          "style": "subtitle",
+          "reason": "",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "duration": 2.0,
+          "end": 2.0,
+          "assetName": "",
+          "assetPath": ""
+        },
+        "clipText": "反正就是让他乐不思蜀就行了。",
+        "id": "c130",
+        "track": "T1",
+        "start": 0.0,
+        "duration": 2.0,
+        "end": 2.0,
+        "srcStart": 0.0,
+        "srcEnd": 2.0,
+        "speed": 1.0,
+        "volume": 1.0,
+        "reason": "",
+        "tool": "inspect_item",
+        "revision": 19
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": null
+      }
+    },
+    {
+      "id": "d1167088a8e9",
+      "ok": true,
+      "name": "edit_item",
+      "result": {
+        "ok": true,
+        "text": "改了 c130。现在共 78 段，183.3 秒。",
+        "applied": [
+          "改了 c130"
+        ],
+        "ids": [],
+        "clipCount": 78,
+        "duration": 183.267,
+        "tool": "edit_item",
+        "revision": 20
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": null
+      }
+    },
+    {
+      "id": "ad940915ea9d",
+      "ok": true,
+      "name": "lint_check",
+      "result": {
+        "ok": true,
+        "clean": true,
+        "count": 0,
+        "issues": [],
+        "text": "检查了 78 段，发现 0 个问题。\n没有问题。",
+        "tool": "lint_check",
+        "revision": 20
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": null
+      }
+    },
+    {
+      "id": "e1158c72e5bc",
+      "ok": true,
+      "name": "cut_ranges",
+      "result": {
+        "ok": true,
+        "count": 6,
+        "ranges": [
+          [
+            "40",
+            "43"
+          ]
+        ],
+        "at": "40",
+        "captions": {
+          "ok": true,
+          "count": 69,
+          "track": "T1"
+        },
+        "text": "剪掉 1 段，时长 183.3s → 180.3s",
+        "tool": "cut_ranges",
+        "revision": 20
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": null
+      }
+    },
+    {
+      "id": "70adbf4e0d38",
+      "ok": true,
+      "name": "lint_check",
+      "result": {
+        "ok": true,
+        "clean": true,
+        "count": 0,
+        "issues": [],
+        "text": "检查了 77 段，发现 0 个问题。\n没有问题。",
+        "tool": "lint_check",
+        "revision": 20
+      },
+      "targets": {
+        "ids": [],
+        "at": null,
+        "track": null
+      }
+    }
+  ],
+  "ui_cmds": []
+}

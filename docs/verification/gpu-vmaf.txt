@@ -1,0 +1,4 @@
+x264_crf20 size 8287 KB vmaf 97.226696
+x264_crf23 size 5982 KB vmaf 96.494280
+amf_qp20 size 14153 KB vmaf 97.479722
+amf_qp24 size 8725 KB vmaf 96.549108

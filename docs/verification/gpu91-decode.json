@@ -1,0 +1,67 @@
+{
+ "ffmpeg": "<REPO>\\app\\bin\\ffmpeg.exe",
+ "results": [
+  {
+   "file": "<REPO>\\out\\gpu91-long720.mp4",
+   "width": 1280,
+   "height": 720,
+   "duration": 120.027,
+   "windowStart": 50.014,
+   "windowSeconds": 20.0,
+   "hwaccel": "d3d11va",
+   "reps": 4,
+   "cpuRuns": [
+    0.122,
+    0.122,
+    0.12,
+    0.122
+   ],
+   "hwRuns": [
+    0.434,
+    0.429,
+    0.438,
+    0.433
+   ],
+   "cpuMedian": 0.122,
+   "hwMedian": 0.433,
+   "cpuLast2": 0.121,
+   "hwLast2": 0.436,
+   "speedupCpuOverHw": 0.282,
+   "verdict": "cpu",
+   "throughputCpuX": 163.93,
+   "throughputHwX": 46.19,
+   "errors": []
+  },
+  {
+   "file": "<REPO>\\out\\gpu_probe\\src1080.mp4",
+   "width": 1920,
+   "height": 1080,
+   "duration": 10.0,
+   "windowStart": 2.5,
+   "windowSeconds": 5.0,
+   "hwaccel": "d3d11va",
+   "reps": 4,
+   "cpuRuns": [
+    0.151,
+    0.151,
+    0.151,
+    0.15
+   ],
+   "hwRuns": [
+    0.306,
+    0.3,
+    0.307,
+    0.307
+   ],
+   "cpuMedian": 0.151,
+   "hwMedian": 0.307,
+   "cpuLast2": 0.151,
+   "hwLast2": 0.307,
+   "speedupCpuOverHw": 0.492,
+   "verdict": "cpu",
+   "throughputCpuX": 33.11,
+   "throughputHwX": 16.29,
+   "errors": []
+  }
+ ]
+}

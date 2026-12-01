@@ -1,0 +1,124 @@
+{
+  "shots": [
+    {
+      "t": 2.55,
+      "name": "trans_mid",
+      "shot": "<REPO>\\docs\\verification\\stage1b-live\\live_trans_mid.png",
+      "stage": {
+        "x": 581,
+        "y": 102.1875,
+        "w": 1258,
+        "h": 707.625,
+        "dpr": 1
+      }
+    },
+    {
+      "t": 8.0,
+      "name": "rot_kf",
+      "shot": "<REPO>\\docs\\verification\\stage1b-live\\live_rot_kf.png",
+      "stage": {
+        "x": 581,
+        "y": 102.1875,
+        "w": 1258,
+        "h": 707.625,
+        "dpr": 1
+      }
+    },
+    {
+      "t": 1.0,
+      "name": "subtitle",
+      "shot": "<REPO>\\docs\\verification\\stage1b-live\\live_subtitle.png",
+      "stage": {
+        "x": 581,
+        "y": 102.1875,
+        "w": 1258,
+        "h": 707.625,
+        "dpr": 1
+      }
+    }
+  ],
+  "gain": {
+    "nodeGain": 2,
+    "ctx": "running",
+    "clipGain": 2
+  },
+  "cases": [
+    {
+      "case": "转场中间 预览 vs 导出",
+      "ok": true,
+      "rows": [
+        {
+          "half": "left",
+          "preview": [
+            246.0,
+            37.0,
+            2.0
+          ],
+          "export": [
+            249.0,
+            1.0,
+            1.0
+          ],
+          "max_diff": 36.2
+        },
+        {
+          "half": "right",
+          "preview": [
+            108.0,
+            25.0,
+            143.0
+          ],
+          "export": [
+            110.0,
+            1.0,
+            141.0
+          ],
+          "max_diff": 24.3
+        }
+      ]
+    },
+    {
+      "case": "旋转+关键帧 预览 vs 导出",
+      "ok": true,
+      "angle_preview": 29.97,
+      "angle_export": 30.07,
+      "center_preview": [
+        486.0,
+        269.5
+      ],
+      "center_export": [
+        486.0,
+        269.5
+      ]
+    },
+    {
+      "case": "字幕 预览 vs 导出",
+      "ok": true,
+      "bbox_preview": [
+        351,
+        433,
+        607,
+        456
+      ],
+      "bbox_export": [
+        352,
+        433,
+        606,
+        456
+      ],
+      "cx_delta": 0.0,
+      "bottom_delta": 0,
+      "h_preview": 23,
+      "h_export": 23
+    },
+    {
+      "case": "预览 >1.0 增益总线",
+      "ok": true,
+      "nodeGain": 2,
+      "ctx": "running",
+      "clipGain": 2
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

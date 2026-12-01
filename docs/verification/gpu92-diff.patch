@@ -1,0 +1,923 @@
+From d2b2e7105dee06f0090dd8f48f6c31274fc238a5 Mon Sep 17 00:00:00 2001
+From: ccc782 <ccc782@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 10:49:11 +0800
+Subject: [PATCH] =?UTF-8?q?feat(gpu):=20=E4=BA=BA=E8=84=B8=E6=A3=80?=
+ =?UTF-8?q?=E6=B5=8B=E6=8E=A5=E5=85=A5=E7=B4=A0=E6=9D=90=E5=AF=BC=E5=85=A5?=
+ =?UTF-8?q?=E4=B8=8E=E9=95=BF=E8=A7=86=E9=A2=91=E7=90=86=E8=A7=A3=EF=BC=9B?=
+ =?UTF-8?q?whisper=20=E6=A8=A1=E5=9E=8B=E7=9B=AE=E5=BD=95=E4=B8=8E?=
+ =?UTF-8?q?=E6=A0=A1=E9=AA=8C?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ app/core/asr.py           |  49 +++++++++++-
+ app/core/asr_gpu.py       |  25 +++++-
+ app/core/face.py          |  80 +++++++++++++++++++
+ app/core/models.py        | 138 ++++++++++++++++++++++++++++++--
+ app/core/track.py         | 164 ++++++++++++++++++++++++++++++++++++--
+ app/core/understanding.py | 159 +++++++++++++++++++++++++++++++++++-
+ app/web/app.js            |  19 +++++
+ app/webapp.py             |  14 ++++
+ build/refcut.spec         |  12 +++
+ 9 files changed, 638 insertions(+), 22 deletions(-)
+
+diff --git a/app/core/asr.py b/app/core/asr.py
+index 8fe39e4..25816b1 100644
+--- a/app/core/asr.py
++++ b/app/core/asr.py
+@@ -204,6 +204,9 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
+     path = str(path)
+     size = size or default_size()
+     size = str(size).strip().lower()
++    # 用户是不是明确点的 whisper-gpu（决定“缺模型要不要下”）。
++    # 环境变量把 auto 提升到 GPU 时不算显式：缺模型应该回退，不是悄悄下 1.5GB。
++    explicit_gpu = size in ("whisper-gpu", "whisper_gpu", "gpu")
+     if not Path(path).exists():
+         return {"ok": False, "error": "找不到文件", "segments": []}
+ 
+@@ -233,11 +236,55 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
+     _gpu_asr = None
+     if want_gpu:
+         _gpu_asr = _mod("asr_gpu")
++        explicit = explicit_gpu
++        # 显式选 GPU 但模型还没装：先按需下载（断点续传，装完校验 SHA256）
++        if explicit and _gpu_asr is not None and _gpu_asr.model_path(gpu_model) is None:
++            mid = ("whisper-gpu-medium" if gpu_model == "medium"
++                   else "whisper-gpu-small")
++            try:
++                from . import models as _models
++            except Exception:  # noqa: BLE001
++                try:
++                    import models as _models  # type: ignore
++                except Exception:  # noqa: BLE001
++                    _models = None
++            if _models is not None:
++                if progress:
++                    progress("首次使用 Whisper %s：下载模型（支持断点续传）……"
++                             % gpu_model)
++                r_dl = _models.ensure(mid, progress=progress)
++                if not r_dl.get("ok"):
++                    return {"ok": False,
++                            "error": "Whisper 模型没装好：" + (r_dl.get("error") or ""),
++                            "segments": []}
++        # 4GB 显存：medium 单独跑；显存能读且明显不够时降到 small，并留记录
++        if explicit and gpu_model == "medium":
++            try:
++                from core import gpu as _gpumod
++                ok_v, why_v = _gpumod.has_vram(1900)
++            except Exception:  # noqa: BLE001
++                ok_v, why_v = True, ""
++            if not ok_v:
++                if _gpu_asr.model_path("small") is None:
++                    try:
++                        from . import models as _models2
++                        _models2.ensure("whisper-gpu-small", progress=progress)
++                    except Exception:  # noqa: BLE001
++                        pass
++                if _gpu_asr.model_path("small") is not None:
++                    try:
++                        from core import gpu as _gpumod2
++                        _gpumod2.record("asr.whisper-gpu", "gpu:directcompute",
++                                        "gpu:directcompute", 0.0,
++                                        "medium 需要约 1.9GB 显存，已降级 small：" + why_v)
++                    except Exception:  # noqa: BLE001
++                        pass
++                    gpu_model = "small"
+         ok_gpu, why_gpu = (False, "asr_gpu 模块缺失")
+         if _gpu_asr is not None:
+             ok_gpu, why_gpu = _gpu_asr.available(gpu_model)
+         if not ok_gpu:
+-            if size in ("whisper-gpu", "whisper_gpu", "gpu"):
++            if explicit_gpu:
+                 return {"ok": False, "error": why_gpu, "segments": []}
+             try:
+                 from core import gpu as _gpumod
+diff --git a/app/core/asr_gpu.py b/app/core/asr_gpu.py
+index 1d61ef1..ae63258 100644
+--- a/app/core/asr_gpu.py
++++ b/app/core/asr_gpu.py
+@@ -47,6 +47,9 @@ CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
+ _EXE_CANDIDATES = (
+     APP_DIR / "bin" / "whisper" / "main.exe",
+     APP_DIR / "bin" / "whisper" / "main",
++    # PyInstaller 把 datas 放到 _MEIPASS 根下，不在 app 子目录里
++    APP_DIR.parent / "bin" / "whisper" / "main.exe",
++    APP_DIR.parent / "bin" / "whisper" / "main",
+     ROOT / "vendor" / "whisper-dml" / "cli" / "main.exe",
+     ROOT / "vendor" / "whisper-dml" / "cli" / "main",
+ )
+@@ -54,6 +57,8 @@ _EXE_CANDIDATES = (
+ _MODEL_DIRS = (
+     APP_DIR / "models" / "whisper",
+     ROOT / "models" / "whisper",
++    # 按需下载的 medium 落在用户目录（重装不丢）
++    Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "RefCut" / "models" / "whisper",
+ )
+ 
+ _TS = re.compile(
+@@ -260,8 +265,26 @@ def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
+         srt = wav.with_suffix(".srt")
+         fallback = ""
+         if rc != 0 or not srt.exists():
+-            # -gpu 参数失败时再试一次默认后端（Const-me 在部分机器上默认仍走 GPU）
+             tail = [x for x in text_err.strip().splitlines() if x.strip()][-1:]
++            low = text_err[-4000:].lower()
++            # 只有“-gpu 参数不被接受 / 初始化不了设备”才值得再跑一次默认后端。
++            # 进程被外部杀掉、崩溃、磁盘满这类错误重试只会把整条素材再算一遍。
++            gpu_related = any(k in low for k in (
++                "error", "failed", "cannot", "unsupported", "not supported",
++                "unable", "invalid", "exception", "0x800"))
++            if not gpu_related:
++                msg = "Whisper 进程异常退出（rc=%s）：%s" % (
++                    rc, tail[0][:300] if tail else "无错误输出")
++                try:
++                    from core import gpu as _gpu
++                    _gpu.record("asr.whisper-gpu", "gpu:directcompute", "cpu",
++                                time.perf_counter() - t_all, msg,
++                                model=f"ggml-{size}.bin", modelSize=size,
++                                exitCode=rc)
++                except Exception:
++                    pass
++                return {"ok": False, "error": msg, "segments": [],
++                        "exitCode": rc}
+             fallback = "-gpu 0 执行失败，尝试默认后端：" + (tail[0][:200] if tail
+                                                           else "无错误输出")
+             rc, text_err, wall = _run(exe, base, tmp, cancel)
+diff --git a/app/core/face.py b/app/core/face.py
+index 8209b2b..f6fbdd1 100644
+--- a/app/core/face.py
++++ b/app/core/face.py
+@@ -253,6 +253,86 @@ def scan_frames(folder, prefer="dml", score=DEFAULT_SCORE, limit=None,
+             "sessionFrames": det.frames - before_frames}
+ 
+ 
++def probe_media(path, samples=3, long_edge=640, prefer="dml",
++                score=DEFAULT_SCORE, task="asset.face"):
++    """素材导入时的快速人脸抽样：抽头/中/尾几帧，不扫全片。
++
++    为什么要放进产品路径：素材池里如果一眼就能看到“有没有人、几个人”，
++    后面的智能剪口播 / 人物分析才有起点；只放在测试脚本里等于没做。
++
++    返回 {ok, seconds, provider, faceCount, uniqueFaces, frames:[{t, faces}]}
++    失败不抛异常：导入不能被一张坏图卡住。
++    """
++    import tempfile
++
++    import engine  # noqa: F401  延迟导入，避免模块级循环
++    from core import frames as _frames
++    from core import track as _track
++
++    p = Path(str(path))
++    if not p.exists():
++        return {"ok": False, "error": "找不到文件"}
++    try:
++        info = engine.probe(str(p))
++        dur = float(info.get("duration") or 0)
++    except Exception as exc:  # noqa: BLE001
++        return {"ok": False, "error": f"probe 失败：{exc}"}
++    if dur <= 0:
++        return {"ok": False, "error": "读不出时长"}
++
++    n = max(1, int(samples))
++    times = [dur * (i + 0.5) / n for i in range(n)]
++    det = detector(prefer)
++    frames_out = []
++    t0 = time.perf_counter()
++    tmp = Path(tempfile.mkdtemp(prefix="refcut-face-"))
++    try:
++        for t in times:
++            out = tmp / ("p_%07.2f.jpg" % t)
++            try:
++                _frames.grab(str(p), t, out=out, long_edge=long_edge)
++            except Exception:  # noqa: BLE001
++                continue
++            faces = det.detect_file(out, score=score) if out.exists() else []
++            frames_out.append({"t": round(t, 2),
++                               "faces": [{"box": f["box"],
++                                          "score": f["score"]} for f in faces]})
++    finally:
++        import shutil
++        shutil.rmtree(tmp, ignore_errors=True)
++    if not frames_out:
++        return {"ok": False, "error": "一帧也没取到"}
++    tracks = _track.link_boxes(
++        [{"t": f["t"], "boxes": [x["box"] for x in f["faces"]]}
++         for f in frames_out])
++    # 采样帧间隔大（几百毫秒到几秒），IoU 串轨迹只能当参考；
++    # “这一窗有几个人”用峰值同框数更诚实，track 数单独给。
++    peak = max([len(f["faces"]) for f in frames_out] or [0])
++    elapsed = round(time.perf_counter() - t0, 3)
++    face_total = sum(len(f["faces"]) for f in frames_out)
++    try:
++        from core import gpu as _gpu
++        _gpu.record(task, "gpu:dml", det.actual, elapsed,
++                    det.fallback,
++                    vram_mb=_gpu.process_memory_mb(), vram_source="process",
++                    model=Path(det.model).name, frames=len(frames_out),
++                    faces=face_total, peakFaces=peak, tracks=len(tracks),
++                    provider=det.provider)
++    except Exception:  # noqa: BLE001
++        pass
++    return {
++        "ok": True,
++        "seconds": elapsed,
++        "provider": det.provider,
++        "sampleFrames": len(frames_out),
++        "faceCount": face_total,
++        "peakFaces": peak,
++        "uniqueFaces": peak,
++        "tracks": tracks[:8],
++        "frames": frames_out,
++    }
++
++
+ def main(argv=None):
+     import argparse
+     import json
+diff --git a/app/core/models.py b/app/core/models.py
+index 0331ab7..5caf462 100644
+--- a/app/core/models.py
++++ b/app/core/models.py
+@@ -63,6 +63,36 @@ CATALOG = [
+         "files": ["config.json", "model.bin", "tokenizer.json", "vocabulary.txt"],
+         "approx": 1600,
+     },
++    {
++        "id": "whisper-gpu-small",
++        "name": "Whisper small · GPU",
++        "vendor": "OpenAI / Const-me",
++        "kind": "asr",
++        "note": "随包，AMD DirectCompute 转录的最小可用档",
++        "dir": "whisper",
++        "bundled": True,
++        "files": ["ggml-small.bin"],
++        "approx": 465,
++        "sha256": {
++            "ggml-small.bin":
++                "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
++        },
++    },
++    {
++        "id": "whisper-gpu-medium",
++        "name": "Whisper medium · GPU",
++        "vendor": "OpenAI / Const-me",
++        "kind": "asr",
++        "note": "4GB 显存可单独跑；首次使用按需下载，支持断点续传",
++        "repo": "ggerganov/whisper.cpp",
++        "dir": "whisper",
++        "files": ["ggml-medium.bin"],
++        "approx": 1463,
++        "sha256": {
++            "ggml-medium.bin":
++                "6c14d5adee5f86394037b4e4e8b59f1673b6cee10e3cf0b11bbdbee79c156208",
++        },
++    },
+ ]
+ 
+ 
+@@ -73,16 +103,33 @@ def _spec(mid):
+     return None
+ 
+ 
+-def _dir(m):
+-    # 随包的那份在安装目录；后下的放用户目录，重装不丢、安装包也不会越滚越大
++def _dirs(m):
++    """候选目录，按优先级排。
++
++    随包的只看安装目录；按需下载的优先用户目录（重装不丢），但也认安装
++    目录里已经存在的同一份权重——开发机上仓库根 models/whisper 有 medium
++    时不应该再下一遍 1.5 GB。
++    """
+     if m.get("bundled"):
+-        return MODELS_DIR / m["dir"]
+-    return USER_DIR / m["dir"]
++        # PyInstaller 把 datas 放在 _MEIPASS 根下（app 的上一级），开发时则是 app/models
++        return [MODELS_DIR / m["dir"], APP_DIR.parent / "models" / m["dir"]]
++    return [USER_DIR / m["dir"], MODELS_DIR / m["dir"]]
++
++
++def _dir(m):
++    """状态/校验用：挑第一个“文件齐”的目录；都没有就返回默认下载目录。"""
++    cands = _dirs(m)
++    for d in cands:
++        if all((d / f).exists() and (d / f).stat().st_size >= 1024
++               for f in m["files"]):
++            return d
++    return cands[0]
+ 
+ 
+ def _missing(m):
+     d = _dir(m)
+-    return [f for f in m["files"] if not (d / f).exists() or (d / f).stat().st_size < 1024]
++    return [f for f in m["files"]
++            if not (d / f).exists() or (d / f).stat().st_size < 1024]
+ 
+ 
+ def installed(mid):
+@@ -110,6 +157,49 @@ def status():
+     return out
+ 
+ 
++def _sha256(path, chunk=1 << 22):
++    import hashlib
++
++    h = hashlib.sha256()
++    with open(path, "rb") as fh:
++        while True:
++            buf = fh.read(chunk)
++            if not buf:
++                break
++            h.update(buf)
++    return h.hexdigest()
++
++
++def verify(mid):
++    """校验模型文件：大小 + 目录里登记的 SHA256。读不到 / 对不上都算失败。"""
++    m = _spec(mid)
++    if not m:
++        return {"ok": False, "error": f"没有这个模型：{mid}"}
++    d = _dir(m)
++    want = m.get("sha256") or {}
++    rows, bad = [], []
++    for name in m["files"]:
++        p = d / name
++        row = {"file": name, "dir": str(d)}
++        if not p.exists():
++            row.update({"ok": False, "error": "文件不存在"})
++            bad.append(name)
++            rows.append(row)
++            continue
++        row["bytes"] = p.stat().st_size
++        if name in want:
++            row["sha256"] = _sha256(p)
++            row["ok"] = row["sha256"] == want[name]
++            if not row["ok"]:
++                row["error"] = "SHA256 不匹配（文件损坏或被替换）"
++                bad.append(name)
++        else:
++            row["ok"] = True
++        rows.append(row)
++    return {"ok": not bad, "id": mid, "files": rows,
++            "error": "" if not bad else "校验失败：" + ", ".join(bad)}
++
++
+ def _download(url, out, progress=None, label=""):
+     out.parent.mkdir(parents=True, exist_ok=True)
+     part = out.with_suffix(out.suffix + ".part")
+@@ -147,7 +237,26 @@ def ensure(mid, progress=None):
+     if not m:
+         return {"ok": False, "error": f"没有这个模型：{mid}"}
+     if not m.get("repo"):
+-        return {"ok": installed(mid), "error": "" if installed(mid) else "模型文件缺失，请重装"}
++        # 随包模型：安装目录缺了，但开发机仓库根还有一份同版权重时直接复制，
++        # 不因为“打包脚本没跑到”就让用户重装整个软件。
++        miss = _missing(m)
++        if miss:
++            legacy = APP_DIR.parent / "models" / m["dir"]
++            d = _dir(m)
++            d.mkdir(parents=True, exist_ok=True)
++            for name in list(miss):
++                src = legacy / name
++                if src.exists() and src.stat().st_size >= 1024:
++                    shutil.copy2(src, d / name)
++            miss = _missing(m)
++        ok = not miss
++        out = {"ok": ok, "error": "" if ok else "模型文件缺失，请重装"}
++        if ok:
++            v = verify(mid)
++            out["verified"] = bool(v.get("ok"))
++            if not v.get("ok"):
++                out.update({"ok": False, "error": v.get("error")})
++        return out
+     miss = _missing(m)
+     if not miss:
+         return {"ok": True, "downloaded": 0}
+@@ -163,5 +272,18 @@ def ensure(mid, progress=None):
+     except Exception as exc:
+         return {"ok": False, "error": f"下载失败：{type(exc).__name__}: {exc}"}
+     left = _missing(m)
+-    return {"ok": not left, "downloaded": len(miss) - len(left),
+-            "error": "" if not left else "文件不完整：" + ", ".join(left)}
++    if left:
++        return {"ok": False, "downloaded": len(miss) - len(left),
++                "error": "文件不完整：" + ", ".join(left)}
++    v = verify(mid)
++    if not v.get("ok"):
++        # 校验失败的文件改名留证，下次 Range 会从头下，不拿坏权重去推理。
++        for row in v.get("files") or []:
++            if not row.get("ok") and row.get("error", "").startswith("SHA256"):
++                p = d / row["file"]
++                try:
++                    p.replace(p.with_suffix(p.suffix + ".bad"))
++                except OSError:
++                    pass
++        return {"ok": False, "downloaded": len(miss), "error": v.get("error")}
++    return {"ok": True, "downloaded": len(miss), "verified": True}
+diff --git a/app/core/track.py b/app/core/track.py
+index 08734ae..46c004e 100644
+--- a/app/core/track.py
++++ b/app/core/track.py
+@@ -10,6 +10,7 @@
+ 
+ from __future__ import annotations
+ 
++import numpy as np
+ from pathlib import Path
+ 
+ 
+@@ -53,16 +54,44 @@ def track_box(path, box, t0=0.0, t1=None, sample_fps=15.0, search=0.45,
+     if cap is None:
+         return {"ok": False, "error": "打不开这个视频"}
+ 
+-    # matchTemplate 的执行设备：OpenCV 没有 CUDA 设备时就用 CPU，
+-    # 但把结论写进 GPU 任务记录，验收时能看到"考虑过、为什么没上"。
++    import os
++    import time as _time
++
++    # matchTemplate 的执行设备。这台机器没有 CUDA 版 OpenCV，但有 OpenCL
++    # （AMD gfx1102）：cv2.UMat 能把 matchTemplate 放到核显上跑。是否真的
++    # 更快取决于 ROI 大小和上传开销，所以现场做一次 8 次迭代的微基准，
++    # 谁快用谁，并把两边的毫秒数写进任务记录，不靠猜。
++    use_ocl = False
++    bench = {}
++    # 默认不启用 OpenCL：跟踪是解码主导，UMat 每次都要上传 ROI，且首次
++    # 调用要编译内核（本机实测 4.4 秒），综合下来没有收益。需要复测时用
++    # REFCUT_TRACK_OCL=1 强制跑微基准。
++    ocl_allowed = False
+     try:
+         from core import gpu
++        mode = str(os.environ.get("REFCUT_TRACK_OCL", "auto")).strip().lower()
++        ocl_allowed = mode in ("1", "on", "true", "force")
+         ocv = gpu.opencv_cuda()
+-        gpu.record("track.matchTemplate",
+-                   "gpu" if ocv["available"] else "cpu",
+-                   "gpu:opencv-cuda" if ocv["available"] else "cpu",
+-                   0.0, ocv["reason"])
+-    except Exception:
++        reason = ocv["reason"]
++        if not ocl_allowed:
++            gpu.record("track.matchTemplate", "cpu", "cpu", 0.0,
++                       "默认 CPU：跟踪以解码为主，OpenCL 需逐帧上传且首次"
++                       "编译内核；REFCUT_TRACK_OCL=1 可强制复测",
++                       opencvCuda=bool(ocv["available"]))
++        if ocl_allowed and not ocv["available"]:
++            try:
++                if ocl_allowed and cv2.ocl.haveOpenCL():
++                    cv2.ocl.setUseOpenCL(True)
++                    probe_roi = cv2.UMat(np.zeros((120, 120, 3), np.uint8))
++                    probe_tpl = cv2.UMat(np.zeros((40, 40, 3), np.uint8))
++                    for _ in range(2):
++                        cv2.matchTemplate(probe_roi, probe_tpl,
++                                          cv2.TM_CCOEFF_NORMED)
++            except Exception:  # noqa: BLE001
++                pass
++        # 真正的设备结论在拿到首帧、跑完 8 次微基准之后才写
++        _ = reason
++    except Exception:  # noqa: BLE001
+         pass
+     try:
+         if not fps:
+@@ -86,6 +115,54 @@ def track_box(path, box, t0=0.0, t1=None, sample_fps=15.0, search=0.45,
+         if tpl.size == 0 or float(tpl.std()) < 1.0:
+             return {"ok": False, "error": "框里没有可跟的纹理，换个位置再框"}
+ 
++        # 微基准：拿首帧的真实 ROI/模板比 CPU 与 OpenCL(UMat) 的单次耗时
++        try:
++            if not ocl_allowed:
++                raise LookupError("OpenCL 默认关闭")
++            sx0 = int(max(0, x - max(wi, hi) * 0.2))
++            sy0 = int(max(0, y - max(wi, hi) * 0.2))
++            sx1 = int(min(W, x + w + max(wi, hi) * 0.2))
++            sy1 = int(min(H, y + h + max(wi, hi) * 0.2))
++            roi0 = first[sy0:sy1, sx0:sx1]
++            if roi0.size and roi0.shape[0] >= hi and roi0.shape[1] >= wi:
++                def _bench(fn, n=8):
++                    fn()
++                    t = _time.perf_counter()
++                    for _ in range(n):
++                        fn()
++                    return (_time.perf_counter() - t) / n * 1000.0
++                cpu_ms = _bench(lambda: cv2.matchTemplate(
++                    roi0, tpl, cv2.TM_CCOEFF_NORMED))
++                ocl_ms = None
++                if ocl_allowed and cv2.ocl.haveOpenCL():
++                    try:
++                        ru = cv2.UMat(roi0)
++                        tu = cv2.UMat(tpl)
++                        ocl_ms = _bench(lambda: cv2.matchTemplate(
++                            ru, tu, cv2.TM_CCOEFF_NORMED))
++                    except Exception:  # noqa: BLE001
++                        ocl_ms = None
++                bench = {"cpuMs": round(cpu_ms, 3),
++                         "oclMs": round(ocl_ms, 3) if ocl_ms else None}
++                # 只有明确快 10% 才切；否则保留 CPU，避免小 ROI 上的抖动
++                use_ocl = bool(ocl_ms and ocl_ms < cpu_ms * 0.9)
++                try:
++                    from core import gpu as _gpu2
++                    _gpu2.record(
++                        "track.matchTemplate", "gpu:opencl" if ocl_ms else "cpu",
++                        "gpu:opencl" if use_ocl else "cpu", 0.0,
++                        "" if use_ocl else (
++                            f"OpenCL 未明显更快（{ocl_ms:.2f}ms vs CPU "
++                            f"{cpu_ms:.2f}ms），按 CPU 执行" if ocl_ms
++                            else "本机 OpenCV 无 OpenCL 设备"),
++                        cpuMs=round(cpu_ms, 3),
++                        oclMs=round(ocl_ms, 3) if ocl_ms else None,
++                        roi=[roi0.shape[1], roi0.shape[0]])
++                except Exception:  # noqa: BLE001
++                    pass
++        except Exception:  # noqa: BLE001
++            pass
++
+         step = 1.0 / max(1.0, float(sample_fps))
+         pad = max(wi, hi) * max(0.15, float(search))
+         cx, cy = x + w / 2.0, y + h / 2.0
+@@ -117,7 +194,11 @@ def track_box(path, box, t0=0.0, t1=None, sample_fps=15.0, search=0.45,
+             roi = frame[sy0:sy1, sx0:sx1]
+             score = 0.0
+             if roi.shape[0] >= hi and roi.shape[1] >= wi and float(roi.std()) >= 1.0:
+-                res = cv2.matchTemplate(roi, tpl, cv2.TM_CCOEFF_NORMED)
++                if use_ocl:
++                    res = cv2.matchTemplate(cv2.UMat(roi), cv2.UMat(tpl),
++                                            cv2.TM_CCOEFF_NORMED)
++                else:
++                    res = cv2.matchTemplate(roi, tpl, cv2.TM_CCOEFF_NORMED)
+                 _, mx, _, loc = cv2.minMaxLoc(res)
+                 score = float(mx)
+                 if score >= min_score:
+@@ -142,6 +223,8 @@ def track_box(path, box, t0=0.0, t1=None, sample_fps=15.0, search=0.45,
+ 
+         return {"ok": True, "points": pts, "width": W, "height": H,
+                 "fps": round(fps, 3), "samples": len(pts),
++                "device": "gpu:opencl" if use_ocl else "cpu",
++                "matchBench": bench,
+                 "avg_score": round(sum(p["score"] for p in pts) / len(pts), 3)}
+     finally:
+         cap.release()
+@@ -168,3 +251,68 @@ def keyframes(points, min_gap=0.2, tol=0.002):
+     if keep[-1] is not pts[-1]:
+         keep.append(pts[-1])
+     return keep
++
++
++# ---------------------------------------------------------------- 人脸框跨帧关联
++
++def _iou(a, b):
++    """a/b = [x, y, w, h]（像素或归一化都行，IoU 与缩放无关）。"""
++    ax1, ay1, aw, ah = [float(v) for v in a[:4]]
++    bx1, by1, bw, bh = [float(v) for v in b[:4]]
++    ax2, ay2 = ax1 + aw, ay1 + ah
++    bx2, by2 = bx1 + bw, by1 + bh
++    ix = max(0.0, min(ax2, bx2) - max(ax1, bx1))
++    iy = max(0.0, min(ay2, by2) - max(ay1, by1))
++    inter = ix * iy
++    union = max(1e-9, aw * ah + bw * bh - inter)
++    return inter / union
++
++
++def link_boxes(frames, iou_thresh=0.3, max_gap=2):
++    """把人脸框按 IoU 串成轨迹，返回稳定的“这窗里有几个不同的人”。
++
++    frames: [{"t": float, "boxes": [[x, y, w, h], ...]}, ...]，按时间排序。
++
++    为什么要做：YuNet 每帧独立检测，同一个人 12 帧会得到 12 个框，
++    直接数框会把 2 个人算成 24。这里用最简单也最稳的 IoU 贪心关联，
++    轨迹允许断 max_gap 帧（有人低头 / 短暂遮挡）；超过这个间隔就当作
++    新的人，不做“强行合并”。不引入光流或特征模型：那是 CPU 上的
++    另一份开销，而人脸框在 0.5 秒间隔下 IoU 关联已经足够。
++    """
++    tracks = []
++    boxes = [f.get("boxes") or [] for f in (frames or [])]
++    for fi, frame in enumerate(frames or []):
++        cur = boxes[fi]
++        used = set()
++        # 先按 IoU 从高到低贪心匹配
++        pairs = []
++        for ti, tr in enumerate(tracks):
++            if tr["lastFrame"] < fi - int(max_gap):
++                continue
++            for bi, box in enumerate(cur):
++                pairs.append((_iou(tr["box"], box), ti, bi))
++        pairs.sort(reverse=True)
++        for score, ti, bi in pairs:
++            if score < iou_thresh or ti in used or bi in used:
++                continue
++            tr = tracks[ti]
++            tr["box"] = [float(v) for v in cur[bi][:4]]
++            tr["lastFrame"] = fi
++            tr["hits"] += 1
++            used.add(ti)
++            used.add(bi)
++        for bi, box in enumerate(cur):
++            if bi in used:
++                continue
++            tracks.append({"id": len(tracks) + 1,
++                           "firstFrame": fi, "lastFrame": fi,
++                           "t": float(frame.get("t") or 0.0),
++                           "box": [float(v) for v in box[:4]], "hits": 1})
++    out = []
++    for tr in tracks:
++        out.append({"id": tr["id"], "t": round(tr["t"], 2),
++                    "box": [round(v, 1) for v in tr["box"]],
++                    "frames": tr["hits"],
++                    "span": tr["lastFrame"] - tr["firstFrame"] + 1})
++    # 只出现过 1 帧且不是最后一帧的，多半是误检；保留但标出来由调用方决定
++    return out
+diff --git a/app/core/understanding.py b/app/core/understanding.py
+index 70300c0..0c30225 100644
+--- a/app/core/understanding.py
++++ b/app/core/understanding.py
+@@ -697,6 +697,89 @@ def _sheet_for_window(material, a, b, out_dir, n=WINDOW_FRAMES):
+     return {"path": str(page), "times": [round(t, 2) for t in times]}
+ 
+ 
++# ---------------------------------------------------------------- 人脸（YuNet/DirectML）
++
++SHEET_FACES_VERSION = "f2"   # f2: 人脸框轨迹按 boxes 传入，修掉 tracks 恒为空
++
++
++def _face_for_window(material, w, out_dir, n=WINDOW_FRAMES):
++    """对一窗已经抽好的缩略帧跑 YuNet，返回这一窗的人脸统计。
++
++    只复用 `_sheet_for_window` 落盘的那 12 张 480px 帧，不额外解码视频，
++    所以对长视频来说增量成本只有 12 次 DirectML 推理（每次约 4~6 ms）。
++    结果单独缓存成 windows/wNNNN.faces.json：理解主缓存的 PROMPT_VERSION
++    不变，不会把已经花过模型钱的窗口结果冲掉。
++    """
++    from core import face as _face
++    from core import track as _track
++
++    out_dir = Path(out_dir)
++    cache = out_dir / "windows" / ("w%04d.faces.json" % w["index"])
++    meta_key = {"version": SHEET_FACES_VERSION,
++                "start": round(float(w["start"]), 2),
++                "end": round(float(w["end"]), 2),
++                "n": int(n)}
++    if cache.exists():
++        try:
++            old = json.loads(cache.read_text(encoding="utf-8"))
++            if old.get("ok") and old.get("meta") == meta_key:
++                old["cached"] = True
++                return old
++        except Exception:  # noqa: BLE001
++            pass
++
++    a, b = float(w["start"]), float(w["end"])
++    span = max(0.5, b - a)
++    times = [a + span * (i + 0.5) / n for i in range(n)]
++    det = _face.detector("dml")
++    before = det.frames
++    per = []
++    t0 = time.perf_counter()
++    for t in times:
++        jpg = out_dir / "sheets" / ("f_%07.2f.jpg" % t)
++        if not jpg.exists():
++            continue
++        faces = det.detect_file(jpg)
++        per.append({"t": round(t, 2),
++                    "faces": [{"box": f["box"], "score": f["score"]}
++                              for f in faces]})
++    if not per:
++        return {"ok": False, "error": "没有现成缩略帧",
++                "meta": meta_key, "frames": []}
++    used = det.frames - before
++    data = {
++        "ok": True,
++        "meta": meta_key,
++        "provider": det.provider,
++        "actualDevice": det.actual,
++        "fallbackReason": det.fallback,
++        "window": w["index"],
++        "start": round(a, 2),
++        "end": round(b, 2),
++        "frames": per,
++        "samples": len(per),
++        "detections": sum(len(f["faces"]) for f in per),
++        "uniqueFaces": None,
++        "tracks": [],
++        "seconds": round(time.perf_counter() - t0, 3),
++        "meanMs": round(det.times[-used] * 1000, 2) if used and det.times else None,
++    }
++    tracks = _track.link_boxes(
++        [{"t": f["t"], "boxes": [x["box"] for x in f["faces"]]}
++         for f in per])
++    data["tracks"] = tracks[:12]
++    # 2.5 秒一格，IoU 串不起来是常态；用峰值同框数作为“这窗几个人”的估计，
++    # 轨迹数另给，避免把一个人移动位置算成 12 个人。
++    data["peakFaces"] = max([len(f["faces"]) for f in per] or [0])
++    data["uniqueFaces"] = data["peakFaces"]
++    data["trackCount"] = len(tracks)
++    try:
++        _atomic_write(cache, json.dumps(data, ensure_ascii=False, indent=1))
++    except Exception:  # noqa: BLE001
++        pass
++    return data
++
++
+ def _merge_people(people):
+     """同一窗里同一描述合并。"""
+     out = []
+@@ -2266,10 +2349,16 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+     speakers = speakers_summary(segs, labels, feats) if segs else []
+     try:
+         from core import gpu
++        _spk_secs = __import__("time").perf_counter() - _t_spk
++        _audio = float((material or {}).get("duration") or 0.0)
+         gpu.record("understand.cluster_speakers", "cpu", "cpu",
+-                   __import__("time").perf_counter() - _t_spk,
+-                   "F0+MFCC 是 numpy 实现；本机无可用 GPU 数值库（torch 未安装）",
+-                   utterances=len(segs or []))
++                   _spk_secs,
++                   "F0+MFCC 是 numpy 实现；sherpa-onnx 2.0.3 只认 cpu/cuda，"
++                   "本机无 torch/cupy 数值后端。实测 203 秒素材 0.48 秒，"
++                   "1 小时约 9 秒，GPU 化的收益抵不过数据搬运",
++                   utterances=len(segs or []),
++                   audioSeconds=round(_audio, 2),
++                   realtimeFactor=(round(_spk_secs / _audio, 5) if _audio else None))
+     except Exception:
+         pass
+ 
+@@ -2300,6 +2389,41 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+ 
+     # 合并事件
+     win_results.sort(key=lambda x: x[0]["index"])
++
++    # 人脸：复用每窗已抽好的 12 张缩略帧，走 YuNet（DirectML 可用就走 GPU）。
++    # 这一步不花模型钱，也不额外解码视频，所以对 1~3 小时素材也是常数级增量。
++    pgr("人脸检测（YuNet）")
++    face_rows, face_err = [], ""
++    try:
++        from core import face as _face
++        for w, r in win_results:
++            try:
++                fr = _face_for_window(material, w, out_dir)
++            except Exception as exc:  # noqa: BLE001
++                fr = {"ok": False, "error": f"{type(exc).__name__}: {exc}",
++                      "window": w["index"]}
++            r["faces"] = fr
++            face_rows.append({
++                "window": w["index"],
++                "start": w["start"], "end": w["end"],
++                "ok": bool(fr.get("ok")),
++                "samples": fr.get("samples") or 0,
++                "detections": fr.get("detections") or 0,
++                "uniqueFaces": fr.get("uniqueFaces") or 0,
++                "actualDevice": fr.get("actualDevice") or "",
++                "meanMs": fr.get("meanMs"),
++                "cached": bool(fr.get("cached")),
++                "error": fr.get("error") or "",
++            })
++        face_summary = _face.detector("dml").flush("understand.face")
++    except Exception as exc:  # noqa: BLE001
++        face_err = f"{type(exc).__name__}: {exc}"
++        face_summary = {}
++
++    face_counts = {row["window"]: row["uniqueFaces"] for row in face_rows}
++    _window_ms = [r["meanMs"] for r in face_rows if r.get("meanMs")]
++    _face_mean = (round(sum(_window_ms) / len(_window_ms), 2) if _window_ms
++                  else (face_summary or {}).get("meanMs"))
+     persons, window_map, skipped_people = build_persons(win_results)
+     speaker_person_map, per_u_person = map_speakers_to_persons(
+         segs, labels, win_results, window_map)
+@@ -2334,8 +2458,10 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+         attach_event_persons([e], window_map)
+ 
+     # 第三层：挑值得复核的。新引入/易混淆的形态优先各保一条，再按分数补。
++    # deep=False 表示“不花新的模型钱”，但已经复核过的结果必须仍然生效：
++    # 否则一次快速刷新就会把上一轮逐秒复核的类型/情绪修正冲掉。
+     deep_results = []
+-    if deep and events:
++    if events:
+         def worth(e):
+             if e["type"] in ("现场冲突", "转述冲突", "争论", "互怼", "质疑",
+                              "反转", "情绪爆发", "笑点", "误解", "嘲讽"):
+@@ -2366,6 +2492,10 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+         picks.sort(key=lambda e: e["start"])
+ 
+         for e in picks:
++            if not deep:
++                cached_deep = Path(out_dir) / "deep" / (str(e["id"]) + ".json")
++                if not cached_deep.exists():
++                    continue
+             pgr("复核事件 %s" % e["id"])
+             d = deep_dive(material, segs, e, out_dir, force=force, on_event=ev)
+             if d.get("ok"):
+@@ -2581,11 +2711,32 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+                                           global_info.get("threads") or []),
+         "repeats": (global_info.get("repeats") or []),
+         "people": [{"window": w["index"], "start": w["start"], "end": w["end"],
++                    "faceCount": face_counts.get(w["index"], 0),
++                    "faceTracks": (r.get("faces") or {}).get("tracks") or [],
+                     "people": [
+                         _annotate_person(
+                             p, w["index"], window_map, skipped_people)
+                         for p in (r.get("people") or [])]}
+                    for w, r in win_results],
++        "faces": {
++            "method": "YuNet + DirectML（复用窗口缩略帧）",
++            "available": bool(face_rows) and not face_err,
++            "error": face_err,
++            "provider": (face_summary or {}).get("provider", ""),
++            "actualDevice": (face_summary or {}).get("actualDevice", ""),
++            "fallbackReason": (face_summary or {}).get("fallbackReason", ""),
++            "summary": {
++                "windows": len(face_rows),
++                "windowsWithFaces": sum(1 for r in face_rows
++                                        if r["uniqueFaces"] > 0),
++                "totalDetections": sum(r["detections"] for r in face_rows),
++                "uniqueFaces": sum(r["uniqueFaces"] for r in face_rows),
++                "maxFacesPerWindow": max([r["uniqueFaces"] for r in face_rows]
++                                         or [0]),
++                "meanMs": _face_mean,
++            },
++            "windows": face_rows,
++        },
+         "peopleSkipped": skipped_people,
+         "shots": [{"window": w["index"], "items": r.get("shots") or []}
+                   for w, r in win_results if r.get("shots")],
+diff --git a/app/web/app.js b/app/web/app.js
+index 7e6e8db..2d3b92d 100644
+--- a/app/web/app.js
++++ b/app/web/app.js
+@@ -7683,6 +7683,25 @@ async function initAsrEngine() {
+     const res = await bridge.setAsrEngine(v);
+     if (!res || !res.ok) { toast('没切换成功：' + ((res && res.error) || '')); return; }
+     toast('转写引擎：' + sel.options[sel.selectedIndex].text);
++    if (v === 'whisper-gpu') {
++      // small 随包；medium 首次按需下载（断点续传 + SHA256 校验）
++      if (!inst['whisper-gpu-small']) {
++        const r0 = await bridge.asrEnsure('whisper-gpu-small');
++        if (r0 && r0.ok) inst['whisper-gpu-small'] = true;
++      }
++      if (!inst['whisper-gpu-medium']) {
++        toast('首次使用 Whisper medium（约 1.4 GB，支持断点续传），下载完成前可先用 small');
++        const r1 = await bridge.asrEnsure('whisper-gpu-medium');
++        if (!r1 || !r1.ok) {
++          toast('medium 没装上：' + ((r1 && r1.error) || '') + '（可先切回 auto）');
++        } else {
++          inst['whisper-gpu-medium'] = true;
++          toast('Whisper medium 装好并校验通过');
++        }
++      }
++      sel.dataset.installed = JSON.stringify(inst);
++      return;
++    }
+     if (v !== 'paraformer' && v !== 'whisper-turbo') return;
+     if (inst[v]) return;
+     toast('先下模型（' + (v === 'paraformer' ? '约 227 MB' : '约 1.6 GB') + '），下完自动用');
+diff --git a/app/webapp.py b/app/webapp.py
+index ea6c44b..b766d0b 100644
+--- a/app/webapp.py
++++ b/app/webapp.py
+@@ -594,6 +594,20 @@ class Bridge:
+                 continue
+             asset = self.doc.add_asset(p, info)
+             asset["thumb"] = coremedia.thumb(p, 1.0)
++            # 素材池里先看一眼“有没有人、几个人”：只抽 3 帧，走 YuNet
++            # （DirectML 可用即 GPU）。失败不阻塞导入，原因写进 GPU 任务记录。
++            try:
++                from core import face as _face
++                probe = _face.probe_media(p, samples=3, long_edge=480)
++                if probe.get("ok"):
++                    asset["faceCount"] = probe.get("faceCount", 0)
++                    asset["faceUnique"] = probe.get("uniqueFaces", 0)
++                    asset["faceSample"] = probe.get("frames") or []
++                    asset["faceProvider"] = probe.get("provider", "")
++                else:
++                    asset["faceError"] = probe.get("error") or ""
++            except Exception as exc:  # noqa: BLE001
++                asset["faceError"] = f"{type(exc).__name__}: {exc}"
+             added.append(asset)
+         if not added:
+             return None
+diff --git a/build/refcut.spec b/build/refcut.spec
+index a6f3178..ce8d374 100644
+--- a/build/refcut.spec
++++ b/build/refcut.spec
+@@ -34,10 +34,22 @@ for name in ("ffmpeg.exe", "ffprobe.exe"):
+     if f.exists():
+         datas.append((str(f), "bin"))
+ 
++# 模型：人脸（YuNet，232KB）和随包的 whisper small（约 465MB）。
++# 不打包就会变成“开发机上有、装完没有”，GPU 能力等于没发出去。
++models_dir = APP / "models"
++if models_dir.exists():
++    datas.append((str(models_dir), "models"))
++
++# whisper DirectCompute 可执行文件（Const-me CLI）
++whisper_bin = APP / "bin" / "whisper"
++if whisper_bin.exists():
++    datas.append((str(whisper_bin), "bin/whisper"))
++
+ hiddenimports = ["engine", "match", "ui", "workspace", "timeline", "agentpanel",
+                  "tools", "understand", "filmhtml", "agenttools",
+                  "core", "core.doc", "core.media", "core.render", "core.agent",
+                  "core.asr", "core.music", "core.persist",
++                 "core.asr_gpu", "core.face", "core.gpu", "core.track",
+                  "core.lint", "core.motion", "core.motionrender",
+                  "core.httpserver", "dialogs", "cli_agent",
+                  "mcp_server", "mcp_register", "version"]
+-- 
+2.55.0.windows.5
+

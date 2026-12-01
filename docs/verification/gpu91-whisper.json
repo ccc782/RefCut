@@ -1,0 +1,136 @@
+{
+ "wav": "<REPO>\\out\\asr-clip.wav",
+ "runs": [
+  {
+   "name": "sensevoice-cpu",
+   "ok": true,
+   "engine": "sensevoice",
+   "wallSeconds": 1.935,
+   "duration": 0.0,
+   "segments": 6,
+   "vramMB": null,
+   "runSeconds": null,
+   "loadSeconds": null,
+   "similarityVsSenseVoice": 1.0,
+   "error": null
+  },
+  {
+   "name": "whisper-small-gpu",
+   "ok": true,
+   "engine": "whisper-gpu",
+   "wallSeconds": 1.816,
+   "duration": 20.0,
+   "segments": 6,
+   "vramMB": 869,
+   "runSeconds": 0.783,
+   "loadSeconds": 0.667,
+   "similarityVsSenseVoice": 0.7294,
+   "error": null
+  },
+  {
+   "name": "whisper-medium-gpu",
+   "ok": true,
+   "engine": "whisper-gpu",
+   "wallSeconds": 4.064,
+   "duration": 20.0,
+   "segments": 6,
+   "vramMB": 1462,
+   "runSeconds": 2.44,
+   "loadSeconds": 1.222,
+   "similarityVsSenseVoice": 0.875,
+   "error": null
+  }
+ ],
+ "detail": [
+  {
+   "name": "sensevoice-cpu",
+   "ok": true,
+   "wallSeconds": 1.935,
+   "duration": 0.0,
+   "segments": 6,
+   "text": "主要是主要是人家来了东东电竞，发现东东电竞确实好。不想走了，感谢感谢悠悠XI送的抖音号啊，感谢感谢感谢羡慕吗？哎呀，我靠，都给他送。感谢蒙牛羡慕死狼，兄弟，羡慕死郎。现在已经那啥了。人过来学习了。",
+   "engine": "sensevoice",
+   "vramMB": null,
+   "runSeconds": null,
+   "loadSeconds": null,
+   "gpu": null,
+   "fallbackReason": "",
+   "parentProcessVRAMBefore": 0,
+   "parentProcessVRAMAfter": 0,
+   "error": null,
+   "similarityVsSenseVoice": 1.0
+  },
+  {
+   "name": "whisper-small-gpu",
+   "ok": true,
+   "wallSeconds": 1.816,
+   "duration": 20.0,
+   "segments": 6,
+   "text": "主要是人家来了东东那你发现东东那你确实好不想走了 感谢感谢you you xs送的抖音号感谢感谢感谢先不忙哎呀我靠感谢吗你我哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了",
+   "engine": "whisper-gpu",
+   "vramMB": 869,
+   "runSeconds": 0.783,
+   "loadSeconds": 0.667,
+   "gpu": "AMD Radeon RX 7650 GRE",
+   "fallbackReason": "",
+   "parentProcessVRAMBefore": 0,
+   "parentProcessVRAMAfter": 0,
+   "error": null,
+   "similarityVsSenseVoice": 0.7294
+  },
+  {
+   "name": "whisper-medium-gpu",
+   "ok": true,
+   "wallSeconds": 4.064,
+   "duration": 20.0,
+   "segments": 6,
+   "text": "主要是主要是人家来了东东电竞发现东东电竞确实好不想走了 感谢感谢悠悠xii送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠 都别送礼物啊 感谢嘛 哈哈哈哈羡慕死了兄弟 羡慕死了现在已经那啥了人过来学习了",
+   "engine": "whisper-gpu",
+   "vramMB": 1462,
+   "runSeconds": 2.44,
+   "loadSeconds": 1.222,
+   "gpu": "AMD Radeon RX 7650 GRE",
+   "fallbackReason": "",
+   "parentProcessVRAMBefore": 0,
+   "parentProcessVRAMAfter": 0,
+   "error": null,
+   "similarityVsSenseVoice": 0.875
+  }
+ ],
+ "long": {
+  "name": "whisper-medium-gpu-long300s",
+  "ok": true,
+  "wallSeconds": 33.898,
+  "duration": 300.0,
+  "segments": 49,
+  "text": "主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了主要是主要是人家来了东东电竞发现东东电竞确实好不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了人过来学习了",
+  "engine": "whisper-gpu",
+  "vramMB": 1462,
+  "runSeconds": 32.674,
+  "loadSeconds": 0.78,
+  "gpu": "AMD Radeon RX 7650 GRE",
+  "fallbackReason": "",
+  "parentProcessVRAMBefore": 0,
+  "parentProcessVRAMAfter": 0,
+  "error": null,
+  "audioSeconds": 300,
+  "rtf": 0.113,
+  "segmentsPreview": [
+   {
+    "start": 0.0,
+    "end": 3.32,
+    "text": "主要是主要是人家来了东东电竞发现东东电竞确实好"
+   },
+   {
+    "start": 3.32,
+    "end": 8.96,
+    "text": "不想走了感谢感谢悠悠x送的抖音号啊感谢感谢感谢羡慕吗"
+   },
+   {
+    "start": 8.96,
+    "end": 14.08,
+    "text": "哎呀我靠都别送礼物啊感谢吗你我哈哈哈哈"
+   }
+  ]
+ }
+}

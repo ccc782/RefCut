@@ -1,0 +1,2 @@
+{"ts": 1796093157.955, "taskName": "render.export", "requestedDevice": "gpu", "actualDevice": "gpu:h264_amf", "gpuName": "AMD Radeon RX 7650 GRE", "gpuMemoryUsed": -1, "gpuMemorySource": "unreadable", "gpuMemoryTotal": 4095, "executionTime": 0.652, "fallbackReason": "GPU 优先（实测编码速度约 3 倍）", "codec": "h264_amf", "requestedCodec": "h264_amf", "outputBytes": 8183787}
+{"ts": 1796093157.999, "type": "session-end", "tasks": 1}

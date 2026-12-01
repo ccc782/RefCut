@@ -1,0 +1,56 @@
+{
+  "project": "多轨演示 飘柔直播切片.refcut",
+  "duration": 183.267,
+  "tracks": [
+    [
+      "V1",
+      "video"
+    ],
+    [
+      "V2",
+      "video"
+    ],
+    [
+      "V3",
+      "video"
+    ],
+    [
+      "A1",
+      "audio"
+    ],
+    [
+      "A2",
+      "audio"
+    ],
+    [
+      "T1",
+      "text"
+    ]
+  ],
+  "clips": 78,
+  "size": [
+    1280,
+    720
+  ],
+  "plan_ms": 0.61,
+  "snapshot_ms": 0.13,
+  "plan_clips": 78,
+  "windows": [
+    {
+      "window": "44-50s",
+      "clips": 6,
+      "render_s": 1.2,
+      "speed": 5.01,
+      "size_kb": 1319,
+      "red_ratio": 0.0103
+    },
+    {
+      "window": "90-96s",
+      "clips": 6,
+      "render_s": 1.46,
+      "speed": 4.1,
+      "size_kb": 1338,
+      "red_ratio": 0.0134
+    }
+  ]
+}

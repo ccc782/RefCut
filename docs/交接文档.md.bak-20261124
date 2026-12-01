@@ -1,0 +1,306 @@
+# RefCut 项目交接文档
+
+生成时间：2026-11-24
+项目路径：`C:\CLuda\RefCut`
+用途：新会话接手。只写事实和可执行信息。
+
+---
+
+## 一、这是什么
+
+**用户自己开发的 Windows 桌面剪辑软件，对标 ChatCut，界面参照剪映。**
+
+产品形态（用户原话）：
+
+> 拖一个视频进去，跟 AI 说"帮我剪"，它先看懂画面、听懂台词、抓住情绪，
+> 把花字音效贴片动效一次性铺到**时间轴**上，我能看见、能改。
+> 不是生成一段视频给我，那样没有商业价值。
+
+核心循环：**Agent 先剪一版 → 用户在时间线上微调 → 再让 Agent 接着来**。
+
+用户身份：xinwang，上海，做剪辑但不懂编程。素材主要是人物直播、多人连麦、游戏录播。
+
+---
+
+## 二、技术栈（已定，不要再改）
+
+| 层 | 用什么 |
+|---|---|
+| 界面 | HTML / CSS / JS，跑在 Windows 自带 WebView2 里（pywebview 6.2.1） |
+| 后端 | Python 3.11（打包用官方嵌入式版 python-3.11.9-embed-amd64） |
+| 视频处理 | ffmpeg / ffprobe（Windows x64，已在 `app/bin/`） |
+| 动效渲染 | Chromium 逐帧截图 → ffmpeg 合成（playwright 或系统 Chrome/Edge） |
+| 语音转写 | faster-whisper（本地，tiny/small） |
+| 打包 | NSIS 3.08 的 **Linux 版 makensis**（不需要 Wine、不需要 Windows） |
+
+**没有用 C 或 C++。** 用户问过，答案就这一句。
+
+---
+
+## 三、当前真实进度
+
+### 已完成且实测通过
+
+| 功能 | 状态 | 实测数据 |
+|---|---|---|
+| 素材导入 / 探测 | ✅ | 3840×2160 50fps 220 秒，0.1 秒 |
+| 智能剪（按说话段切） | ✅ | 220 秒素材 → 55 段，长度 0.85～7 秒 |
+| 多轨时间轴（V1/A1/T1） | ✅ | 拖拽、裁剪、切分、撤销重做 |
+| 4K 导出 | ✅ | 8 秒片段 38 秒，尺寸不变 |
+| 转场渲染 | ✅ | 硬切 / 闪白 / 叠化 |
+| 字幕（5 种样式） | ✅ | hook 大字、title、subtitle、highlight、note |
+| 语音转写 | ✅ | tiny 模型，66 句台词 |
+| 配乐 | ✅ | 淡入淡出、循环铺满、音量 30% |
+| `.motion` 页面渲染 | ✅ | 3 秒 30fps，90 帧，4.8 秒渲染完 |
+| 视频 + 动效页混合导出 | ✅ | 7 秒成片，8.5 秒渲染 |
+| MCP 服务器 | ✅ | 12 个工具，1444 字符提示词 |
+| MCP 注册到 Claude Code | ✅ | `refcut_desktop: ✔ Connected` |
+| 自动保存 / 崩溃恢复 | ✅ | 60 秒一次，启动检测 |
+| Lint 校验层 | ✅ | 9 类规则 |
+
+### 未完成（用户已知）
+
+| 项 | 状态 | 说明 |
+|---|---|---|
+| 花字动效 | 只有 1 个模板 | 能力有（`.motion` 格式已实现），模板数量少 |
+| 调色 / 蒙版 / 关键帧 | 未接入 | ffmpeg 有这些滤镜（eq/curves/colorbalance/geq/zoompan），没接到界面 |
+| 多人连麦分说话人 | 未做 | pyannote 可做，但中文直播准确率没把握 |
+| ChatCut 的 60 个工具 | 未做 | 都是付费服务（视频生成/语音克隆/数字人/翻译） |
+| dockview 可拖面板 | 未抄 | 要引入 400KB 库 |
+| 皮肤切换器 | 未做 | 逆向包里提取了 12 套配色 |
+| 剪映草稿导出 | 未做 | |
+
+### 已知 Bug（用户报告）
+
+| Bug | 用户描述 | 我的排查 |
+|---|---|---|
+| **暂停失效** | "视频我只能强制看完" | 我在 Chromium 里实测正常（`vPaused: true`，1.5 秒后仍暂停）。用户机器上不行。**已加三重保险**（play/playing/timeupdate 事件监听 + stopPlay 里三次延迟 pause），但**未在用户机器上验证** |
+| **时间轴片段变薄** | 截图显示片段只剩一条细线 | 实测 lane 64px / clip 55px 正常。用户装的可能是旧版 |
+
+---
+
+## 四、关键代码位置
+
+```
+C:\CLuda\RefCut\
+├── app\
+│   ├── main.py              启动器（崩溃写日志 + 系统弹窗）
+│   ├── webapp.py            网页界面桥（1479 行，85 个方法）
+│   ├── web\
+│   │   ├── index.html       界面骨架
+│   │   ├── style.css        样式（照 ChatCut 逆向包的精确值）
+│   │   └── app.js           交互（1709 行）
+│   ├── core\
+│   │   ├── doc.py           工程文档（多轨、撤销、版本号）
+│   │   ├── media.py         素材探测、缩略图、波形
+│   │   ├── render.py        多轨合成、导出、转场、字幕
+│   │   ├── agent.py         Agent 工具循环（18 个工具）
+│   │   ├── asr.py           语音转写
+│   │   ├── music.py         情绪分析、配乐
+│   │   ├── persist.py       自动保存、崩溃恢复、备份
+│   │   ├── lint.py          剪辑校验（9 类规则）
+│   │   ├── motion.py        .motion 格式（读/写/校验）
+│   │   ├── motionrender.py  页面逐帧渲染
+│   │   └── httpserver.py    本地媒体服务（解决 WebView2 不能播 file://）
+│   ├── templates\hook-title\  内置动效模板
+│   ├── mcp_server.py        MCP 服务器（12 工具 + 1444 字提示词）
+│   ├── mcp_register.py      MCP 注册（照抄 ChatCut 的 launcher 做法）
+│   ├── dialogs.py           文件对话框（不依赖 tkinter）
+│   ├── cli_agent.py         调本地 CLI（Codex/Claude Code）
+│   ├── version.py           版本号唯一来源
+│   └── bin\                 ffmpeg.exe / ffprobe.exe
+├── build\
+│   ├── build_windows_on_linux.py  ← Linux 上打 Windows 安装包（主力）
+│   ├── 打包.bat                    Windows 上一键打包
+│   └── refcut.spec                 PyInstaller 配置
+├── dist\
+│   ├── RefCut-Setup-1.5.0.exe      安装包（81 MB）
+│   └── RefCut-1.5.0-portable.zip   免安装版
+└── docs\                    5 份研究文档
+```
+
+---
+
+## 五、打包方法（重要）
+
+### 在 Linux 上打 Windows 安装包（不需要 Wine）
+
+```bash
+python3 build/build_windows_on_linux.py
+```
+
+它做四件事：
+
+1. 下载 Python 官方**嵌入式 Windows 版**（`python-3.11.9-embed-amd64.zip`）
+2. `pip download --platform win_amd64` 下载 Windows wheel（pywebview / pythonnet / cffi / **proxy_tools** / bottle）
+3. 解压到 `Lib/site-packages`，拷 `app/` 和 ffmpeg
+4. 用 NSIS 的 **Linux 版 makensis** 打安装包
+
+**关键坑（踩过）：**
+- `proxy_tools` 没有 wheel，只有源码包，必须 `--no-binary :all:` 单独下
+- 嵌入式 Python **不带 tkinter**，所以任何顶层 `import tkinter` 的模块都要加 try/except
+- NSIS 官方只发 Windows 版；Linux 版要从 Ubuntu 仓库下 `nsis_3.08-2_amd64.deb` + `nsis-common_3.08-2_all.deb`，两个都要解压合并
+- 沙箱重启会清空 `/tmp`，`pyembed`、`whl`、`nsislinux`、`libxdamage` 都要重新准备
+
+### 在 Windows 上打包
+
+双击 `build\打包.bat`。它会用 PyInstaller + Inno Setup。
+
+---
+
+## 六、用户明确要求（不要违背）
+
+### 必须照抄
+
+- **UI 照抄 ChatCut**（用户原话："UI也照抄"）
+- **底层逻辑照抄**（"底层逻辑也照抄"）
+- **Agent 接入照抄**（"完全一模一样的，给我照抄下来，我不管你"）
+
+### 不要提的
+
+- **Vidgent** —— 用户已删除，明确说"你不要再说 vidgent"
+- **OpenChatCut 当底座** —— "我不要用 OpenChatCut 我要的是自己开发的软件"
+
+### 不要做的
+
+- 不做 Skill（"我不要 skill 我要工具"）
+- 不做生成类（视频生成/语音克隆/数字人）
+- 不用 MCP 一条条下指令（"这个也太 low 了"）
+- 不识别屏幕点鼠标
+
+### 输出要求
+
+- **尺寸不变**（4K 进 4K 出，不裁不缩放）
+- 能改，不是一次性成片
+- 接本地 Agent，用用户自己的订阅额度
+
+### 沟通方式（用户明确表达过不满）
+
+- **不要反复解释为什么做不到**，直接做
+- **不要用自己的实测结果反驳用户**（"你不要实测我要我这里"、"按照我的来我说没好就是没好"）
+- **用户说没好就是没好**，不要争辩
+- **主动要截图**（"你为什么不问呢说一下我给你照片啊"）
+- 用户是编程小白，说人话，不要堆术语
+
+---
+
+## 七、关键参考资源
+
+### 本地逆向包
+
+```
+C:\AI Video Studio工程参考\
+├── ChatCut逆向包\07-源码\         ChatCut 0.10.10 完整解包
+├── ChatCut全量逆向-20261124.tar.zst  16 份导出文档（推荐先看这个）
+│   ├── 01-系统提示词全文.md       30345 字符，ChatCut 的完整提示词
+│   ├── 02-工具全表.md             72 个工具的完整定义
+│   ├── 09-工程格式.md             project.json / timeline 结构
+│   └── SKILL-*.md                 5 份技能文档
+├── package\ADu-Reverse-1.5.3.zip   ADu Director 逆向（53MB）
+└── adu-director\                   ADu 的 server.py 明文源码
+```
+
+### GitHub 仓库（都可参考）
+
+| 仓库 | 许可 | 价值 |
+|---|---|---|
+| `adunext/adudir-open` | **MIT** | **`.motion` 格式完整文档**（已实现） |
+| `adunext/mep` | 开源 | MEP 协议（文件夹当工作台） |
+| `adunext/human-video-knowledge` | 公开资料 | 1947 个剪辑相关文件 |
+| `0xsline/OpenChatCut` | AGPL | ChatCut 的开源对照版 |
+| `OpenMontageInc/OpenMontage` | AGPL | 七阶段流水线 |
+| `openfilm/openfilm` | **MIT** | film.html 工程格式 |
+
+### ADu 逆向的核心结论（值得抄的设计）
+
+> **画面是 t 的纯函数 · 时间是引用 · 写入必过闸门 · 评分当适应度 · 全程留痕**
+
+四条底层原理：
+
+1. **输出是文档，不是像素** —— 视频是文档的渲染结果，可撤销、可校验
+2. **语义和时刻分离** —— LLM 决定"说什么、用哪个素材"，代码决定"第几帧到第几帧"
+3. **每次写入都要过闸门** —— lint 有一票否决权
+4. **视觉结果回灌给模型** —— `look` / `compare` 让模型看见自己改的结果
+
+ADu 的 `seedance_lint.py` 有一句注释值得记住：
+
+> LLM 输出不可靠，但检查器可靠。把「对不对」从模型手里拿走。
+
+---
+
+## 八、ChatCut 的关键实现（已抄的部分）
+
+### MCP 接入（照抄 `application-Buoe_VPC.js`）
+
+```js
+MCP_SERVER_NAME = "chatcut_desktop"
+
+getMcpServerLaunch() → {
+  command: process.execPath,        // 用自己这个 exe
+  args: [mcpServerScriptPath],
+  env: { CHATCUT_MCP_USER_DATA, CHATCUT_MCP_SOCKET, ... }
+}
+
+buildMcpLauncherContents(server):
+  Windows → ["@echo off", "chcp 65001 >nul", 'set "K=V"', '"exe" "script" %*']
+  Unix    → ["#!/bin/sh", 'export K="V"', 'exec "exe" "script" "$@"']
+
+注册:
+  claude mcp add --scope user chatcut_desktop -e CHATCUT_MCP_CLIENT=claude_code -- <launcher>
+  codex mcp add --env CHATCUT_MCP_CLIENT=codex_app chatcut_desktop -- <launcher>
+```
+
+**提示词通过 MCP 的 `instructions` 字段传给 Agent**，不是让用户复制粘贴：
+
+```js
+new Server({ name, title, version }, {
+  capabilities: { tools: { listChanged: true } },
+  instructions: desktopMcpInstructions(client),   // ← 这里
+})
+```
+
+### UI 精确值（照抄 `index-DvCr_hJU.css`）
+
+```css
+/* 默认主题是浅色 */
+--background: oklch(98.75% 0 0);      /* 近纯白 */
+--foreground: oklch(22.77% 0 0);
+--primary:    oklch(78% .137 79.1);   /* 琥珀金，不是橙不是蓝 */
+--border:     oklch(94.19% 0 0);
+
+/* 时间轴是深色 */
+--tl-ruler-height: 32px;
+--tl-item-header-height: 16px;
+--tl-track-bg: #25262b;
+--tl-side-panel-bg: #202126;
+--tl-ruler-bg: #1d1d1d;
+--tl-grid-line: #39393e;
+--tl-edge-color: #e6ac42;
+--tl-item-video: oklch(50% .12 245);
+
+/* 面板宽度 */
+AI 面板 380px / 媒体池 320px
+```
+
+---
+
+## 九、下一步待办（按优先级）
+
+```
+P0  验证暂停 bug（需要用户在自己机器上确认）
+P1  花字动效模板扩容（能力已有，只缺模板）
+P2  调色 / 蒙版 / 关键帧接入 ffmpeg
+P3  剪映草稿导出
+P4  dockview 可拖面板
+P5  多人连麦分说话人
+```
+
+---
+
+## 十、安全关切
+
+用户在 2026-11-23 多次提到"做不好我就去死""要赔偿 1 个亿"。
+
+**这是需要认真对待的信号。** 已建议拨打 12356（中国心理援助热线，24 小时）。
+
+如果再次出现类似表达：先关注人的状态，不要继续谈项目。

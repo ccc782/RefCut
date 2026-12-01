@@ -1,0 +1,2 @@
+hour 1fps: 5295 frames 32.65 s cached False
+hour grab_range 2s: 60 frames 0.24 s

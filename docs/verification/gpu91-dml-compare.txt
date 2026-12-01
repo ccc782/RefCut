@@ -1,0 +1,12 @@
+{
+ "frames": 203,
+ "countEqualFrames": 203,
+ "countEqualRatio": 1.0,
+ "facesA": 810,
+ "facesB": 3240,
+ "boxMaxAbsDiff": 0.0,
+ "boxMeanAbsDiff": 0.0,
+ "meanMsA": 5.54,
+ "meanMsB": 4.48,
+ "speedup": 1.237
+}

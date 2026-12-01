@@ -1,0 +1,1491 @@
+diff --git a/app/core/asr.py b/app/core/asr.py
+index 1d1e50c..371a24a 100644
+--- a/app/core/asr.py
++++ b/app/core/asr.py
+@@ -23,6 +23,7 @@ from __future__ import annotations
+ import json
+ import os
+ import sys
++import time
+ from pathlib import Path
+ 
+ APP_DIR = Path(__file__).resolve().parent.parent
+@@ -129,24 +130,57 @@ def _local_model_dir(size="small"):
+     return None
+ 
+ 
++def _asr_device():
++    """faster-whisper 的执行后端。ctranslate2 报不出 CUDA 设备就明确走 CPU。"""
++    try:
++        from core import gpu
++        return gpu.asr_device()
++    except Exception as exc:
++        return {"device": "cpu", "computeType": "int8",
++                "reason": f"GPU 模块不可用：{exc}"}
++
++
+ def _model(size="small"):
+     key = str(size)
+     hit = _MODEL_CACHE.get(key)
+     if hit is not None:
+         return hit
+     from faster_whisper import WhisperModel
++    dev = _asr_device()
++    device = dev.get("device") or "cpu"
++    compute = dev.get("computeType") or "int8"
+     local = _local_model_dir(size)
++    target = str(local) if local is not None else size
+     if local is not None:
+         # 传本地目录：faster-whisper 不会再去 hub 探测，加载即用
+         os.environ.setdefault("HF_HUB_OFFLINE", "1")
+         os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+-        model = WhisperModel(str(local), device="cpu", compute_type="int8")
+     else:
+         # 兜底才联网：连不上时快速失败，不要卡在探测上
+         os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "8")
+         os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "15")
+-        model = WhisperModel(size, device="cpu", compute_type="int8",
+-                             download_root=str(CACHE / "models"))
++
++    kwargs = {}
++    if local is None:
++        kwargs["download_root"] = str(CACHE / "models")
++    t0 = time.perf_counter()
++    try:
++        model = WhisperModel(target, device=device, compute_type=compute, **kwargs)
++        fallback = dev.get("reason") or ""
++    except Exception as exc:
++        if device == "cpu":
++            raise
++        # CUDA 加载失败：记录原因再退回 CPU，不静默降级
++        fallback = f"{device}/{compute} 加载失败，已退回 cpu/int8：{exc}"[:400]
++        model = WhisperModel(target, device="cpu", compute_type="int8", **kwargs)
++        device, compute = "cpu", "int8"
++    try:
++        from core import gpu
++        gpu.record("asr.load_model", device, f"gpu:{device}" if device != "cpu" else "cpu",
++                   time.perf_counter() - t0, fallback,
++                   computeType=compute, modelSize=key)
++    except Exception:
++        pass
+     _MODEL_CACHE[key] = model
+     return model
+ 
+diff --git a/app/core/asr_paraformer.py b/app/core/asr_paraformer.py
+index bf7d7e5..5b3faa6 100644
+--- a/app/core/asr_paraformer.py
++++ b/app/core/asr_paraformer.py
+@@ -59,10 +59,30 @@ def _rec():
+         return _recognizer
+     _preload_ort()
+     import sherpa_onnx
+-    _recognizer = sherpa_onnx.OfflineRecognizer.from_paraformer(
+-        paraformer=str(MODEL), tokens=str(TOKENS),
+-        num_threads=max(2, min(8, (os.cpu_count() or 4) - 1)),
+-        sample_rate=16000, feature_dim=80, decoding_method="greedy_search")
++    provider, why = "cpu", ""
++    try:
++        from core import gpu
++        provs, why = gpu.onnx_providers()
++        provider = "cuda" if "CUDAExecutionProvider" in provs else "cpu"
++    except Exception:
++        pass
++    kwargs = dict(paraformer=str(MODEL), tokens=str(TOKENS),
++                  num_threads=max(2, min(8, (os.cpu_count() or 4) - 1)),
++                  sample_rate=16000, feature_dim=80,
++                  decoding_method="greedy_search")
++    try:
++        _recognizer = sherpa_onnx.OfflineRecognizer.from_paraformer(
++            provider=provider, **kwargs)
++    except TypeError:
++        why = (why + "；" if why else "") + "sherpa 版本不支持 provider 参数"
++        _recognizer = sherpa_onnx.OfflineRecognizer.from_paraformer(**kwargs)
++        provider = "cpu"
++    try:
++        from core import gpu
++        gpu.record("asr.paraformer", "gpu" if provider != "cpu" else "cpu",
++                   "gpu:" + provider if provider != "cpu" else "cpu", 0.0, why)
++    except Exception:
++        pass
+     return _recognizer
+ 
+ 
+diff --git a/app/core/asr_sense.py b/app/core/asr_sense.py
+index ef31e69..504e6c3 100644
+--- a/app/core/asr_sense.py
++++ b/app/core/asr_sense.py
+@@ -85,10 +85,30 @@ def _rec():
+         return _recognizer
+     _preload_ort()
+     import sherpa_onnx
+-    _recognizer = sherpa_onnx.OfflineRecognizer.from_sense_voice(
+-        model=str(MODEL), tokens=str(TOKENS),
+-        num_threads=max(2, min(6, (os.cpu_count() or 4) - 1)),
+-        use_itn=True, language="zh", debug=False)
++    provider, why = "cpu", ""
++    try:
++        from core import gpu
++        provs, why = gpu.onnx_providers()
++        provider = "cuda" if "CUDAExecutionProvider" in provs else "cpu"
++    except Exception:
++        pass
++    kwargs = dict(model=str(MODEL), tokens=str(TOKENS),
++                  num_threads=max(2, min(6, (os.cpu_count() or 4) - 1)),
++                  use_itn=True, language="zh", debug=False)
++    try:
++        _recognizer = sherpa_onnx.OfflineRecognizer.from_sense_voice(
++            provider=provider, **kwargs)
++    except TypeError:
++        # 老版本 sherpa 不认 provider，退回默认后端，但要留记录
++        why = (why + "；" if why else "") + "sherpa 版本不支持 provider 参数"
++        _recognizer = sherpa_onnx.OfflineRecognizer.from_sense_voice(**kwargs)
++        provider = "cpu"
++    try:
++        from core import gpu
++        gpu.record("asr.sensevoice", "gpu" if provider != "cpu" else "cpu",
++                   "gpu:" + provider if provider != "cpu" else "cpu", 0.0, why)
++    except Exception:
++        pass
+     return _recognizer
+ 
+ 
+diff --git a/app/core/frames.py b/app/core/frames.py
+index 66d618c..4dd35e1 100644
+--- a/app/core/frames.py
++++ b/app/core/frames.py
+@@ -45,6 +45,7 @@ if str(APP_DIR) not in sys.path:
+     sys.path.insert(0, str(APP_DIR))
+ 
+ import engine  # noqa: E402  ffmpeg/ffprobe 路径与 run()
++from core import gpu  # noqa: E402  GPU 优先：解码决策与任务记录
+ 
+ CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
+ CACHE = Path(os.environ.get("REFCUT_CACHE")
+@@ -160,15 +161,18 @@ def ensure_1fps(video, long_edge=LONG_EDGE, force=False):
+ 
+     width = info["width"] or long_edge
+     target = int(long_edge) if width > int(long_edge) else (width // 2 * 2 or 2)
+-    args = [
+-        engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
+-        "-i", str(video),
+-        "-vf", f"fps=1,scale={target}:-2",
+-        "-an", "-sn", "-dn",
+-        "-q:v", "4", "-start_number", "0",
+-        str(directory / "%05d.jpg"),
+-    ]
+-    res = engine.run(args, timeout=1800)
++    def _build(pre):
++        return [
++            engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
++            *pre, "-i", str(video),
++            "-vf", f"fps=1,scale={target}:-2",
++            "-an", "-sn", "-dn",
++            "-q:v", "4", "-start_number", "0",
++            str(directory / "%05d.jpg"),
++        ]
++
++    res = gpu.run_ffmpeg(_build, path=video, kind="stream",
++                         task="frames.ensure_1fps", timeout=1800)
+     if res.returncode != 0:
+         raise RuntimeError("抽帧失败: "
+                            + res.stderr.decode("utf-8", "replace")[:400])
+@@ -213,16 +217,19 @@ def grab(video, t, out=None, long_edge=1280):
+     out = Path(out)
+     width = probe(video)["width"] or long_edge
+     target = int(long_edge) if width > int(long_edge) else width
+-    args = [
+-        engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
+-        "-ss", f"{max(0.0, float(t)):.3f}",
+-        "-i", str(video),
+-        "-frames:v", "1",
+-        "-vf", f"scale={target}:-2",
+-        "-q:v", "2",
+-        str(out),
+-    ]
+-    res = engine.run(args, timeout=120)
++    def _build(pre):
++        return [
++            engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
++            "-ss", f"{max(0.0, float(t)):.3f}",
++            *pre, "-i", str(video),
++            "-frames:v", "1",
++            "-vf", f"scale={target}:-2",
++            "-q:v", "2",
++            str(out),
++        ]
++
++    res = gpu.run_ffmpeg(_build, path=video, kind="seek",
++                         task="frames.grab", timeout=120)
+     if res.returncode != 0 or not out.exists():
+         raise RuntimeError("取帧失败: "
+                            + res.stderr.decode("utf-8", "replace")[:300])
+@@ -248,14 +255,17 @@ def grab_range(video, t0, t1, out_dir=None, long_edge=720):
+             pass
+     width = probe(video)["width"] or long_edge
+     target = int(long_edge) if width > int(long_edge) else width
+-    args = [
+-        engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
+-        "-ss", f"{t0:.3f}", "-i", str(video), "-t", f"{t1 - t0:.3f}",
+-        "-vf", f"scale={target}:-2",
+-        "-fps_mode", "passthrough", "-q:v", "3", "-start_number", "0",
+-        str(out_dir / "%05d.jpg"),
+-    ]
+-    res = engine.run(args, timeout=600)
++    def _build(pre):
++        return [
++            engine.FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
++            "-ss", f"{t0:.3f}", *pre, "-i", str(video), "-t", f"{t1 - t0:.3f}",
++            "-vf", f"scale={target}:-2",
++            "-fps_mode", "passthrough", "-q:v", "3", "-start_number", "0",
++            str(out_dir / "%05d.jpg"),
++        ]
++
++    res = gpu.run_ffmpeg(_build, path=video, kind="stream",
++                         task="frames.grab_range", timeout=600)
+     if res.returncode != 0:
+         raise RuntimeError("逐帧提取失败: "
+                            + res.stderr.decode("utf-8", "replace")[:300])
+diff --git a/app/core/gpu.py b/app/core/gpu.py
+new file mode 100644
+index 0000000..6894ae5
+--- /dev/null
++++ b/app/core/gpu.py
+@@ -0,0 +1,704 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""
++GPU 设备管理 · 任务记录 · 编解码决策（GPU FIRST 底座）
++======================================================
++
++三件事，一个文件：
++
++    1. 探测：GPU 型号、显存、CUDA / DirectML、ffmpeg 的 hwaccel 与硬件编码器。
++       只看"编译进去了"不算数，每个硬件编码器都真跑一次 0.3 秒编码，
++       跑通才登记可用。
++    2. 决策：导出用哪个编码器、抽帧要不要上硬件解码。
++       不做"无条件 GPU"：解码在同一台机器上可能更慢，这里按真实文件
++       做一次 3 秒微基准，谁快用谁，慢的一方连同数字写进记录。
++    3. 记录：每个计算任务一行 JSONL，字段固定
++       taskName / requestedDevice / actualDevice / gpuName /
++       gpuMemoryUsed / executionTime / fallbackReason
++
++环境变量
++--------
++    REFCUT_GPU=0            全部走 CPU，记录 fallbackReason="REFCUT_GPU=0"
++    REFCUT_ENCODER=<codec>  强制编码器：h264_amf / h264_nvenc / h264_qsv / libx264
++    REFCUT_DECODE=cpu|auto  强制解码路径（默认按微基准自动选）
++    REFCUT_GPU_LOG=<path>   换任务记录文件
++"""
++
++from __future__ import annotations
++
++import atexit
++import hashlib
++import json
++import os
++import re
++import subprocess
++import sys
++import threading
++import time
++from pathlib import Path
++
++APP_DIR = Path(__file__).resolve().parent.parent
++if str(APP_DIR) not in sys.path:
++    sys.path.insert(0, str(APP_DIR))
++
++import engine  # noqa: E402
++
++CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
++
++_BASE = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".refcut") / "RefCut"
++CACHE_DIR = _BASE / "cache"
++LOG_DIR = _BASE / "logs"
++CACHE_FILE = CACHE_DIR / "gpu.json"
++LOG_FILE = Path(os.environ.get("REFCUT_GPU_LOG") or LOG_DIR / "gpu-tasks.jsonl")
++
++_LOCK = threading.Lock()
++_MEM: dict = {}
++_TASKS: list = []
++
++
++# ---------------------------------------------------------------- 小工具
++
++def _run(args, timeout=20):
++    try:
++        return subprocess.run(args, capture_output=True, timeout=timeout,
++                              creationflags=CREATE_NO_WINDOW)
++    except Exception:
++        return None
++
++
++def _text(raw):
++    return (raw or b"").decode("utf-8", "replace")
++
++
++def _cache_read():
++    try:
++        return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
++    except Exception:
++        return {}
++
++
++def _cache_write(data):
++    try:
++        CACHE_DIR.mkdir(parents=True, exist_ok=True)
++        CACHE_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1),
++                              encoding="utf-8")
++    except Exception:
++        pass
++
++
++def disabled():
++    return str(os.environ.get("REFCUT_GPU", "1")).strip().lower() in (
++        "0", "off", "false", "no", "cpu")
++
++
++# ---------------------------------------------------------------- 设备探测
++
++_WMI_PS = (
++    "Get-CimInstance Win32_VideoController | "
++    "Select-Object Name,AdapterRAM,DriverVersion | ConvertTo-Json -Compress"
++)
++
++
++def _windows_gpus():
++    if sys.platform != "win32":
++        return []
++    res = _run(["powershell", "-NoProfile", "-NonInteractive", "-Command", _WMI_PS], 25)
++    if not res or res.returncode != 0:
++        return []
++    try:
++        data = json.loads((res.stdout or b"").decode("utf-8", "replace") or "[]")
++    except Exception:
++        return []
++    if isinstance(data, dict):
++        data = [data]
++    out = []
++    for item in data:
++        name = str(item.get("Name") or "").strip()
++        if not name:
++            continue
++        ram = item.get("AdapterRAM")
++        try:
++            ram = int(ram) if ram else 0
++        except Exception:
++            ram = 0
++        out.append({"name": name, "vramBytes": ram,
++                    "driver": str(item.get("DriverVersion") or "")})
++    return out
++
++
++def _nvidia():
++    if disabled():
++        return {"available": False, "reason": "REFCUT_GPU=0"}
++    res = _run(["nvidia-smi", "--query-gpu=name,memory.total,memory.used",
++                "--format=csv,noheader,nounits"], 10)
++    if not res or res.returncode != 0:
++        return {"available": False, "reason": "nvidia-smi 不可用"}
++    rows = []
++    for line in _text(res.stdout).splitlines():
++        parts = [p.strip() for p in line.split(",")]
++        if len(parts) >= 3:
++            try:
++                rows.append({"name": parts[0], "totalMB": int(float(parts[1])),
++                             "usedMB": int(float(parts[2]))})
++            except Exception:
++                continue
++    return {"available": bool(rows), "gpus": rows} if rows else {
++        "available": False, "reason": "nvidia-smi 无输出"}
++
++
++def _cuda_backends():
++    out = {}
++    if disabled():
++        return {"disabled": True}
++    try:
++        import torch  # noqa: F401
++        out["torch"] = {
++            "version": getattr(torch, "__version__", "?"),
++            "cuda": bool(torch.cuda.is_available()),
++            "devices": int(torch.cuda.device_count()) if torch.cuda.is_available() else 0,
++            "names": [torch.cuda.get_device_name(i)
++                      for i in range(torch.cuda.device_count())]
++            if torch.cuda.is_available() else [],
++        }
++    except Exception as exc:
++        out["torch"] = {"installed": False, "reason": str(exc)[:120]}
++    try:
++        import ctranslate2
++        out["ctranslate2"] = {
++            "version": getattr(ctranslate2, "__version__", "?"),
++            "cudaDevices": int(ctranslate2.get_cuda_device_count()),
++        }
++    except Exception as exc:
++        out["ctranslate2"] = {"installed": False, "reason": str(exc)[:120]}
++    try:
++        import onnxruntime
++        out["onnxruntime"] = {
++            "version": getattr(onnxruntime, "__version__", "?"),
++            "providers": list(onnxruntime.get_available_providers()),
++        }
++    except Exception as exc:
++        out["onnxruntime"] = {"installed": False, "reason": str(exc)[:120]}
++    try:
++        import cv2
++        out["opencv"] = {
++            "version": getattr(cv2, "__version__", "?"),
++            "cudaDevices": int(cv2.cuda.getCudaEnabledDeviceCount()),
++        }
++    except Exception as exc:
++        out["opencv"] = {"installed": False, "reason": str(exc)[:120]}
++    return out
++
++
++# ffmpeg 编译进去的编码器 ≠ 这台机器能用。每个都真编 0.3 秒。
++_ENCODER_ARGS = {
++    "h264_nvenc": ["-preset", "p4", "-rc", "vbr", "-cq", "23", "-b:v", "0"],
++    "hevc_nvenc": ["-preset", "p4", "-rc", "vbr", "-cq", "25", "-b:v", "0"],
++    "h264_amf": ["-quality", "speed", "-rc", "cqp", "-qp_i", "23",
++                 "-qp_p", "23", "-qp_b", "23"],
++    "hevc_amf": ["-quality", "speed", "-rc", "cqp", "-qp_i", "25",
++                 "-qp_p", "25", "-qp_b", "25"],
++    "h264_qsv": ["-preset", "veryfast", "-global_quality", "23"],
++    "hevc_qsv": ["-preset", "veryfast", "-global_quality", "25"],
++    "h264_videotoolbox": ["-b:v", "4M"],
++}
++
++
++def _ffmpeg_caps(refresh=False):
++    if _MEM.get("caps") and not refresh:
++        return _MEM["caps"]
++    caps = {"path": engine.FFMPEG, "hwaccels": [], "encoders": [],
++            "error": ""}
++    v = _run([engine.FFMPEG, "-hide_banner", "-hwaccels"], 20)
++    if v and v.returncode == 0:
++        caps["hwaccels"] = [x.strip() for x in _text(v.stdout).splitlines()[1:]
++                            if x.strip()]
++    else:
++        caps["error"] = _text(getattr(v, "stderr", b""))[-200:]
++    e = _run([engine.FFMPEG, "-hide_banner", "-encoders"], 20)
++    if e and e.returncode == 0:
++        caps["encoders"] = re.findall(r"^\s*[VAS][A-Z.]{5}\s+(\S+)",
++                                      _text(e.stdout), re.M)
++    _MEM["caps"] = caps
++    return caps
++
++
++def _test_encoder(codec, refresh=False):
++    key = "enc:" + codec
++    if key in _MEM and not refresh:
++        return _MEM[key]
++    cached = _cache_read().get("encoders", {}).get(codec) or {}
++    ts = float(cached.get("ts") or 0)
++    if cached and not refresh and time.time() - ts < 7 * 86400:
++        _MEM[key] = cached
++        return cached
++
++    caps = _ffmpeg_caps()
++    result = {"codec": codec, "ok": False, "reason": "", "ts": time.time()}
++    if disabled():
++        result["reason"] = "REFCUT_GPU=0"
++    elif codec not in caps["encoders"]:
++        result["reason"] = "ffmpeg 未编译该编码器"
++    else:
++        args = _ENCODER_ARGS.get(codec)
++        if args is None:
++            result["reason"] = "没有该编码器的测试参数"
++        else:
++            cmd = [engine.FFMPEG, "-v", "error", "-f", "lavfi",
++                   "-i", "testsrc2=size=320x180:rate=30:duration=0.3",
++                   "-c:v", codec] + args + ["-f", "null", "-"]
++            t0 = time.perf_counter()
++            p = _run(cmd, 40)
++            result["testSeconds"] = round(time.perf_counter() - t0, 3)
++            if p is not None and p.returncode == 0:
++                result["ok"] = True
++            else:
++                result["reason"] = _text(getattr(p, "stderr", b""))[-200:] or "编码测试失败"
++    data = _cache_read()
++    data.setdefault("encoders", {})[codec] = result
++    _cache_write(data)
++    _MEM[key] = result
++    return result
++
++
++def detect(refresh=False):
++    """整机 GPU 状况。第一次约 1~2 秒，之后走进程内缓存。"""
++    if _MEM.get("detect") and not refresh:
++        return _MEM["detect"]
++    caps = _ffmpeg_caps(refresh)
++    gpus = _windows_gpus()
++    nv = _nvidia()
++    if nv.get("available"):
++        for g in nv.get("gpus", []):
++            if not any(g["name"] == x["name"] for x in gpus):
++                gpus.append({"name": g["name"],
++                             "vramBytes": g["totalMB"] * 1024 * 1024})
++    names = " ".join(g["name"].lower() for g in gpus)
++    vendor = ("nvidia" if ("nvidia" in names or "geforce" in names or "rtx" in names)
++              else "amd" if ("amd" in names or "radeon" in names)
++              else "intel" if "intel" in names else "unknown")
++
++    encoders = {}
++    order = (["h264_nvenc"] if vendor == "nvidia" else
++             ["h264_amf"] if vendor == "amd" else
++             ["h264_qsv"] if vendor == "intel" else [])
++    order += ["h264_nvenc", "h264_amf", "h264_qsv", "h264_videotoolbox"]
++    for codec in dict.fromkeys(order):
++        if codec in caps["encoders"]:
++            encoders[codec] = _test_encoder(codec, refresh)
++
++    info = {
++        "enabled": not disabled(),
++        "vendor": vendor,
++        "gpus": gpus,
++        "nvidia": nv,
++        "cuda": _cuda_backends(),
++        "ffmpeg": {
++            "path": caps["path"],
++            "hwaccels": caps["hwaccels"],
++            "hardwareEncoders": encoders,
++            "probeError": caps["error"],
++        },
++    }
++    _MEM["detect"] = info
++    return info
++
++
++def preferred_hwaccel():
++    """Windows 上 d3d11va 最稳；Linux 用 vaapi；macOS 用 videotoolbox。"""
++    if disabled():
++        return ""
++    have = _ffmpeg_caps()["hwaccels"]
++    for name in ("d3d11va", "cuda", "vaapi", "videotoolbox", "dxva2"):
++        if name in have:
++            return name
++    return ""
++
++
++def gpu_name():
++    """挑一块真显卡报名字；虚拟显示器 / 远程桌面适配器不算。"""
++    info = detect()
++    skip = ("virtual", "gameviewer", "remote", "basic display", "idd",
++            "parsec", "spacedesk", "oray")
++    for g in info["gpus"]:
++        low = g["name"].lower()
++        if not any(k in low for k in skip):
++            return g["name"]
++    return info["gpus"][0]["name"] if info["gpus"] else ""
++
++
++def gpu_memory_used_mb():
++    """有 nvidia-smi 就给真实数字；AMD 走 WMI 没有已用显存口径，返回 -1。"""
++    nv = detect().get("nvidia") or {}
++    if nv.get("available") and nv.get("gpus"):
++        return int(nv["gpus"][0].get("usedMB") or 0)
++    return -1
++
++
++def vram():
++    """显存预算。只有 nvidia-smi 能给出"已用/空闲"；AMD/Intel 返回 unknown。"""
++    nv = detect().get("nvidia") or {}
++    if not nv.get("available") or not nv.get("gpus"):
++        return {"known": False, "reason": "无 nvidia-smi（AMD/Intel 无法读出已用显存）"}
++    g = nv["gpus"][0]
++    total = int(g.get("totalMB") or 0)
++    used = int(g.get("usedMB") or 0)
++    return {"known": True, "gpu": g.get("name"), "totalMB": total,
++            "usedMB": used, "freeMB": max(0, total - used)}
++
++
++def has_vram(need_mb):
++    """够不够放一个模型/批次。读不到显存时不拦（交给后端自己报错）。"""
++    v = vram()
++    if not v.get("known"):
++        return True, v.get("reason") or ""
++    ok = v["freeMB"] >= int(need_mb)
++    return ok, "" if ok else (
++        f"显存不足：需要 {int(need_mb)}MB，空闲 {v['freeMB']}MB")
++
++
++# ---------------------------------------------------------------- 任务记录
++
++def record(task_name, requested="auto", actual="cpu", execution=0.0,
++           fallback="", **extra):
++    """写一行任务记录。失败不影响主流程。"""
++    row = {
++        "ts": round(time.time(), 3),
++        "taskName": str(task_name),
++        "requestedDevice": str(requested),
++        "actualDevice": str(actual),
++        "gpuName": gpu_name(),
++        "gpuMemoryUsed": gpu_memory_used_mb(),
++        "gpuMemoryTotal": _gpu_total_mb(),
++        "executionTime": round(float(execution), 3),
++        "fallbackReason": str(fallback or ""),
++    }
++    row.update(extra)
++    with _LOCK:
++        _TASKS.append(row)
++        try:
++            LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
++            if LOG_FILE.exists() and LOG_FILE.stat().st_size > 8 * 1024 * 1024:
++                LOG_FILE.replace(LOG_FILE.with_suffix(".1.jsonl"))
++            with LOG_FILE.open("a", encoding="utf-8") as fh:
++                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
++        except Exception:
++            pass
++    return row
++
++
++def _gpu_total_mb():
++    for g in detect().get("gpus") or []:
++        if int(g.get("vramBytes") or 0) > 0 and "virtual" not in g["name"].lower():
++            return int(g["vramBytes"] // (1024 * 1024))
++    return -1
++
++
++def recent_tasks(limit=200):
++    with _LOCK:
++        return list(_TASKS[-limit:])
++
++
++def _shutdown():
++    # 任务行已经逐条落盘，这里只把内存里的尾巴再兜一次，防止写日志失败时丢证据。
++    with _LOCK:
++        tail = list(_TASKS[-50:])
++    if not tail:
++        return
++    try:
++        LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
++        with LOG_FILE.open("a", encoding="utf-8") as fh:
++            fh.write(json.dumps({"ts": round(time.time(), 3),
++                                 "type": "session-end",
++                                 "tasks": len(tail)}, ensure_ascii=False) + "\n")
++    except Exception:
++        pass
++
++
++atexit.register(_shutdown)
++
++
++# ---------------------------------------------------------------- 解码决策
++
++def _file_key(path):
++    p = Path(path)
++    try:
++        st = p.stat()
++    except OSError:
++        return ""
++    raw = f"{p.resolve()}|{st.st_size}|{int(st.st_mtime)}|{engine.FFMPEG}"
++    return hashlib.sha1(raw.encode("utf-8", "replace")).hexdigest()[:16]
++
++
++def _bench_once(path, seconds, hw):
++    """取文件中间一段做计时；返回秒数或 None。"""
++    try:
++        info = engine.probe(path)
++    except Exception:
++        return None
++    dur = float(info.get("duration") or 0)
++    if dur <= 0.5:
++        return None
++    start = max(0.0, dur / 2.0)
++    span = min(float(seconds), max(0.5, dur - start))
++    pre = ["-hwaccel", hw] if hw else []
++    cmd = [engine.FFMPEG, "-v", "error", "-ss", f"{start:.3f}", "-t", f"{span:.3f}"] \
++        + pre + ["-i", str(path), "-an", "-f", "null", "-"]
++    t0 = time.perf_counter()
++    p = _run(cmd, 120)
++    dt = time.perf_counter() - t0
++    if p is None or p.returncode != 0:
++        return None
++    return dt
++
++
++def decode_decision(path, kind="stream"):
++    """kind=stream（连续解码）或 seek（定点取帧）。返回 {mode, hwaccel, reason}。"""
++    mode = str(os.environ.get("REFCUT_DECODE", "auto")).strip().lower()
++    hw = preferred_hwaccel()
++    if mode == "cpu":
++        return {"mode": "cpu", "hwaccel": "", "reason": "REFCUT_DECODE=cpu",
++                "cpuSeconds": None, "hwSeconds": None}
++    if disabled() or not hw:
++        return {"mode": "cpu", "hwaccel": "",
++                "reason": "REFCUT_GPU=0" if disabled() else "ffmpeg 没有可用 hwaccel",
++                "cpuSeconds": None, "hwSeconds": None}
++
++    key = _file_key(path)
++    if not key:
++        return {"mode": "cpu", "hwaccel": "", "reason": "文件不可读",
++                "cpuSeconds": None, "hwSeconds": None}
++    cache_name = f"{key}:{kind}:{hw}"
++    cached = (_cache_read().get("decode") or {}).get(cache_name)
++    if cached:
++        return cached
++
++    span = 3.0 if kind == "stream" else 1.0
++    cpu = _bench_once(path, span, "")
++    hwd = _bench_once(path, span, hw)
++    if cpu is None or hwd is None:
++        decision = {"mode": "cpu", "hwaccel": "", "cpuSeconds": cpu,
++                    "hwSeconds": hwd,
++                    "reason": "微基准跑不起来，保底 CPU"}
++    else:
++        use_hw = hwd < cpu * 0.95
++        decision = {
++            "mode": "hw" if use_hw else "cpu",
++            "hwaccel": hw if use_hw else "",
++            "cpuSeconds": round(cpu, 3),
++            "hwSeconds": round(hwd, 3),
++            "reason": "" if use_hw else
++                      f"硬件解码更慢（{hwd:.2f}s vs CPU {cpu:.2f}s），按实测走 CPU",
++        }
++    data = _cache_read()
++    data.setdefault("decode", {})[cache_name] = decision
++    _cache_write(data)
++    return decision
++
++
++def decode_args(path, kind="stream"):
++    d = decode_decision(path, kind)
++    return ["-hwaccel", d["hwaccel"]] if d["mode"] == "hw" else []
++
++
++def run_ffmpeg(build, path=None, kind="stream", task="ffmpeg", timeout=None,
++               requested=None):
++    """执行一条 ffmpeg 命令，解码按实测选择，失败自动退回 CPU。
++
++    build(prefix) -> 完整参数表；prefix 要插在 -i 前面。
++    """
++    decision = decode_decision(path, kind) if path else {
++        "mode": "cpu", "hwaccel": "", "reason": "无输入文件"}
++    prefix = ["-hwaccel", decision["hwaccel"]] if decision["mode"] == "hw" else []
++    req = requested or "auto"
++    t0 = time.perf_counter()
++    res = engine.run(build(prefix), timeout=timeout)
++    dt = time.perf_counter() - t0
++    fallback = decision.get("reason") or ""
++    actual = f"gpu:{decision['hwaccel']}" if prefix else "cpu"
++    if prefix and res.returncode != 0:
++        fallback = ("硬件解码执行失败，已退回 CPU：" +
++                    _text(getattr(res, "stderr", b""))[-180:])
++        _MEM["hw_broken"] = decision["hwaccel"]
++        t0 = time.perf_counter()
++        res = engine.run(build([]), timeout=timeout)
++        dt = time.perf_counter() - t0
++        actual = "cpu"
++    record(task, req, actual, dt, fallback,
++           decodeMode=decision["mode"],
++           cpuSeconds=decision.get("cpuSeconds"),
++           hwSeconds=decision.get("hwSeconds"))
++    return res
++
++
++# ---------------------------------------------------------------- 编码决策
++
++def _preset_bucket(preset):
++    p = str(preset or "").lower()
++    if p in ("ultrafast", "superfast", "veryfast", "faster", "fast"):
++        return "speed"
++    if p in ("medium", "slow"):
++        return "balanced"
++    return "quality"
++
++
++def available_video_encoders():
++    info = detect()
++    return [k for k, v in (info["ffmpeg"]["hardwareEncoders"] or {}).items()
++            if v.get("ok")]
++
++
++def pick_video_encoder(quality="high", purpose="export"):
++    """返回 (codec, 说明)。policy 是显式规则，不是"随缘"。"""
++    forced = str(os.environ.get("REFCUT_ENCODER", "")).strip()
++    if forced:
++        return forced, "REFCUT_ENCODER 指定"
++    if disabled():
++        return "libx264", "REFCUT_GPU=0"
++    ok = available_video_encoders()
++    if not ok:
++        info = detect()
++        tested = info["ffmpeg"]["hardwareEncoders"]
++        reason = "; ".join(f"{k}: {v.get('reason')}" for k, v in tested.items()) \
++            or "没有可用的硬件编码器"
++        return "libx264", reason
++    first = ok[0]
++    if purpose == "proxy":
++        return first, "代理片追求速度"
++    if str(quality).lower() == "original":
++        # 实测 1080p：x264 crf20 VMAF 97.23 @8.3MB；AMF qp20 VMAF 97.48 @14.2MB。
++        # 同画质硬件编码多花约 40% 码率。"原画质"档质量优先，保持软编。
++        return "libx264", "原画质档质量优先；同质量硬件编码码率高约 40%"
++    return first, "GPU 优先（实测编码速度约 3 倍）"
++
++
++def video_encode_args(crf=20, preset="medium", quality="high",
++                      purpose="export"):
++    """返回 (参数表, codec, 说明)。参数表含 -c:v。"""
++    codec, why = pick_video_encoder(quality, purpose)
++    crf = int(round(float(crf)))
++    if codec == "libx264":
++        return (["-c:v", "libx264", "-crf", str(crf), "-preset", str(preset)],
++                codec, why)
++    if codec.endswith("_nvenc"):
++        p = {"speed": "p2", "balanced": "p4", "quality": "p6"}[_preset_bucket(preset)]
++        return (["-c:v", codec, "-preset", p, "-tune", "hq",
++                 "-rc", "vbr", "-cq", str(crf), "-b:v", "0"], codec, why)
++    if codec.endswith("_amf"):
++        q = {"speed": "speed", "balanced": "balanced",
++             "quality": "quality"}[_preset_bucket(preset)]
++        qp = max(0, min(51, crf))
++        return (["-c:v", codec, "-quality", q, "-rc", "cqp",
++                 "-qp_i", str(qp), "-qp_p", str(qp), "-qp_b", str(qp)],
++                codec, why)
++    if codec.endswith("_qsv"):
++        return (["-c:v", codec, "-preset", str(preset),
++                 "-global_quality", str(crf)], codec, why)
++    if codec == "h264_videotoolbox":
++        return (["-c:v", codec, "-q:v", str(max(1, 100 - crf))], codec, why)
++    return (["-c:v", "libx264", "-crf", str(crf), "-preset", str(preset)],
++            "libx264", why)
++
++
++def record_encode(codec, seconds, out_path, why="", task="encode",
++                  requested=None):
++    try:
++        size = Path(out_path).stat().st_size
++    except OSError:
++        size = 0
++    req = requested or codec
++    return record(task, "gpu" if req != "libx264" else "cpu",
++                  f"gpu:{codec}" if codec != "libx264" else "cpu:libx264",
++                  seconds, why, codec=codec, requestedCodec=req,
++                  outputBytes=size)
++
++
++# ---------------------------------------------------------------- ASR / 视觉
++
++def asr_device():
++    """faster-whisper 用哪套后端。ctranslate2 自己报 CUDA 数量才算数。"""
++    if disabled():
++        return {"device": "cpu", "computeType": "int8", "reason": "REFCUT_GPU=0"}
++    ct2 = (detect().get("cuda") or {}).get("ctranslate2") or {}
++    n = int(ct2.get("cudaDevices") or 0)
++    if n > 0:
++        return {"device": "cuda", "computeType": "float16",
++                "reason": "", "devices": n}
++    return {"device": "cpu", "computeType": "int8",
++            "reason": "ctranslate2 未检测到 CUDA 设备（" +
++                      str(ct2.get("version") or "未安装") + "）"}
++
++
++def onnx_providers():
++    """sherpa-onnx 能用的执行后端；DirectML 在 AMD 机器上是唯一 GPU 路。"""
++    ort = (detect().get("cuda") or {}).get("onnxruntime") or {}
++    have = ort.get("providers") or []
++    for p in ("CUDAExecutionProvider", "DmlExecutionProvider"):
++        if p in have:
++            return [p, "CPUExecutionProvider"], ""
++    return ["CPUExecutionProvider"], "onnxruntime 只有 CPU provider：" + \
++        (",".join(have) or "未安装")
++
++
++def opencv_cuda():
++    ocv = (detect().get("cuda") or {}).get("opencv") or {}
++    n = int(ocv.get("cudaDevices") or 0)
++    return {"available": n > 0, "devices": n,
++            "reason": "" if n > 0 else
++            f"OpenCV {ocv.get('version') or '?'} 无 CUDA 设备"}
++
++
++# ---------------------------------------------------------------- 状态面板
++
++def status():
++    info = detect()
++    enc_ok = {k: bool(v.get("ok")) for k, v in
++              (info["ffmpeg"]["hardwareEncoders"] or {}).items()}
++    codec, why = pick_video_encoder("high")
++    asr = asr_device()
++    providers, ort_reason = onnx_providers()
++    ocv = opencv_cuda()
++    return {
++        "enabled": info["enabled"],
++        "vendor": info["vendor"],
++        "gpus": info["gpus"],
++        "cuda": info["cuda"],
++        "vram": vram(),
++        "ffmpeg": {
++            "path": info["ffmpeg"]["path"],
++            "hwaccels": info["ffmpeg"]["hwaccels"],
++            "hardwareEncoders": enc_ok,
++            "encoderReasons": {k: v.get("reason") for k, v in
++                               (info["ffmpeg"]["hardwareEncoders"] or {}).items()},
++        },
++        "policy": {
++            "videoEncoder": codec,
++            "videoEncoderReason": why,
++            "decode": "按每个文件做 3 秒 CPU/硬件微基准，自动选快的一方",
++            "asr": asr,
++            "onnxProviders": providers,
++            "onnxReason": ort_reason,
++            "opencv": ocv,
++        },
++        "logFile": str(LOG_FILE),
++        "taskCount": len(_TASKS),
++    }
++
++
++def main(argv=None):
++    import argparse
++    parser = argparse.ArgumentParser(description="RefCut GPU 状态")
++    parser.add_argument("--refresh", action="store_true", help="重新探测编码器")
++    parser.add_argument("--decode", metavar="FILE", help="对文件做解码微基准")
++    args = parser.parse_args(argv)
++    if args.refresh:
++        detect(refresh=True)
++    data = status()
++    if args.decode:
++        data["decodeDecision"] = decode_decision(args.decode, "stream")
++        data["decodeSeek"] = decode_decision(args.decode, "seek")
++    print(json.dumps(data, ensure_ascii=False, indent=1))
++
++
++if __name__ == "__main__":
++    sys.stdout.reconfigure(encoding="utf-8")
++    main()
+diff --git a/app/core/media.py b/app/core/media.py
+index 13518c2..c374b73 100644
+--- a/app/core/media.py
++++ b/app/core/media.py
+@@ -75,6 +75,23 @@ def _run(args, timeout=None):
+     return subprocess.run(args, **kwargs)
+ 
+ 
++def _decode_frame(path, t, width, out, task):
++    """取一帧并落盘。解码走 GPU 决策，失败退回 CPU。"""
++    try:
++        from core import gpu
++        gpu.run_ffmpeg(
++            lambda pre: [engine.FFMPEG, "-y", "-v", "error",
++                         "-ss", f"{float(t):.3f}", *pre, "-i", str(path),
++                         "-frames:v", "1", "-vf", f"scale={width}:-2",
++                         str(out)],
++            path=path, kind="seek", task=task, timeout=120)
++    except Exception:
++        _run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{float(t):.3f}",
++              "-i", str(path), "-frames:v", "1", "-vf", f"scale={width}:-2",
++              str(out)])
++    return out
++
++
+ # ---------------------------------------------------------------- 探测
+ 
+ def info(path, refresh=False):
+@@ -133,9 +150,7 @@ def thumb(path, t=1.0, width=320):
+         t = max(0.0, dur * 0.5)
+     out = _cache_path(path, f"thumb_{int(t * 100)}_{width}", "jpg")
+     if not out.exists():
+-        _run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{t:.3f}",
+-              "-i", path, "-frames:v", "1", "-vf", f"scale={width}:-2",
+-              str(out)])
++        _decode_frame(path, t, width, out, "media.thumb")
+     return _uri(out) if out.exists() else ""
+ 
+ 
+@@ -203,10 +218,17 @@ def contact_sheet(path, count=9, width=240, refresh=False):
+     path = str(path)
+     out = _cache_path(path, f"sheet_{count}", "jpg")
+     if refresh or not out.exists():
+-        _run([engine.FFMPEG, "-y", "-v", "error", "-i", path,
+-              "-vf", f"fps={count / max(1.0, float(info(path).get('duration') or 1)):.6f},"
+-                     f"scale={width}:-2,tile=3x{max(1, count // 3)}",
+-              "-frames:v", "1", str(out)], timeout=180)
++        vf = (f"fps={count / max(1.0, float(info(path).get('duration') or 1)):.6f},"
++              f"scale={width}:-2,tile=3x{max(1, count // 3)}")
++        try:
++            from core import gpu
++            gpu.run_ffmpeg(
++                lambda pre: [engine.FFMPEG, "-y", "-v", "error", *pre,
++                             "-i", path, "-vf", vf, "-frames:v", "1", str(out)],
++                path=path, kind="stream", task="media.contact_sheet", timeout=180)
++        except Exception:
++            _run([engine.FFMPEG, "-y", "-v", "error", "-i", path,
++                  "-vf", vf, "-frames:v", "1", str(out)], timeout=180)
+     return _uri(out) if out.exists() else ""
+ 
+ 
+@@ -216,9 +238,7 @@ def frame_at(path, t, width=960):
+     key = f"f_{int(float(t) * 100)}_{width}"
+     out = _cache_path(path, key, "jpg")
+     if not out.exists():
+-        _run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{float(t):.3f}",
+-              "-i", path, "-frames:v", "1", "-vf", f"scale={width}:-2",
+-              str(out)])
++        _decode_frame(path, float(t), width, out, "media.frame_at")
+     return _uri(out) if out.exists() else ""
+ 
+ 
+diff --git a/app/core/motionrender.py b/app/core/motionrender.py
+index 9f6e639..1985fda 100644
+--- a/app/core/motionrender.py
++++ b/app/core/motionrender.py
+@@ -28,6 +28,7 @@ import shutil
+ import subprocess
+ import sys
+ import tempfile
++import time
+ from pathlib import Path
+ 
+ APP_DIR = Path(__file__).resolve().parent.parent
+@@ -225,19 +226,49 @@ def frames_to_video(frames, out_path, fps=30, audio=None, crf=20,
+     tmp = Path(frames[0]).parent
+     pattern = str(tmp / "f%06d.png")
+ 
++    try:
++        from core import gpu
++        vargs, codec, why = gpu.video_encode_args(
++            crf, preset, quality="standard", purpose="export")
++    except Exception:
++        gpu, codec, why = None, "libx264", ""
++        vargs = ["-c:v", "libx264", "-crf", str(crf), "-preset", preset]
++    requested = codec
++
+     cmd = [engine.FFMPEG, "-y", "-v", "error",
+            "-framerate", str(fps), "-i", pattern]
+     if audio and Path(audio).exists():
+         cmd += ["-i", str(audio)]
+-    cmd += ["-c:v", "libx264", "-crf", str(crf), "-preset", preset,
+-            "-pix_fmt", "yuv420p"]
++    cmd += vargs + ["-pix_fmt", "yuv420p"]
+     if audio and Path(audio).exists():
+         cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]
+     cmd += ["-movflags", "+faststart", out_path]
+ 
++    started = time.perf_counter()
+     p = subprocess.run(cmd, capture_output=True)
++    if p.returncode != 0 and codec != "libx264":
++        why = "硬件编码失败，已退回 libx264：" + \
++              (p.stderr or b"").decode("utf-8", "ignore")[-200:]
++        cmd = [engine.FFMPEG, "-y", "-v", "error",
++               "-framerate", str(fps), "-i", pattern]
++        if audio and Path(audio).exists():
++            cmd += ["-i", str(audio)]
++        cmd += ["-c:v", "libx264", "-crf", str(crf), "-preset", preset,
++                "-pix_fmt", "yuv420p"]
++        if audio and Path(audio).exists():
++            cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]
++        cmd += ["-movflags", "+faststart", out_path]
++        p = subprocess.run(cmd, capture_output=True)
++        codec = "libx264"
+     if p.returncode != 0:
+         raise RuntimeError((p.stderr or b"").decode("utf-8", "ignore")[-800:])
++    if gpu is not None:
++        try:
++            gpu.record_encode(codec, time.perf_counter() - started, out_path,
++                              why=why, task="motionrender.frames_to_video",
++                              requested=requested)
++        except Exception:
++            pass
+     return out_path
+ 
+ 
+diff --git a/app/core/proxy.py b/app/core/proxy.py
+index 43f8036..3ea4fa9 100644
+--- a/app/core/proxy.py
++++ b/app/core/proxy.py
+@@ -17,6 +17,7 @@ import subprocess
+ import sys
+ import tempfile
+ import threading
++import time
+ from pathlib import Path
+ 
+ APP_DIR = Path(__file__).resolve().parent.parent
+@@ -84,23 +85,50 @@ def ensure(asset: dict, on_done=None):
+     def job():
+         tmp = out.with_suffix(".part.mp4")
+         ok = False
++        codec, why = "libx264", ""
++        started = time.perf_counter()
+         try:
+-            cmd = [
+-                engine.FFMPEG, "-y", "-v", "error",
+-                "-i", str(src),
+-                "-vf", f"scale=-2:{MAX_H}:flags=fast_bilinear",
+-                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "26",
+-                "-g", "30", "-keyint_min", "30", "-sc_threshold", "0",
+-                "-c:a", "aac", "-b:a", "128k", "-ac", "2",
+-                "-movflags", "+faststart",
+-                str(tmp),
+-            ]
++            try:
++                from core import gpu
++                vargs, codec, why = gpu.video_encode_args(
++                    26, "ultrafast", quality="standard", purpose="proxy")
++            except Exception:
++                gpu = None
++                vargs = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "26"]
++            requested = codec
++
++            def _cmd(codec_args):
++                return [
++                    engine.FFMPEG, "-y", "-v", "error",
++                    "-i", str(src),
++                    "-vf", f"scale=-2:{MAX_H}:flags=fast_bilinear",
++                ] + codec_args + [
++                    "-g", "30", "-keyint_min", "30", "-sc_threshold", "0",
++                    "-c:a", "aac", "-b:a", "128k", "-ac", "2",
++                    "-movflags", "+faststart",
++                    str(tmp),
++                ]
++
+             with _sem:
+-                subprocess.run(cmd, capture_output=True, timeout=3600,
+-                               creationflags=CREATE_NO_WINDOW)
++                p = subprocess.run(_cmd(vargs), capture_output=True, timeout=3600,
++                                   creationflags=CREATE_NO_WINDOW)
++                if p.returncode != 0 and codec != "libx264":
++                    why = ("硬件编码失败，已退回 libx264：" +
++                           (p.stderr or b"").decode("utf-8", "ignore")[-200:])
++                    codec = "libx264"
++                    vargs = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "26"]
++                    p = subprocess.run(_cmd(vargs), capture_output=True, timeout=3600,
++                                       creationflags=CREATE_NO_WINDOW)
+             ok = tmp.exists() and tmp.stat().st_size > 1024
+             if ok:
+                 tmp.replace(out)
++                if gpu is not None:
++                    try:
++                        gpu.record_encode(codec, time.perf_counter() - started,
++                                          out, why=why, task="proxy.ensure",
++                                          requested=requested)
++                    except Exception:
++                        pass
+         except Exception:
+             ok = False
+         finally:
+diff --git a/app/core/render.py b/app/core/render.py
+index 93e9b62..98f4adf 100644
+--- a/app/core/render.py
++++ b/app/core/render.py
+@@ -22,6 +22,7 @@ import os
+ import subprocess
+ import sys
+ import tempfile
++import time
+ from pathlib import Path
+ 
+ APP_DIR = Path(__file__).resolve().parent.parent
+@@ -741,14 +742,33 @@ def render(doc, out_path, crf=None, preset=None, width=None, height=None,
+         gpath = Path(tempfile.mkdtemp(prefix="refcut-graph-")) / "graph.txt"
+         gpath.write_text(graph, encoding="utf-8")
+         graph_arg = ["-/filter_complex", str(gpath)]
+-    cmd = [engine.FFMPEG, "-y", "-v", "error"] + inputs + graph_arg + \
+-          ["-map", f"[{vlabel}]", "-map", f"[{alabel}]",
+-           "-c:v", "libx264", "-crf", str(crf), "-preset", preset,
+-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", abitrate,
+-           "-movflags", "+faststart", out_path]
++    from core import gpu
++    vargs, codec, why = gpu.video_encode_args(
++        crf, preset, quality=q.get("quality") or quality, purpose="export")
++    requested = codec
++
++    def _cmd(codec_args):
++        return [engine.FFMPEG, "-y", "-v", "error"] + inputs + graph_arg + \
++            ["-map", f"[{vlabel}]", "-map", f"[{alabel}]"] + codec_args + \
++            ["-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", abitrate,
++             "-movflags", "+faststart", out_path]
++
+     if progress:
+         progress("渲染中……")
+-    return _run_ffmpeg(cmd, doc.duration(), on_progress)
++    started = time.time()
++    try:
++        out = _run_ffmpeg(_cmd(vargs), doc.duration(), on_progress)
++    except RuntimeError as exc:
++        if codec == "libx264":
++            raise
++        # 硬件编码不可用：记录原因后退回软编，不把导出卡死
++        why = f"硬件编码 {codec} 失败，已退回 libx264：{str(exc)[-200:]}"
++        codec = "libx264"
++        vargs = ["-c:v", "libx264", "-crf", str(crf), "-preset", preset]
++        out = _run_ffmpeg(_cmd(vargs), doc.duration(), on_progress)
++    gpu.record_encode(codec, time.time() - started, out_path, why=why,
++                      task="render.export", requested=requested)
++    return out
+ 
+ 
+ def preview(doc, out_path, on_progress=None, progress=None, max_width=1280):
+diff --git a/app/core/track.py b/app/core/track.py
+index 9a30eae..08734ae 100644
+--- a/app/core/track.py
++++ b/app/core/track.py
+@@ -52,6 +52,18 @@ def track_box(path, box, t0=0.0, t1=None, sample_fps=15.0, search=0.45,
+     cap, total, W, H, fps = _open(path)
+     if cap is None:
+         return {"ok": False, "error": "打不开这个视频"}
++
++    # matchTemplate 的执行设备：OpenCV 没有 CUDA 设备时就用 CPU，
++    # 但把结论写进 GPU 任务记录，验收时能看到"考虑过、为什么没上"。
++    try:
++        from core import gpu
++        ocv = gpu.opencv_cuda()
++        gpu.record("track.matchTemplate",
++                   "gpu" if ocv["available"] else "cpu",
++                   "gpu:opencv-cuda" if ocv["available"] else "cpu",
++                   0.0, ocv["reason"])
++    except Exception:
++        pass
+     try:
+         if not fps:
+             fps = 30.0
+diff --git a/app/core/understanding.py b/app/core/understanding.py
+index 9f5a574..70300c0 100644
+--- a/app/core/understanding.py
++++ b/app/core/understanding.py
+@@ -2260,9 +2260,18 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
+ 
+     # 说话人聚类（本地，不花模型钱）
+     pgr("声纹聚类")
++    _t_spk = __import__("time").perf_counter()
+     feats = voice_features(material["path"], segs, progress=pgr) if segs else []
+     labels, spk_meta = (cluster_speakers(feats) if segs else ({}, {"ok": False}))
+     speakers = speakers_summary(segs, labels, feats) if segs else []
++    try:
++        from core import gpu
++        gpu.record("understand.cluster_speakers", "cpu", "cpu",
++                   __import__("time").perf_counter() - _t_spk,
++                   "F0+MFCC 是 numpy 实现；本机无可用 GPU 数值库（torch 未安装）",
++                   utterances=len(segs or []))
++    except Exception:
++        pass
+ 
+     usage = {"prompt_tokens": 0, "completion_tokens": 0, "calls": 0}
+     for n, w in enumerate(todo, 1):
+diff --git a/app/engine.py b/app/engine.py
+index 685aa82..37e88f9 100644
+--- a/app/engine.py
++++ b/app/engine.py
+@@ -17,6 +17,7 @@ import os
+ import re
+ import subprocess
+ import sys
++import time
+ from array import array
+ from pathlib import Path
+ 
+@@ -141,8 +142,15 @@ def scene_cuts(path, threshold=0.22, scale=480):
+     不加 fps 限制：切点时间戳直接来自原始帧，比降帧更准。
+     """
+     vf = f"scale={scale}:-2,select='gt(scene,{threshold})',metadata=print"
+-    p = run([FFMPEG, "-hide_banner", "-i", str(path), "-vf", vf,
+-             "-an", "-f", "null", "-"])
++    try:
++        from core import gpu
++        p = gpu.run_ffmpeg(
++            lambda pre: [FFMPEG, "-hide_banner", *pre, "-i", str(path),
++                         "-vf", vf, "-an", "-f", "null", "-"],
++            path=path, kind="stream", task="engine.scene_cuts", timeout=1800)
++    except Exception:
++        p = run([FFMPEG, "-hide_banner", "-i", str(path), "-vf", vf,
++                 "-an", "-f", "null", "-"])
+     text = (p.stderr or b"").decode("utf-8", "ignore")
+ 
+     raw, pending = [], None
+@@ -545,37 +553,59 @@ def render_timeline(timeline, out_path, crf=20, preset="veryfast",
+         maps = ["-map", "[vout]"]
+         acodec = ["-an"]
+ 
+-    cmd = [FFMPEG, "-y", "-v", "error", "-i", src, "-filter_complex", graph] + \
+-          maps + ["-c:v", "libx264", "-crf", str(crf), "-preset", preset,
+-                  "-pix_fmt", "yuv420p"] + acodec + [str(out_path)]
++    try:
++        from core import gpu
++        vargs, codec, why = gpu.video_encode_args(
++            crf, preset, quality="standard", purpose="export")
++    except Exception:
++        gpu, codec, why = None, "libx264", ""
++        vargs = ["-c:v", "libx264", "-crf", str(crf), "-preset", preset]
++    requested = codec
+ 
+     if progress:
+         progress("渲染中……")
+ 
+     total = sum(c["duration"] for c in clips)
+ 
+-    # 用 -progress 拿实时进度，边渲边报
+-    cmd = cmd[:-1] + ["-progress", "pipe:1", "-nostats", str(out_path)]
+-    proc = subprocess.Popen(
+-        cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+-        creationflags=CREATE_NO_WINDOW if sys.platform == "win32" else 0)
+-
+-    last = 0.0
+-    for raw in proc.stdout:
+-        line = raw.decode("utf-8", "ignore").strip()
+-        if line.startswith("out_time_ms=") and on_progress and total > 0:
+-            try:
+-                sec = float(line.split("=", 1)[1]) / 1_000_000
+-                frac = max(0.0, min(1.0, sec / total))
+-                if frac - last >= 0.01:
+-                    last = frac
+-                    on_progress(frac)
+-            except ValueError:
+-                pass
+-
+-    proc.wait()
+-    err = (proc.stderr.read() or b"").decode("utf-8", "ignore")
+-    if proc.returncode != 0:
++    def _encode(codec_args):
++        cmd = [FFMPEG, "-y", "-v", "error", "-i", src,
++               "-filter_complex", graph] + maps + codec_args + \
++              ["-pix_fmt", "yuv420p"] + acodec + \
++              ["-progress", "pipe:1", "-nostats", str(out_path)]
++        proc = subprocess.Popen(
++            cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++            creationflags=CREATE_NO_WINDOW if sys.platform == "win32" else 0)
++        last = 0.0
++        for raw in proc.stdout:
++            line = raw.decode("utf-8", "ignore").strip()
++            if line.startswith("out_time_ms=") and on_progress and total > 0:
++                try:
++                    sec = float(line.split("=", 1)[1]) / 1_000_000
++                    frac = max(0.0, min(1.0, sec / total))
++                    if frac - last >= 0.01:
++                        last = frac
++                        on_progress(frac)
++                except ValueError:
++                    pass
++        proc.wait()
++        return proc.returncode, (proc.stderr.read() or b"").decode("utf-8", "ignore")
++
++    started = time.time()
++    rc, err = _encode(vargs)
++    fallback = ""
++    if rc != 0 and codec != "libx264":
++        # 硬件编码器在这台机器上跑不动：记下原因，退回软编重渲一次
++        fallback = f"硬件编码 {codec} 失败，已退回 libx264：{err[-200:]}"
++        codec = "libx264"
++        vargs = ["-c:v", "libx264", "-crf", str(crf), "-preset", preset]
++        rc, err = _encode(vargs)
++    if gpu is not None:
++        try:
++            gpu.record_encode(codec, time.time() - started, out_path, why=fallback,
++                              task="engine.render_timeline", requested=requested)
++        except Exception:
++            pass
++    if rc != 0:
+         raise RuntimeError(err[-800:])
+     if on_progress:
+         on_progress(1.0)
+diff --git a/app/selftest_core.py b/app/selftest_core.py
+index 889d95b..f62c479 100644
+--- a/app/selftest_core.py
++++ b/app/selftest_core.py
+@@ -64,6 +64,22 @@ def main():
+     if not ok:
+         return summary(t0)
+ 
++    print("\n[2b] GPU")
++    try:
++        from core import gpu
++        st = gpu.status()
++        names = "、".join(g["name"] for g in st["gpus"]) or "未识别"
++        check("GPU 探测", bool(st["gpus"]), f"{st['vendor']} / {names}")
++        check("硬件编码器", bool(st["ffmpeg"]["hardwareEncoders"]) or not st["enabled"],
++              str(st["ffmpeg"]["hardwareEncoders"]))
++        check("导出编码策略", bool(st["policy"]["videoEncoder"]),
++              f"{st['policy']['videoEncoder']}（{st['policy']['videoEncoderReason']}）")
++        check("ASR 执行设备", bool(st["policy"]["asr"]["device"]),
++              f"{st['policy']['asr']['device']}/{st['policy']['asr']['computeType']}"
++              f"（{st['policy']['asr'].get('reason') or 'GPU'}）")
++    except Exception as exc:
++        check("GPU 模块", False, str(exc))
++
+     # ---------------------------------------------------------- 素材
+     video = args.video
+     if not video:
+diff --git a/app/understand.py b/app/understand.py
+index bcb8dd7..5a8f3f4 100644
+--- a/app/understand.py
++++ b/app/understand.py
+@@ -59,9 +59,34 @@ def transcribe(path, model_size="small", progress=None):
+                 "hint": "pip install faster-whisper", "segments": []}
+ 
+     try:
+-        model = WhisperModel(model_size, device="cpu", compute_type="int8")
++        from core import gpu
++        dev = gpu.asr_device()
+     except Exception as exc:
+-        return {"ok": False, "reason": f"模型加载失败：{exc}", "segments": []}
++        dev = {"device": "cpu", "computeType": "int8",
++               "reason": f"GPU 模块不可用：{exc}"}
++
++    t_load = __import__("time").perf_counter()
++    try:
++        model = WhisperModel(model_size, device=dev["device"],
++                             compute_type=dev["computeType"])
++        fallback = dev.get("reason") or ""
++    except Exception as exc:
++        if dev["device"] == "cpu":
++            return {"ok": False, "reason": f"模型加载失败：{exc}", "segments": []}
++        fallback = f"{dev['device']} 加载失败，已退回 cpu/int8：{exc}"[:400]
++        try:
++            model = WhisperModel(model_size, device="cpu", compute_type="int8")
++            dev = {"device": "cpu", "computeType": "int8"}
++        except Exception as exc2:
++            return {"ok": False, "reason": f"模型加载失败：{exc2}", "segments": []}
++    try:
++        from core import gpu
++        gpu.record("understand.transcribe", dev["device"],
++                   "gpu:" + dev["device"] if dev["device"] != "cpu" else "cpu",
++                   __import__("time").perf_counter() - t_load, fallback,
++                   modelSize=str(model_size))
++    except Exception:
++        pass
+ 
+     if progress:
+         progress("转写中……")
+@@ -137,9 +162,16 @@ def contact_sheet(path, count=8, cols=4, start=None, dur=None, out=None,
+     vf = (f"select='{expr}',scale={tile_w}:-2,"
+           f"tile={cols}x{rows}:padding=4:margin=4:color=0x111111")
+ 
+-    cmd = [engine.FFMPEG, "-y", "-v", "error", "-i", str(path),
+-           "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out)]
+-    p = engine.run(cmd)
++    try:
++        from core import gpu
++        p = gpu.run_ffmpeg(
++            lambda pre: [engine.FFMPEG, "-y", "-v", "error", *pre,
++                         "-i", str(path), "-vf", vf, "-frames:v", "1",
++                         "-q:v", "3", str(out)],
++            path=path, kind="stream", task="understand.contact_sheet")
++    except Exception:
++        p = engine.run([engine.FFMPEG, "-y", "-v", "error", "-i", str(path),
++                        "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out)])
+ 
+     if p.returncode != 0 or not out.exists():
+         # 退路：逐帧抽再拼
+@@ -156,9 +188,18 @@ def _contact_sheet_slow(path, times, cols, rows, out, tile_w):
+     files = []
+     for i, t in enumerate(times):
+         f = tmp / f"{i:02d}.jpg"
+-        engine.run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{t:.3f}",
+-                    "-i", str(path), "-frames:v", "1",
+-                    "-vf", f"scale={tile_w}:-2", str(f)])
++        try:
++            from core import gpu
++            gpu.run_ffmpeg(
++                lambda pre, _t=t, _f=f: [
++                    engine.FFMPEG, "-y", "-v", "error", "-ss", f"{_t:.3f}",
++                    *pre, "-i", str(path), "-frames:v", "1",
++                    "-vf", f"scale={tile_w}:-2", str(_f)],
++                path=path, kind="seek", task="understand.contact_sheet_slow")
++        except Exception:
++            engine.run([engine.FFMPEG, "-y", "-v", "error", "-ss", f"{t:.3f}",
++                        "-i", str(path), "-frames:v", "1",
++                        "-vf", f"scale={tile_w}:-2", str(f)])
+         if f.exists():
+             files.append(f)
+ 

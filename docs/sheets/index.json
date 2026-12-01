@@ -1,0 +1,40 @@
+{
+ "precise": {
+  "mode": "precise",
+  "source": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+  "fps": 50.0,
+  "cells": 25,
+  "secondsPerPage": 0.5,
+  "frames": 50,
+  "pages": [
+   {
+    "path": "docs\\sheets\\precise-01.jpg",
+    "width": 1392,
+    "height": 1595,
+    "grid": {
+     "cols": 4,
+     "rows": 7
+    },
+    "cellWidth": 348,
+    "imageHeight": 195,
+    "count": 25,
+    "startSeconds": 20.0,
+    "endSeconds": 20.48
+   },
+   {
+    "path": "docs\\sheets\\precise-02.jpg",
+    "width": 1392,
+    "height": 1595,
+    "grid": {
+     "cols": 4,
+     "rows": 7
+    },
+    "cellWidth": 348,
+    "imageHeight": 195,
+    "count": 25,
+    "startSeconds": 20.5,
+    "endSeconds": 20.98
+   }
+  ]
+ }
+}

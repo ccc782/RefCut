@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "seconds": 14.7,
+  "done": true,
+  "c203_start": 42.0,
+  "tool_events": 1,
+  "reply_events": 1,
+  "last_reply": "RefCutUI.agentEvent({\"type\": \"reply\", \"text\": \"新起点是 42 秒（原 40 秒右挪 2 秒，时长不变，现在 42–54 秒）。\"})",
+  "view": {
+    "playhead": 12.3,
+    "muted": false,
+    "previewReady": true,
+    "window": null
+  },
+  "seek_ok": true,
+  "js_calls": 10
+}

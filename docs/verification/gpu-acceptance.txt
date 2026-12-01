@@ -1,0 +1,113 @@
+==============================================================================
+RefCut GPU 验收 · 真实运行记录  2026-11-30 22:45:32
+==============================================================================
+
+## 1. 设备与后端
+{
+ "enabled": true,
+ "vendor": "amd",
+ "gpus": [
+  {
+   "name": "GameViewer Virtual Display Adapter",
+   "vramBytes": 0,
+   "driver": "15.6.5.199"
+  },
+  {
+   "name": "AMD Radeon RX 7650 GRE",
+   "vramBytes": 4293918720,
+   "driver": "32.0.21030.2001"
+  }
+ ],
+ "cuda": {
+  "torch": {
+   "installed": false,
+   "reason": "No module named 'torch'"
+  },
+  "ctranslate2": {
+   "version": "4.8.5",
+   "cudaDevices": 0
+  },
+  "onnxruntime": {
+   "version": "1.31.1",
+   "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+   ]
+  },
+  "opencv": {
+   "version": "5.0.0",
+   "cudaDevices": 0
+  }
+ },
+ "vram": {
+  "known": false,
+  "reason": "无 nvidia-smi（AMD/Intel 无法读出已用显存）"
+ },
+ "ffmpeg": {
+  "path": "<REPO>\\app\\bin\\ffmpeg.exe",
+  "hwaccels": [
+   "cuda",
+   "vaapi",
+   "dxva2",
+   "qsv",
+   "d3d11va",
+   "d3d12va",
+   "amf"
+  ],
+  "hardwareEncoders": {
+   "h264_amf": true,
+   "h264_nvenc": false,
+   "h264_qsv": false
+  },
+  "encoderReasons": {
+   "h264_amf": "",
+   "h264_nvenc": "nc @ 000001d95f115500] Terminating thread with error: Invalid argument\r\n[out#0/null @ 000001d95f09f540] Nothing was written into output file, because at least one of its streams received no packets.\r\n",
+   "h264_qsv": "sv @ 000002564d9b33c0] Terminating thread with error: Invalid argument\r\n[out#0/null @ 000002564d93ee00] Nothing was written into output file, because at least one of its streams received no packets.\r\n"
+  }
+ },
+ "policy": {
+  "videoEncoder": "h264_amf",
+  "videoEncoderReason": "GPU 优先（实测编码速度约 3 倍）",
+  "decode": "按每个文件做 3 秒 CPU/硬件微基准，自动选快的一方",
+  "asr": {
+   "device": "cpu",
+   "computeType": "int8",
+   "reason": "ctranslate2 未检测到 CUDA 设备（4.8.5）"
+  },
+  "onnxProviders": [
+   "CPUExecutionProvider"
+  ],
+  "onnxReason": "onnxruntime 只有 CPU provider：AzureExecutionProvider,CPUExecutionProvider",
+  "opencv": {
+   "available": false,
+   "devices": 0,
+   "reason": "OpenCV 5.0.0 无 CUDA 设备"
+  }
+ },
+ "logFile": "<USERPROFILE>\\AppData\\Local\\RefCut\\logs\\gpu-tasks.jsonl",
+ "taskCount": 0
+}
+
+## 2. 解码决策（每个文件 3 秒 CPU/硬件微基准）
+短片 203s: {"mode": "cpu", "hwaccel": "", "cpuSeconds": 0.097, "hwSeconds": 0.195, "reason": "硬件解码更慢（0.19s vs CPU 0.10s），按实测走 CPU"}
+短片 203s seek: {"mode": "cpu", "hwaccel": "", "cpuSeconds": 0.088, "hwSeconds": 0.164, "reason": "硬件解码更慢（0.16s vs CPU 0.09s），按实测走 CPU"}
+长片 2134s: {"mode": "cpu", "hwaccel": "", "cpuSeconds": 0.135, "hwSeconds": 0.238, "reason": "硬件解码更慢（0.24s vs CPU 0.13s），按实测走 CPU"}
+长片 2134s seek: {"mode": "cpu", "hwaccel": "", "cpuSeconds": 0.111, "hwSeconds": 0.189, "reason": "硬件解码更慢（0.19s vs CPU 0.11s），按实测走 CPU"}
+一小时 5295s: NOT RUN（文件不在本机）
+
+## 3. 长视频连续解码（1fps 全片抽帧）
+long: 2134 帧, 0.07s, cached=True, dir=<USERPROFILE>\AppData\Local\Temp\refcut-cache\frames\19d66d52691bdd66-320
+
+## 4. 编码对照（1080p / 20s / 无滤镜直编）
+standard: h264_amf 1.15s 14138KB  |  libx264 1.63s 6717KB  |  提速 1.42x
+high: h264_amf 1.17s 18541KB  |  libx264 4.51s 10333KB  |  提速 3.85x
+
+## 5. 任务记录汇总（gpu-tasks.jsonl）
+asr.load_model               cpu                  1
+engine.scene_cuts            cpu                  2
+frames.ensure_1fps           cpu                  1
+frames.grab                  cpu                  1
+render.export                cpu:libx264          5
+render.export                gpu:h264_amf         2
+understand.cluster_speakers  cpu                  1
+总记录 19 行 -> <USERPROFILE>\AppData\Local\RefCut\logs\gpu-tasks.jsonl

@@ -1,0 +1,957 @@
+diff --git a/app/core/asr.py b/app/core/asr.py
+index 371a24a..8fe39e4 100644
+--- a/app/core/asr.py
++++ b/app/core/asr.py
+@@ -61,7 +61,8 @@ def default_size():
+     except OSError:
+         pass
+     size = (size or "auto").strip().lower()
+-    ok = ("auto", "sensevoice", "tiny", "base", "small", "medium", "large-v3")
++    ok = ("auto", "sensevoice", "tiny", "base", "small", "medium", "large-v3",
++          "whisper-gpu")
+     return size if size in ok else "auto"
+ 
+ 
+@@ -220,6 +221,32 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
+     _sense = _mod("asr_sense")
+     _para = _mod("asr_paraformer")
+ 
++    # Whisper on AMD GPU（DirectCompute）。显式选 whisper-gpu，或
++    # REFCUT_ASR_GPU=1 时把 auto 提到 GPU；不可用就退回原路径并留记录。
++    gpu_model = (os.environ.get("REFCUT_ASR_GPU_MODEL") or "medium").strip().lower()
++    want_gpu = size in ("whisper-gpu", "whisper_gpu", "gpu")
++    env_gpu = (str(os.environ.get("REFCUT_ASR_GPU", "")).strip().lower()
++               in ("1", "on", "true", "yes"))
++    if not want_gpu and env_gpu and size == "auto":
++        want_gpu = True
++        size = "whisper-gpu"
++    _gpu_asr = None
++    if want_gpu:
++        _gpu_asr = _mod("asr_gpu")
++        ok_gpu, why_gpu = (False, "asr_gpu 模块缺失")
++        if _gpu_asr is not None:
++            ok_gpu, why_gpu = _gpu_asr.available(gpu_model)
++        if not ok_gpu:
++            if size in ("whisper-gpu", "whisper_gpu", "gpu"):
++                return {"ok": False, "error": why_gpu, "segments": []}
++            try:
++                from core import gpu as _gpumod
++                _gpumod.record("asr.whisper-gpu", "gpu:directcompute", "cpu",
++                               0.0, why_gpu)
++            except Exception:
++                pass
++            want_gpu, _gpu_asr, size = False, None, "auto"
++
+     if size in ("auto", "sensevoice", "paraformer"):
+         # auto 仍然走 SenseVoice：实测 20 秒切段下 Paraformer 会偶发叠词，
+         # 只有用户明确选「准」才用 Paraformer。
+@@ -255,7 +282,8 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
+     if size == "whisper-turbo":
+         size = "large-v3-turbo"
+ 
+-    cache_key = f"{size}_{engine}"
++    cache_key = (f"whisper-gpu-{gpu_model}_gpu" if want_gpu
++                 else f"{size}_{engine}")
+     cached = _cache_path(path, cache_key)
+     if cached.exists() and not force:
+         try:
+@@ -284,6 +312,48 @@ def transcribe(path, size=None, progress=None, force=False, cancel=None):
+         except Exception:
+             pass
+ 
++    if want_gpu and _gpu_asr is not None:
++        if progress:
++            progress(f"Whisper {gpu_model} · GPU 转写中……")
++        data = _gpu_asr.transcribe(path, size=gpu_model, progress=progress,
++                                   cancel=cancel)
++        if not data.get("ok"):
++            if size in ("whisper-gpu", "whisper_gpu", "gpu"):
++                return data
++            # 自动模式：GPU 失败不挡住出稿，退回默认引擎并把原因写进记录
++            try:
++                from core import gpu as _gpumod
++                _gpumod.record("asr.whisper-gpu", "gpu:directcompute", "cpu",
++                               0.0, str(data.get("error") or "")[:300])
++            except Exception:
++                pass
++            size, engine, want_gpu = "auto", "whisper", False
++            if _sense is not None and _sense.available():
++                engine = "sensevoice"
++            else:
++                size = "small"
++            cached = _cache_path(path, f"{size}_{engine}")
++        else:
++            data["genderV"] = 5
++            try:
++                from . import gender as _gender
++            except Exception:
++                try:
++                    import gender as _gender  # type: ignore
++                except Exception:
++                    _gender = None
++            if _gender is not None:
++                try:
++                    _gender.tag_file(path, data.get("segments") or [])
++                except Exception:
++                    pass
++            try:
++                cached.write_text(json.dumps(data, ensure_ascii=False),
++                                  encoding="utf-8")
++            except Exception:
++                pass
++            return data
++
+     if engine in ("sensevoice", "paraformer"):
+         if progress:
+             progress("加载语音模型……")
+diff --git a/app/core/asr_gpu.py b/app/core/asr_gpu.py
+new file mode 100644
+index 0000000..1d61ef1
+--- /dev/null
++++ b/app/core/asr_gpu.py
+@@ -0,0 +1,361 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""
++Whisper · AMD GPU 转录
++======================
++
++为什么不是 faster-whisper：
++    faster-whisper 走 CTranslate2，只认 CUDA。AMD 卡上它只能退 CPU，
++    medium 模型在 6 核机器上慢到 4~5 倍实时，两小时素材没法用。
++
++    这里用 Const-me/Whisper 的预编译 CLI（DirectCompute / DX12），
++    同一份 ggml 权重直接跑在 Radeon 上。实测 RX 7650 GRE + medium：
++    20 秒音频加载 0.86s、推理 2.5s，显存 1.46GB，中文准确度和
++    SenseVoice 基本一致。
++
++约定：
++    - 只做转写，不替换现有 SenseVoice / faster-whisper；由 asr.py 按
++      用户选择（whisper-gpu）或 REFCUT_ASR_GPU=1 调用。
++    - 4GB 显存：medium 单独跑，不与其他大模型常驻；small 只作对照。
++    - 任务记录里的 gpuMemoryUsed 用 CLI 自己报的 VRAM 数，不猜。
++
++可执行文件：app/bin/whisper/main.exe（打包后）/ vendor/whisper-dml/cli/main.exe（开发）
++模型：app/models/whisper/ggml-{small,medium}.bin
++"""
++
++from __future__ import annotations
++
++import os
++import re
++import shutil
++import subprocess
++import sys
++import tempfile
++import time
++import wave
++from pathlib import Path
++
++APP_DIR = Path(__file__).resolve().parent.parent
++ROOT = APP_DIR.parent
++if str(APP_DIR) not in sys.path:
++    sys.path.insert(0, str(APP_DIR))
++
++import engine  # noqa: E402
++
++CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
++
++_EXE_CANDIDATES = (
++    APP_DIR / "bin" / "whisper" / "main.exe",
++    APP_DIR / "bin" / "whisper" / "main",
++    ROOT / "vendor" / "whisper-dml" / "cli" / "main.exe",
++    ROOT / "vendor" / "whisper-dml" / "cli" / "main",
++)
++
++_MODEL_DIRS = (
++    APP_DIR / "models" / "whisper",
++    ROOT / "models" / "whisper",
++)
++
++_TS = re.compile(
++    r"(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)")
++
++
++def exe_path():
++    env = os.environ.get("REFCUT_WHISPER_GPU_EXE")
++    if env and Path(env).exists():
++        return Path(env)
++    for p in _EXE_CANDIDATES:
++        if p.exists():
++            return p
++    return None
++
++
++def model_path(size="medium"):
++    env = os.environ.get("REFCUT_WHISPER_GPU_MODEL")
++    if env and Path(env).exists():
++        return Path(env)
++    name = f"ggml-{size}.bin"
++    for d in _MODEL_DIRS:
++        p = d / name
++        if p.exists() and p.stat().st_size > 1024 * 1024:
++            return p
++    return None
++
++
++def models():
++    out = []
++    for d in _MODEL_DIRS:
++        if not d.exists():
++            continue
++        for p in sorted(d.glob("ggml-*.bin")):
++            if p.stat().st_size > 1024 * 1024:
++                out.append({"name": p.stem.replace("ggml-", ""),
++                            "path": str(p),
++                            "bytes": p.stat().st_size})
++    if not out:
++        return out
++    seen, uniq = set(), []
++    for m in out:
++        if m["name"] in seen:
++            continue
++        seen.add(m["name"])
++        uniq.append(m)
++    return uniq
++
++
++def available(size="medium"):
++    exe = exe_path()
++    if exe is None:
++        return False, "缺少 whisper GPU 可执行文件（app/bin/whisper/main.exe）"
++    model = model_path(size)
++    if model is None:
++        return False, f"缺少模型 ggml-{size}.bin"
++    try:
++        import numpy  # noqa: F401
++    except Exception as exc:
++        return False, f"numpy 不可用：{exc}"
++    return True, ""
++
++
++def _ffmpeg():
++    f = Path(engine.FFMPEG)
++    return str(f) if f.exists() else "ffmpeg"
++
++
++def _to_wav(src, dst):
++    cmd = [_ffmpeg(), "-y", "-v", "error", "-i", str(src),
++           "-vn", "-ac", "1", "-ar", "16000", "-acodec", "pcm_s16le", str(dst)]
++    p = subprocess.run(cmd, capture_output=True, timeout=7200,
++                       creationflags=CREATE_NO_WINDOW)
++    if p.returncode != 0 or not Path(dst).exists():
++        raise RuntimeError("ffmpeg 转 16k 单声道失败：" +
++                           (p.stderr or b"").decode("utf-8", "replace")[-300:])
++    return Path(dst)
++
++
++def _wav_seconds(path):
++    try:
++        with wave.open(str(path), "rb") as fh:
++            return fh.getnframes() / float(fh.getframerate() or 16000)
++    except Exception:
++        return 0.0
++
++
++def _parse_ts(h, m, s, ms):
++    return int(h) * 3600 + int(m) * 60 + int(s) + int(ms.ljust(3, "0")[:3]) / 1000.0
++
++
++def _parse_srt(path):
++    raw = Path(path).read_bytes()
++    text = raw.decode("utf-8-sig", "replace").replace("\r\n", "\n")
++    segments = []
++    for block in re.split(r"\n\s*\n", text.strip()):
++        lines = [x.strip() for x in block.splitlines() if x.strip()]
++        if not lines:
++            continue
++        hit, idx = None, -1
++        for i, line in enumerate(lines[:3]):
++            m = _TS.search(line)
++            if m:
++                hit, idx = m, i
++                break
++        if not hit:
++            continue
++        start = _parse_ts(*hit.groups()[:4])
++        end = _parse_ts(*hit.groups()[4:])
++        body = " ".join(lines[idx + 1:]).strip()
++        if not body or end <= start:
++            continue
++        segments.append({"start": round(start, 2), "end": round(end, 2),
++                         "text": body})
++    return segments
++
++
++def _pseudo_words(text, start, end):
++    chars = [c for c in text if not c.isspace()]
++    if not chars:
++        return []
++    step = max(0.01, (end - start) / len(chars))
++    out = []
++    for i, c in enumerate(chars):
++        s = start + i * step
++        out.append({"start": round(s, 2), "end": round(s + step, 2), "word": c})
++    return out
++
++
++def _hotwords():
++    try:
++        from core import asr as _asr
++        return _asr.hotwords()
++    except Exception:
++        return []
++
++
++def _fix_hotwords(text, words):
++    try:
++        from core import asr_sense
++        return asr_sense.fix_hotwords(text, words)
++    except Exception:
++        return text
++
++
++def _run(exe, args, tmp, cancel=None):
++    """跑 CLI，stdout/stderr 落盘（管道不读会堵），支持取消。"""
++    out_log = tmp / "stdout.log"
++    err_log = tmp / "stderr.log"
++    t0 = time.perf_counter()
++    with open(out_log, "wb") as fo, open(err_log, "wb") as fe:
++        proc = subprocess.Popen([str(exe)] + args, stdout=fo, stderr=fe,
++                                creationflags=CREATE_NO_WINDOW)
++        while proc.poll() is None:
++            if cancel and cancel():
++                proc.terminate()
++                try:
++                    proc.wait(timeout=5)
++                except Exception:
++                    proc.kill()
++                return None, "已取消", time.perf_counter() - t0
++            time.sleep(0.25)
++    wall = time.perf_counter() - t0
++    try:
++        err = err_log.read_bytes().decode("utf-8", "replace")
++    except OSError:
++        err = ""
++    return proc.returncode, err, wall
++
++
++def transcribe(path, size="medium", progress=None, cancel=None, language="zh",
++               threads=None):
++    """转写一条素材：ffmpeg → whisper GPU → SRT → 分段。"""
++    path = str(path)
++    if not Path(path).exists():
++        return {"ok": False, "error": "找不到文件", "segments": []}
++    exe = exe_path()
++    model = model_path(size)
++    if exe is None or model is None:
++        return {"ok": False, "error": available(size)[1], "segments": []}
++
++    tmp = Path(tempfile.mkdtemp(prefix="refcut-asr-gpu-"))
++    wav = tmp / "audio.wav"
++    t_all = time.perf_counter()
++    try:
++        if progress:
++            progress("转为 16k 单声道……")
++        _to_wav(path, wav)
++        if cancel and cancel():
++            return {"ok": False, "cancelled": True, "error": "已取消",
++                    "segments": []}
++
++        base = ["-m", str(model), "-f", str(wav),
++                "-l", str(language), "-osrt", "-otxt", "-nt",
++                "-t", str(int(threads or max(2, min(8, (os.cpu_count() or 4) - 1)))),
++                "-p", "1"]
++        if progress:
++            progress(f"加载 Whisper {size}（GPU）……")
++        rc, text_err, wall = _run(exe, base + ["-gpu", "0"], tmp, cancel)
++        if rc is None:
++            return {"ok": False, "cancelled": True, "error": "已取消",
++                    "segments": []}
++
++        srt = wav.with_suffix(".srt")
++        fallback = ""
++        if rc != 0 or not srt.exists():
++            # -gpu 参数失败时再试一次默认后端（Const-me 在部分机器上默认仍走 GPU）
++            tail = [x for x in text_err.strip().splitlines() if x.strip()][-1:]
++            fallback = "-gpu 0 执行失败，尝试默认后端：" + (tail[0][:200] if tail
++                                                          else "无错误输出")
++            rc, text_err, wall = _run(exe, base, tmp, cancel)
++            if rc is None:
++                return {"ok": False, "cancelled": True, "error": "已取消",
++                        "segments": []}
++            if rc != 0 or not srt.exists():
++                return {"ok": False,
++                        "error": "Whisper GPU 转写失败：" + text_err[-400:],
++                        "segments": []}
++
++        if progress:
++            progress("整理分段与时间码……")
++        segments = _parse_srt(srt)
++        words = _hotwords()
++        for seg in segments:
++            seg["text"] = _fix_hotwords(seg["text"], words)
++            seg["words"] = _pseudo_words(seg["text"], seg["start"], seg["end"])
++
++        vram_mb = None
++        m = re.search(r"Loaded\s+\d+\s+GPU tensors,\s*([0-9.]+)\s*MB VRAM", text_err)
++        if m:
++            vram_mb = int(float(m.group(1)))
++        t = re.search(r"^\s*Total\s+[0-9.]+\s*MB RAM,\s*([0-9.]+)\s*MB VRAM",
++                      text_err, re.M)
++        if t:
++            # 权重 + 上下文的总占用，比单看权重更接近真实峰值
++            vram_mb = max(int(vram_mb or 0), int(float(t.group(1))))
++        gpu_line = ""
++        g = re.search(r'Using GPU\s+"([^"]+)"', text_err)
++        if g:
++            gpu_line = g.group(1)
++        def _secs(label):
++            hit = re.search(label + r"\s+([0-9.]+)\s*(seconds|milliseconds)",
++                            text_err)
++            if not hit:
++                return None
++            v = float(hit.group(1))
++            return v if hit.group(2) == "seconds" else v / 1000.0
++
++        run_s = _secs(r"RunComplete")
++        load_s = _secs(r"LoadModel")
++
++        try:
++            from core import gpu as _gpu
++            _gpu.record("asr.whisper-gpu", "gpu:directcompute",
++                        "gpu:directcompute", time.perf_counter() - t_all,
++                        fallback, vram_mb=vram_mb, model=f"ggml-{size}.bin",
++                        modelSize=size, backendGpu=gpu_line,
++                        runSeconds=round(run_s, 3) if run_s else None,
++                        loadSeconds=round(load_s, 3) if load_s else None,
++                        segments=len(segments), audioSeconds=round(_wav_seconds(wav), 2))
++        except Exception:
++            pass
++
++        duration = _wav_seconds(wav)
++        text = "".join(x["text"] for x in segments)
++        return {"ok": True, "engine": "whisper-gpu", "size": size,
++                "language": language, "duration": round(duration, 2),
++                "segments": segments, "text": text,
++                "gpu": gpu_line, "vramMB": vram_mb,
++                "runSeconds": round(run_s, 3) if run_s else None,
++                "loadSeconds": round(load_s, 3) if load_s else None,
++                "wallSeconds": round(time.perf_counter() - t_all, 3),
++                "fallbackReason": fallback}
++    except Exception as exc:
++        return {"ok": False, "error": f"{type(exc).__name__}: {exc}",
++                "segments": []}
++    finally:
++        shutil.rmtree(tmp, ignore_errors=True)
++
++
++def main(argv=None):
++    import argparse
++    import json
++    ap = argparse.ArgumentParser(description="Whisper GPU 转录（DirectCompute）")
++    ap.add_argument("audio")
++    ap.add_argument("--model", default="medium")
++    ap.add_argument("--out", default="")
++    args = ap.parse_args(argv)
++    sys.stdout.reconfigure(encoding="utf-8")
++    ok, why = available(args.model)
++    if not ok:
++        print(json.dumps({"ok": False, "error": why}, ensure_ascii=False))
++        return 1
++    data = transcribe(args.audio, size=args.model,
++                      progress=lambda m: print("[asr]", m, flush=True))
++    if args.out:
++        Path(args.out).write_text(json.dumps(data, ensure_ascii=False, indent=1),
++                                  encoding="utf-8")
++    print(json.dumps({k: v for k, v in data.items() if k != "segments"},
++                     ensure_ascii=False))
++    return 0 if data.get("ok") else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/app/core/face.py b/app/core/face.py
+new file mode 100644
+index 0000000..8209b2b
+--- /dev/null
++++ b/app/core/face.py
+@@ -0,0 +1,289 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""
++人脸检测 · YuNet + DirectML
++===========================
++
++为什么单独一层：
++    人物分析的第一步是"这一帧有没有人、人在哪"。OpenCV 自带的人脸
++    检测器只能吃 CPU，AMD 显卡上等于白放着。YuNet 是 OpenCV Zoo 的
++    轻量 ONNX 模型（232 KB），输入 640×640，输出 12 个张量；换成
++    onnxruntime-directml 之后同一份权重直接跑在 DX12 上。
++
++约定：
++    - 输入是 BGR（和 cv2.FaceDetectorYN 一致），不是 RGB。
++    - letterbox 左上对齐、右下补零；坐标按同一比例映射回原图。
++    - 分数 sqrt(cls * obj)，阈值默认 0.6，NMS 默认 0.3。
++    - 模型每个阶段真实执行设备写进 gpu 任务记录；DML 建立不了会话
++      就明确退回 CPU，不静默。
++
++模型文件：app/models/face/yunet.onnx（随安装包）
++"""
++
++from __future__ import annotations
++
++import os
++import sys
++import time
++from pathlib import Path
++
++import cv2
++import numpy as np
++
++APP_DIR = Path(__file__).resolve().parent.parent
++if str(APP_DIR) not in sys.path:
++    sys.path.insert(0, str(APP_DIR))
++
++from core import gpu  # noqa: E402
++
++INPUT_SIZE = 640
++DEFAULT_SCORE = 0.6
++DEFAULT_NMS = 0.3
++
++_MODEL_CANDIDATES = (
++    APP_DIR / "models" / "face" / "yunet.onnx",
++    APP_DIR.parent / "models" / "face" / "yunet.onnx",
++    APP_DIR.parent / "models" / "dmltest" / "yunet.onnx",
++)
++
++_DETECTORS = {}
++
++
++def model_path():
++    for p in _MODEL_CANDIDATES:
++        if p.exists() and p.stat().st_size > 10240:
++            return p
++    return None
++
++
++def available():
++    if model_path() is None:
++        return False, "缺少 YuNet 模型（app/models/face/yunet.onnx）"
++    ok, why = gpu.onnx_available("dml")
++    if not ok:
++        ort = gpu._ort_module()
++        if ort is None:
++            return False, why
++    return True, ""
++
++
++def _letterbox(image, size=INPUT_SIZE):
++    h, w = image.shape[:2]
++    scale = min(size / float(w), size / float(h))
++    nw, nh = max(1, int(round(w * scale))), max(1, int(round(h * scale)))
++    resized = cv2.resize(image, (nw, nh), interpolation=cv2.INTER_LINEAR)
++    canvas = np.zeros((size, size, 3), np.uint8)
++    canvas[:nh, :nw] = resized
++    blob = canvas.astype(np.float32).transpose(2, 0, 1)[None]
++    return blob, scale
++
++
++def _nms(boxes, scores, thresh):
++    if not len(boxes):
++        return []
++    b = np.asarray(boxes, np.float32)
++    s = np.asarray(scores, np.float32)
++    x1, y1, x2, y2 = b[:, 0], b[:, 1], b[:, 0] + b[:, 2], b[:, 1] + b[:, 3]
++    areas = np.maximum(0.0, x2 - x1) * np.maximum(0.0, y2 - y1)
++    order = s.argsort()[::-1]
++    keep = []
++    while order.size:
++        i = order[0]
++        keep.append(int(i))
++        xx1 = np.maximum(x1[i], x1[order[1:]])
++        yy1 = np.maximum(y1[i], y1[order[1:]])
++        xx2 = np.minimum(x2[i], x2[order[1:]])
++        yy2 = np.minimum(y2[i], y2[order[1:]])
++        inter = np.maximum(0.0, xx2 - xx1) * np.maximum(0.0, yy2 - yy1)
++        iou = inter / np.maximum(1e-9, areas[i] + areas[order[1:]] - inter)
++        order = order[1:][iou <= thresh]
++    return keep
++
++
++def _decode(outputs, size, score_thresh, nms_thresh, scale):
++    """YuNet 三段特征图解码。outputs 是 {name: ndarray}。"""
++    boxes, scores, landmarks = [], [], []
++    for stride in (8, 16, 32):
++        cls = outputs[f"cls_{stride}"][0, :, 0]
++        obj = outputs[f"obj_{stride}"][0, :, 0]
++        score = np.sqrt(np.clip(cls, 0.0, 1.0) * np.clip(obj, 0.0, 1.0))
++        idx = np.where(score > score_thresh)[0]
++        if not idx.size:
++            continue
++        grid = size // stride
++        cols = (idx % grid).astype(np.float32)
++        rows = (idx // grid).astype(np.float32)
++        bbox = outputs[f"bbox_{stride}"][0]
++        kps = outputs[f"kps_{stride}"][0]
++        cx = (cols + bbox[idx, 0]) * stride
++        cy = (rows + bbox[idx, 1]) * stride
++        bw = np.exp(np.clip(bbox[idx, 2], -8, 8)) * stride
++        bh = np.exp(np.clip(bbox[idx, 3], -8, 8)) * stride
++        for n, i in enumerate(idx):
++            x1 = (cx[n] - bw[n] / 2.0) / scale
++            y1 = (cy[n] - bh[n] / 2.0) / scale
++            boxes.append([x1, y1, bw[n] / scale, bh[n] / scale])
++            scores.append(float(score[i]))
++            pts = np.array(kps[i], np.float32).reshape(5, 2)
++            pts[:, 0] = (cols[n] + pts[:, 0]) * stride / scale
++            pts[:, 1] = (rows[n] + pts[:, 1]) * stride / scale
++            landmarks.append(pts.round(1).tolist())
++    keep = _nms(boxes, scores, nms_thresh)
++    return [{"box": [round(float(v), 1) for v in boxes[i]],
++             "score": round(scores[i], 4),
++             "landmarks": landmarks[i]} for i in keep]
++
++
++class FaceDetector:
++    """一个进程里复用一个会话；统计按批写一条任务记录。"""
++
++    def __init__(self, model=None, prefer="dml", warmup=True):
++        self.model = Path(model) if model else model_path()
++        if self.model is None or not Path(self.model).exists():
++            raise FileNotFoundError("YuNet 模型不存在")
++        info = gpu.make_onnx_session(self.model, prefer=prefer,
++                                     task="face.model")
++        self.session = info["session"]
++        self.requested = info["requested"]
++        self.actual = info["actual"]
++        self.fallback = info["fallback"]
++        self.provider = self.session.get_providers()[0] \
++            if self.session.get_providers() else "?"
++        self.input_name = self.session.get_inputs()[0].name
++        self.output_names = [o.name for o in self.session.get_outputs()]
++        self.times = []
++        self.faces = 0
++        self.frames = 0
++        if warmup:
++            # DML 首次运行会做算子编译，不能算进统计
++            dummy = np.zeros((1, 3, INPUT_SIZE, INPUT_SIZE), np.float32)
++            for _ in range(2):
++                self.session.run(self.output_names, {self.input_name: dummy})
++
++    def detect(self, image, score=DEFAULT_SCORE, nms=DEFAULT_NMS):
++        if image is None or getattr(image, "size", 0) == 0:
++            return []
++        blob, scale = _letterbox(image)
++        t0 = time.perf_counter()
++        raw = self.session.run(self.output_names, {self.input_name: blob})
++        self.times.append(time.perf_counter() - t0)
++        self.frames += 1
++        out = dict(zip(self.output_names, raw))
++        faces = _decode(out, INPUT_SIZE, float(score), float(nms), scale)
++        self.faces += len(faces)
++        return faces
++
++    def detect_file(self, path, score=DEFAULT_SCORE):
++        img = cv2.imread(str(path))
++        if img is None:
++            return []
++        return self.detect(img, score=score)
++
++    def summary(self):
++        arr = np.array(self.times, np.float64) if self.times else np.zeros(1)
++        return {
++            "provider": self.provider,
++            "actualDevice": self.actual,
++            "frames": self.frames,
++            "faces": self.faces,
++            "meanMs": round(float(arr.mean()) * 1000, 2) if self.times else 0.0,
++            "p95Ms": round(float(np.percentile(arr, 95)) * 1000, 2)
++            if self.times else 0.0,
++            "totalSeconds": round(float(arr.sum()), 3) if self.times else 0.0,
++            "fallbackReason": self.fallback,
++        }
++
++    def flush(self, task="face.detect"):
++        s = self.summary()
++        if not s["frames"]:
++            return s
++        vram = gpu.process_memory_mb()
++        gpu.record(task, self.requested, self.actual, s["totalSeconds"],
++                   s["fallbackReason"], vram_mb=vram if vram >= 0 else None,
++                   vram_source="process", model=Path(self.model).name,
++                   provider=s["provider"], frames=s["frames"],
++                   faces=s["faces"], meanMs=s["meanMs"], p95Ms=s["p95Ms"])
++        return s
++
++    def close(self):
++        try:
++            self.flush()
++        finally:
++            self.session = None
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++        return False
++
++
++def detector(prefer="dml"):
++    """按 provider 复用检测器；切换 provider 时才重建。"""
++    key = str(prefer).lower()
++    hit = _DETECTORS.get(key)
++    if hit is None:
++        hit = FaceDetector(prefer=prefer)
++        _DETECTORS[key] = hit
++    return hit
++
++
++def detect(image, prefer="dml", score=DEFAULT_SCORE):
++    return detector(prefer).detect(image, score=score)
++
++
++def scan_frames(folder, prefer="dml", score=DEFAULT_SCORE, limit=None,
++                progress=None):
++    """扫一个帧目录，返回 {frames, faces, perFrame, summary}。"""
++    files = sorted(Path(folder).glob("*.jpg")) + sorted(Path(folder).glob("*.png"))
++    if limit:
++        files = files[:int(limit)]
++    det = detector(prefer)
++    before_frames, before_faces = det.frames, det.faces
++    per = []
++    for i, f in enumerate(files):
++        faces = det.detect_file(f, score=score)
++        per.append({"file": f.name, "faces": len(faces),
++                    "boxes": [x["box"] for x in faces]})
++        if progress and (i + 1) % 20 == 0:
++            progress(i + 1, len(files))
++    return {"frames": len(files), "faces": det.faces - before_faces,
++            "perFrame": per, "summary": det.flush(),
++            "sessionFrames": det.frames - before_frames}
++
++
++def main(argv=None):
++    import argparse
++    import json
++    ap = argparse.ArgumentParser(description="YuNet 人脸检测（DirectML 优先）")
++    ap.add_argument("path", help="图片或帧目录")
++    ap.add_argument("--provider", default="dml", choices=["dml", "cpu"])
++    ap.add_argument("--score", type=float, default=DEFAULT_SCORE)
++    ap.add_argument("--out", default="")
++    args = ap.parse_args(argv)
++    sys.stdout.reconfigure(encoding="utf-8")
++    p = Path(args.path)
++    det = FaceDetector(prefer=args.provider)
++    if p.is_dir():
++        files = sorted(p.glob("*.jpg")) + sorted(p.glob("*.png"))
++        result = []
++        for f in files:
++            faces = det.detect_file(f, score=args.score)
++            result.append({"file": f.name, "faces": faces})
++        payload = {"provider": det.provider, "summary": det.summary(),
++                   "frames": result}
++    else:
++        faces = det.detect_file(p, score=args.score)
++        payload = {"provider": det.provider, "summary": det.summary(),
++                   "file": p.name, "faces": faces}
++    det.flush()
++    if args.out:
++        Path(args.out).write_text(json.dumps(payload, ensure_ascii=False, indent=1),
++                                  encoding="utf-8")
++    print(json.dumps({"provider": payload["provider"],
++                      "summary": payload["summary"]}, ensure_ascii=False))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/app/core/gpu.py b/app/core/gpu.py
+index 6894ae5..783b97c 100644
+--- a/app/core/gpu.py
++++ b/app/core/gpu.py
+@@ -359,15 +359,19 @@ def has_vram(need_mb):
+ # ---------------------------------------------------------------- 任务记录
+ 
+ def record(task_name, requested="auto", actual="cpu", execution=0.0,
+-           fallback="", **extra):
++           fallback="", vram_mb=None, vram_source=None, **extra):
+     """写一行任务记录。失败不影响主流程。"""
++    used = gpu_memory_used_mb() if vram_mb is None else int(vram_mb)
++    source = vram_source or ("backend" if vram_mb is not None else
++                             "nvidia-smi" if used >= 0 else "unreadable")
+     row = {
+         "ts": round(time.time(), 3),
+         "taskName": str(task_name),
+         "requestedDevice": str(requested),
+         "actualDevice": str(actual),
+         "gpuName": gpu_name(),
+-        "gpuMemoryUsed": gpu_memory_used_mb(),
++        "gpuMemoryUsed": used,
++        "gpuMemorySource": source,
+         "gpuMemoryTotal": _gpu_total_mb(),
+         "executionTime": round(float(execution), 3),
+         "fallbackReason": str(fallback or ""),
+@@ -393,6 +397,37 @@ def _gpu_total_mb():
+     return -1
+ 
+ 
++_PS_VRAM = (
++    "$p=%d;"
++    "try { $s=(Get-Counter '\\GPU Process Memory(*)\\Dedicated Usage' "
++    "-ErrorAction Stop).CounterSamples | "
++    "Where-Object { $_.InstanceName -like ('*pid_' + $p + '_*') } | "
++    "Measure-Object -Property CookedValue -Sum; "
++    "[math]::Round($s.Sum/1MB,1) } catch { -1 }"
++)
++
++
++def process_memory_mb(pid=None):
++    """本进程（或指定进程）的专用显存占用，单位 MB。
++
++    AMD 没有 nvidia-smi 那样的全局接口，但 Windows 性能计数器按 pid
++    给出了每个进程的 Dedicated Usage，这是 AMD 机器上唯一能拿到
++    "这个模型到底吃了多少显存"的口径。读不到返回 -1，不猜。
++    """
++    if sys.platform != "win32":
++        return -1
++    pid = int(pid or os.getpid())
++    res = _run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
++                _PS_VRAM % pid], 20)
++    if not res or res.returncode != 0:
++        return -1
++    try:
++        value = float(_text(res.stdout).strip().replace(",", "."))
++    except Exception:
++        return -1
++    return int(round(value)) if value >= 0 else -1
++
++
+ def recent_tasks(limit=200):
+     with _LOCK:
+         return list(_TASKS[-limit:])
+@@ -639,6 +674,85 @@ def onnx_providers():
+         (",".join(have) or "未安装")
+ 
+ 
++def _ort_module():
++    try:
++        import onnxruntime as ort  # noqa: F401
++        return ort
++    except Exception:
++        return None
++
++
++_PROVIDER_NAMES = {
++    "dml": "DmlExecutionProvider",
++    "directml": "DmlExecutionProvider",
++    "cuda": "CUDAExecutionProvider",
++    "cpu": "CPUExecutionProvider",
++}
++
++
++def onnx_available(prefer="dml"):
++    """这个 prefer 在本机能不能真的建会话（不是只看装了没有）。"""
++    ort = _ort_module()
++    if ort is None:
++        return False, "onnxruntime 未安装"
++    want = _PROVIDER_NAMES.get(str(prefer).lower(), "DmlExecutionProvider")
++    have = list(ort.get_available_providers())
++    if want not in have:
++        return False, f"onnxruntime {ort.__version__} 没有 {want}（现有：" + \
++            ",".join(have) + "）"
++    return True, ""
++
++
++def make_onnx_session(model_path, prefer="dml", task="onnx.load",
++                      sess_options=None):
++    """创建 ONNX 会话，DirectML 优先，失败明确降级并记录。
++
++    返回 dict：session / requested / actual / fallback / providers
++    actual 是"会话注册的首选 provider"，不是"每个算子都在 GPU 上"。
++    真实的 GPU 活动由调用方的基准脚本用 GPU 计数器复核。
++    """
++    ort = _ort_module()
++    if ort is None:
++        raise RuntimeError("onnxruntime 未安装")
++    prefer = str(prefer or "dml").lower()
++    requested = "gpu:" + ("dml" if prefer in ("dml", "directml", "gpu", "auto")
++                          else prefer)
++    have = list(ort.get_available_providers())
++    want = _PROVIDER_NAMES.get(prefer)
++    if prefer in ("gpu", "auto"):
++        want = ("DmlExecutionProvider" if "DmlExecutionProvider" in have else
++                "CUDAExecutionProvider" if "CUDAExecutionProvider" in have else
++                "CPUExecutionProvider")
++    if want not in have:
++        want = "CPUExecutionProvider"
++    providers = [want] + (["CPUExecutionProvider"] if want != "CPUExecutionProvider"
++                          else [])
++    so = sess_options or ort.SessionOptions()
++    try:
++        so.log_severity_level = 3
++    except Exception:
++        pass
++    t0 = time.perf_counter()
++    fallback = ""
++    try:
++        session = ort.InferenceSession(str(model_path), so, providers=providers)
++    except Exception as exc:
++        if want == "CPUExecutionProvider":
++            raise
++        fallback = f"{want} 建立会话失败，已退回 CPU：{exc}"[:400]
++        session = ort.InferenceSession(str(model_path), so,
++                                       providers=["CPUExecutionProvider"])
++        want = "CPUExecutionProvider"
++    actual = ("gpu:dml" if want == "DmlExecutionProvider" else
++              "gpu:cuda" if want == "CUDAExecutionProvider" else "cpu")
++    if actual == "cpu" and not fallback:
++        fallback = "没有可用的 GPU provider，按 CPU 执行"
++    record(task, requested, actual, time.perf_counter() - t0, fallback,
++           model=Path(model_path).name, providers=list(session.get_providers()))
++    return {"session": session, "requested": requested, "actual": actual,
++            "fallback": fallback, "providers": list(session.get_providers())}
++
++
+ def opencv_cuda():
+     ocv = (detect().get("cuda") or {}).get("opencv") or {}
+     n = int(ocv.get("cudaDevices") or 0)
+diff --git a/app/web/index.html b/app/web/index.html
+index 19763a1..ed85b80 100644
+--- a/app/web/index.html
++++ b/app/web/index.html
+@@ -624,6 +624,7 @@
+             <option value="sensevoice">SenseVoice · 快</option>
+             <option value="paraformer">Paraformer · 备选</option>
+             <option value="whisper-turbo">Whisper · 多语</option>
++            <option value="whisper-gpu">Whisper · AMD GPU</option>
+           </select>
+           <span class="script-hint" id="asr-hint"></span>
+         </div>
+diff --git a/app/webapp.py b/app/webapp.py
+index 7f0b97f..ea6c44b 100644
+--- a/app/webapp.py
++++ b/app/webapp.py
+@@ -1847,7 +1847,8 @@ class Bridge:
+     def set_asr_engine(self, name):
+         """写进 RefCut\\AsrModel.txt，下次转写就用它。"""
+         name = str(name or "auto").strip().lower()
+-        if name not in ("auto", "sensevoice", "paraformer", "whisper-turbo"):
++        if name not in ("auto", "sensevoice", "paraformer", "whisper-turbo",
++                        "whisper-gpu"):
+             return {"ok": False, "error": "不认识的引擎"}
+         d = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "RefCut"
+         try:
+diff --git a/requirements.txt b/requirements.txt
+index 091eb2f..f46a428 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -6,3 +6,8 @@ faster-whisper>=1.0   # 本地语音转录（可选，没有就不转写）
+ 
+ Pillow>=10.0         # 缩略图拼图（首页卡片/素材缩略）
+ sherpa-onnx>=1.10     # SenseVoice 中文/口音转录（CPU 快）
++
++# AMD / Intel 显卡上的 ONNX 推理（YuNet 人脸检测等）。
++# 它自带 onnxruntime 运行时，会替代同版本的 onnxruntime 包；
++# NVIDIA 机器装 onnxruntime-gpu 时不要同时装这个。
++onnxruntime-directml>=1.24; sys_platform == "win32"

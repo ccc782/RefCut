@@ -1,0 +1,33 @@
+--- C:\CLuda\RefCut\app\templates\hook-title\src\index.html.bak-20261124
++++ C:\CLuda\RefCut\app\templates\hook-title\src\index.html
+@@ -88,7 +88,7 @@
+ };
+ 
+ window.film = {
+-  duration: DURATION,
++  duration: 3.0,
+ 
+   // 参数：剪辑器据此生成参数面板
+   params: {
+@@ -145,8 +145,19 @@
+ window.renderAt = (t) => window.film.frame(t);
+ window.seek = (t) => window.film.frame(t);
+ 
+-// 初始画第 0 帧
+-window.film.frame(0);
++// 没有 Playwright 时，Chrome 命令行会用 ?p_xxx= 和 #t= 传参
++(function () {
++  const q = new URLSearchParams(location.search);
++  const vals = {};
++  q.forEach((v, k) => {
++    if (!k.startsWith('p_')) return;
++    try { vals[k.slice(2)] = JSON.parse(v); } catch (e) { vals[k.slice(2)] = v; }
++  });
++  if (Object.keys(vals).length) window.film.setParams(vals);
++
++  const m = /t=([0-9.]+)/.exec(location.hash || '');
++  window.film.frame(m ? parseFloat(m[1]) : 0);
++})();
+ </script>
+ </body>
+ </html>
