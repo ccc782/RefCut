@@ -1,0 +1,552 @@
+{
+ "schema": "refcut.edit-decision/1",
+ "planId": "p_067feae22810",
+ "sourceId": "b88668a2418c",
+ "sourcePath": "C:\\RefCutTest\\v20.mp4",
+ "sourceName": "v20.mp4",
+ "sourceDuration": 1200.228,
+ "targetDuration": 180.0,
+ "style": "variety",
+ "engine": "rules+llm",
+ "createdAt": "2026-12-01 17:09:03",
+ "summary": {
+  "segments": 6,
+  "duration": 201.56,
+  "target": 180.0,
+  "eventCount": 59,
+  "candidateCount": 48,
+  "llmNote": "节奏：开场引入剧本争议 -> 事实陈述与被拉黑冲突 -> 质疑剧本反转 -> 笑点调节 -> 高潮互怼 -> 收尾和解。时长估计：7+34+21+19+22+12+21+26+30+28=214s。"
+ },
+ "segments": [
+  {
+   "segmentId": "s1",
+   "sourceId": "b88668a2418c",
+   "sourcePath": "C:\\RefCutTest\\v20.mp4",
+   "eventId": "e1",
+   "eventIds": [
+    "e1"
+   ],
+   "linkedEvents": [],
+   "groupId": "g1",
+   "sourceStart": 0.0,
+   "sourceEnd": 7.0,
+   "timelineStart": 0.0,
+   "timelineEnd": 7.0,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "开场",
+   "reason": "引入核心矛盾：刘旭东被指责直播是剧本，定下冲突基调。",
+   "importance": 0.719,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "第二组打手他鲁曼宁还有利米电竞",
+     "他说刘旭东的直播全是剧本"
+    ],
+    "visual": [
+     "右侧男子面部表情严肃，眉头微蹙"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "不满",
+    "thread": "利米电竞指责直播是剧本与左侧男子质疑对方动机"
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "第二组打手他鲁曼宁还有利米电",
+    "zoom": 1.0,
+    "sfx": ""
+   }
+  },
+  {
+   "segmentId": "s2",
+   "sourceId": "b88668a2418c",
+   "sourcePath": "C:\\RefCutTest\\v20.mp4",
+   "eventId": "e8",
+   "eventIds": [
+    "e8",
+    "e9"
+   ],
+   "linkedEvents": [
+    "e9"
+   ],
+   "groupId": "g8",
+   "sourceStart": 173.9,
+   "sourceEnd": 227.02,
+   "timelineStart": 7.0,
+   "timelineEnd": 60.12,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "强化冲突，提到“避雷”言论，引出后续质疑。",
+   "importance": 0.74,
+   "confidence": 0.98,
+   "evidence": {
+    "quotes": [
+     "他说刘旭东的直播全是剧本",
+     "让我避雷利米电竞 不要去利米电竞下单",
+     "结果没想到他就这样侮辱我的偶像"
+    ],
+    "visual": [
+     "03:33.75 左侧男子大笑捂脸"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [
+     "戴眼镜的长发中年男子",
+     "画面右侧戴眼镜男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "利米电竞指责直播是剧本与左侧男子质疑对方动机"
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "他说刘旭东的直播全是剧本",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s3",
+   "sourceId": "b88668a2418c",
+   "sourcePath": "C:\\RefCutTest\\v20.mp4",
+   "eventId": "e13",
+   "eventIds": [
+    "e13",
+    "e14",
+    "e15"
+   ],
+   "linkedEvents": [
+    "e14",
+    "e15"
+   ],
+   "groupId": "g11",
+   "sourceStart": 264.46,
+   "sourceEnd": 322.5,
+   "timelineStart": 60.12,
+   "timelineEnd": 118.16,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "描述被拉黑和售后不公的具体冲突事件，情绪升级。",
+   "importance": 0.785,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "他们走了之后 这个打手立马就把我拉黑了",
+     "那客服说是打手手滑了 不小心点错了 点了取消订单了",
+     "平台售后给我的方案就是只是把这个500块钱变成了600块钱 然后到最后是给变成了650块钱"
+    ],
+    "visual": [
+     "04:51.25-04:53.75 右侧男子表情严肃，眉头微皱，身体前倾，正在强调诉求"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "不满",
+    "thread": "打手服务纠纷与账号租用矛盾复盘"
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "他们走了之后这个打手立马就把",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s4",
+   "sourceId": "b88668a2418c",
+   "sourcePath": "C:\\RefCutTest\\v20.mp4",
+   "eventId": "e18",
+   "eventIds": [
+    "e18",
+    "e19"
+   ],
+   "linkedEvents": [
+    "e19"
+   ],
+   "groupId": "g14",
+   "sourceStart": 354.26,
+   "sourceEnd": 396.42,
+   "timelineStart": 118.16,
+   "timelineEnd": 160.32,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "持续质疑剧本，增加紧张感。",
+   "importance": 0.799,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "不 那为啥是应该是呢",
+     "你不知道是不是剧本",
+     "我问你这个是不是剧本"
+    ],
+    "visual": [
+     "右侧男子在说话，左侧男子在反驳"
+    ],
+    "persons": [
+     "P2",
+     "P1"
+    ],
+    "who": [
+     "左侧短发男子",
+     "右侧戴眼镜男子",
+     "左侧男子",
+     "右侧男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "利米电竞指责直播是剧本与左侧男子质疑对方动机"
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "不那为啥是应该是呢",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s5",
+   "sourceId": "b88668a2418c",
+   "sourcePath": "C:\\RefCutTest\\v20.mp4",
+   "eventId": "e49",
+   "eventIds": [
+    "e49",
+    "e50"
+   ],
+   "linkedEvents": [
+    "e50"
+   ],
+   "groupId": "g37",
+   "sourceStart": 973.06,
+   "sourceEnd": 1001.02,
+   "timelineStart": 160.32,
+   "timelineEnd": 188.28,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "高潮",
+   "reason": "主播正面反驳双标，激烈争吵，情绪最高点。",
+   "importance": 0.854,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "你看你们一个个的在这带节奏",
+     "等你身上了 你就双标了",
+     "我再说 没关系 东哥 平时我看你直播我也喜欢带 对吧 你看你们一个个的在这带节奏 真让你真让你出事了 你都希望我维权 对吧 不用带节奏带啥节奏啊"
+    ],
+    "visual": [
+     "990.02-999.02 画面中人物眉头紧锁，表情严肃甚至带着几分愠怒，手势动作（如挥手、指镜头）较为剧烈"
+    ],
+    "persons": [
+     "P1"
+    ],
+    "who": [
+     "unknown"
+    ],
+    "emotionType": "愤怒",
+    "thread": ""
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "你们一个个的在这带节奏",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s6",
+   "sourceId": "b88668a2418c",
+   "sourcePath": "C:\\RefCutTest\\v20.mp4",
+   "eventId": "e51",
+   "eventIds": [
+    "e51"
+   ],
+   "linkedEvents": [],
+   "groupId": "g38",
+   "sourceStart": 1001.34,
+   "sourceEnd": 1014.62,
+   "timelineStart": 188.28,
+   "timelineEnd": 201.56,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "收尾",
+   "reason": "承认不足并转移话题，缓和气氛并结尾。",
+   "importance": 0.421,
+   "confidence": 0.8,
+   "evidence": {
+    "quotes": [
+     "因为我们确实也做的不好",
+     "我们犯错我们都认"
+    ],
+    "visual": [
+     "16:38.75-16:43.75 该男性表情平静，低头或正视镜头。"
+    ],
+    "persons": [],
+    "who": [
+     "黑色头发眼镜男性"
+    ],
+    "emotionType": "unknown",
+    "thread": ""
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {}
+  }
+ ],
+ "cut": [
+  {
+   "eventId": "e2",
+   "start": 12.0,
+   "end": 15.2,
+   "reason": "与主线冲突关联弱，调侃内容冗余。"
+  },
+  {
+   "eventId": "e4",
+   "start": 47.2,
+   "end": 65.0,
+   "reason": "细节复盘过长，非核心冲突点。"
+  },
+  {
+   "eventId": "e5",
+   "start": 73.0,
+   "end": 93.3,
+   "reason": "前期纠纷细节，可被后续核心冲突替代。"
+  },
+  {
+   "eventId": "e6",
+   "start": 86.6,
+   "end": 124.1,
+   "reason": "对局细节，非直播冲突重点。"
+  },
+  {
+   "eventId": "e7",
+   "start": 149.3,
+   "end": 173.66,
+   "reason": "游戏内具体操作描述，冗长且低重要度。"
+  },
+  {
+   "eventId": "e12",
+   "start": 243.18,
+   "end": 264.02,
+   "reason": "售后细节澄清，非高潮部分。"
+  },
+  {
+   "eventId": "e16",
+   "start": 308.58,
+   "end": 330.74,
+   "reason": "与u13/u14内容重复，保留更完整的质疑段落即可。"
+  },
+  {
+   "eventId": "e20",
+   "start": 396.42,
+   "end": 411.5,
+   "reason": "网名梗，与主线冲突无关。"
+  },
+  {
+   "eventId": "e21",
+   "start": 411.5,
+   "end": 423.34,
+   "reason": "网名梗延续，可删。"
+  },
+  {
+   "eventId": "e23",
+   "start": 424.06,
+   "end": 448.06,
+   "reason": "诉求罗列，枯燥，保留核心冲突即可。"
+  },
+  {
+   "eventId": "e24",
+   "start": 448.06,
+   "end": 484.34,
+   "reason": "道歉情节，非冲突重点。"
+  },
+  {
+   "eventId": "e26",
+   "start": 479.38,
+   "end": 521.58,
+   "reason": "客观解释过程，非情绪高点。"
+  },
+  {
+   "eventId": "e26",
+   "start": 521.58,
+   "end": 542.46,
+   "reason": "重复解释，与u19_1雷同。"
+  },
+  {
+   "eventId": "e27",
+   "start": 533.42,
+   "end": 574.46,
+   "reason": "细节解释，非核心。"
+  },
+  {
+   "eventId": "e28",
+   "start": 569.58,
+   "end": 599.9,
+   "reason": "投诉项列举，可被u11/u13概括。"
+  },
+  {
+   "eventId": "e29",
+   "start": 600.18,
+   "end": 625.82,
+   "reason": "投诉项列举，冗长。"
+  },
+  {
+   "eventId": "e30",
+   "start": 626.1,
+   "end": 664.78,
+   "reason": "处罚过程复盘，非高潮。"
+  },
+  {
+   "eventId": "e32",
+   "start": 651.9,
+   "end": 696.06,
+   "reason": "解释过程，非情绪高点。"
+  },
+  {
+   "eventId": "e34",
+   "start": 696.06,
+   "end": 701.14,
+   "reason": "具体资产质疑，细节过多。"
+  },
+  {
+   "eventId": "e35",
+   "start": 701.5,
+   "end": 712.5,
+   "reason": "证据细节，非核心。"
+  },
+  {
+   "eventId": "e36",
+   "start": 712.5,
+   "end": 747.1,
+   "reason": "态度分析，非冲突点。"
+  },
+  {
+   "eventId": "e38",
+   "start": 747.58,
+   "end": 784.82,
+   "reason": "复述经历，非高潮。"
+  },
+  {
+   "eventId": "e39",
+   "start": 776.54,
+   "end": 792.38,
+   "reason": "矛盾细节，非核心。"
+  },
+  {
+   "eventId": "e40",
+   "start": 792.46,
+   "end": 810.3,
+   "reason": "红包误解澄清，细节。"
+  },
+  {
+   "eventId": "e41",
+   "start": 810.3,
+   "end": 826.46,
+   "reason": "分析过程，非冲突。"
+  },
+  {
+   "eventId": "e42",
+   "start": 826.46,
+   "end": 857.54,
+   "reason": "与u33/u34_2/u35_3内容重复，保留最精华的调侃。"
+  },
+  {
+   "eventId": "e42",
+   "start": 857.54,
+   "end": 891.3,
+   "reason": "重复内容。"
+  },
+  {
+   "eventId": "e42",
+   "start": 891.3,
+   "end": 901.22,
+   "reason": "重复内容。"
+  },
+  {
+   "eventId": "e47",
+   "start": 957.42,
+   "end": 961.18,
+   "reason": "简单回应，无信息量。"
+  },
+  {
+   "eventId": "e48",
+   "start": 961.18,
+   "end": 973.06,
+   "reason": "互怼细节，非主线。"
+  },
+  {
+   "eventId": "e52",
+   "start": 1014.62,
+   "end": 1052.02,
+   "reason": "游戏内争论，偏离直播冲突主题。"
+  },
+  {
+   "eventId": "e53",
+   "start": 1069.54,
+   "end": 1110.82,
+   "reason": "游戏内争论，偏离主题。"
+  },
+  {
+   "eventId": "e55",
+   "start": 1098.46,
+   "end": 1132.62,
+   "reason": "打手身份解释，非核心。"
+  },
+  {
+   "eventId": "e56",
+   "start": 1132.62,
+   "end": 1139.78,
+   "reason": "陪玩质疑，非核心。"
+  },
+  {
+   "eventId": "e57",
+   "start": 1140.94,
+   "end": 1155.22,
+   "reason": "渠道质疑，非核心。"
+  },
+  {
+   "eventId": "e58",
+   "start": 1155.22,
+   "end": 1193.22,
+   "reason": "与u1/u8/u9重复主题。"
+  },
+  {
+   "eventId": "e59",
+   "start": 1194.1,
+   "end": 1200.22,
+   "reason": "排名调侃，非核心冲突。"
+  }
+ ],
+ "invalidEvents": [],
+ "warnings": [
+  "超预算丢弃 5 段"
+ ]
+}

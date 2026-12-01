@@ -1,0 +1,19 @@
+PASS 20min 有理解结果  | v20.mp4
+PASS 时长约 20 分钟  | 1200.228
+PASS 事件数 > 0  | 59
+PASS 台词数 > 0  | 144
+PASS 生成方案
+PASS 每段带 eventId  | ['e1', 'e8', 'e13', 'e18', 'e49', 'e51']
+PASS 时间线连续
+PASS 时长接近 180 秒（±30%）  | 201.56
+PASS 落地成功  | {'ok': True, 'planId': 'p_067feae22810', 'applied': 6, 'punchIns': 4, 'captions': 5, 'tracks': ['T1', 'V1', 'V2'], 'duration': 201.56, 'warn
+PASS V1 段数一致  | 6
+PASS 有推拉  | 4
+PASS 有花字  | 5
+PASS 预览有图层  | [('video', 'V1')]
+PASS 重开后片段/planId 保留
+PASS 导出成片  | 177.0 MB
+PASS 导出时长 = 时间线  | (201.567, 201.56)
+PASS 保持 1080p  | (1920, 1080)
+
+17/17 PASS  48.4s

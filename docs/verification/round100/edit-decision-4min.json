@@ -1,0 +1,120 @@
+{
+ "schema": "refcut.edit-decision/1",
+ "planId": "p_de8e00d61bbc",
+ "sourceId": "b78cbdde15fa",
+ "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "sourceName": "clip_talk_4min.mp4",
+ "sourceDuration": 245.659,
+ "targetDuration": 100.0,
+ "style": "variety",
+ "engine": "rules+llm",
+ "createdAt": "2026-12-01 16:42:01",
+ "summary": {
+  "segments": 2,
+  "duration": 73.68,
+  "target": 100.0,
+  "eventCount": 3,
+  "candidateCount": 2,
+  "llmNote": "先通过u1的低成本案例降低观众预期，再通过u2的恶劣遭遇制造强烈反差和冲突，节奏由平缓转激烈。"
+ },
+ "segments": [
+  {
+   "segmentId": "s1",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e1",
+   "eventIds": [
+    "e1"
+   ],
+   "linkedEvents": [],
+   "groupId": "g1",
+   "sourceStart": 0.0,
+   "sourceEnd": 25.08,
+   "timelineStart": 0.0,
+   "timelineEnd": 25.08,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "铺垫",
+   "reason": "建立背景，澄清误解，展示低门槛入场，为后续冲突做对比铺垫",
+   "importance": 0.515,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本",
+     "然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱"
+    ],
+    "visual": [
+     "画面00:01-00:08，右侧男子边说边做手势"
+    ],
+    "persons": [],
+    "who": [
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "针对“水谷电竞全是剧本”的质疑与售后澄清"
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {}
+  },
+  {
+   "segmentId": "s2",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e2",
+   "eventIds": [
+    "e2",
+    "e3"
+   ],
+   "linkedEvents": [
+    "e3"
+   ],
+   "groupId": "g2",
+   "sourceStart": 25.36,
+   "sourceEnd": 73.96,
+   "timelineStart": 25.08,
+   "timelineEnd": 73.68,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "核心冲突事件，遭遇恶意取消及侮辱，情绪高点，必须保留",
+   "importance": 0.733,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "甚至他骂了东哥 骂了李永电竞",
+     "那个打手立马就把我拉黑了",
+     "我的诉求是打手必须飞升"
+    ],
+    "visual": [
+     "左侧男子全程讲述，偶尔配合手势（如00:53.75）"
+    ],
+    "persons": [
+     "P1",
+     "P3"
+    ],
+    "who": [
+     "左侧黑衣男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "针对“水谷电竞全是剧本”的质疑与售后澄清"
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "甚至他骂了东哥骂了李永电竞",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  }
+ ],
+ "cut": [],
+ "invalidEvents": [],
+ "warnings": [
+  "低于目标：可用片段 74 秒，目标 100 秒（理解结果里可剪事件不够）"
+ ]
+}

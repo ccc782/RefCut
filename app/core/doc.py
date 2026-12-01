@@ -1191,6 +1191,13 @@ class Doc:
         for k in ("muted", "path", "name"):
             if k in c:
                 out[k] = c[k]
+        # 剪辑决策溯源：片段必须能指回 plan / 事件 / 源素材。
+        # 这些字段以前会被 _norm_clip 丢掉，重新打开工程就查不到来源。
+        for k in ("planId", "sourceId", "eventId", "role", "decision", "importance"):
+            if c.get(k) not in (None, ""):
+                out[k] = c[k]
+        if c.get("eventIds"):
+            out["eventIds"] = [str(x) for x in (c.get("eventIds") or []) if x]
         # 链接组：同一 link 的片段（画面 + 声音 / 多机位）一起移动、一起裁、
         # 一起删。剪映里叫「链接」，主轨视频和它的音轨就是这个关系。
         if c.get("link"):
@@ -1213,9 +1220,13 @@ class Doc:
         return out
 
     def _norm_marker(self, m):
-        return {"id": m.get("id") or self._new_id("m"),
-                "t": round(max(0.0, _f(m.get("t"))), 3),
-                "label": m.get("label") or ""}
+        out = {"id": m.get("id") or self._new_id("m"),
+               "t": round(max(0.0, _f(m.get("t"))), 3),
+               "label": m.get("label") or ""}
+        for k in ("planId", "eventId", "kind"):
+            if m.get(k):
+                out[k] = str(m[k])
+        return out
 
     def _out_clip(self, c):
         d = copy.deepcopy(c)

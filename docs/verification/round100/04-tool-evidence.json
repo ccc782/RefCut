@@ -1,0 +1,184 @@
+{
+ "asset": {
+  "id": "a1",
+  "name": "clip_talk_4min.mp4",
+  "duration": 245.659,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0
+ },
+ "tools": [
+  "plan_edit",
+  "apply_plan"
+ ],
+ "plan_edit": {
+  "ok": true,
+  "planId": "p_d98d0f66821f",
+  "engine": "rules+llm",
+  "summary": {
+   "segments": 2,
+   "duration": 73.68,
+   "target": 100.0,
+   "eventCount": 3,
+   "candidateCount": 2,
+   "llmNote": "先展示激烈的冲突（被骂、被拉黑）抓住眼球，再通过反转（澄清非剧本、低成本上卖）提供信息价值和情绪落点。u2在前作为高能钩子，u1在后作为理性收尾。"
+  },
+  "segments": [
+   {
+    "segmentId": "s1",
+    "eventId": "e2",
+    "role": "冲突",
+    "reason": "核心冲突事件：遭遇打手恶意取消订单并侮辱特定战队/选手，情绪强烈且包含具体受害细节（被拉黑、骂人），是故事的主要矛盾点。",
+    "sourceStart": 25.36,
+    "sourceEnd": 73.96,
+    "timelineStart": 0.0,
+    "importance": 0.733,
+    "confidence": 0.9,
+    "quotes": [
+     "甚至他骂了东哥 骂了李永电竞",
+     "那个打手立马就把我拉黑了",
+     "我的诉求是打手必须飞升"
+    ]
+   },
+   {
+    "segmentId": "s2",
+    "eventId": "e1",
+    "role": "反转",
+    "reason": "对冲突的回应与反转：右侧男子反驳“全是剧本”的指控，用具体事实（没刷礼物、2块钱上卖）澄清售后流程，为前文的冲突提供解决和定调，形成逻辑闭环。",
+    "sourceStart": 0.0,
+    "sourceEnd": 25.08,
+    "timelineStart": 48.6,
+    "importance": 0.515,
+    "confidence": 0.9,
+    "quotes": [
+     "那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本",
+     "然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱"
+    ]
+   }
+  ],
+  "warnings": [
+   "低于目标：可用片段 74 秒，目标 100 秒（理解结果里可剪事件不够）"
+  ],
+  "cut": [],
+  "json": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_d98d0f66821f.json",
+  "note": "方案只描述要剪什么；apply_plan 才动时间线。",
+  "tool": "plan_edit",
+  "revision": 1
+ },
+ "apply_plan": {
+  "ok": true,
+  "planId": "p_d98d0f66821f",
+  "applied": 2,
+  "punchIns": 2,
+  "captions": 2,
+  "tracks": [
+   "T1",
+   "V1",
+   "V2"
+  ],
+  "duration": 73.68,
+  "warnings": [
+   "2 段带音效提示，但本轮没有音效素材，未写入 A2"
+  ],
+  "note": "已落到时间线，可直接预览/导出；撤销一次即可整回退。",
+  "tool": "apply_plan",
+  "revision": 9
+ },
+ "apply_plan_again": {
+  "ok": true,
+  "alreadyApplied": true,
+  "applied": 0,
+  "planId": "p_d98d0f66821f",
+  "message": "这个方案已经应用过；要重来请 overwrite=true。",
+  "note": "这个方案已经应用过；要重来请 overwrite=true。",
+  "tool": "apply_plan",
+  "revision": 9
+ },
+ "unknown_tool": {
+  "ok": false,
+  "error": "没有这个工具：nope_tool"
+ },
+ "doc_after": {
+  "duration": 73.68,
+  "tracks": [
+   "V1",
+   "V2",
+   "A1",
+   "T1"
+  ],
+  "clips": [
+   {
+    "track": "V1",
+    "start": 0.0,
+    "srcStart": 25.36,
+    "srcEnd": 73.96,
+    "planId": "p_d98d0f66821f",
+    "eventId": "e2",
+    "role": "冲突",
+    "scale": 1.0,
+    "text": ""
+   },
+   {
+    "track": "V1",
+    "start": 48.6,
+    "srcStart": 0.0,
+    "srcEnd": 25.08,
+    "planId": "p_d98d0f66821f",
+    "eventId": "e1",
+    "role": "反转",
+    "scale": 1.0,
+    "text": ""
+   },
+   {
+    "track": "V2",
+    "start": 0.0,
+    "srcStart": 25.36,
+    "srcEnd": 73.96,
+    "planId": "p_d98d0f66821f",
+    "eventId": "e2",
+    "role": null,
+    "scale": 1.12,
+    "text": ""
+   },
+   {
+    "track": "V2",
+    "start": 48.6,
+    "srcStart": 0.0,
+    "srcEnd": 25.08,
+    "planId": "p_d98d0f66821f",
+    "eventId": "e1",
+    "role": null,
+    "scale": 1.12,
+    "text": ""
+   },
+   {
+    "track": "T1",
+    "start": 0.0,
+    "srcStart": 0.0,
+    "srcEnd": 4.0,
+    "planId": "p_d98d0f66821f",
+    "eventId": "e2",
+    "role": null,
+    "scale": 1.0,
+    "text": "甚至他骂了东哥骂了李永电竞"
+   },
+   {
+    "track": "T1",
+    "start": 48.6,
+    "srcStart": 0.0,
+    "srcEnd": 4.0,
+    "planId": "p_d98d0f66821f",
+    "eventId": "e1",
+    "role": null,
+    "scale": 1.0,
+    "text": "也可以说你们水谷电竞全是剧本"
+   }
+  ],
+  "markers": [
+   "plan:p_d98d0f66821f e2 冲突",
+   "plan:p_d98d0f66821f:applied",
+   "plan:p_d98d0f66821f e1 反转"
+  ],
+  "undo_depth": 1
+ }
+}

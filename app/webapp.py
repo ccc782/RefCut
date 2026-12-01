@@ -1234,6 +1234,100 @@ class Bridge:
                 "paragraphs": data.get("paragraphs") or [],
                 "dir": str(out)}
 
+    # ------------------------------------------------------------ AI 剪辑决策
+
+    def plan_edit(self, asset_id="", target=180, style="variety",
+                  extra="", use_llm=True):
+        """AI 剪辑：理解结果 → 剪辑方案。只出方案，不动时间线。
+
+        和 Agent 手里的 plan_edit 工具走同一个 core.decide.build，
+        界面这一步只是多了进度回显。
+        """
+        from core import decide
+
+        def job():
+            try:
+                a = self.doc.asset(asset_id) if asset_id else None
+                if not a:
+                    a = next((x for x in self.doc.assets.values()
+                              if x.get("path")), None)
+                if not a or not Path(a.get("path") or "").exists():
+                    self._js("RefCutUI.aiEditPlanDone(" + json.dumps(
+                        {"ok": False, "error": "没有可用的素材"}, ensure_ascii=False) + ")")
+                    return
+
+                def prog(msg):
+                    self._js("RefCutUI.aiEditProgress(" + json.dumps(
+                        str(msg or ""), ensure_ascii=False) + ")")
+
+                r = decide.build(a["path"],
+                                 target=float(target or 180),
+                                 style=str(style or "variety"),
+                                 extra=str(extra or ""),
+                                 use_llm=bool(use_llm),
+                                 on_event=prog)
+                if not r.get("ok"):
+                    self._js("RefCutUI.aiEditPlanDone(" + json.dumps(
+                        {"ok": False, "error": r.get("error") or "方案生成失败"},
+                        ensure_ascii=False) + ")")
+                    return
+                p = r["plan"]
+                self._js("RefCutUI.aiEditPlanDone(" + json.dumps({
+                    "ok": True,
+                    "planId": p["planId"],
+                    "engine": p.get("engine"),
+                    "summary": p.get("summary"),
+                    "segments": [{
+                        "segmentId": s["segmentId"],
+                        "eventId": s["eventId"],
+                        "role": s.get("role"),
+                        "reason": s.get("reason"),
+                        "sourceStart": s["sourceStart"],
+                        "sourceEnd": s["sourceEnd"],
+                        "quotes": (s.get("evidence") or {}).get("quotes") or [],
+                    } for s in p["segments"]],
+                    "warnings": p.get("warnings") or [],
+                }, ensure_ascii=False) + ")")
+            except Exception as exc:  # noqa: BLE001
+                self._err("AI 剪辑方案失败", exc)
+                self._js("RefCutUI.aiEditPlanDone(" + json.dumps(
+                    {"ok": False, "error": "方案生成失败"}, ensure_ascii=False) + ")")
+
+        threading.Thread(target=job, daemon=True).start()
+        return {"ok": True, "pending": True}
+
+    def apply_ai_plan(self, plan_id="", overwrite=False):
+        """把方案落到真实时间线。成功后推文档 + 立刻写盘。"""
+        from core import decide, decide_apply
+
+        def job():
+            try:
+                a = next((x for x in self.doc.assets.values()
+                          if x.get("path")), None)
+                if not a:
+                    self._js("RefCutUI.aiEditApplyDone(" + json.dumps(
+                        {"ok": False, "error": "工程里没有素材"}, ensure_ascii=False) + ")")
+                    return
+                plan = decide.load(str(plan_id or ""), a["path"])
+                if not plan:
+                    self._js("RefCutUI.aiEditApplyDone(" + json.dumps(
+                        {"ok": False, "error": "找不到这个方案，先点生成"},
+                        ensure_ascii=False) + ")")
+                    return
+                r = decide_apply.apply(self.doc, plan, overwrite=bool(overwrite))
+                if r.get("ok") and not r.get("alreadyApplied"):
+                    self._push()
+                    self._autosave_now()
+                self._js("RefCutUI.aiEditApplyDone(" + json.dumps(
+                    r, ensure_ascii=False) + ")")
+            except Exception as exc:  # noqa: BLE001
+                self._err("应用剪辑方案失败", exc)
+                self._js("RefCutUI.aiEditApplyDone(" + json.dumps(
+                    {"ok": False, "error": "应用失败"}, ensure_ascii=False) + ")")
+
+        threading.Thread(target=job, daemon=True).start()
+        return {"ok": True, "pending": True}
+
     def frame_at(self, asset_id, t):
         a = self.doc.asset(asset_id)
         if not a or not a.get("path"):
@@ -3266,6 +3360,7 @@ def main():
         bridge.mem_add, bridge.mem_del,
         bridge.understand, bridge.scene,
         bridge.edit_plan, bridge.plan,
+        bridge.plan_edit, bridge.apply_ai_plan,
         bridge.recoverable, bridge.recover, bridge.discard_recovery,
         bridge.backups, bridge.app_info, bridge.open_data_dir,
         bridge.export_jianying, bridge.import_jianying, bridge.library,

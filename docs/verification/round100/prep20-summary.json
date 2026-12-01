@@ -1,0 +1,19 @@
+{
+ "material": {
+  "id": "b88668a2418c",
+  "path": "C:\\RefCutTest\\v20.mp4",
+  "name": "v20.mp4",
+  "duration": 1200.228,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "hasAudio": true,
+  "size": 280085567,
+  "transcriptSource": "inline",
+  "utteranceCount": 144
+ },
+ "events": 59,
+ "windows": 40,
+ "utterances": 144,
+ "seconds": 1959.4
+}

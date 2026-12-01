@@ -331,6 +331,25 @@ def _scale_box(width, height, clip):
     return w, h
 
 
+def _place_canvas(w, h, x, y, W, H):
+    """把 w×h 的层摆到 W×H 画布上：比画布小就 pad，超出去就 crop。
+
+    scale>1 的推拉层（V2）以前直接 `pad=W:H`，但输入已经比画布大，
+    ffmpeg 报 "Padded dimensions cannot be smaller than input dimensions"，
+    整条导出链路就此断掉。放大层必须裁掉溢出的那部分。
+    """
+    if w <= W and h <= H and x >= 0 and y >= 0:
+        return f"pad={W}:{H}:{x}:{y}:{PAD_ALPHA}"
+    if w >= W and h >= H and x <= 0 and y <= 0:
+        return f"crop={W}:{H}:{-x}:{-y}"
+    # 只有一边溢出：先扩到 max(w,W)×max(h,H)，再裁到画布
+    cw, ch = max(w, W), max(h, H)
+    ox, oy = max(0, -x), max(0, -y)
+    px, py = max(0, x), max(0, y)
+    return (f"pad={cw}:{ch}:{px}:{py}:{PAD_ALPHA},"
+            f"crop={W}:{H}:{ox}:{oy}")
+
+
 def _split_inputs(doc, index, baked=None):
     """
     同一个素材被几段用到，就要 split 几份。
@@ -475,10 +494,10 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
                 fit = min(w / aw, h / ah)
                 iw = max(2, int(round(aw * fit)))
                 ih = max(2, int(round(ah * fit)))
-                px = x + max(0, (w - iw) // 2)
-                py = y + max(0, (h - ih) // 2)
                 chain += (f",scale={w}:{h}:force_original_aspect_ratio=decrease,"
-                          f"pad={W}:{H}:{px}:{py}:{PAD_ALPHA},"
+                          f"pad={w}:{h}:{max(0, (w - iw) // 2)}:"
+                          f"{max(0, (h - ih) // 2)}:{PAD_ALPHA},"
+                          + _place_canvas(w, h, x, y, W, H) + ","
                           f"setsar=1,format=yuva420p")
             parts.append(chain + f"[{lab}in]")
 

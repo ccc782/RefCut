@@ -4381,3 +4381,37 @@ body.screen-pages .tb-right { display: none; }
 .kf-chip:hover { border-color: #2f7bff; color: #2f7bff; }
 .kf-none { color: var(--text-3, #8b8880); font-size: 11.5px; padding-top: 3px; }
 .props-tip { margin-right: auto; font-size: 11.5px; color: var(--text-3, #8b8880); }
+
+/* ── AI 剪辑（右侧 Agent 栏内的一条操作带） ── */
+#ai-edit-bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 12px 6px; flex-shrink: 0;
+}
+#ai-edit-bar input[type="number"] {
+  width: 58px; height: 26px; padding: 0 6px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel); color: var(--text);
+  font-size: 12px;
+}
+#ai-edit-bar select {
+  height: 26px; padding: 0 4px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel); color: var(--text);
+  font-size: 12px;
+}
+#ai-edit-hint {
+  flex: 1; min-width: 0; font-size: 11px; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#ai-edit-plan {
+  max-height: 180px; overflow-y: auto;
+  margin: 0 12px 8px; padding: 6px 8px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--panel); font-size: 11px; line-height: 1.5;
+}
+#ai-edit-plan .ep-row { display: flex; gap: 6px; padding: 2px 0; }
+#ai-edit-plan .ep-id { color: var(--muted); flex-shrink: 0; }
+#ai-edit-plan .ep-role { color: #dc7036; flex-shrink: 0; }
+#ai-edit-plan .ep-why {
+  color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}

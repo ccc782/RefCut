@@ -6905,6 +6905,42 @@ function bindTop() {
   $('btn-import').onclick = importMedia;
   $('btn-attach').onclick = importMedia;
   $('btn-ref').onclick = importRef;
+  /* AI 剪辑：生成方案 → 应用。只动右侧这一条，不弹新窗口。 */
+  const aiPlanBtn = $('btn-ai-plan');
+  const firstVideoAsset = () => {
+    const assets = (state.doc && state.doc.assets) || {};
+    const id = Object.keys(assets).find((k) => /video|image/.test(assets[k].kind || ''));
+    if (id) return id;
+    return Object.keys(assets)[0] || '';
+  };
+  if (aiPlanBtn) aiPlanBtn.onclick = async () => {
+    if (!bridge.ready) { toast('还在启动，稍等一下'); return; }
+    const aid = firstVideoAsset();
+    if (!aid) { toast('先导入视频'); return; }
+    const target = Number(($('ai-edit-target') || {}).value || 90);
+    const style = ($('ai-edit-style') || {}).value || 'variety';
+    aiPlanBtn.disabled = true;
+    $('ai-edit-hint').textContent = '读理解结果…';
+    const r = await bridge.api.plan_edit(aid, target, style, '', true);
+    if (!r || !r.ok) {
+      aiPlanBtn.disabled = false;
+      if (r && r.error) toast(r.error);
+    }
+    // 真正的结果从 RefCutUI.aiEditPlanDone 回来（那里会把按钮解禁）
+  };
+  const aiApplyBtn = $('btn-ai-apply');
+  if (aiApplyBtn) aiApplyBtn.onclick = async () => {
+    if (!bridge.ready) return;
+    const planId = aiApplyBtn.dataset.planId || '';
+    if (!planId) { toast('先生成方案'); return; }
+    aiApplyBtn.disabled = true;
+    $('ai-edit-hint').textContent = '落时间线…';
+    const r = await bridge.api.apply_ai_plan(planId, false);
+    if (!r || !r.ok) {
+      aiApplyBtn.disabled = false;
+      if (r && r.error) toast(r.error);
+    }
+  };
   // 「智能剪口播」只有一个入口：有文字稿就直接开勾选弹窗，没有就先转写
   $('btn-plan').onclick = () => {
     if (state.transcript && state.transcript.length) { openFillerModal(); return; }
@@ -7827,6 +7863,72 @@ window.RefCutUI = {
   },
   reloadTimeline() { renderTimeline(); updateClipInfo(); },
   reloadTranscript() { loadTranscript(); },
+  /* ── AI 剪辑：方案生成 / 应用 ── */
+  aiEditProgress(msg) {
+    const hint = $('ai-edit-hint');
+    if (hint) hint.textContent = msg || '';
+  },
+  aiEditPlanDone(r) {
+    const hint = $('ai-edit-hint');
+    const box = $('ai-edit-plan');
+    const apply = $('btn-ai-apply');
+    const planBtn = $('btn-ai-plan');
+    if (planBtn) planBtn.disabled = false;
+    if (!r || !r.ok) {
+      if (hint) hint.textContent = '没生成：' + ((r && r.error) || '');
+      if (box) { box.hidden = true; box.innerHTML = ''; }
+      if (apply) { apply.disabled = true; apply.dataset.planId = ''; }
+      if (r && r.error) toast('AI 剪辑：' + r.error);
+      return;
+    }
+    const sm = r.summary || {};
+    if (hint) {
+      const warn = (r.warnings || [])[0];
+      hint.textContent = `${sm.segments || 0} 段 · ${Math.round(sm.duration || 0)} 秒`
+        + (warn ? ' · ' + warn : '');
+    }
+    if (box) {
+      const rows = (r.segments || []).map((s) => {
+        const t = (x) => {
+          const m = Math.floor(x / 60), sec = Math.floor(x % 60);
+          return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+        };
+        return `<div class="ep-row"><span class="ep-id">${s.eventId || ''}</span>`
+          + `<span class="ep-id">${t(s.sourceStart || 0)}-${t(s.sourceEnd || 0)}</span>`
+          + `<span class="ep-role">${s.role || ''}</span>`
+          + `<span class="ep-why">${(s.reason || '').replace(/[<>&]/g, '')}</span></div>`;
+      });
+      box.innerHTML = rows.join('') || '<div class="ep-row">没有可剪片段</div>';
+      box.hidden = false;
+    }
+    if (apply) {
+      apply.disabled = !(r.segments && r.segments.length);
+      apply.dataset.planId = r.planId || '';
+    }
+    toast(`方案好了：${sm.segments || 0} 段 / ${Math.round(sm.duration || 0)} 秒`);
+  },
+  aiEditApplyDone(r) {
+    const hint = $('ai-edit-hint');
+    const apply = $('btn-ai-apply');
+    if (apply) apply.disabled = false;
+    if (!r || !r.ok) {
+      if (hint) hint.textContent = '没落上：' + ((r && r.error) || '');
+      if (r && r.error) toast('应用失败：' + r.error);
+      return;
+    }
+    if (r.alreadyApplied) {
+      if (hint) hint.textContent = '这个方案已经应用过';
+      toast('这个方案已经应用过');
+      return;
+    }
+    if (hint) {
+      hint.textContent = `已落时间线：${r.applied || 0} 段 · 推拉 ${r.punchIns || 0}`
+        + ` · 花字 ${r.captions || 0} · ${Math.round(r.duration || 0)} 秒`;
+    }
+    toast(`已应用：${r.applied || 0} 段`);
+    renderTimeline();
+    updateClipInfo();
+  },
   planProgress(msg) {
     const hint = $('asr-hint');
     if (hint) hint.textContent = msg || '';

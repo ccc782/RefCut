@@ -1,0 +1,162 @@
+{
+ "video": "C:\\RefCutTest\\v20.mp4",
+ "planId": "p_067feae22810",
+ "summary": {
+  "segments": 6,
+  "duration": 201.56,
+  "target": 180.0,
+  "eventCount": 59,
+  "candidateCount": 48,
+  "llmNote": "节奏：开场引入剧本争议 -> 事实陈述与被拉黑冲突 -> 质疑剧本反转 -> 笑点调节 -> 高潮互怼 -> 收尾和解。时长估计：7+34+21+19+22+12+21+26+30+28=214s。"
+ },
+ "warnings": [
+  "超预算丢弃 5 段"
+ ],
+ "eventCount": 59,
+ "segments": [
+  {
+   "segmentId": "s1",
+   "eventId": "e1",
+   "role": "开场",
+   "sourceStart": 0.0,
+   "sourceEnd": 7.0,
+   "timelineStart": 0.0,
+   "reason": "引入核心矛盾：刘旭东被指责直播是剧本，定下冲突基调。"
+  },
+  {
+   "segmentId": "s2",
+   "eventId": "e8",
+   "role": "冲突",
+   "sourceStart": 173.9,
+   "sourceEnd": 227.02,
+   "timelineStart": 7.0,
+   "reason": "强化冲突，提到“避雷”言论，引出后续质疑。"
+  },
+  {
+   "segmentId": "s3",
+   "eventId": "e13",
+   "role": "冲突",
+   "sourceStart": 264.46,
+   "sourceEnd": 322.5,
+   "timelineStart": 60.12,
+   "reason": "描述被拉黑和售后不公的具体冲突事件，情绪升级。"
+  },
+  {
+   "segmentId": "s4",
+   "eventId": "e18",
+   "role": "冲突",
+   "sourceStart": 354.26,
+   "sourceEnd": 396.42,
+   "timelineStart": 118.16,
+   "reason": "持续质疑剧本，增加紧张感。"
+  },
+  {
+   "segmentId": "s5",
+   "eventId": "e49",
+   "role": "高潮",
+   "sourceStart": 973.06,
+   "sourceEnd": 1001.02,
+   "timelineStart": 160.32,
+   "reason": "主播正面反驳双标，激烈争吵，情绪最高点。"
+  },
+  {
+   "segmentId": "s6",
+   "eventId": "e51",
+   "role": "收尾",
+   "sourceStart": 1001.34,
+   "sourceEnd": 1014.62,
+   "timelineStart": 188.28,
+   "reason": "承认不足并转移话题，缓和气氛并结尾。"
+  }
+ ],
+ "pass": 17,
+ "total": 17,
+ "seconds": 48.4,
+ "results": [
+  {
+   "name": "20min 有理解结果",
+   "ok": true,
+   "detail": "v20.mp4"
+  },
+  {
+   "name": "时长约 20 分钟",
+   "ok": true,
+   "detail": "1200.228"
+  },
+  {
+   "name": "事件数 > 0",
+   "ok": true,
+   "detail": "59"
+  },
+  {
+   "name": "台词数 > 0",
+   "ok": true,
+   "detail": "144"
+  },
+  {
+   "name": "生成方案",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "每段带 eventId",
+   "ok": true,
+   "detail": "['e1', 'e8', 'e13', 'e18', 'e49', 'e51']"
+  },
+  {
+   "name": "时间线连续",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "时长接近 180 秒（±30%）",
+   "ok": true,
+   "detail": "201.56"
+  },
+  {
+   "name": "落地成功",
+   "ok": true,
+   "detail": "{'ok': True, 'planId': 'p_067feae22810', 'applied': 6, 'punchIns': 4, 'captions': 5, 'tracks': ['T1', 'V1', 'V2'], 'duration': 201.56, 'warnings': ['4 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+  },
+  {
+   "name": "V1 段数一致",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "有推拉",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "有花字",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "预览有图层",
+   "ok": true,
+   "detail": "[('video', 'V1')]"
+  },
+  {
+   "name": "重开后片段/planId 保留",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "导出成片",
+   "ok": true,
+   "detail": "177.0 MB"
+  },
+  {
+   "name": "导出时长 = 时间线",
+   "ok": true,
+   "detail": "(201.567, 201.56)"
+  },
+  {
+   "name": "保持 1080p",
+   "ok": true,
+   "detail": "(1920, 1080)"
+  }
+ ]
+}

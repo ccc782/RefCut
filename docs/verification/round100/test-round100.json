@@ -1,0 +1,222 @@
+{
+ "pass": 43,
+ "total": 43,
+ "at": "2026-12-01 16:41:55",
+ "results": [
+  {
+   "name": "规则: 非法事件被剔除",
+   "ok": true,
+   "detail": "[{'eventId': 'e4', 'why': '时间越界或非法', 'start': 500.0, 'end': 520.0}, {'eventId': 'e5', 'why': '时间越界或非法', 'start': 60.0, 'end': 55.0}]"
+  },
+  {
+   "name": "规则: 长事件拆分不越出事件边界（回归）",
+   "ok": true,
+   "detail": "[(21.0, 48.8), (48.8, 78.6), (78.6, 93.8)]"
+  },
+  {
+   "name": "规则: 拆分时间递增且不重叠",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "规则: 同一 groupId 合并成一个实际事件",
+   "ok": true,
+   "detail": "['g1', 'g2', 'g2', 'g2', 'g6']"
+  },
+  {
+   "name": "决策: 规则模式出方案",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "决策: 片段全部带 eventId",
+   "ok": true,
+   "detail": "['e2', 'e2', 'e6']"
+  },
+  {
+   "name": "决策: 同一输入 planId 稳定",
+   "ok": true,
+   "detail": "p_02c348b18843"
+  },
+  {
+   "name": "决策: 时间线从 0 起、连续不重叠",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "决策: 时长接近目标",
+   "ok": true,
+   "detail": "88.0"
+  },
+  {
+   "name": "决策: 证据链带原话/人物",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "决策: 小预算不会超太多",
+   "ok": true,
+   "detail": "27.8"
+  },
+  {
+   "name": "决策: 超预算丢弃有记录",
+   "ok": true,
+   "detail": "['有 2 个事件时间非法，已跳过']"
+  },
+  {
+   "name": "决策: 花字不带语气词开头",
+   "ok": true,
+   "detail": "也可以说你们水谷电竞全是剧本"
+  },
+  {
+   "name": "失败1: 没有理解结果就报错",
+   "ok": true,
+   "detail": "这条素材还没有理解结果。先跑 understand_material。"
+  },
+  {
+   "name": "失败1b: 素材不存在就报错",
+   "ok": true,
+   "detail": "找不到素材文件：C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut100-_9kymb61\\nope.mp4"
+  },
+  {
+   "name": "落地: 正常方案通过校验",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "落地: 找到源素材且时长正确",
+   "ok": true,
+   "detail": "a1"
+  },
+  {
+   "name": "失败2: 缺 eventId 被拒",
+   "ok": true,
+   "detail": "['s1 缺 eventId，无法追溯']"
+  },
+  {
+   "name": "失败3: 找不到源素材被拒",
+   "ok": true,
+   "detail": "['工程里找不到源素材：C:\\\\Users\\\\xinwang\\\\AppData\\\\Local\\\\Temp\\\\refcut100-_9kymb61\\\\synth_240.mp4']"
+  },
+  {
+   "name": "失败4: 时间越界被拒",
+   "ok": true,
+   "detail": "['s1 超出素材时长 240.000']"
+  },
+  {
+   "name": "落地: 时间线重叠被拒",
+   "ok": true,
+   "detail": "['s2 与上一段时间线重叠（0.000 < 27.800）']"
+  },
+  {
+   "name": "落地: schema 不对被拒",
+   "ok": true,
+   "detail": "['方案 schema 不对：x/0']"
+  },
+  {
+   "name": "落地: 应用成功",
+   "ok": true,
+   "detail": "{'ok': True, 'planId': 'p_02c348b18843', 'applied': 3, 'punchIns': 3, 'captions': 3, 'tracks': ['T1', 'V1', 'V2'], 'duration': 88.0, 'warnings': ['3 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+  },
+  {
+   "name": "落地: V1 段数等于方案段数",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "落地: 片段带 planId/eventId 可追溯",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "落地: 有推拉轨",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "落地: 有花字",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "落地: 写入幂等标记",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "落地: 只产生一步撤销",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "落地: 撤销一次整回退",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "落地: 重开工程后片段/标记仍在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "失败7: 重复应用幂等",
+   "ok": true,
+   "detail": "{'ok': True, 'alreadyApplied': True, 'applied': 0, 'planId': 'p_02c348b18843', 'message': '这个方案已经应用过；要重来请 overwrite=true。'}"
+  },
+  {
+   "name": "失败7: 重复应用不新增片段",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "落地: V1 有手工内容时拒绝覆盖",
+   "ok": true,
+   "detail": "时间线 V1 已有内容。先清空，或传 overwrite=true 替换 AI 方案。"
+  },
+  {
+   "name": "落地: overwrite 重放成功",
+   "ok": true,
+   "detail": "{'ok': True, 'planId': 'p_02c348b18843', 'applied': 3, 'punchIns': 3, 'captions': 3, 'tracks': ['T2', 'V1', 'V2'], 'duration': 303.0, 'warnings': ['3 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+  },
+  {
+   "name": "落地: overwrite 不碰手工片段",
+   "ok": true,
+   "detail": "c15"
+  },
+  {
+   "name": "落地: overwrite 不重复堆 AI 片段",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "失败8: 中途取消返回失败",
+   "ok": true,
+   "detail": "KeyboardInterrupt: 用户取消"
+  },
+  {
+   "name": "失败8: 中途取消工程原样",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "失败9: 保存到不可写路径会抛错（由桥接层兜住）",
+   "ok": true,
+   "detail": "[WinError 183] 当文件已存在时，无法创建该文件。: 'C:\\\\Users\\\\xinwang\\\\AppData\\\\Local\\\\Temp\\\\refcut100-_9kymb61\\\\blocker.txt'"
+  },
+  {
+   "name": "失败9: 保存失败不影响内存工程",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "失败5: 模型返回垃圾自动回退规则",
+   "ok": true,
+   "detail": "rules"
+  },
+  {
+   "name": "失败6: 内容不足仍出方案并给出警告",
+   "ok": true,
+   "detail": "['内容不足：可用片段只有 138 秒，目标 1800 秒', '有 2 个事件时间非法，已跳过']"
+  }
+ ]
+}

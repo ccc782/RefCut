@@ -706,6 +706,24 @@
         </div>
       </div>
 
+      <!-- AI 剪辑：理解结果 → 方案 → 落到真实多轨时间线。
+           就在右侧 Agent 这一栏里，不另开面板。 -->
+      <div id="ai-edit-bar">
+        <button class="btn ghost sm" id="btn-ai-plan" title="按素材理解结果生成剪辑方案">AI 剪辑</button>
+        <input id="ai-edit-target" type="number" min="15" max="1800" step="5" value="90"
+               title="目标成片秒数">
+        <select id="ai-edit-style" title="成片风格">
+          <option value="variety">综艺</option>
+          <option value="talk">口播</option>
+          <option value="punchy">爆点</option>
+          <option value="calm">平缓</option>
+        </select>
+        <button class="btn primary sm" id="btn-ai-apply" disabled
+                title="把方案落到时间线">应用</button>
+        <span id="ai-edit-hint"></span>
+      </div>
+      <div id="ai-edit-plan" hidden></div>
+
       <div id="composer">
         <div id="input-wrap">
           <textarea id="input" placeholder="描述你想创建的内容 · @ 引用历史项目"></textarea>

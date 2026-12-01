@@ -1,0 +1,181 @@
+{
+ "video": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "planId": "p_de8e00d61bbc",
+ "summary": {
+  "segments": 2,
+  "duration": 73.68,
+  "target": 100.0,
+  "eventCount": 3,
+  "candidateCount": 2,
+  "llmNote": "先通过u1的低成本案例降低观众预期，再通过u2的恶劣遭遇制造强烈反差和冲突，节奏由平缓转激烈。"
+ },
+ "warnings": [
+  "低于目标：可用片段 74 秒，目标 100 秒（理解结果里可剪事件不够）"
+ ],
+ "segments": [
+  {
+   "segmentId": "s1",
+   "eventId": "e1",
+   "role": "铺垫",
+   "sourceStart": 0.0,
+   "sourceEnd": 25.08,
+   "timelineStart": 0.0,
+   "reason": "建立背景，澄清误解，展示低门槛入场，为后续冲突做对比铺垫"
+  },
+  {
+   "segmentId": "s2",
+   "eventId": "e2",
+   "role": "冲突",
+   "sourceStart": 25.36,
+   "sourceEnd": 73.96,
+   "timelineStart": 25.08,
+   "reason": "核心冲突事件，遭遇恶意取消及侮辱，情绪高点，必须保留"
+  }
+ ],
+ "llmNotes": "先通过u1的低成本案例降低观众预期，再通过u2的恶劣遭遇制造强烈反差和冲突，节奏由平缓转激烈。",
+ "pass": 28,
+ "total": 28,
+ "seconds": 13.9,
+ "results": [
+  {
+   "name": "素材存在",
+   "ok": true,
+   "detail": "C:\\RefCutTest\\clip_talk_4min.mp4"
+  },
+  {
+   "name": "有真实理解结果",
+   "ok": true,
+   "detail": "clip_talk_4min.mp4"
+  },
+  {
+   "name": "理解结果指向同一素材",
+   "ok": true,
+   "detail": "C:\\RefCutTest\\clip_talk_4min.mp4"
+  },
+  {
+   "name": "理解结果有事件",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "生成方案",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "方案段数 > 0",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "每段都能指回事件",
+   "ok": true,
+   "detail": "['e1', 'e2']"
+  },
+  {
+   "name": "方案时间线连续",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "方案落盘",
+   "ok": true,
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_de8e00d61bbc.json"
+  },
+  {
+   "name": "落地成功",
+   "ok": true,
+   "detail": "{'ok': True, 'planId': 'p_de8e00d61bbc', 'applied': 2, 'punchIns': 1, 'captions': 1, 'tracks': ['T1', 'V1', 'V2'], 'duration': 73.68, 'warnings': ['1 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+  },
+  {
+   "name": "V1 片段数一致",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "V2 推拉轨存在",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "花字写入",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "每段 marker 可追溯",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "预览有 V1+V2 视频层",
+   "ok": true,
+   "detail": "['video', 'video', 'text']"
+  },
+  {
+   "name": "预览同一时刻有推拉层（放大裁切）",
+   "ok": true,
+   "detail": "[('V1', 1920, 1080), ('V2', 2150, 1208)]"
+  },
+  {
+   "name": "推拉层在 V2 之上",
+   "ok": true,
+   "detail": "['V1', 'V2']"
+  },
+  {
+   "name": "预览画布与工程一致",
+   "ok": true,
+   "detail": "(1920, 1080)"
+  },
+  {
+   "name": "重开后片段仍在",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "重开后 planId/eventId 仍在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "重开后 marker 仍在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "重开后时长一致",
+   "ok": true,
+   "detail": "(73.68, 73.68)"
+  },
+  {
+   "name": "导出成片",
+   "ok": true,
+   "detail": "54.6 MB"
+  },
+  {
+   "name": "导出时长 = 时间线时长",
+   "ok": true,
+   "detail": "(73.7, 73.68)"
+  },
+  {
+   "name": "导出保持 1080p",
+   "ok": true,
+   "detail": "(1920, 1080)"
+  },
+  {
+   "name": "能抽出预览帧",
+   "ok": true,
+   "detail": "(1586280, 1512448)"
+  },
+  {
+   "name": "两帧画面不同（确有多段）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "总耗时 < 10 分钟",
+   "ok": true,
+   "detail": "13.9s"
+  }
+ ]
+}

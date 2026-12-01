@@ -2146,3 +2146,90 @@ def _find_moments(doc, args):
         } for e in rows],
         "note": "时间已对齐原片；可以直接拿 start/end 去切轨",
     }
+
+# ---------------------------------------------------------------- 剪辑决策
+
+@register(
+    "plan_edit",
+    "根据素材理解结果做剪辑决策：哪些事件留、什么顺序、每段多长、放哪条轨。"
+    "只产出结构化方案（带 eventId 证据链），不落时间线。规则层负责时间与预算，"
+    "模型只从候选里做取舍，所以时间戳永远来自理解结果，不会编。"
+    "方案落盘到理解目录 plans/<planId>.json，之后用 apply_plan 落地。",
+    _obj({
+        "source": _prop("string", "素材路径，默认取工程素材"),
+        "assetId": _prop("string", "可选，指定素材 id"),
+        "targetSeconds": _prop("number", "目标成片时长（秒），默认 180"),
+        "style": _prop("string", "variety / talk / punchy / calm，默认 variety"),
+        "extra": _prop("string", "用户额外要求，例如「开头三秒就要有冲突」"),
+        "useLlm": _prop("boolean", "是否让模型做取舍，默认 true；关掉走纯规则"),
+    }),
+    aliases=("decide_edit", "make_edit_plan"),
+)
+def _plan_edit(doc, args):
+    from core import decide
+    args = args or {}
+    path, _segs, err = _understanding_inputs(doc, args)
+    if err:
+        return {"ok": False, "error": err}
+    r = decide.build(
+        path,
+        target=args.get("targetSeconds") or 180.0,
+        style=args.get("style") or "variety",
+        extra=args.get("extra") or "",
+        use_llm=bool(args.get("useLlm", True)),
+    )
+    if not r.get("ok"):
+        return {"ok": False, "error": r.get("error") or "剪辑方案生成失败",
+                "invalidEvents": r.get("invalidEvents") or []}
+    p = r["plan"]
+    rows = [{
+        "segmentId": s["segmentId"],
+        "eventId": s["eventId"],
+        "role": s.get("role"),
+        "reason": s.get("reason"),
+        "sourceStart": s["sourceStart"],
+        "sourceEnd": s["sourceEnd"],
+        "timelineStart": s["timelineStart"],
+        "importance": s.get("importance"),
+        "confidence": s.get("confidence"),
+        "quotes": (s.get("evidence") or {}).get("quotes") or [],
+    } for s in p["segments"]]
+    return {
+        "ok": True,
+        "planId": p["planId"],
+        "engine": p.get("engine"),
+        "summary": p["summary"],
+        "segments": rows,
+        "warnings": p.get("warnings") or [],
+        "cut": p.get("cut") or [],
+        "json": r.get("json"),
+        "note": "方案只描述要剪什么；apply_plan 才动时间线。",
+    }
+
+
+@register(
+    "apply_plan",
+    "把剪辑方案落到真实多轨时间线：V1 主轨片段 + V2 AI 推拉 + 花字轨 + 每段可追溯标记。"
+    "整次应用合并成一步撤销；重复应用同一方案会跳过，overwrite=true 才替换。",
+    _obj({
+        "source": _prop("string", "素材路径，默认取工程素材"),
+        "assetId": _prop("string", "可选，指定素材 id"),
+        "planId": _prop("string", "方案 id，不传就用这条素材最近一次方案"),
+        "overwrite": _prop("boolean", "允许替换上一版 AI 方案，默认 false"),
+    }),
+    aliases=("apply_edit_plan",),
+)
+def _apply_plan(doc, args):
+    from core import decide, decide_apply
+    args = args or {}
+    path, _segs, err = _understanding_inputs(doc, args)
+    if err:
+        return {"ok": False, "error": err}
+    plan = decide.load(str(args.get("planId") or ""), path)
+    if not plan:
+        return {"ok": False, "error": "找不到方案，先调 plan_edit 生成"}
+    r = decide_apply.apply(doc, plan, overwrite=bool(args.get("overwrite")))
+    if r.get("ok"):
+        r["note"] = ("已落到时间线，可直接预览/导出；撤销一次即可整回退。"
+                     if not r.get("alreadyApplied") else r.get("message"))
+    return r
