@@ -177,7 +177,10 @@ def build(asr_path, out_dir=None, on_event=None):
 
 
 if __name__ == "__main__":
-    p = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\xinwang\AppData\Local\RefCut\sheets\8044e44e50e0d071\asr.json"
+    p = sys.argv[1] if len(sys.argv) > 1 else str(
+        Path(os.environ.get("TEMP", ".")) / "refcut-sheets" / "asr.json")
+    if not Path(p).exists():
+        raise SystemExit("用法：python -m core.edit_plan <sheets/asr.json>")
     r = build(p, on_event=lambda m: print("[plan]", m, flush=True))
     print(json.dumps({k: r[k] for k in r if k != "plan"}, ensure_ascii=False, indent=1))
     if r.get("ok"):

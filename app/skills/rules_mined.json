@@ -1,747 +1,747 @@
 {
-  "generated": "2026-11-25 14:32",
-  "corpus": [
-    {
-      "label": "145 条技能目录",
-      "name": "catalog.json",
-      "path": "app/skills/catalog.json",
-      "chars": 67097,
-      "hits": 93
-    },
-    {
-      "label": "8 引擎归并表",
-      "name": "engines.json",
-      "path": "app/skills/engines.json",
-      "chars": 6053,
-      "hits": 11
-    },
-    {
-      "label": "RefCut 底层技能",
-      "name": "10-gossip-slice.md",
-      "path": "app/skills/refcut/10-gossip-slice.md",
-      "chars": 840,
-      "hits": 19
-    },
-    {
-      "label": "RefCut 底层技能",
-      "name": "20-speech-clean.md",
-      "path": "app/skills/refcut/20-speech-clean.md",
-      "chars": 565,
-      "hits": 12
-    },
-    {
-      "label": "RefCut 底层技能",
-      "name": "30-hook.md",
-      "path": "app/skills/refcut/30-hook.md",
-      "chars": 385,
-      "hits": 9
-    },
-    {
-      "label": "RefCut 底层技能",
-      "name": "50-packaging.md",
-      "path": "app/skills/refcut/50-packaging.md",
-      "chars": 344,
-      "hits": 2
-    },
-    {
-      "label": "RefCut 底层技能",
-      "name": "60-long-to-shorts.md",
-      "path": "app/skills/refcut/60-long-to-shorts.md",
-      "chars": 412,
-      "hits": 6
-    },
-    {
-      "label": "RefCut 底层技能",
-      "name": "70-fact-guard.md",
-      "path": "app/skills/refcut/70-fact-guard.md",
-      "chars": 346,
-      "hits": 14
-    },
-    {
-      "label": "ADu 逆向",
-      "name": "ADu逆向-REA第二轮.md",
-      "path": "C:\\AI Video Studio工程参考\\ADu逆向-REA第二轮.md",
-      "chars": 8773,
-      "hits": 18
-    },
-    {
-      "label": "ADu 逆向",
-      "name": "ADu逆向-全量总报告.md",
-      "path": "C:\\AI Video Studio工程参考\\ADu逆向-全量总报告.md",
-      "chars": 10827,
-      "hits": 29
-    },
-    {
-      "label": "ADu 逆向",
-      "name": "ADu逆向-全量清单.md",
-      "path": "C:\\AI Video Studio工程参考\\ADu逆向-全量清单.md",
-      "chars": 189521,
-      "hits": 256
-    },
-    {
-      "label": "ADu 逆向",
-      "name": "ADu逆向-底层逻辑拆解.md",
-      "path": "C:\\AI Video Studio工程参考\\ADu逆向-底层逻辑拆解.md",
-      "chars": 9295,
-      "hits": 63
-    },
-    {
-      "label": "ADu 逆向",
-      "name": "ADu逆向-底裤版.md",
-      "path": "C:\\AI Video Studio工程参考\\ADu逆向-底裤版.md",
-      "chars": 7977,
-      "hits": 13
-    },
-    {
-      "label": "Edigent 逆向",
-      "name": "Edigent-逆向原理全解.md",
-      "path": "C:\\AI Video Studio工程参考\\Edigent-逆向原理全解.md",
-      "chars": 4469,
-      "hits": 15
-    },
-    {
-      "label": "ChatCut 研究",
-      "name": "ChatCut原理研究.md",
-      "path": "docs/ChatCut原理研究.md",
-      "chars": 4974,
-      "hits": 19
-    },
-    {
-      "label": "ChatCut 研究",
-      "name": "ChatCut-界面基准.md",
-      "path": "docs/ChatCut-界面基准.md",
-      "chars": 3628,
-      "hits": 13
-    },
-    {
-      "label": "ChatCut 研究",
-      "name": "OpenFilm可借鉴.md",
-      "path": "docs/OpenFilm可借鉴.md",
-      "chars": 3711,
-      "hits": 9
-    },
-    {
-      "label": "ChatCut 研究",
-      "name": "OpenMontage可借鉴.md",
-      "path": "docs/OpenMontage可借鉴.md",
-      "chars": 3693,
-      "hits": 10
-    },
-    {
-      "label": "用户需求摘录",
-      "name": "skills-查重与统一.md",
-      "path": "docs/skills-查重与统一.md",
-      "chars": 5024,
-      "hits": 58
-    },
-    {
-      "label": "ChatCut Agent 源码",
-      "name": "server.js",
-      "path": "C:\\AI Video Studio工程参考\\chatcut_agent_src\\01-MCP\\server.js",
-      "chars": 56904,
-      "hits": 65
-    },
-    {
-      "label": "ChatCut Agent 源码",
-      "name": "mcp-policy.js",
-      "path": "C:\\AI Video Studio工程参考\\chatcut_agent_src\\02-ACP\\mcp-policy.js",
-      "chars": 10007,
-      "hits": 2
-    }
-  ],
-  "rules": [
-    {
-      "id": "R14",
-      "group": "安全",
-      "rule": "本地优先，素材 / 文字稿 / 模型不上云",
-      "hits": 194,
-      "files": 7,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 70,
-        "145 条技能目录": 60,
-        "ChatCut Agent 源码": 41,
-        "ChatCut 研究": 15,
-        "用户需求摘录": 4,
-        "8 引擎归并表": 2,
-        "Edigent 逆向": 2
-      },
-      "evidence": [
-        {
-          "src": "145 条技能目录",
-          "text": "local_op\": \"cut_fillers\","
-        },
-        {
-          "src": "145 条技能目录",
-          "text": "local_op\": \"\","
-        },
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"本地模型跑不动。\""
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R08",
-      "group": "剪辑",
-      "rule": "删之前查五类事实（人名 / 时间 / 地点 / 数字 / 因果）",
-      "hits": 81,
-      "files": 6,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 23,
-        "用户需求摘录": 19,
-        "RefCut 底层技能": 18,
-        "145 条技能目录": 16,
-        "8 引擎归并表": 4,
-        "ChatCut 研究": 1
-      },
-      "evidence": [
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"选一种包装风格，上传你的口播视频，标题、数字和重点随讲解自动出现。ChatCut 提供 9 个模板，选好即可开始。\","
-        },
-        {
-          "src": "145 条技能目录",
-          "text": "purpose\": \"AI 生成：换脸/换衣/数字人，不碰时间线\","
-        },
-        {
-          "src": "8 引擎归并表",
-          "text": "why\": \"吃瓜切片只借 3 样：标题条、重点花字、人名条。其余 50 条不要。\","
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R07",
-      "group": "剪辑",
-      "rule": "先清理再编排，清理阶段保持原顺序",
-      "hits": 58,
-      "files": 6,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 21,
-        "用户需求摘录": 13,
-        "RefCut 底层技能": 10,
-        "145 条技能目录": 8,
-        "ChatCut 研究": 4,
-        "8 引擎归并表": 2
-      },
-      "evidence": [
-        {
-          "src": "145 条技能目录",
-          "text": "name\": \"清理口误\","
-        },
-        {
-          "src": "145 条技能目录",
-          "text": "purpose\": \"删口误/重复/冷场，保留自然表达\","
-        },
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"删口癖、重复词、冷场；波纹删除，一次撤销可退。\""
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R12",
-      "group": "说话",
-      "rule": "不编造：没跑的说 NOT RUN，没做的说没做",
-      "hits": 27,
-      "files": 6,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 15,
-        "145 条技能目录": 4,
-        "ChatCut 研究": 4,
-        "8 引擎归并表": 2,
-        "Edigent 逆向": 1,
-        "用户需求摘录": 1
-      },
-      "evidence": [
-        {
-          "src": "145 条技能目录",
-          "text": "name\": \"真实场景\","
-        },
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"让照片中的人物试穿任意穿搭。上传人物照片和衣服图片，或直接描述造型，生成保留人脸、姿态和背景的真实试穿图。还可一键将喜欢的效果变成试穿视频。\","
-        },
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"剪头发、染发之前先看看效果。上传一张照片，选一个示例发型、上传参考照或直接描述，生成保留你的脸、妆容、衣服和背景的真实换发型照片。\","
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R09",
-      "group": "剪辑",
-      "rule": "不改用户的话，错字脏话口癖照原样",
-      "hits": 18,
-      "files": 6,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 6,
-        "RefCut 底层技能": 3,
-        "Edigent 逆向": 3,
-        "用户需求摘录": 3,
-        "ChatCut 研究": 2,
-        "145 条技能目录": 1
-      },
-      "evidence": [
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"做一条每个字都踩准演唱时间的歌词视频。上传歌曲、贴上歌词，选一个背景（你的封面、生成的场景图或自己的视频），生成卡拉 OK 式逐字高亮的歌词视频…\","
-        },
-        {
-          "src": "RefCut 底层技能",
-          "text": "1. `transcribe` 拿逐字稿（没转过就先转）。"
-        },
-        {
-          "src": "RefCut 底层技能",
-          "text": "情绪最高点的那句脏话/狠话——那是钩子素材。"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R06",
-      "group": "剪辑",
-      "rule": "一条片 = 一个事件，四段结构（钩子 / 起因 / 过程 / 结果）",
-      "hits": 62,
-      "files": 5,
-      "own": false,
-      "sources": {
-        "RefCut 底层技能": 29,
-        "ADu 逆向": 18,
-        "用户需求摘录": 10,
-        "ChatCut 研究": 4,
-        "Edigent 逆向": 1
-      },
-      "evidence": [
-        {
-          "src": "RefCut 底层技能",
-          "text": "1. **钩子** 0-5 秒：全片最炸的一句原话，直接放开头。不解释、不铺垫。"
-        },
-        {
-          "src": "RefCut 底层技能",
-          "text": "2. **起因** 5-25 秒：谁、在哪、为什么起冲突。"
-        },
-        {
-          "src": "RefCut 底层技能",
-          "text": "3. **过程** 25-90 秒：冲突怎么升级的，只留推进剧情的对话。"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R18",
-      "group": "变聪明",
-      "rule": "每轮留一条经验（≤40 字）",
-      "hits": 8,
-      "files": 5,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 4,
-        "8 引擎归并表": 1,
-        "Edigent 逆向": 1,
-        "ChatCut 研究": 1,
-        "用户需求摘录": 1
-      },
-      "evidence": [
-        {
-          "src": "8 引擎归并表",
-          "text": "why\": \"以后做科普/案情复盘切片可用；现在不做。\","
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "这句话不是我总结的，是他们源码注释里写的原话："
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "八、总结：AI 剪辑的四条底层原理"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R10",
-      "group": "剪辑",
-      "rule": "删完贴边，主轨不留黑场",
-      "hits": 7,
-      "files": 5,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 3,
-        "145 条技能目录": 1,
-        "RefCut 底层技能": 1,
-        "ChatCut 研究": 1,
-        "用户需求摘录": 1
-      },
-      "evidence": [
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"删口癖、重复词、冷场；波纹删除，一次撤销可退。\""
-        },
-        {
-          "src": "RefCut 底层技能",
-          "text": "6. 最后 `read_project` 复核：总时长、段数、有没有黑场。"
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "add remove cue shift ripple box track music"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R15",
-      "group": "安全",
-      "rule": "契约严格：字段多余就报错，不静默忽略",
-      "hits": 110,
-      "files": 4,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 83,
-        "ChatCut Agent 源码": 24,
-        "Edigent 逆向": 2,
-        "ChatCut 研究": 1
-      },
-      "evidence": [
-        {
-          "src": "ADu 逆向",
-          "text": "6,776 dist-electron/main.js ← 入口（负责校验，不干活）"
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "校验逻辑（`F()`）逐条："
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "1. **入口 ≠ 主场**。6.7 KB 的 `main.js` 只做校验和转发；258 个 handler 全在 4.4 MB 的 runtime 里。只看入口会以为这软件没什么东西。"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R05",
-      "group": "动手",
-      "rule": "一刀一撤销，批量改动可整步回退",
-      "hits": 17,
-      "files": 4,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 11,
-        "ChatCut 研究": 3,
-        "Edigent 逆向": 2,
-        "145 条技能目录": 1
-      },
-      "evidence": [
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"删口癖、重复词、冷场；波纹删除，一次撤销可退。\""
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "deep-agent:*` / `deep-chat:*` | 30 | Agent 会话、工具请求、预算、撤销（`revert` `unrevert` `step-undone`）"
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "不是\"替换文本\"，是**按语义改**，整批校验通过才落盘，可 `--undo`。"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R03",
-      "group": "动手",
-      "rule": "先看再动，不猜时间点",
-      "hits": 6,
-      "files": 4,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 2,
-        "用户需求摘录": 2,
-        "145 条技能目录": 1,
-        "ChatCut 研究": 1
-      },
-      "evidence": [
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"剪头发、染发之前先看看效果。上传一张照片，选一个示例发型、上传参考照或直接描述，生成保留你的脸、妆容、衣服和背景的真实换发型照片。\","
-        },
-        {
-          "src": "ChatCut 研究",
-          "text": "（人随时可能在 Studio 里改它：**改之前先读一遍，只改你想改的地方**。）"
-        },
-        {
-          "src": "用户需求摘录",
-          "text": "（无） | **`fact-guard` 事实保护** | 永远生效 | 删之前先查五类事实：人名/时间/地点/数字/因果"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R19",
-      "group": "变聪明",
-      "rule": "先读记忆再动手",
-      "hits": 21,
-      "files": 3,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 18,
-        "ChatCut Agent 源码": 2,
-        "ChatCut 研究": 1
-      },
-      "evidence": [
-        {
-          "src": "ADu 逆向",
-          "text": "`browser-memory.mjs` — 116 行 / 6,013 B"
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "导出：`BrowserMemoryError`、`MEMORY_MAX_MB`、`footprints`、`guard`、`memoryError`、`memoryExceeded`、`processesOf`"
-        },
-        {
-          "src": "ChatCut 研究",
-          "text": "任何「最近 / 历史 / 项目列表」都必须由本机数据驱动，空则隐藏。"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R20",
-      "group": "变聪明",
-      "rule": "用户偏好 > 项目记忆 > 底层规则 > 外部技能；旧经验可被推翻",
-      "hits": 15,
-      "files": 3,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 11,
-        "ChatCut 研究": 3,
-        "RefCut 底层技能": 1
-      },
-      "evidence": [
-        {
-          "src": "ADu 逆向",
-          "text": "app.asar 被拒**：388 MB > 256 MB 上限，无运行时覆盖。REA 的报错是标准的、带 remediation 的："
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "base_revision` 是乐观并发：外部改动会让写入失败，而不是覆盖。这和他们\"检查写入\"的设计一致。"
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "│ ├── measure.py 切点/黑边/覆盖层测量（26 KB）"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R13",
-      "group": "说话",
-      "rule": "先给用户看，允许逐条取消，不偷偷全删",
-      "hits": 7,
-      "files": 3,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 4,
-        "ChatCut 研究": 2,
-        "145 条技能目录": 1
-      },
-      "evidence": [
-        {
-          "src": "145 条技能目录",
-          "text": "note\": \"把一篇文章、笔记或网页变成两位主持人对谈的播客。先给你看对话稿，确认后配上自然的声音，交付 MP3 和带字幕、说话人高亮声波的播客视频，横版竖版都行。\","
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "校验逻辑（`F()`）逐条："
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "翻译：**模型只能选「什么意思」和「已注册的 ID」。它给不了帧时间、文件路径、代码、音频事件，也不能替用户确认。提案永远不等于开工许可。**"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R17",
-      "group": "安全",
-      "rule": "有现成开源就复用，不重复造",
-      "hits": 26,
-      "files": 2,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 19,
-        "ChatCut 研究": 7
-      },
-      "evidence": [
-        {
-          "src": "ADu 逆向",
-          "text": "services/video_ingest_service/vendored_evil0ctal/` —— 把开源爬虫**直接 vendor 进产物**："
-        },
-        {
-          "src": "ChatCut 研究",
-          "text": "他们的 MG 生成、语音克隆、视频重制模型都是自研或采购的，我这边要用开源替代"
-        },
-        {
-          "src": "ChatCut 研究",
-          "text": "定位：开源 AI 视频智能体 + 编辑器"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R11",
-      "group": "说话",
-      "rule": "说人话，用「哪一段 / 几秒 / 为什么」",
-      "hits": 8,
-      "files": 2,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 5,
-        "Edigent 逆向": 3
-      },
-      "evidence": [
-        {
-          "src": "Edigent 逆向",
-          "text": "这是喂给 Whisper 的 `initial_prompt`。作用：引导语音识别把口播里的**剪辑术语**准确转成文字。"
-        },
-        {
-          "src": "Edigent 逆向",
-          "text": "这就是\"听懂人话就能剪\"的底层机制。"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R04",
-      "group": "动手",
-      "rule": "只改点到的地方，不顺手重排",
-      "hits": 3,
-      "files": 2,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 2,
-        "ChatCut 研究": 1
-      },
-      "evidence": [
-        {
-          "src": "ADu 逆向",
-          "text": "渲染：Remotion（`bgm_engine.py` 注释里点名）+ ffmpeg"
-        },
-        {
-          "src": "ChatCut 研究",
-          "text": "（人随时可能在 Studio 里改它：**改之前先读一遍，只改你想改的地方**。）"
-        }
-      ],
-      "consensus": true,
-      "kind": "consensus"
-    },
-    {
-      "id": "R16",
-      "group": "安全",
-      "rule": "创意归模型，正确归确定性代码",
-      "hits": 55,
-      "files": 1,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 55
-      },
-      "evidence": [
-        {
-          "src": "ADu 逆向",
-          "text": "这是爬山搜索：LLM 当变异算子，确定性评分当适应度函数，lint 当约束条件。**"
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "结论一句话：**它不是\"AI 剪辑软件\"，它是一台把 LLM 关进笼子里的确定性渲染机。**"
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "结论先行：**AI 不剪视频。AI 只做「选意思」，把创意翻译成受约束的结构化文档；切画面的是确定性代码 + 渲染器。**"
-        }
-      ],
-      "consensus": false,
-      "kind": "ref"
-    },
-    {
-      "id": "R02",
-      "group": "动手",
-      "rule": "模型只选「什么意思」，不填帧时间 / 路径 / 代码",
-      "hits": 9,
-      "files": 1,
-      "own": false,
-      "sources": {
-        "ADu 逆向": 9
-      },
-      "evidence": [
-        {
-          "src": "ADu 逆向",
-          "text": "运动模糊 = 一个帧时间内采样多个分数帧"
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "结论先行：**AI 不剪视频。AI 只做「选意思」，把创意翻译成受约束的结构化文档；切画面的是确定性代码 + 渲染器。**"
-        },
-        {
-          "src": "ADu 逆向",
-          "text": "第 1 层 · 语义层（LLM 说话，但没权力）"
-        }
-      ],
-      "consensus": false,
-      "kind": "ref"
-    },
-    {
-      "id": "R01",
-      "group": "动手",
-      "rule": "时间线是唯一真相，直接落，不出方案等确认",
-      "hits": 4,
-      "files": 1,
-      "own": true,
-      "sources": {
-        "用户需求摘录": 4
-      },
-      "evidence": [
-        {
-          "src": "用户需求摘录",
-          "text": "（无） | **`core` 底层规则** | 永远生效 | 时间线是唯一真相，不先出方案"
-        },
-        {
-          "src": "用户需求摘录",
-          "text": "9. **时间线是唯一真相。** 不先出「方案」再执行，直接落时间线，不满意 Ctrl+Z。"
-        }
-      ],
-      "consensus": false,
-      "kind": "own"
-    }
-  ],
-  "stats": {
-    "files": 21,
-    "chars": 394845,
-    "rules": 20,
-    "consensus": 17,
-    "own": 1,
-    "ref": 2,
-    "totalHits": 736
+ "generated": "2026-11-25 14:32",
+ "corpus": [
+  {
+   "label": "145 条技能目录",
+   "name": "catalog.json",
+   "path": "app/skills/catalog.json",
+   "chars": 67097,
+   "hits": 93
+  },
+  {
+   "label": "8 引擎归并表",
+   "name": "engines.json",
+   "path": "app/skills/engines.json",
+   "chars": 6053,
+   "hits": 11
+  },
+  {
+   "label": "RefCut 底层技能",
+   "name": "10-gossip-slice.md",
+   "path": "app/skills/refcut/10-gossip-slice.md",
+   "chars": 840,
+   "hits": 19
+  },
+  {
+   "label": "RefCut 底层技能",
+   "name": "20-speech-clean.md",
+   "path": "app/skills/refcut/20-speech-clean.md",
+   "chars": 565,
+   "hits": 12
+  },
+  {
+   "label": "RefCut 底层技能",
+   "name": "30-hook.md",
+   "path": "app/skills/refcut/30-hook.md",
+   "chars": 385,
+   "hits": 9
+  },
+  {
+   "label": "RefCut 底层技能",
+   "name": "50-packaging.md",
+   "path": "app/skills/refcut/50-packaging.md",
+   "chars": 344,
+   "hits": 2
+  },
+  {
+   "label": "RefCut 底层技能",
+   "name": "60-long-to-shorts.md",
+   "path": "app/skills/refcut/60-long-to-shorts.md",
+   "chars": 412,
+   "hits": 6
+  },
+  {
+   "label": "RefCut 底层技能",
+   "name": "70-fact-guard.md",
+   "path": "app/skills/refcut/70-fact-guard.md",
+   "chars": 346,
+   "hits": 14
+  },
+  {
+   "label": "ADu 逆向",
+   "name": "ADu逆向-REA第二轮.md",
+   "path": "ADu逆向-REA第二轮.md",
+   "chars": 8773,
+   "hits": 18
+  },
+  {
+   "label": "ADu 逆向",
+   "name": "ADu逆向-全量总报告.md",
+   "path": "ADu逆向-全量总报告.md",
+   "chars": 10827,
+   "hits": 29
+  },
+  {
+   "label": "ADu 逆向",
+   "name": "ADu逆向-全量清单.md",
+   "path": "ADu逆向-全量清单.md",
+   "chars": 189521,
+   "hits": 256
+  },
+  {
+   "label": "ADu 逆向",
+   "name": "ADu逆向-底层逻辑拆解.md",
+   "path": "ADu逆向-底层逻辑拆解.md",
+   "chars": 9295,
+   "hits": 63
+  },
+  {
+   "label": "ADu 逆向",
+   "name": "ADu逆向-底裤版.md",
+   "path": "ADu逆向-底裤版.md",
+   "chars": 7977,
+   "hits": 13
+  },
+  {
+   "label": "Edigent 逆向",
+   "name": "Edigent-逆向原理全解.md",
+   "path": "Edigent-逆向原理全解.md",
+   "chars": 4469,
+   "hits": 15
+  },
+  {
+   "label": "ChatCut 研究",
+   "name": "ChatCut原理研究.md",
+   "path": "docs/ChatCut原理研究.md",
+   "chars": 4974,
+   "hits": 19
+  },
+  {
+   "label": "ChatCut 研究",
+   "name": "ChatCut-界面基准.md",
+   "path": "docs/ChatCut-界面基准.md",
+   "chars": 3628,
+   "hits": 13
+  },
+  {
+   "label": "ChatCut 研究",
+   "name": "OpenFilm可借鉴.md",
+   "path": "docs/OpenFilm可借鉴.md",
+   "chars": 3711,
+   "hits": 9
+  },
+  {
+   "label": "ChatCut 研究",
+   "name": "OpenMontage可借鉴.md",
+   "path": "docs/OpenMontage可借鉴.md",
+   "chars": 3693,
+   "hits": 10
+  },
+  {
+   "label": "用户需求摘录",
+   "name": "skills-查重与统一.md",
+   "path": "docs/skills-查重与统一.md",
+   "chars": 5024,
+   "hits": 58
+  },
+  {
+   "label": "ChatCut Agent 源码",
+   "name": "server.js",
+   "path": "chatcut_agent_src\\01-MCP\\server.js",
+   "chars": 56904,
+   "hits": 65
+  },
+  {
+   "label": "ChatCut Agent 源码",
+   "name": "mcp-policy.js",
+   "path": "chatcut_agent_src\\02-ACP\\mcp-policy.js",
+   "chars": 10007,
+   "hits": 2
   }
+ ],
+ "rules": [
+  {
+   "id": "R14",
+   "group": "安全",
+   "rule": "本地优先，素材 / 文字稿 / 模型不上云",
+   "hits": 194,
+   "files": 7,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 70,
+    "145 条技能目录": 60,
+    "ChatCut Agent 源码": 41,
+    "ChatCut 研究": 15,
+    "用户需求摘录": 4,
+    "8 引擎归并表": 2,
+    "Edigent 逆向": 2
+   },
+   "evidence": [
+    {
+     "src": "145 条技能目录",
+     "text": "local_op\": \"cut_fillers\","
+    },
+    {
+     "src": "145 条技能目录",
+     "text": "local_op\": \"\","
+    },
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"本地模型跑不动。\""
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R08",
+   "group": "剪辑",
+   "rule": "删之前查五类事实（人名 / 时间 / 地点 / 数字 / 因果）",
+   "hits": 81,
+   "files": 6,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 23,
+    "用户需求摘录": 19,
+    "RefCut 底层技能": 18,
+    "145 条技能目录": 16,
+    "8 引擎归并表": 4,
+    "ChatCut 研究": 1
+   },
+   "evidence": [
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"选一种包装风格，上传你的口播视频，标题、数字和重点随讲解自动出现。ChatCut 提供 9 个模板，选好即可开始。\","
+    },
+    {
+     "src": "145 条技能目录",
+     "text": "purpose\": \"AI 生成：换脸/换衣/数字人，不碰时间线\","
+    },
+    {
+     "src": "8 引擎归并表",
+     "text": "why\": \"吃瓜切片只借 3 样：标题条、重点花字、人名条。其余 50 条不要。\","
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R07",
+   "group": "剪辑",
+   "rule": "先清理再编排，清理阶段保持原顺序",
+   "hits": 58,
+   "files": 6,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 21,
+    "用户需求摘录": 13,
+    "RefCut 底层技能": 10,
+    "145 条技能目录": 8,
+    "ChatCut 研究": 4,
+    "8 引擎归并表": 2
+   },
+   "evidence": [
+    {
+     "src": "145 条技能目录",
+     "text": "name\": \"清理口误\","
+    },
+    {
+     "src": "145 条技能目录",
+     "text": "purpose\": \"删口误/重复/冷场，保留自然表达\","
+    },
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"删口癖、重复词、冷场；波纹删除，一次撤销可退。\""
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R12",
+   "group": "说话",
+   "rule": "不编造：没跑的说 NOT RUN，没做的说没做",
+   "hits": 27,
+   "files": 6,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 15,
+    "145 条技能目录": 4,
+    "ChatCut 研究": 4,
+    "8 引擎归并表": 2,
+    "Edigent 逆向": 1,
+    "用户需求摘录": 1
+   },
+   "evidence": [
+    {
+     "src": "145 条技能目录",
+     "text": "name\": \"真实场景\","
+    },
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"让照片中的人物试穿任意穿搭。上传人物照片和衣服图片，或直接描述造型，生成保留人脸、姿态和背景的真实试穿图。还可一键将喜欢的效果变成试穿视频。\","
+    },
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"剪头发、染发之前先看看效果。上传一张照片，选一个示例发型、上传参考照或直接描述，生成保留你的脸、妆容、衣服和背景的真实换发型照片。\","
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R09",
+   "group": "剪辑",
+   "rule": "不改用户的话，错字脏话口癖照原样",
+   "hits": 18,
+   "files": 6,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 6,
+    "RefCut 底层技能": 3,
+    "Edigent 逆向": 3,
+    "用户需求摘录": 3,
+    "ChatCut 研究": 2,
+    "145 条技能目录": 1
+   },
+   "evidence": [
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"做一条每个字都踩准演唱时间的歌词视频。上传歌曲、贴上歌词，选一个背景（你的封面、生成的场景图或自己的视频），生成卡拉 OK 式逐字高亮的歌词视频…\","
+    },
+    {
+     "src": "RefCut 底层技能",
+     "text": "1. `transcribe` 拿逐字稿（没转过就先转）。"
+    },
+    {
+     "src": "RefCut 底层技能",
+     "text": "情绪最高点的那句脏话/狠话——那是钩子素材。"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R06",
+   "group": "剪辑",
+   "rule": "一条片 = 一个事件，四段结构（钩子 / 起因 / 过程 / 结果）",
+   "hits": 62,
+   "files": 5,
+   "own": false,
+   "sources": {
+    "RefCut 底层技能": 29,
+    "ADu 逆向": 18,
+    "用户需求摘录": 10,
+    "ChatCut 研究": 4,
+    "Edigent 逆向": 1
+   },
+   "evidence": [
+    {
+     "src": "RefCut 底层技能",
+     "text": "1. **钩子** 0-5 秒：全片最炸的一句原话，直接放开头。不解释、不铺垫。"
+    },
+    {
+     "src": "RefCut 底层技能",
+     "text": "2. **起因** 5-25 秒：谁、在哪、为什么起冲突。"
+    },
+    {
+     "src": "RefCut 底层技能",
+     "text": "3. **过程** 25-90 秒：冲突怎么升级的，只留推进剧情的对话。"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R18",
+   "group": "变聪明",
+   "rule": "每轮留一条经验（≤40 字）",
+   "hits": 8,
+   "files": 5,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 4,
+    "8 引擎归并表": 1,
+    "Edigent 逆向": 1,
+    "ChatCut 研究": 1,
+    "用户需求摘录": 1
+   },
+   "evidence": [
+    {
+     "src": "8 引擎归并表",
+     "text": "why\": \"以后做科普/案情复盘切片可用；现在不做。\","
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "这句话不是我总结的，是他们源码注释里写的原话："
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "八、总结：AI 剪辑的四条底层原理"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R10",
+   "group": "剪辑",
+   "rule": "删完贴边，主轨不留黑场",
+   "hits": 7,
+   "files": 5,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 3,
+    "145 条技能目录": 1,
+    "RefCut 底层技能": 1,
+    "ChatCut 研究": 1,
+    "用户需求摘录": 1
+   },
+   "evidence": [
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"删口癖、重复词、冷场；波纹删除，一次撤销可退。\""
+    },
+    {
+     "src": "RefCut 底层技能",
+     "text": "6. 最后 `read_project` 复核：总时长、段数、有没有黑场。"
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "add remove cue shift ripple box track music"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R15",
+   "group": "安全",
+   "rule": "契约严格：字段多余就报错，不静默忽略",
+   "hits": 110,
+   "files": 4,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 83,
+    "ChatCut Agent 源码": 24,
+    "Edigent 逆向": 2,
+    "ChatCut 研究": 1
+   },
+   "evidence": [
+    {
+     "src": "ADu 逆向",
+     "text": "6,776 dist-electron/main.js ← 入口（负责校验，不干活）"
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "校验逻辑（`F()`）逐条："
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "1. **入口 ≠ 主场**。6.7 KB 的 `main.js` 只做校验和转发；258 个 handler 全在 4.4 MB 的 runtime 里。只看入口会以为这软件没什么东西。"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R05",
+   "group": "动手",
+   "rule": "一刀一撤销，批量改动可整步回退",
+   "hits": 17,
+   "files": 4,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 11,
+    "ChatCut 研究": 3,
+    "Edigent 逆向": 2,
+    "145 条技能目录": 1
+   },
+   "evidence": [
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"删口癖、重复词、冷场；波纹删除，一次撤销可退。\""
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "deep-agent:*` / `deep-chat:*` | 30 | Agent 会话、工具请求、预算、撤销（`revert` `unrevert` `step-undone`）"
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "不是\"替换文本\"，是**按语义改**，整批校验通过才落盘，可 `--undo`。"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R03",
+   "group": "动手",
+   "rule": "先看再动，不猜时间点",
+   "hits": 6,
+   "files": 4,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 2,
+    "用户需求摘录": 2,
+    "145 条技能目录": 1,
+    "ChatCut 研究": 1
+   },
+   "evidence": [
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"剪头发、染发之前先看看效果。上传一张照片，选一个示例发型、上传参考照或直接描述，生成保留你的脸、妆容、衣服和背景的真实换发型照片。\","
+    },
+    {
+     "src": "ChatCut 研究",
+     "text": "（人随时可能在 Studio 里改它：**改之前先读一遍，只改你想改的地方**。）"
+    },
+    {
+     "src": "用户需求摘录",
+     "text": "（无） | **`fact-guard` 事实保护** | 永远生效 | 删之前先查五类事实：人名/时间/地点/数字/因果"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R19",
+   "group": "变聪明",
+   "rule": "先读记忆再动手",
+   "hits": 21,
+   "files": 3,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 18,
+    "ChatCut Agent 源码": 2,
+    "ChatCut 研究": 1
+   },
+   "evidence": [
+    {
+     "src": "ADu 逆向",
+     "text": "`browser-memory.mjs` — 116 行 / 6,013 B"
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "导出：`BrowserMemoryError`、`MEMORY_MAX_MB`、`footprints`、`guard`、`memoryError`、`memoryExceeded`、`processesOf`"
+    },
+    {
+     "src": "ChatCut 研究",
+     "text": "任何「最近 / 历史 / 项目列表」都必须由本机数据驱动，空则隐藏。"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R20",
+   "group": "变聪明",
+   "rule": "用户偏好 > 项目记忆 > 底层规则 > 外部技能；旧经验可被推翻",
+   "hits": 15,
+   "files": 3,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 11,
+    "ChatCut 研究": 3,
+    "RefCut 底层技能": 1
+   },
+   "evidence": [
+    {
+     "src": "ADu 逆向",
+     "text": "app.asar 被拒**：388 MB > 256 MB 上限，无运行时覆盖。REA 的报错是标准的、带 remediation 的："
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "base_revision` 是乐观并发：外部改动会让写入失败，而不是覆盖。这和他们\"检查写入\"的设计一致。"
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "│ ├── measure.py 切点/黑边/覆盖层测量（26 KB）"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R13",
+   "group": "说话",
+   "rule": "先给用户看，允许逐条取消，不偷偷全删",
+   "hits": 7,
+   "files": 3,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 4,
+    "ChatCut 研究": 2,
+    "145 条技能目录": 1
+   },
+   "evidence": [
+    {
+     "src": "145 条技能目录",
+     "text": "note\": \"把一篇文章、笔记或网页变成两位主持人对谈的播客。先给你看对话稿，确认后配上自然的声音，交付 MP3 和带字幕、说话人高亮声波的播客视频，横版竖版都行。\","
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "校验逻辑（`F()`）逐条："
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "翻译：**模型只能选「什么意思」和「已注册的 ID」。它给不了帧时间、文件路径、代码、音频事件，也不能替用户确认。提案永远不等于开工许可。**"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R17",
+   "group": "安全",
+   "rule": "有现成开源就复用，不重复造",
+   "hits": 26,
+   "files": 2,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 19,
+    "ChatCut 研究": 7
+   },
+   "evidence": [
+    {
+     "src": "ADu 逆向",
+     "text": "services/video_ingest_service/vendored_evil0ctal/` —— 把开源爬虫**直接 vendor 进产物**："
+    },
+    {
+     "src": "ChatCut 研究",
+     "text": "他们的 MG 生成、语音克隆、视频重制模型都是自研或采购的，我这边要用开源替代"
+    },
+    {
+     "src": "ChatCut 研究",
+     "text": "定位：开源 AI 视频智能体 + 编辑器"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R11",
+   "group": "说话",
+   "rule": "说人话，用「哪一段 / 几秒 / 为什么」",
+   "hits": 8,
+   "files": 2,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 5,
+    "Edigent 逆向": 3
+   },
+   "evidence": [
+    {
+     "src": "Edigent 逆向",
+     "text": "这是喂给 Whisper 的 `initial_prompt`。作用：引导语音识别把口播里的**剪辑术语**准确转成文字。"
+    },
+    {
+     "src": "Edigent 逆向",
+     "text": "这就是\"听懂人话就能剪\"的底层机制。"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R04",
+   "group": "动手",
+   "rule": "只改点到的地方，不顺手重排",
+   "hits": 3,
+   "files": 2,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 2,
+    "ChatCut 研究": 1
+   },
+   "evidence": [
+    {
+     "src": "ADu 逆向",
+     "text": "渲染：Remotion（`bgm_engine.py` 注释里点名）+ ffmpeg"
+    },
+    {
+     "src": "ChatCut 研究",
+     "text": "（人随时可能在 Studio 里改它：**改之前先读一遍，只改你想改的地方**。）"
+    }
+   ],
+   "consensus": true,
+   "kind": "consensus"
+  },
+  {
+   "id": "R16",
+   "group": "安全",
+   "rule": "创意归模型，正确归确定性代码",
+   "hits": 55,
+   "files": 1,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 55
+   },
+   "evidence": [
+    {
+     "src": "ADu 逆向",
+     "text": "这是爬山搜索：LLM 当变异算子，确定性评分当适应度函数，lint 当约束条件。**"
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "结论一句话：**它不是\"AI 剪辑软件\"，它是一台把 LLM 关进笼子里的确定性渲染机。**"
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "结论先行：**AI 不剪视频。AI 只做「选意思」，把创意翻译成受约束的结构化文档；切画面的是确定性代码 + 渲染器。**"
+    }
+   ],
+   "consensus": false,
+   "kind": "ref"
+  },
+  {
+   "id": "R02",
+   "group": "动手",
+   "rule": "模型只选「什么意思」，不填帧时间 / 路径 / 代码",
+   "hits": 9,
+   "files": 1,
+   "own": false,
+   "sources": {
+    "ADu 逆向": 9
+   },
+   "evidence": [
+    {
+     "src": "ADu 逆向",
+     "text": "运动模糊 = 一个帧时间内采样多个分数帧"
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "结论先行：**AI 不剪视频。AI 只做「选意思」，把创意翻译成受约束的结构化文档；切画面的是确定性代码 + 渲染器。**"
+    },
+    {
+     "src": "ADu 逆向",
+     "text": "第 1 层 · 语义层（LLM 说话，但没权力）"
+    }
+   ],
+   "consensus": false,
+   "kind": "ref"
+  },
+  {
+   "id": "R01",
+   "group": "动手",
+   "rule": "时间线是唯一真相，直接落，不出方案等确认",
+   "hits": 4,
+   "files": 1,
+   "own": true,
+   "sources": {
+    "用户需求摘录": 4
+   },
+   "evidence": [
+    {
+     "src": "用户需求摘录",
+     "text": "（无） | **`core` 底层规则** | 永远生效 | 时间线是唯一真相，不先出方案"
+    },
+    {
+     "src": "用户需求摘录",
+     "text": "9. **时间线是唯一真相。** 不先出「方案」再执行，直接落时间线，不满意 Ctrl+Z。"
+    }
+   ],
+   "consensus": false,
+   "kind": "own"
+  }
+ ],
+ "stats": {
+  "files": 21,
+  "chars": 394845,
+  "rules": 20,
+  "consensus": 17,
+  "own": 1,
+  "ref": 2,
+  "totalHits": 736
+ }
 }
