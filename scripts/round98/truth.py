@@ -661,8 +661,10 @@ def cmd_score(truth_path, model_path, out=None, include_reviewed=False):
             "note": "confidence 是模型自报分数，不是准确率；只用于相关性检查"}
     if len(conf_rows) >= 8 and len({x["confidence"] for x in conf_rows}) > 1:
         errors = [(x["d_start"] + x["d_end"]) / 2 for x in conf_rows]
-        conf["spearman_conf_vs_mean_error"] = round(
-            _spearman([x["confidence"] for x in conf_rows], errors), 4)
+        # 误差全相同（例如自测时 human=model）会让秩相关无定义，返回 None；
+        # 这里如实写 None，不能拿 round(None) 把整轮评分崩掉。
+        rho = _spearman([x["confidence"] for x in conf_rows], errors)
+        conf["spearman_conf_vs_mean_error"] = round(rho, 4) if rho is not None else None
         conf["bins"] = {}
         for name, lo, hi in bins:
             sub = [x for x in conf_rows if lo <= x["confidence"] < hi]
