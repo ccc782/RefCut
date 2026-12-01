@@ -1,0 +1,1405 @@
+diff --git a/docs/verification/round99/README.md b/docs/verification/round99/README.md
+new file mode 100644
+index 0000000..3548b06
+--- /dev/null
++++ b/docs/verification/round99/README.md
+@@ -0,0 +1,17 @@
++# Round 99 · 证据目录
++
++| 文件 | 用途 |
++|---|---|
++| `dependency_graph.md` | 模块依赖图 + 三条产品断头路 |
++| `call_chains.md` | 8 条核心调用链（含源码行号） |
++| `capability_matrix.md` | 70 行能力矩阵（9 字段） |
++| `defects.md` | P0–P3 缺陷清单 |
++| `e2e_scenarios.md` | 10 个端到端验收场景 |
++| `tests_run.md` | 本轮只读测试实际输出 |
++| `evidence_index.md` | 历史真实素材与验收证据索引 |
++| `roadmap_100_105.md` | 第 100–105 轮路线图 |
++| `git99-diff.patch` | 本轮审计 Diff |
++
++主报告：`docs/第99轮-全项目能力审计与下一阶段路线图.md`
++
++审计基线：`master` @ `44a0554`；本轮不改核心代码。
+diff --git a/docs/verification/round99/call_chains.md b/docs/verification/round99/call_chains.md
+new file mode 100644
+index 0000000..4d165a8
+--- /dev/null
++++ b/docs/verification/round99/call_chains.md
+@@ -0,0 +1,138 @@
++# 第 99 轮 · 核心调用链（源码级）
++
++> 所有行号基于 HEAD `44a0554`。只列真实存在、可点开的路径。
++
++## 1. 导入 → 转写 → 字幕
++
++```text
++index.html #btn-import
++ → app.js importMedia()
++ → Bridge.pick_media / add_paths              webapp.py L641 / L645
++ → Bridge._add_assets()                       webapp.py L584
++ → Doc.add_asset(path, media.info(path))      core/doc.py
++ → Bridge.transcribe(asset_id)                webapp.py L2587
++ → core.asr.transcribe()                      core/asr.py L306-531
++     ├─ auto 判定：AMD + DirectCompute + 模型完整 → whisper-gpu medium
++     │             否则 small，再否则 SenseVoice
++     ├─ core.asr_gpu.transcribe()              core/asr_gpu.py
++     ├─ core.align.mark_alignment()            core/align.py（CTC 强制对齐）
++     └─ 缓存键含引擎/模型版本/后端/音频指纹
++ → 写回 asset["transcript"]
++ → Bridge.sync_captions / add_captions         webapp.py L2805 / toolcatalog L1026
++```
++
++证据：`docs/verification/round93/asr_compare.json`、`round93/longrun_60min.json`、
++`round94/align_60min.json`、`round96/real_runs.json`。
++
++## 2. 智能剪口播（当前 UI 真正在用的“自动剪辑”）
++
++```text
++index.html #btn-plan（智能剪口播）
++ → app.js L6909：有文字稿 → openFillerModal()
++                 没文字稿 → Bridge.transcribe()
++ → openFillerModal() → scanFillerItems() → Bridge.detect_fillers()
++ → Bridge.detect_fillers()                    webapp.py L2718
++     ├─ core.filler.detect(transcript)        规则：gap / 重复 / 重录 / 语气词
++     └─ core.silence.scan + pads_from         句内静音补成 gap 候选
++ → 用户勾选 → Bridge.cut_fillers(ranges)     webapp.py L2789
++ → Doc.remove_clips / trim                   core/doc.py L462
++```
++
++这是**规则驱动**的粗剪：按句子与停顿切，没有内容价值判断。
++
++## 3. “AI 分析素材”（代码存在，产品不可达）
++
++```text
++Bridge.edit_plan(asset_id)                    webapp.py L1113
++ → core.asr.transcribe（如无转写）
++ → 写 <sheet>/asr.json
++ → core.edit_plan.build(asr.json)             core/edit_plan.py L86
++     ├─ 把逐字稿拼成 "mm:ss-mm:ss 台词"
++     ├─ POST http://127.0.0.1:3425/v1/chat/completions
++     │   model = ag/agnes-3.0-flash（REFCUT_PLAN_MODEL 可覆盖）
++     ├─ Prompt：hook / keep / cut / flow；keep 60%–85%、cut ≤35%
++     └─ 兜底：keep 不足 60% 按时间补回
++ → 输出 edit_plan.json / edit_plan.md
++ → 若 ok：删除 V1 全部片段，按 keep 的 tcode add_clips(track="V1")
++```
++
++**断点**：`app/web/index.html` 与 `app/web/app.js` 没有任何地方调用
++`bridge.editPlan()`；`toolcatalog` 也没注册 `edit_plan`。
++当前产品工作流里这条链跑不到。
++
++## 4. 深度素材理解（仅 Agent 可达）
++
++```text
++MCP tools/call understand_material
++ → toolcatalog._understand_material()        toolcatalog.py L2029
++ → core.understanding.start_job()            understanding.py L2974
++ → core.understanding.analyze()              understanding.py L2306
++     ├─ scan()                               窗口扫描 / 说话人聚类
++     ├─ voice_features()                      F0 + MFCC（CPU）
++     ├─ cluster_speakers()                    KMeans
++     ├─ build_persons() / map_speakers_to_persons()
++     ├─ analyze_window()                     每窗口：画面拼图 + 多模态 + 事件
++     ├─ deep_dive() / link_events() / group_events()
++     └─ 产物：understanding.json + 缓存
++ → read_understanding / find_moments 返回文本给 Agent
++```
++
++**断点**：UI 不用它；`edit_plan` 不读它；没有任何“事件 → 时间线”的自动映射。
++
++## 5. 预览
++
++```text
++app.js syncVideoLayers / syncSubtitle / layerBox
++ → Bridge.compose_at(t)                       webapp.py L808
++ → core.compose.snapshot(doc, t)              compose.py L505
++     ├─ layers_at(doc,t)                      compose.py L314
++     │   ├─ video/image: layer_rect() + kf_value()
++     │   ├─ text: text_box() + anchor_xy()
++     │   └─ transition: transition_meta()/transition_at()
++     └─ audio_plan() + gain_at()
++ → app.js 用 DOM/CSS 摆位；转场用 transitionVisual()
++```
++
++## 6. 导出
++
++```text
++Bridge.export(path, quality)                  webapp.py L1507
++ → core.render.render(doc, out)               render.py L706
++     ├─ core.compose.needs_bake()            图片/贴纸/关键帧 → bake_layers
++     ├─ build_ass(doc)                        render.py L187（libass 字幕）
++     ├─ build_filter(doc)                     render.py L388（ffmpeg filtergraph）
++     │   ├─ compose.layer_rect()              同一份几何
++     │   ├─ compose.transition_meta()         xfade
++     │   └─ compose.audio_plan()/GAIN_LIMIT   同一份音频口径
++     └─ gpu.video_encode_args()               h264_amf 优先
++```
++
++## 7. Agent 接管
++
++```text
++index.html 右侧 AI 面板 / #sk-agent
++ → app.js agentSend(who, text)
++ → Bridge.agent_send(text, who)               webapp.py L2407
++     ├─ agent_registry.resolve(who)            core/agent_registry.py L295
++     ├─ who 以 magpie:// 开头 → MagpieAgent
++     ├─ who 以 codex-acp 开头 → AcpChat
++     │    → npx @zed-industries/codex-acp      acp_agent.py L141
++     │    → initialize / session/new(mcpServers=RefCut mcp_server)
++     │    → session/prompt（流式）
++     │    → 工具调用写 mcp-state.json
++     │    → Bridge._drain_mcp_ops()            webapp.py L164
++     │    → toolcatalog 执行 → 结果回 Agent
++     └─ 否则 → core.agent.Agent（TOOL: 文本协议）
++ → 成功后 _autosave_now() 写回 .refcut
++```
++
++证据：`docs/verification/stage2-acp/acp_run.json`（外部 Codex 连续 7 项任务）。
++
++## 8. 工程保存 / 恢复
++
++```text
++Doc.snapshot() → .refcut JSON
++ → Bridge.save_project()                      webapp.py L1610
++ → persist.AutoSave（60 s 间隔）              core/persist.py L94-104
++ → crash/断电后 Bridge.recoverable() / recover()
++```
+diff --git a/docs/verification/round99/capability_matrix.md b/docs/verification/round99/capability_matrix.md
+new file mode 100644
+index 0000000..8f19527
+--- /dev/null
++++ b/docs/verification/round99/capability_matrix.md
+@@ -0,0 +1,80 @@
++# 第 99 轮 · 能力矩阵
++
++状态定义：`DONE` 已实现且有可靠验证证据；`PARTIAL` 部分实现或存在明显缺口；
++`UNVERIFIED` 代码存在但缺少有效验证；`PROTOTYPE` 只有原型/实验；
++`MISSING` 尚未实现。
++
++> 原则：文件存在 ≠ DONE；接口存在 ≠ 产品接入；配置了 Provider ≠ GPU 实际执行。
++
++| # | 能力模块 | 当前状态 | 代码位置 | 产品接入 | 验证方式 | 验证结果 | 缺陷 | 依赖 | 优先级 |
++|---|---|---|---|---|---|---|---|---|---|
++| 1.1 | 单文件导入 / 媒体池 / 元数据 | DONE | `webapp.py` L584/L641；`core/media.py` info/thumb/filmstrip | 是（导入按钮/拖拽） | 实际导入 + `selftest_core` 媒体用例 | 通过 | 无 | ffmpeg/ffprobe | P3 |
++| 1.2 | 多素材管理 | PARTIAL | `Doc.assets`；`media.py`；`webapp._add_assets` | 是 | 手工多素材工程 | 可加入多个素材 | `generate()` 仍只吃 `app.src_path` 单源 | Doc | P2 |
++| 1.3 | 1–3 小时长视频导入 | PARTIAL | `media.info`；`asr.transcribe`；`understanding.analyze` | 部分 | 60 min `v60.mp4` ASR + 人脸 | 60 min 通过；1–3 h 全流程未测 | 超长导入/预览/导出未验收 | GPU/缓存 | P1 |
++| 1.4 | 代理素材（proxy） | PARTIAL | `core/proxy.py` ensure/ready；`Bridge.proxy_url` L1473 | 手动（前端按需） | 代码路径 + 实际代理生成 | 可用但非自动 | 导入时不自动生成；长视频拖动仍可能卡 | ffmpeg | P2 |
++| 1.5 | 断点恢复 / 自动保存 / 崩溃日志 | DONE | `core/persist.py` L94-104；`Bridge.recoverable` L2534 | 是 | `selftest_core` 持久化 4 项 + 恢复点 | 30/30 通过 | 无 | — | P2 |
++| 1.6 | GPU 解码 | PARTIAL | `core/gpu.py` decode_decision/decode_args L647/L691 | 自动策略 | `round93/p2_backend.json`、`coverage_audit.json` | d3d11va 可用；帧抓取实测 CPU 更快，按实测走 CPU | 不是“全链路 GPU” | GPU | P3 |
++| 2.1 | 场景检测（镜头切分） | PARTIAL | `engine.scene_cuts`；`core/scene_table.py` | UI 弱接入（`Bridge.scene`） | 代码 + 实际切分 | 仅 CPU，阈值型 | 无镜头语义 | media | P2 |
++| 2.2 | 人脸检测（YuNet + DirectML） | DONE | `core/face.py` L62/L144/L315 | 是（`asset.face` 进入工作流） | `round93/longrun_60min.json`：324 faces / 209 s，provider=DML | 真实 GPU 执行 | 4 GB 下需与 ASR 互斥 | onnxruntime-directml | P1 |
++| 2.3 | 人物跟踪 | PARTIAL | `core/track.py`（模板匹配 + 平滑） | 工具 `track_object` | `round93/p2_backend.json`：CPU 3.639 s vs OpenCL 4.685 s | CPU 更快，保留 CPU | 长时漂移未量化 | OpenCV | P3 |
++| 2.4 | 人物跨窗口身份关联 | PARTIAL | `understanding.py` build_persons L908 / map_speakers L1108 | 仅 MCP 工具 | 4 min / 35.6 min / 60 min `understanding.json` | 有真实产物 | 无人工核验；linkUncertain 存在 | understanding | P1 |
++| 2.5 | 说话人分离（声纹） | PARTIAL | `understanding.voice_features` L347 / cluster_speakers L461 | 仅 MCP 工具 | 同上 | F0 + MFCC + KMeans | 无神经 diarization；重叠说话弱 | numpy | P1 |
++| 2.6 | 多模态窗口理解 | PARTIAL | `understanding.analyze_window` L1789 / deep_dive L1959 | 仅 MCP 工具 | 4 min/35.6 min/60 min JSON（1 h 2.07 MB） | 能产出时间戳/证据/置信度 | UI 不可达；成本/覆盖率未量化 | Magpie + 拼图 | P0 |
++| 2.7 | 情绪 / 事件识别 | PARTIAL | `understanding.py` L1240-1639（情绪、事件族、归组） | 仅 MCP 工具 | `第三阶段A-*` 报告 + 真实素材 | 已修视觉证据误判 | 未人工评分；事件→剪辑无映射 | 多模态模型 | P1 |
++| 2.8 | 长视频分层与断点续跑 | PARTIAL | `understanding.scan` L545；job_status L3006 | 仅 MCP 工具 | 60 min 运行 + 缓存 | 可跑 | 1–3 h 未验收；tier=auto 覆盖不透明 | 缓存 | P1 |
++| 3.1 | ASR（SenseVoice / Whisper GPU） | DONE | `core/asr.py` L306-531；`asr_gpu.py` | 是（转写按钮，auto 默认 medium GPU） | `round93` 三引擎对照 + 60 min | 60 min 373.7 s，RTF 0.104 | 强 BGM 下 SenseVoice 退化（已改默认） | DirectCompute | P1 |
++| 3.2 | 逐字时间戳（CTC 强制对齐） | PARTIAL | `core/align.py`；`alignmeta.py` | 是（字幕同步） | 4/20/60 min `align_*.json`；97 轮 115 项测试 | 60 min：486/640 段 aligned，11561 字 CTC | 精度 B/C 仍 BLOCKED（无人工真值） | SenseVoice CTC | P1 |
++| 3.3 | 说话人性别识别 | PARTIAL | `core/gender.py` | 是（`asr.gender` 任务行） | `round93/coverage_audit.json`：CPU numpy 1.222 s | 能跑 | 未做准确率验收 | numpy | P3 |
++| 3.4 | 静音 / 口癖 / 重复 / 重录检测 | DONE | `core/silence.py`；`core/filler.py` | 是（智能剪口播弹窗） | `selftest_core` 30/30；真实素材 UI | 通过 | 规则型，不理解语义 | transcript | P2 |
++| 3.5 | 声音事件（笑声/掌声/尖叫） | MISSING | 无独立声学检测；`understanding` 仅从文本/画面描述推断 | 否 | 全仓检索 `笑声/掌声/applause/laugh` | 只有文本/视觉线索 | 无音频事件分类器 | — | P1 |
++| 3.6 | 背景音乐识别 | MISSING | 无 BGM 检测；`core/music.py` 只负责加配乐 | 否 | 全仓检索 | 未实现 | 无法判断原片 BGM/版权/强度 | — | P2 |
++| 3.7 | 响度 / 波形 / 音量 | DONE | `core/media.py` loudness/waveform；`compose.gain_at` | 是 | `stage1-final` t5 混音 + 限幅 | 通过 | 无 | ffmpeg | P3 |
++| 4.1 | LLM 文本剪辑方案 | PROTOTYPE | `core/edit_plan.py` L86；`webapp.py` L1113 | **否（UI 无调用、工具未注册）** | 代码审计 + 全仓调用点检索 | 只有 bridge 暴露 | 只看文本；只套 V1；无真实验收 | Magpie | **P0** |
++| 4.2 | 规则智能剪 / 口癖剪辑 | DONE | `webapp.detect_fillers` L2718 / `cut_fillers` L2789；`core/filler.py` | 是（智能剪口播） | `selftest_core` + 真实素材 | 通过 | 只做删水词/停顿，不做价值判断 | transcript | P2 |
++| 4.3 | 内容价值判断（留/删） | MISSING | 无独立模块（`edit_plan` 仅 LLM 粗判） | 否 | 源码审计 | — | 无评分模型/无证据链 | 理解层 | **P0** |
++| 4.4 | 多片段叙事重排 | MISSING | `edit_plan` 只按 keep 时间顺序 | 否 | 源码审计 | — | `flow` 字段不落地 | — | P1 |
++| 4.5 | 节奏控制 / 时长目标 | MISSING | 无 | 否 | 源码审计 | — | 只有 60–85% keep 硬指标 | — | P1 |
++| 4.6 | 事件 → 剪辑片段映射 | MISSING | `find_moments` 只读事件 | 否 | 源码审计 | — | 无 `moment → clip` 生成器 | understanding | **P0** |
++| 5.1 | 外部 Agent ACP 接入 | DONE | `core/acp_agent.py` L106-360；`npx @zed-industries/codex-acp` L141 | 是（Agent 面板） | `stage2-acp/acp_run.json`：6 轨/78 段/183.267 s，7 项任务 | 真实通过 | 依赖 Node/npx | Node | P1 |
++| 5.2 | 本机 Agent 发现 | DONE | `core/agent_registry.py` L31；`resolve` L295 | 是 | 实机扫描 Codex/Claude/DSH/Hermes/Antigravity/Pi/Kimi/MiniMax | 可用 | 仅列已装 CLI | — | P2 |
++| 5.3 | 内置兜底 Agent | PARTIAL | `core/agent.py`（`TOOL: name {json}` 文本协议） | 是（无 CLI 时） | 代码 + 实际对话 | 可用但弱 | 非原生工具调用 | CLI | P3 |
++| 5.4 | 工具集（42 个） | DONE | `app/toolcatalog.py`；`mcp_server.py` | 是（MCP） | 实测 `catalog_describe()` = 42 | 通过 | 能力语义两套入口 | Doc | P1 |
++| 5.5 | 多步执行 / 自修复 / 取消 | DONE | `acp_agent` cancel L335；`webapp.agent_cancel` L2918 | 是 | `stage2-acp` 中途取消后继续 | 通过 | 无自动重试编排 | ACP | P2 |
++| 5.6 | Agent 自主发起完整剪辑 | MISSING | 无 orchestrator（无“理解→决策→多轨→导出”技能） | 否 | 源码审计 | — | 需要用户逐步指令 | 全部 | **P0** |
++| 5.7 | 执行后自动保存 | DONE | `webapp._autosave_now` L2396 | 是 | 代码 + stage2 | 通过 | 无 | persist | P3 |
++| 6.1 | 多轨时间线（V/A/T） | DONE | `core/doc.py` L45-51；`add_clips` L403 | 是 | `stage1-final` t1–t10 | 10 项通过 | 无 | — | P1 |
++| 6.2 | 片段编辑（裁剪/移动/切分/链接） | DONE | `doc.py` trim/move/split/link；`webapp.op` L850 | 是（所有 UI 操作） | `selftest_core` + 手工 | 通过 | 无 | — | P1 |
++| 6.3 | 关键帧（x/y/scale/rotate/opacity/volume） | DONE | `doc.py` L66-97；`compose.kf_value` L143 | 是 | `stage1-final` t7（0.2 s vs 3.4 s 框变化） | 通过 | 曲线类型有限 | — | P2 |
++| 6.4 | 多轨合成（图片/贴纸/字幕/音频） | DONE | `compose.layers_at` L314；`audio_plan` L446 | 是 | `stage1-final` t2/t3/t4/t5 | 通过 | 无 | — | P1 |
++| 6.5 | 转场 | PARTIAL | `compose.transition_meta` L174；`render.build_filter` L388 | 是 | 导出 xfade；预览 CSS 近似 | 导出可靠；预览近似 | 预览/导出非同一渲染器 | ffmpeg | P2 |
++| 6.6 | 撤销 / 重做 | DONE | `doc.py` L999-1003；`op` undo/redo | 是 | `selftest_core` | 通过 | 深栈内存占用未测 | — | P3 |
++| 6.7 | 工程保存 / 迁移 / 备份 | DONE | `doc.migrate_v1`；`persist` | 是 | `stage1-final` t10 保存重开 | 通过 | 无 | — | P1 |
++| 6.8 | 剪映草稿双向 | PARTIAL | `core/jianying.py` load L423 / to_doc L451 / sync L575 | 是（导入/导出/同步菜单） | `交接文档.md`：真实草稿 810 段导入 | 结构通过 | 转场/滤镜/动画不映射 | 剪映格式 | P2 |
++| 6.9 | FCPXML / OTIO / xmeml | PARTIAL | `core/fcpxml.py` / `otio.py` / `xmeml.py` | 是（导出菜单） | 代码 + 手工导出 | 能导出 | 未做目标软件回读验收 | — | P3 |
++| 7.1 | 统一合成计划（预览/导出同源） | DONE | `core/compose.plan` L519；`render` 调用 | 是 | `stage1-final` t9/t10 | 通过 | 无 | — | P1 |
++| 7.2 | 浏览器实时预览 | PARTIAL | `app.js` syncVideoLayers/syncSubtitle；`compose_at` | 是 | 手工 + 截图 | 可用 | DOM/CSS vs libass 字形差异；滚动 UX 差 | 浏览器 | P2 |
++| 7.3 | 正式导出（MP4） | DONE | `render.render` L706；`gpu.video_encode_args` L767 | 是 | `round97/export_sync96.json`：128 clips → 128 ASS，drift 0.0 ms | 通过 | 长片导出未验收 | ffmpeg/AMF | P1 |
++| 7.4 | 音频混音 / 限幅 | DONE | `compose.audio_plan` L446；`GAIN_LIMIT` | 是 | `stage1-final` t5（-32.2 → -27.2 → -24.8 dB） | 通过 | 无 | ffmpeg | P2 |
++| 7.5 | 字幕渲染一致性 | PARTIAL | `render.build_ass` L187；`docs/字幕渲染容差.md` | 是 | `round97` 导出同步 + 容差文档 | 位置/时间一致；字形有容差 | 字体回退需环境一致 | 字体 | P2 |
++| 7.6 | 长视频导出稳定性 | UNVERIFIED | `render.render`；`gpu` 长任务 | 是 | 无 60 min 全片导出证据 | 未测 | 未验证 | — | P1 |
++| 8.1 | 素材库（55 转场/18 滤镜/10 特效） | DONE | `core/library.py`；`Bridge.library` | 是 | 实机列表 + UI | 通过 | 转场预览近似 | — | P3 |
++| 8.2 | .motion 模板 / HTML 动效 | PARTIAL | `core/motion.py`；`motionrender.py`；`hyperframes.py` | 是（模板页/标题） | 代码 + 手工生成 | 能渲染 | 模板数量/质量未评估 | HyperFrames | P2 |
++| 8.3 | 自动花字 / 重点词强调 | MISSING | `add_captions` 只铺转写 | 否 | 源码审计 | — | 无关键词抽取/样式决策 | 理解层 | P1 |
++| 8.4 | 自动贴纸 / 梗图 / 音效 | MISSING | 只有手动 `add_text`/`add_music`/素材库 | 否 | 源码审计 | — | 无事件→包装策略 | library | P1 |
++| 8.5 | 自动推拉 / 镜头运动 | PARTIAL | 关键帧/`track_object` 手动 | 否（无自动） | 源码审计 | — | 无基于内容的运镜决策 | track | P2 |
++| 8.6 | 包装风格决策 | MISSING | 无 | 否 | 源码审计 | — | 无风格模型/规则 | 全部 | P2 |
++| 9.1 | GPU 设备检测与任务记录 | DONE | `core/gpu.py` detect L264 / record L463 | 是 | `round93/gpu93-tasks.jsonl` 354 行 | 真实 | 全局显存不可读 | — | P2 |
++| 9.2 | 人脸 DML 产品化 | DONE | `face.py`；`asset.face` | 是 | `coverage_audit.json`：gpu:dml | 真实 | 4 GB 互斥 | DML | P1 |
++| 9.3 | Whisper DirectCompute 产品化 | DONE | `asr.py` L326-531；`asr_gpu.py` | 是（auto 默认） | 60 min RTF 0.104，峰值 2323 MB | 真实 | 强杀后 180 s 冷却 | Const-me | P1 |
++| 9.4 | AMF 硬件编码 | DONE | `render.py` L746；`gpu.video_encode_args` | 是（导出） | `coverage_audit.json`：gpu:h264_amf；并发测试成功 | 真实 | 质量档位需按片调 | AMF | P2 |
++| 9.5 | 合成 / 预览 GPU | MISSING | `compose.py` 全 CPU | 否 | `coverage_audit`：cpu:compose | — | 4 GB 下是否值得另说 | — | P2 |
++| 9.6 | 显存预算 / 互斥 / 取消 | PARTIAL | `gpu.heavy_slot` L406；`process_tree_kill` L555 | 是 | `round93/vram_test.json`（unknown/cancel/kill） | 通过 | 全局显存不可读，保守串行 | — | P2 |
++| 9.7 | 逐字对齐 GPU | MISSING | `align.py` 走 SenseVoice CTC int8 CPU；DML 对 int8 崩溃 | 否 | `round94/dml_probe.json` | CPU | 4 GB 下 CPU 可接受 | — | P3 |
++| 10.1 | 新建 → 导入 → 转写 → 字幕 | DONE | UI + `transcribe` + `sync_captions` | 是 | 实机 | 通过 | 无 | — | P1 |
++| 10.2 | 理解 → 分析 → 方案（UI） | MISSING | `understand`/`edit_plan` 均无 UI 调用方 | 否 | 源码审计 | — | 产品链路断点 | — | **P0** |
++| 10.3 | Agent 执行 → 时间线 | DONE | `agent_send` + MCP 42 工具 | 是 | `stage2-acp` 7 项任务 | 通过 | 需用户逐步下指令 | Agent | P1 |
++| 10.4 | 自然语言修改 | DONE | `agent_send`；`_autosave_now` | 是 | stage2 真实对话 | 通过 | 无 | Agent | P2 |
++| 10.5 | 人工改字幕 / 搜索台词 | DONE | `set_segment_text` L2671；`app.js` 双击编辑 + 搜索 | 是 | 代码 + 手工 | 通过 | 改词后 words 丢弃，按字数均分 | transcript | P1 |
++| 10.6 | 导出 / 回导 | PARTIAL | `export`；`export_jianying`/`import_jianying`/`sync_jianying` | 是 | 导出 MP4 通过；剪映回读结构通过 | 部分 | 特效/动画不映射 | — | P2 |
++| 10.7 | 失败恢复 / 任务续跑 | PARTIAL | `persist`；`agent_cancel`；ACP 会话常驻 | 是 | 代码 + stage2 取消继续 | 部分 | 长任务断点粒度粗 | — | P2 |
++| 10.8 | UI 过程信息（步骤/英文） | PARTIAL | `app.js` agentEvent 步骤渲染 | 是 | 用户实测反馈 | 可用但噪声大 | 步骤英文/计数噪声 | — | P3 |
+diff --git a/docs/verification/round99/defects.md b/docs/verification/round99/defects.md
+new file mode 100644
+index 0000000..9826af8
+--- /dev/null
++++ b/docs/verification/round99/defects.md
+@@ -0,0 +1,146 @@
++# 第 99 轮 · 缺陷清单（P0–P3）
++
++> 每条都指到真实源码或证据。没有实测的写 UNVERIFIED。
++
++## P0 · 阻断完整产品工作流
++
++### P0-1 AI 剪辑决策是断头路
++
++- 位置：`app/webapp.py` L1113 `edit_plan()`；`app/core/edit_plan.py` L86 `build()`。
++- 事实：`Bridge.edit_plan` 已暴露，但 `app/web/index.html` 与 `app/web/app.js`
++  没有任何调用点；`toolcatalog` 42 个工具里也没有 `edit_plan`。
++- 影响：用户在当前 UI 无法触发“AI 看完全片给剪辑方案”；产品只有规则粗剪。
++- 证据：全仓检索 `editPlan|edit_plan`，JS 侧仅 L266 定义、无调用；Python 侧仅 bridge 注册。
++
++### P0-2 多模态素材理解没有进入产品
++
++- 位置：`app/core/understanding.py`（3048 行）；`toolcatalog.py` L2029/L2068/L2116。
++- 事实：`understand_material` / `read_understanding` / `find_moments` 只注册在 MCP；
++  `Bridge.understand` 走的是 `scene_table + script_table`，且 UI 无按钮。
++- 影响：投入最大的理解能力只对 Agent 可见，普通用户完全用不到。
++- 证据：`docs/verification/round99/dependency_graph.md` §3。
++
++### P0-3 剪辑决策不消费理解结果
++
++- 位置：`core/edit_plan.py` L86-160。
++- 事实：只把逐字稿拼成 `"mm:ss-mm:ss 台词"` 发给 LLM；Prompt 明确写“单机位口播片，
++  画面理解没用”。不读 `understanding.json` 的人物、事件、情绪、证据。
++- 影响：多人直播/综艺素材的冲突、笑点、反转、人物关系全部丢失。
++- 证据：`edit_plan.py` 全文；`docs/第三阶段-第一部分-素材理解审计.md` L61 已自述该限制。
++
++### P0-4 自动结果只覆盖 V1 主轨
++
++- 位置：`webapp.py` L1158-1190（edit_plan 应用段）。
++- 事实：先 `remove_clips(V1 全部)`，再按 keep 的 tcode `add_clips(track="V1")`。
++  不生成 V2 花字/贴纸、T1 重点字幕、A2 音效、转场、关键帧。
++- 影响：产物是“口播粗剪”，不是综艺成片。
++- 证据：源码；`stage1-final` 证明多轨能力存在，但自动链路没用它。
++
++### P0-5 没有自主编排器（Agent 不会自己剪完一条）
++
++- 位置：无对应模块。`agent_send` 只把用户一句话交给 Agent；无固定工作流/技能链。
++- 事实：Agent 能调 42 个工具，但“理解→选题→排片→多轨包装→自检→导出”没有任何
++  自动串联；`understand_material` 与时间线编辑之间没有编排代码。
++- 影响：用户仍要逐步下指令；这与会话目标“AI 像剪辑师一样自主完成”差距最大。
++- 证据：`app/core/skills.py` 只有提示词块；`toolcatalog` 无 `plan_edit`/`autocut` 类工具。
++
++## P1 · 决定 AI 剪辑质量
++
++### P1-1 无内容价值评分
++
++- 位置：无。`edit_plan` 只让 LLM 输出 keep/cut；无评分维度、无证据引用、无置信度。
++- 影响：无法解释“为什么留这段”，也无法复现。
++
++### P1-2 无叙事重排与节奏模型
++
++- 位置：`edit_plan` 的 `flow` 字段只写进 md，不参与时间线。
++- 影响：成片顺序 = 原片顺序；不能把笑点前置、不能做反转结构。
++
++### P1-3 说话人分离是传统声纹
++
++- 位置：`understanding.py` L347 `voice_features`（F0 + MFCC）、L461 `cluster_speakers`（KMeans）。
++- 影响：多人抢话/短句/口音场景不稳；无神经 diarization。
++- 证据：`round93/coverage_audit.json` 的 `asr.gender` 仍是 CPU numpy。
++
++### P1-4 逐字时间精度未验收（第 98 轮 BLOCKED）
++
++- 位置：`docs/verification/round98/status.json`。
++- 事实：A 工程链路 PASS；B 人工真值 BLOCKED；C 精度 BLOCKED；0 字人工标注。
++- 影响：不能对外宣称字幕逐字精准；剪辑点依赖段落时间。
++
++### P1-5 事件无法直接变成剪辑片段
++
++- 位置：`understanding.find_moments` L2954 只返回事件行；`toolcatalog._find_moments` 只读。
++- 影响：Agent 找到“冲突/笑点”后还要手工换算时间、建片段、加包装。
++
++### P1-6 1–3 小时全流程未验证
++
++- 位置：`core/asr.py` / `understanding.analyze` / `render.render`。
++- 事实：60 min ASR/人脸有证据；60 min 全片导出、3 h 导入无证据。
++- 影响：目标素材规格（1–3 h 直播）尚未端到端证明。
++
++### P1-7 预览与导出是两套渲染器
++
++- 位置：`app.js` DOM/CSS + `transitionVisual`；`render.build_ass` + `build_filter`。
++- 事实：几何/音频同源（`compose`），文字栅格与转场合成不同源。
++- 影响：字幕字形、转场中间帧存在可见差异；`docs/字幕渲染容差.md` 已承认。
++
++## P2 · 专业包装与工程完整度
++
++### P2-1 自动包装策略缺失
++
++- 位置：无。`add_captions`/`add_text`/`add_music`/素材库都是手动工具。
++- 影响：不会根据“冲突/笑点/人名”自动选花字、贴纸、音效、推拉。
++
++### P2-2 无声音事件检测
++
++- 位置：全仓无掌声/笑声/尖叫声学分类器；`understanding` 仅从文本与画面描述推断。
++- 影响：笑点/爆点识别少一条最强证据。
++
++### P2-3 转场预览为近似
++
++- 位置：`app.js` `transitionVisual`；`render.build_filter` 用 xfade。
++- 影响：转场中间帧预览与导出不完全一致。
++
++### P2-4 剪映双向只保结构
++
++- 位置：`core/jianying.py`；`交接文档.md` L1185。
++- 事实：转场/滤镜/动画不映射；真实草稿 810 段导入通过。
++- 影响：回导剪映后再回 RefCut 会丢特效。
++
++### P2-5 长视频导入不自动建代理
++
++- 位置：`core/proxy.py`；`Bridge.proxy_url` 只在需要时手动触发。
++- 影响：1–3 h 素材拖动预览可能卡。
++
++### P2-6 多素材生成仍走单源
++
++- 位置：`webapp.generate()` L1279 起用 `app.src_path`。
++- 影响：多素材工程走“生成时间线”会忽略其他素材。
++
++### P2-7 场景检测只有阈值切分
++
++- 位置：`engine.scene_cuts`；`core/scene_table.py`。
++- 影响：无镜头语义（景别、切换原因、画面主体）。
++
++## P3 · 效率与体验
++
++### P3-1 Agent 过程信息噪声
++
++- 位置：`app.js` `agentEvent` 步骤渲染；用户实测反馈“一堆步骤/英文”。
++- 影响：用户只想要结果，不想看内部计数。
++
++### P3-2 预览滚动/轨道居中 UX
++
++- 位置：`app.js` 时间线滚动与播放头跟随逻辑。
++- 影响：用户反馈“生成时想往上滚它往下滚”。
++
++### P3-3 模型下载与磁盘管理
++
++- 位置：`core/models.py`；`Bridge.asr_models/asr_ensure`。
++- 影响：medium 1.5 GB、无统一模型页；首次使用门槛高。
++
++### P3-4 文案/错误提示混杂英文
++
++- 位置：`webapp._err` 与 `agent` 事件文本。
++- 影响：非技术用户理解成本高。
+diff --git a/docs/verification/round99/dependency_graph.md b/docs/verification/round99/dependency_graph.md
+new file mode 100644
+index 0000000..9182f83
+--- /dev/null
++++ b/docs/verification/round99/dependency_graph.md
+@@ -0,0 +1,113 @@
++# 第 99 轮 · 项目模块依赖图
++
++> 依据：`app/` 实际 import 关系、`app/toolcatalog.py` 注册表、`app/webapp.py` Bridge 暴露表。
++> 生成时间：2026-12-01 · HEAD `44a0554` · 只读勘察。
++
++## 1. 运行时分层
++
++```text
++┌─────────────────────────────────────────────────────────────────────┐
++│ UI 层  app/web/index.html + app/web/app.js (316 KB)                  │
++│   window.pywebview.api.<method>()  →  Bridge                        │
++└──────────────────────────────┬──────────────────────────────────────┘
++                               │ expose (webapp.py L3240-3275)
++┌──────────────────────────────▼──────────────────────────────────────┐
++│ 桥接层  app/webapp.py  Bridge (约 3275 行, 60+ 暴露方法)              │
++│  工程状态: app.doc (Doc) / app.timeline (legacy) / project_path      │
++│  预览: compose_at() → core.compose.snapshot                          │
++│  导出: export() → core.render.render                                 │
++│  Agent: agent_send() → acp_agent / core.agent / magpie_agent         │
++│  MCP: _drain_mcp_ops() ← mcp_server 写 mcp-state.json                │
++└───────┬───────────────┬───────────────┬───────────────┬─────────────┘
++        │               │               │               │
++        ▼               ▼               ▼               ▼
++┌──────────────┐ ┌─────────────┐ ┌─────────────┐ ┌──────────────────┐
++│ 工程/时间线   │ │ 合成/渲染    │ │ 素材/音频    │ │ Agent / MCP      │
++│ core.doc     │ │ core.compose │ │ core.media   │ │ core.acp_agent   │
++│ core.persist │ │ core.render  │ │ core.asr     │ │ core.agent       │
++│ core.jianying│ │ core.motion  │ │ core.align   │ │ core.magpie_agent│
++│ core.fcpxml  │ │ core.motion- │ │ core.alignmeta│ │ core.agent_registry│
++│ core.otio    │ │ render       │ │ core.subsync │ │ core.skills      │
++│ core.xmeml   │ │ core.hyper-  │ │ core.filler  │ │ core.rules       │
++│ core.lint    │ │ frames       │ │ core.silence │ │ core.memstore    │
++└──────────────┘ └─────────────┘ │ core.music   │ └──────────────────┘
++                                 │ core.gender  │
++                                 │ core.track   │
++                                 │ core.face    │
++                                 │ core.gpu     │
++                                 │ core.scene_  │
++                                 │ table        │
++                                 │ core.script_ │
++                                 │ table        │
++                                 │ core.under-  │
++                                 │ standing     │
++                                 └─────────────┘
++```
++
++## 2. 关键依赖（实际 import）
++
++| 上游 | 下游 | 用途 |
++|---|---|---|
++| `webapp.Bridge` | `core.doc.Doc` | 工程唯一数据源 |
++| `webapp.Bridge.compose_at` | `core.compose.snapshot` | 预览图层栈 |
++| `webapp.Bridge.export` | `core.render.render` | 正式导出 |
++| `core.render` | `core.compose`（plan/layer_rect/audio_plan/transition_meta） | 预览/导出共用几何与音频口径 |
++| `webapp.Bridge.edit_plan` | `core.edit_plan.build` | LLM 文本剪辑方案（**UI 无调用方**） |
++| `webapp.Bridge.understand` | `core.scene_table` + `core.script_table` | 点「看画面」（**UI 无按钮**） |
++| `toolcatalog` | `core.understanding` | `understand_material` / `read_understanding` / `find_moments`（**仅 Agent 可达**） |
++| `webapp.Bridge.agent_send` | `core.acp_agent.AcpChat` → `npx @zed-industries/codex-acp` | 外部 Codex 接管 |
++| `webapp.Bridge.agent_send` | `core.agent.Agent` | 内置兜底（解析 `TOOL:` 文本） |
++| `webapp.Bridge.agent_send` | `core.magpie_agent.MagpieAgent` | Magpie HTTP 网关 |
++| `mcp_server` | `toolcatalog` | 42 个工具的统一出口 |
++| `core.asr` | `core.asr_gpu` / `core.align` / `core.models` / `core.gpu` | 转写 → 对齐 → 缓存 |
++| `core.jianying` | `core.doc.Doc` | 剪映草稿双向 |
++| `core.understanding` | `core.face` / `core.gpu` / Magpie HTTP | 窗口理解 + 人脸 + DML |
++
++## 3. 三条“断头路”（本轮最重要的发现）
++
++```text
++① AI 剪辑方案
++   webapp.Bridge.edit_plan ──► core.edit_plan.build ──► edit_plan.json/md
++        ▲
++        └── 无 JS 调用、无工具注册、无按钮。当前产品里跑不到。
++
++② 画面理解（场景表）
++   webapp.Bridge.understand ──► scene_table.analyze + script_table.build
++        ▲
++        └── bridge 已暴露，index.html/app.js 均无调用点（只剩 understandDone 回调）。
++
++③ 深度素材理解
++   mcp_server → toolcatalog.understand_material → understanding.analyze
++        ▲
++        └── 只有 Agent（MCP 客户端）能调；UI 与 edit_plan 都不消费它。
++```
++
++## 4. 工具注册表（42 个，实测）
++
++```text
++read_project, read_history, lint_check, read_view, set_playhead, read_script,
++read_captions, apply_script, edit_item, split_item, edit_track, clean_script,
++add_captions, find_transcript, find_clips, inspect_asset, inspect_item,
++preview_frames, export, transcribe, add_music, analyze_mood, move_clips,
++add_clips, remove_assets, add_text, add_marker, close_gaps, cut_ranges,
++sync_captions, undo, detect_scene_cuts, detect_beats, library, manage_memory,
++film_code, film_apply, track_object, understand_material, understand_status,
++read_understanding, find_moments
++```
++
++计数命令（本轮实际执行）：
++
++```powershell
++python -X utf8 -c "import sys; sys.path.insert(0,'app'); import toolcatalog; print(len(toolcatalog.catalog_describe()))"
++# 42
++```
++
++## 5. 依赖风险
++
++| 风险 | 说明 | 影响 |
++|---|---|---|
++| `webapp.py` 单文件过大 | 约 3275 行，UI 桥接 + 业务 + 线程 + 窗口管理混在一起 | 改动回归面大，审计困难 |
++| UI 与工具两套入口 | 剪辑动作既能走 `Bridge.op` 又能走 MCP 工具 | 同一能力两套语义，易漂移 |
++| 理解层只服务 Agent | `understanding.py` 3048 行未进入 UI/决策 | 投入大、产品收益为零 |
++| 预览/导出双渲染器 | 浏览器 DOM/CSS vs FFmpeg/libass | 像素级差异只能靠容差 |
++| 单源假设残留 | `generate()` 仍用 `app.src_path` 单素材 | 多素材工程走旧路径会漏素材 |
+diff --git a/docs/verification/round99/e2e_scenarios.md b/docs/verification/round99/e2e_scenarios.md
+new file mode 100644
+index 0000000..500483a
+--- /dev/null
++++ b/docs/verification/round99/e2e_scenarios.md
+@@ -0,0 +1,43 @@
++# 第 99 轮 · 端到端验收场景
++
++> 判定口径：必须用真实素材、真实时间线、真实导出。未实测一律 `UNVERIFIED`。
++> 现有真实素材：`C:\RefCutTest\clip_talk_4min.mp4`、`v20.mp4`、`v60.mp4`（6.8 GB）。
++
++| # | 场景 | 输入 | 预期 AI 行为 | 输出 | 成功判据 | 当前条件 | 当前状态 |
++|---|---|---|---|---|---|---|---|
++| 1 | 20 分钟真人多人对话 | `v20.mp4` | 识别人物/说话人；找出争论与回应；保留因果；粗剪 + 字幕 | `.refcut` + mp4 | 人物可区分；事件带时间戳；成片 ≥3 轨 | ASR 60 min 通过；理解 60 min 有产物；决策层未接 | UNVERIFIED（理解 PASS/决策 MISSING） |
++| 2 | 60 分钟直播 | `v60.mp4` | 分层理解；挑 8–15 个高价值片段；控制总时长 | 粗剪 mp4 | 60 min 稳定跑完；导出成功 | ASR 373.7 s 通过；全片导出未测 | UNVERIFIED（导出未测） |
++| 3 | 1 小时以上长视频 | 1–3 h 直播 | 断点续跑；显存不炸；增量理解 | 工程 + 报告 | 不崩溃；缓存命中；可恢复 | 60 min 已验证；3 h 未测 | UNVERIFIED |
++| 4 | 多人连续争论 | 争论片段 | 区分现场冲突/转述冲突；定位升级点；保留前因后果 | 片段 + 证据 | 事件类型正确；不把玩笑判成冲突 | 第 3A 轮修过；无人工评分 | UNVERIFIED |
++| 5 | 长停顿与无效内容 | 含 2–10 s 停顿 | 删停顿/口癖/重复；不切断句子 | 粗剪 | 停顿删除；语义完整 | 规则剪已 DONE | 具备条件（未做端到端成片验收） |
++| 6 | 快速对话与多人插话 | 抢话片段 | 说话人分离；字幕不错位；保留重叠语义 | 字幕 + 片段 | 说话人标签正确率可量化 | F0/MFCC 聚类；无神经 diarization | UNVERIFIED（能力不足） |
++| 7 | 情绪升级与冲突 | 语气渐强 | 识别情绪类型/强度；给出文本+画面证据 | 事件表 | 不把“带笑吐槽”判成愤怒 | 3A 修复有真实对照 | PARTIAL（有修复，无人工评分） |
++| 8 | 笑点与反转 | 带笑点片段 | 找到 setup/punchline；前置钩子；加花字/音效 | 包装片段 | 人工认为“好笑点被保留且加强” | 事件可找；包装策略 MISSING | UNVERIFIED |
++| 9 | 数字/英文/中英混合 | 含价格、ID、英文名 | 专有名词识别；逐字时间戳可用 | 字幕 | 人名/店名/数字错误率可接受 | Whisper medium 热词 70 vs SenseVoice 66；逐字精度 BLOCKED | PARTIAL |
++| 10 | 多轨包装与最终导出 | 6 轨工程（V1–V3/A1–A2/T1） | 预览=导出；字幕/贴纸/转场/混音正确 | mp4 + `.refcut` | 像素/音频对比通过；重开工程不丢 | `stage1-final` 10 项通过；`real-20261128` 通过 | DONE（手工工程）；自动生成 UNVERIFIED |
++
++## 验收方法（第 100 轮起复用）
++
++1. 固定素材指纹（路径 + 大小 + mtime + SHA256 前 16 位）。
++2. 固定工程快照（`.refcut` 入库，视频不入库）。
++3. 固定导出参数（分辨率/帧率/CRF/编码器）。
++4. 结果检查：
++   - 轨道数、片段数、总时长；
++   - 事件引用数（每个保留片段能否指到 `understanding.json` 的 eventId）；
++   - 预览帧 vs 导出帧的 bbox/像素差；
++   - 音频响度/削波；
++   - 重开工程后 `doc.snapshot()` 哈希一致。
++5. 人工评审：至少 10 个片段，双人盲评“留/删/包装是否合理”。
++
++## 当前可复现的最小闭环（真实可跑）
++
++```text
++导入 clip_talk_4min.mp4
++→ 识别台词（Whisper medium GPU / SenseVoice）
++→ 智能剪口播（规则：停顿/口癖/重复）
++→ 字幕轨
++→ 手工加贴纸/音效（可选）
++→ 导出 MP4（AMF）
++```
++
++这条能跑通，但它不是“AI 自主综艺剪辑”。
+diff --git a/docs/verification/round99/evidence_index.md b/docs/verification/round99/evidence_index.md
+new file mode 100644
+index 0000000..3f8f4d8
+--- /dev/null
++++ b/docs/verification/round99/evidence_index.md
+@@ -0,0 +1,66 @@
++# 第 99 轮 · 真实素材与历史验收证据索引
++
++> 只索引仓库内已有证据；原始视频 `C:\RefCutTest\*.mp4` 不入库。
++
++## 1. 多轨合成 / 预览 / 导出
++
++| 证据 | 内容 | 结论 |
++|---|---|---|
++| `docs/verification/stage1-final/results.json` | t1–t10 十项测试 | 10 项 `ok:true`：双视频轨、贴纸、动态字幕、图片、混音、裁剪、关键帧、导出一致 |
++| `docs/verification/stage1-final/t10_save.refcut` | 保存/重开工程 | 重开后一致 |
++| `docs/verification/stage1-final/*.mp4/*.png` | 实际渲染产物 | 可逐帧对照 |
++| `docs/verification/real-20261128/report.json` | 6 轨 / 78 段 / 183.267 s | 真实工程合成通过 |
++| `docs/verification/round97/export_sync96.json` | 128 clips → 128 ASS | drift 0.0 ms，docUnchanged=true |
++| `docs/字幕渲染容差.md` | 浏览器 vs libass | 位置/字号/行盒可对齐；抗锯齿有容差 |
++
++## 2. Agent
++
++| 证据 | 内容 | 结论 |
++|---|---|---|
++| `docs/verification/stage2-acp/acp_run.json`（51 KB） | 外部 Codex 连续 7 项任务 | 读工程→找冲突→缩短→加字幕贴纸音效→自检修复→剪 3 秒→中途取消继续 |
++| `docs/verification/stage2-acp/bridge_run.json` | 桥接记录 | MCP 工具调用闭环 |
++| `docs/第二阶段-Agent架构审计.md` | 架构与证据 | ACP + MCP + 42 工具 |
++| `docs/verification/round93/gpu93-tasks.jsonl` | 354 条任务 | 产品路径 GPU 记录 |
++
++## 3. ASR / 对齐 / 字幕
++
++| 证据 | 内容 | 结论 |
++|---|---|---|
++| `docs/verification/round93/asr_compare.json` | SenseVoice vs Whisper small/medium | medium 热词 70、一致率 0.8206、峰值 2323 MB |
++| `docs/verification/round93/longrun_60min.json` | 60 min Whisper medium GPU | 373.7 s，RTF 0.1038，人脸 324 个 |
++| `docs/verification/round93/longrun_20min.json` | 20 min | 208.9 s，RTF 0.1741 |
++| `docs/verification/round94/align_60min.json` | CTC 对齐 | 640 段：486 aligned / 112 partial / 42 failed；11561 字 CTC |
++| `docs/verification/round96/real_runs.json` | 4/20/60 min 冷启动 | 全链路耗时与字符状态 |
++| `docs/verification/round98/status.json` | 人工真值 | A PASS；B/C BLOCKED（0 字） |
++| `docs/verification/round98/slices/` + `packets/` | 盲标包 | 103 字符 / 6 组 |
++
++## 4. GPU
++
++| 证据 | 内容 | 结论 |
++|---|---|---|
++| `docs/verification/round93/coverage_audit.json` | 产品工作流覆盖 | face=DML、ASR=DirectCompute、export=AMF、decode/frame=CPU（实测更快） |
++| `docs/verification/round93/concurrent_test.json` | ASR + 导出并发 | 49.39 s / 2.247 s 同时成功 |
++| `docs/verification/round93/vram_test.json` | 未知显存/取消/强杀 | 保守串行；取消后进程归零；强杀 180 s 冷却 |
++| `docs/verification/round93/p2_backend.json` | 跟踪/OpenCL | CPU 3.639 s < OpenCL 4.685 s，保留 CPU |
++| `docs/verification/gpu91-dml-compare.txt` | DML vs CPU | 真实推理对照 |
++| `docs/verification/gpu92-tasks.jsonl` 等 | 第 92 轮任务 | 长任务/稳定性 |
++
++## 5. 素材理解
++
++| 证据 | 内容 | 结论 |
++|---|---|---|
++| `dist/RefCut-第三阶段A-最终验收/02-实测结果/1小时直播/understanding.json`（2.07 MB） | 1 h 理解结果 | 窗口/事件/人物/情绪/证据 |
++| `.../短片/understanding.json`（115 KB） | 4 min | 同上 |
++| `.../长片/understanding.json`（586 KB） | 35.6 min | 同上 |
++| `docs/第三阶段A-情绪证据真实性修复.md` | e140/e200/e213/e274 | 误判已降级 unknown |
++| `docs/第三阶段A-最终验收-修复报告.md` | 三类状态 | A 通过；人物身份/说话人匹配分开统计 |
++
++## 6. 未入库但本机存在
++
++| 素材 | 大小 | 用途 |
++|---|---|---|
++| `C:\RefCutTest\clip_talk_4min.mp4` | ~58 MB | 4 min 对话 |
++| `C:\RefCutTest\v20.mp4` | ~? | 20 min 直播 |
++| `C:\RefCutTest\v60.mp4` | 6.8 GB | 60 min 直播 |
++
++> 3 h 素材：本机没有，相关验收只能标 UNVERIFIED。
+diff --git a/docs/verification/round99/roadmap_100_105.md b/docs/verification/round99/roadmap_100_105.md
+new file mode 100644
+index 0000000..acd5b54
+--- /dev/null
++++ b/docs/verification/round99/roadmap_100_105.md
+@@ -0,0 +1,112 @@
++# 第 99 轮 · 第 100–105 轮路线图
++
++> 原则：先把“理解 → 决策 → 多轨 → 导出”闭成一条真实链路，再谈包装与规模。
++> 不新增默认本地 LLM，不建独立模型中心，不改第 97 轮对齐核心。
++
++## 第 100 轮（P0）：决策层闭环 MVP
++
++### 目标
++
++让 `understanding.json` 第一次真正驱动时间线：产出**带证据的多轨剪辑方案**并落到工程。
++
++### 要做的事
++
++1. 新增 `app/core/decide.py`
++   - 输入：`understanding.json` + `asr.json` + 工程参数（目标时长/画幅/风格）。
++   - 输出：`edit_decision.json`
++     ```json
++     {
++       "version": 1,
++       "targetDuration": 180,
++       "segments": [
++         {"srcStart": 352.4, "srcEnd": 366.8, "role": "冲突升级",
++          "eventIds": ["e75"], "reason": "...", "confidence": 0.78,
++          "packaging": {"caption": "重点词", "zoom": 1.15, "sfx": "hit"}}
++       ],
++       "order": [0, 2, 1],
++       "tracks": {"V2": [...], "T1": [...], "A2": [...]}
++     }
++     ```
++   - 规则层先做确定性部分：事件时间窗 → 片段边界（句首/句尾对齐）、去重叠、
++     时长预算、按事件族排序；LLM 只做“取舍与命名”，不直接算时间。
++2. 新增 `app/core/decide_apply.py`（或并入 decide）
++   - `apply(doc, decision)`：V1 主片段 + V2 推拉/贴纸 + T1 重点字幕 + A2 音效占位 + marker。
++   - 全部走现有 `Doc.add_clips` / `add_text` / `set_props` / `kf`。
++3. 产品入口
++   - `toolcatalog` 加 `plan_edit`（返回 decision，不落盘）与 `apply_plan`（落盘）。
++   - `Bridge` 加 `plan_edit` / `apply_plan`；`app.js` 在「智能剪口播」旁加「AI 剪辑」。
++4. 证据链
++   - 每个片段必须能指回 `eventId`；没有事件证据的片段标记 `confidence=0` 不入选。
++
++### 修改文件
++
++| 文件 | 改动 |
++|---|---|
++| `app/core/decide.py` | 新增 |
++| `app/core/decide_apply.py` | 新增 |
++| `app/toolcatalog.py` | +2 工具 |
++| `app/webapp.py` | +2 Bridge 方法 |
++| `app/web/app.js`、`index.html` | +1 按钮 + 结果面板 |
++| `scripts/round100/` | 端到端脚本 |
++
++### 验收
++
++- 4 min `clip_talk_4min.mp4`：≥3 轨、≥6 片段、每段有 eventId。
++- 20 min `v20.mp4`：≥10 片段，总时长 120–240 s。
++- 导出 MP4，预览/导出一致性沿用 `stage1-final` 检查。
++- 人工评审 10 段：留/删理由是否成立（记录在 `docs/verification/round100/`）。
++
++### 风险与回滚
++
++- 风险：LLM 输出不稳定 → 规则层兜底（时间/去重/预算全部本地算）。
++- 风险：破坏现有 V1 粗剪 → 新入口独立，不改 `detect_fillers/cut_fillers`。
++- 回滚：`decide.py` 可整目录删除；工具与按钮开关化。
++
++## 第 101 轮（P1）：叙事重排与节奏
++
++- 在 `decide.py` 增加 `order` 优化：钩子前置、冲突递进、结尾回收。
++- 引入“段落角色”约束（铺垫/冲突/反转/收尾），禁止无因跳切。
++- 目标时长/节奏曲线（前 15 s 高密度，中段留呼吸）。
++- 验收：同一素材两种节奏方案 A/B，人工盲选。
++
++## 第 102 轮（P1）：自动包装策略
++
++- 事件类型 → 包装映射：冲突=推拉+重音效；笑点=花字+轻音效；人名=人物标签。
++- 复用 `library.py`（55 转场/18 滤镜/10 特效）与 `motion.py` 模板。
++- 关键词抽取（TF-IDF/TextRank 即可）→ T1 重点字幕。
++- 验收：包装前后对比片；人工评分“是否加强内容而不是干扰”。
++
++## 第 103 轮（P1）：1–3 小时长视频
++
++- 导入即建代理；分段落盘；理解任务断点续跑。
++- 成本控制：只对高事件密度窗口做 deep_dive；缓存命中率报表。
++- 60 min 全片导出 + 3 h 导入稳定性。
++
++## 第 104 轮（P1）：音频事件与说话人
++
++- 接入轻量声音事件分类（笑声/掌声/尖叫/音乐）——优先 ONNX，CPU 可跑。
++- 评估神经 diarization（如 pyannote 的 ONNX 导出）；4 GB 下按需加载。
++- 与视觉证据交叉验证，降低“文本推断情绪”的误判。
++
++## 第 105 轮（P2）：产品化收尾
++
++- 批量项目/模板；导出预设；失败重试与任务队列。
++- 人工真值闭环：第 98 轮 B/C 完成，给出 MAE/P90。
++- UI 降噪：Agent 只显示“做了什么”，不显示内部步骤计数。
++
++## 依赖关系
++
++```text
++100 决策闭环 ──► 101 叙事/节奏 ──► 102 自动包装
++      │                                  │
++      ├──► 103 长视频 ───────────────────┤
++      └──► 104 音频事件/说话人 ──────────┘
++                                          └──► 105 产品化
++```
++
++## 明确不做
++
++- 不重写 `understanding.py` 的对齐/事件核心（只读消费）。
++- 不改第 97 轮 `align/alignmeta/subsync`。
++- 不把第 98 轮 B/C 改成 PASS。
++- 不引入默认本地大模型；继续用 Magpie/外部 Agent。
+diff --git a/docs/verification/round99/tests_run.md b/docs/verification/round99/tests_run.md
+new file mode 100644
+index 0000000..edbcca7
+--- /dev/null
++++ b/docs/verification/round99/tests_run.md
+@@ -0,0 +1,111 @@
++# 第 99 轮 · 只读测试与实测记录
++
++> 环境：Windows / PowerShell / Python 3.12.10 / AMD RX 7650 GRE 4GB
++> 仓库：`C:\CLuda\RefCut` · HEAD `44a0554` · 开工时工作区干净
++> 所有命令均只读，不改工程、不改缓存。
++
++## 1. 第 97 轮全量回归（含 94/95/96）
++
++```powershell
++$env:PYTHONIOENCODING='utf-8'
++python -X utf8 scripts\round97\run_all.py
++```
++
++实际输出（尾部）：
++
++```text
++PASS test_cue_status(97) pass=18 fail=0
++PASS test_cache_full_sha(97) pass=9 fail=0
++PASS round96_regression pass=88 fail=0
++{"ok": true, "pass": 115, "fail": 0, "skip": 0}
++```
++
++结论：**115 PASS / 0 FAIL / 0 SKIP**，第 97 轮结论未被破坏。
++
++## 2. 核心自检
++
++```powershell
++python -X utf8 app\selftest_core.py
++```
++
++实际输出（尾部）：
++
++```text
++[10] 持久化
++  ✓ 自动保存
++  ✓ 可恢复点
++  ✓ 恢复数据
++  ✓ 备份
++[11] 渲染检查
++  ✓ 无阻塞问题
++====================================================
++通过 30/30   用时 2.3s
++全部通过，可以出货。
++EXIT=0
++```
++
++## 3. 第 98 轮人工真值工具自检（合成夹具）
++
++```powershell
++python -X utf8 scripts\round98\test_tools.py
++```
++
++实际输出（尾部）：
++
++```text
++PASS validate_good_and_bad
++PASS compare_metrics_and_over80
++PASS adjudicate_consensus_review_single
++PASS score_exact_metrics_and_exclusions
++PASS score_no_scored_exit2
++PASS packet_is_blind
++total=6 pass=6 fail=0
++EXIT=0
++```
++
++注意：这是工具公式自检，**不是**人工真值，不参与精度结论。
++
++## 4. 工具注册表计数
++
++```powershell
++python -X utf8 -c "import sys; sys.path.insert(0,'app'); import toolcatalog; print(len(toolcatalog.catalog_describe()))"
++```
++
++实际输出：`42`
++
++## 5. GPU 任务样本统计（第 93 轮证据复核）
++
++文件：`docs/verification/round93/gpu93-tasks.jsonl`
++
++```text
++tasks = 354
++actualDevice 分布：
++  cpu              146
++  gpu:d3d11va      120
++  gpu:directcompute 21
++  gpu               17
++  gpu:dml           13
++  cpu:compose        4
++  cpu:numpy          4
++  cpu:ffmpeg         2
++  cpu:ffprobe        2
++```
++
++读法：d3d11va 多为解码探测/批量帧任务；真正进入产品工作流的
++`asset.face`（DML）、`asr.whisper-gpu`（DirectCompute）、`render.export`（AMF）
++在 `coverage_audit.json` 中有单独记录。
++
++## 6. 本轮未执行（为避免破坏/耗时）
++
++| 项目 | 原因 | 下一步 |
++|---|---|---|
++| 60 min 全片导出 | 耗时且会写大文件 | 第 100 轮验收脚本 |
++| 1–3 h 导入 | 本机无 3 h 素材 | 需要真实素材 |
++| 人工真值评分 | 第 98 轮明确 BLOCKED | 人工标注完成后单独跑 |
++| 剪映双向全属性 | 需要剪映工程 | 第 102 轮 |
++
++## 7. 结论
++
++- 工程稳定性：第 97 轮 115 项 + 核心 30 项全绿。
++- 第 98 轮 B/C 保持 BLOCKED，未被本轮修改。
++- 本轮没有改任何核心算法，只新增审计文档。
+diff --git "a/docs/\347\254\25499\350\275\256-\345\205\250\351\241\271\347\233\256\350\203\275\345\212\233\345\256\241\350\256\241\344\270\216\344\270\213\344\270\200\351\230\266\346\256\265\350\267\257\347\272\277\345\233\276.md" "b/docs/\347\254\25499\350\275\256-\345\205\250\351\241\271\347\233\256\350\203\275\345\212\233\345\256\241\350\256\241\344\270\216\344\270\213\344\270\200\351\230\266\346\256\265\350\267\257\347\272\277\345\233\276.md"
+new file mode 100644
+index 0000000..b63b620
+--- /dev/null
++++ "b/docs/\347\254\25499\350\275\256-\345\205\250\351\241\271\347\233\256\350\203\275\345\212\233\345\256\241\350\256\241\344\270\216\344\270\213\344\270\200\351\230\266\346\256\265\350\267\257\347\272\277\345\233\276.md"
+@@ -0,0 +1,519 @@
++# 第 99 轮：全项目能力审计与下一阶段路线图
++
++> 审计对象：RefCut（`C:\CLuda\RefCut`，branch `master`，HEAD `44a0554`）
++> 审计时间：2026-12-01
++> 审计方式：源码逐路径核对 + 只读回归 + 历史真实证据复核；未使用模拟数据冒充真实素材。
++> 本轮性质：审计 / 验证 / 规划。除新增审计文档外不改核心代码。
++
++---
++
++## 结论先行
++
++**RefCut 当前是一个“工程能力很强、决策能力缺失”的剪辑工作站。**
++
++它能稳定做：导入、转写、逐字对齐、字幕、多轨编辑、关键帧、预览、导出、剪映互导、
++外部 Agent 接管、GPU 人脸/ASR/编码。
++
++它不能做：**看完整片后自己决定怎么剪**。
++现有“AI 剪辑”只有两条：规则删水词（已接入）和一次文本 LLM 粗判（代码存在但产品不可达）。
++理解层（`understanding.py`，3048 行）只对 Agent 开放，且**没有任何代码把事件变成时间线**。
++
++| 模块 | 状态 | 一句话 |
++|---|---|---|
++| 1 视频导入与素材管理 | PARTIAL | 单文件/自动保存可靠；1–3 h 全流程与代理自动化未验收 |
++| 2 视频理解 | PARTIAL | 人脸 DML 真实落地；人物/事件理解只在 MCP，未进产品 |
++| 3 音频理解 | PARTIAL | ASR 强；逐字精度 BLOCKED；无声音事件/BGM 识别 |
++| 4 内容分析与剪辑决策 | **MISSING / PROTOTYPE** | 只有规则粗剪；LLM 方案断头；无价值判断/重排/节奏 |
++| 5 Agent 自主执行 | DONE | ACP 真实接管；但没有“自主剪完一条”的编排器 |
++| 6 时间线与工程格式 | DONE | 多轨/关键帧/转场/保存/剪映结构均通过验收 |
++| 7 预览与导出 | PARTIAL→DONE | 数据同源、导出一致；文字/转场像素级仍有容差 |
++| 8 综艺包装与创意 | **MISSING** | 有零件（花字/贴纸/音效/模板），无自动策略 |
++| 9 GPU 全链路 | PARTIAL | 人脸/ASR/编码真实落地；合成/跟踪/对齐仍 CPU |
++| 10 产品工作流 | PARTIAL | “导入→转写→粗剪→字幕→导出”通；**“理解→决策→多轨成片”断** |
++
++---
++
++## 一、本轮做了什么
++
++### 1.1 审计范围
++
++逐条核对：
++
++- `app/` 全部 Python 模块（`ast` 统计 + import 关系）；
++- `app/webapp.py` 的 Bridge 暴露表（3240–3275 行）与每个业务方法；
++- `app/web/app.js`（316 KB）与 `index.html`（43 KB）的真实入口；
++- `app/toolcatalog.py` 42 个工具的注册与实现；
++- `app/core/` 的 doc/compose/render/asr/align/understanding/agent/gpu 等；
++- `docs/` 历史报告与 `docs/verification/` 真实产物；
++- `scripts/round93~98` 测试与证据。
++
++### 1.2 只读测试（实际执行）
++
++| 命令 | 结果 |
++|---|---|
++| `python -X utf8 scripts\round97\run_all.py` | **115 PASS / 0 FAIL / 0 SKIP** |
++| `python -X utf8 app\selftest_core.py` | **30/30 通过，2.3 s** |
++| `python -X utf8 scripts\round98\test_tools.py` | **6/6 通过** |
++| `toolcatalog.catalog_describe()` | **42 个工具** |
++
++详见 `docs/verification/round99/tests_run.md`。
++
++### 1.3 真实证据复核
++
++- 多轨合成：`stage1-final` 10 项全 `ok:true`；
++- 真实工程：`real-20261128` 6 轨 / 78 段 / 183.267 s；
++- Agent：`stage2-acp` 外部 Codex 连续 7 项任务；
++- ASR：60 min Whisper medium GPU 373.7 s，RTF 0.1038；
++- 对齐：60 min 640 段，486 aligned / 112 partial / 42 failed；
++- GPU：354 条任务记录；产品路径 face=DML、ASR=DirectCompute、export=AMF；
++- 第 98 轮：A PASS，B/C **BLOCKED**（0 字人工真值）。
++
++---
++
++## 二、十个模块逐项审计
++
++> 单元格里的“详见矩阵”指 `docs/verification/round99/capability_matrix.md` 的编号行。
++
++### 模块 1 · 视频导入与素材管理
++
++**能做什么**
++
++- 单文件/多文件导入、媒体池、缩略图、胶片条、波形、响度（`core/media.py`）；
++- 自动保存 60 s（`core/persist.py` L94-104）、可恢复点、备份、崩溃日志；
++- 导入后可直接转写。
++
++**不能做什么 / 风险**
++
++- 1–3 h 素材没有端到端验收；代理（proxy）不是导入即建，只在 `Bridge.proxy_url` 按需触发；
++- `generate()` 仍以 `app.src_path` 为单源，多素材工程走旧入口会漏素材。
++
++**判定**：PARTIAL。基础可靠，长视频产品化不足。
++
++### 模块 2 · 视频理解
++
++**能做什么**
++
++- YuNet + ONNX Runtime DirectML 人脸检测，真实进入 `asset.face` 工作流；
++- 窗口拼图 + 多模态模型 → 场景表/剧本表；
++- `understanding.py` 3048 行：说话人聚类、人物跨窗口关联、事件识别、情绪证据、
++  事件线、deep_dive、缓存与断点。
++
++**不能做什么 / 断点**
++
++- `understanding.py` 只通过 MCP 工具 `understand_material/read_understanding/find_moments` 可达；
++- `Bridge.understand` 走的是 `scene_table/script_table`，而且 `index.html/app.js` 没有调用点；
++- 人物身份关联、说话人-人物匹配没有人工核验；`linkUncertain` 仍存在。
++
++**判定**：PARTIAL。能力厚，产品不可见。
++
++### 模块 3 · 音频理解
++
++**能做什么**
++
++- ASR：SenseVoice + faster-whisper；auto 默认 Whisper medium GPU（第 93 轮）；
++- CTC 强制对齐 + 严格状态（第 94–97 轮）；
++- 静音、口癖、重复、重录检测（规则）；
++- 性别（F0/MFCC）、响度、波形、混音。
++
++**不能做什么**
++
++- 逐字时间精度 B/C 仍 BLOCKED（第 98 轮，0 字人工真值）；
++- 无笑声/掌声/尖叫声学事件分类器；
++- 无背景音乐识别；
++- 说话人分离是 F0+MFCC+KMeans，不是神经 diarization。
++
++**判定**：PARTIAL。转写强，细粒度与副语言弱。
++
++### 模块 4 · 内容分析与剪辑决策（最高优先级）
++
++**实际只有两条链路**
++
++1. **规则粗剪（已接入 UI）**
++   - `btn-plan` → `detect_fillers` → `cut_fillers`；
++   - 规则：停顿 ≥300 ms、整句重复、>2 s 无效停顿、重录前缀；
++   - 它不理解内容，只删“水词/空白”。
++2. **LLM 文本方案（代码存在，产品不可达）**
++   - `core/edit_plan.py`：逐字稿拼文本 → Magpie `chat/completions` → keep/cut/flow；
++   - 硬指标 keep 60–85%、cut ≤35%，不足自动补回；
++   - 产物只套 V1：删光 V1，再按 keep 时间加回；
++   - **`Bridge.edit_plan` 无 JS 调用、`toolcatalog` 未注册**。
++
++**完全缺失**
++
++- 内容价值评分（为什么留/删）；
++- 多片段叙事重排（`flow` 只写 md）；
++- 节奏控制；
++- 事件 → 片段映射（`find_moments` 只读）；
++- 多轨包装决策。
++
++**判定**：MISSING（产品语义）/ PROTOTYPE（代码语义）。
++这是 RefCut 与“AI 剪辑师”之间最大的差距。
++
++### 模块 5 · Agent 自主执行
++
++**能做什么**
++
++- 真 ACP：`npx @zed-industries/codex-acp`，JSON-RPC over stdio，常驻 session，
++  下发 RefCut MCP 工具，支持流式、取消、权限自动 allow；
++- 7 个本机 CLI 注册（Codex/Claude/DSH/Hermes/Antigravity/Pi/Kimi/MiniMax）+ Magpie；
++- 42 个工具覆盖读写工程、转写、理解、导出；
++- 第 2 阶段真实证据：6 轨/78 段/183.267 s，连续 7 项任务含自检修复与取消继续；
++- Agent 改完自动写回 `.refcut`。
++
++**不能做什么**
++
++- 没有“自主剪完一条”的编排器：不会自己 理解→选题→排片→包装→自检→导出；
++- 仍需用户逐步下指令。
++
++**判定**：DONE（执行能力）/ MISSING（自主编排）。
++
++### 模块 6 · 时间线与工程格式
++
++**能做什么**
++
++- 多轨 V/A/T，层级、显隐、锁定、音量；
++- 裁剪、移动、切分、链接组、波纹删除、复制、标记；
++- 关键帧 x/y/scale/rotate/opacity/volume，6 种缓动；
++- 转场、字幕样式、图片/贴纸图层；
++- `.refcut` 迁移、自动保存、备份、撤销/重做；
++- 剪映草稿导入/导出/同步（结构级）；
++- FCPXML/OTIO/xmeml 导出。
++
++**验证**
++
++- `stage1-final` t1–t10 全绿；
++- 真实草稿 810 段导入通过（`交接文档.md` L1211）。
++
++**限制**
++
++- 剪映转场/滤镜/动画不映射；
++- 浏览器预览与 FFmpeg 是两套渲染器（见模块 7）。
++
++**判定**：DONE（工程能力），PARTIAL（跨软件全属性）。
++
++### 模块 7 · 实时预览与最终导出
++
++**能做什么**
++
++- 预览与导出共用 `core.compose`：`layers_at`、`layer_rect`、`text_box`、
++  `audio_plan`、`gain_at`、`transition_meta`；
++- 导出走 `build_ass + build_filter + bake_layers`，AMF 硬件编码；
++- 第 97 轮：128 clips → 128 ASS，drift 0.0 ms；
++- `stage1-final` t9/t10：画中画 bbox 完全一致，字幕距底 80 px 一致；
++- 音频混音 -32.2 → -27.2 → -24.8 dB，限幅生效。
++
++**不能做什么**
++
++- 浏览器 DOM/CSS 与 libass 字形/抗锯齿不同源（已有容差文档）；
++- 转场中间帧预览是 CSS 近似；
++- 60 min 全片导出没有证据。
++
++**判定**：PARTIAL→DONE（数据一致），像素级 PARTIAL。
++
++### 模块 8 · 综艺包装与创意
++
++**有什么**
++
++- 素材库：55 转场 / 18 滤镜 / 10 特效；
++- `.motion` 模板 + `motionrender` 逐帧渲染；
++- HyperFrames HTML 动效（标题）；
++- 手动花字/贴纸/音效/音乐/关键帧推拉；
++- `track_object` 跟踪。
++
++**缺什么**
++
++- 没有任何“根据内容自动选花字/贴纸/音效/推拉/转场”的策略；
++- 没有关键词强调、人物标签、梗图匹配、风格模型；
++- 事件类型与包装之间没有映射表。
++
++**判定**：MISSING（自动化）；零件齐。
++
++### 模块 9 · GPU 全链路
++
++**真实落地（有产品路径证据）**
++
++| 任务 | 设备 | 证据 |
++|---|---|---|
++| 人脸检测 | `gpu:dml`（YuNet） | `round93/coverage_audit.json` |
++| Whisper ASR | `gpu:directcompute` | 60 min RTF 0.104，峰值 2323 MB |
++| 视频导出 | `gpu:h264_amf` | 并发测试成功，约 3× |
++| 解码 | `d3d11va` 可用 | 实测部分场景 CPU 更快，按实测走 CPU |
++
++**仍 CPU / 缺失**
++
++- 合成与预览 `cpu:compose`；
++- 人物跟踪 CPU（OpenCL 更慢，保留 CPU 有依据）；
++- 声纹/性别 CPU numpy；
++- 逐字对齐 CPU（DML 对 int8 崩溃，已记录）；
++- 全局显存不可读，4 GB 靠“单模型串行 + 进程占用”保守调度。
++
++**判定**：PARTIAL。关键三件真实落地，不是“全链路 GPU”。
++
++### 模块 10 · 产品工作流与交互
++
++**通的链路**
++
++```text
++新建项目 → 导入 → 识别台词 → 智能剪口播（规则）→ 字幕 → 手工多轨 → 导出
++```
++
++**断的链路**
++
++```text
++看画面 / 深度理解 → AI 剪辑方案 → 多轨包装 → 自检 → 成片
++```
++
++具体断点：
++
++- `Bridge.understand` 无 UI 调用；
++- `Bridge.edit_plan` 无 UI 调用、无工具注册；
++- `understanding.py` 仅 MCP；
++- 无 orchestrator。
++
++**判定**：PARTIAL。能“辅助剪”，不能“自主剪”。
++
++---
++
++## 三、三条产品级断头路（本轮最重要发现）
++
++### 断头路 1：AI 剪辑方案
++
++```text
++webapp.Bridge.edit_plan ──► core.edit_plan.build ──► edit_plan.json/md
++        ▲
++        └── JS 无调用、工具无注册、UI 无按钮
++```
++
++结果：当前用户在界面里**永远触发不到** LLM 剪辑方案。
++
++### 断头路 2：画面理解
++
++```text
++webapp.Bridge.understand ──► scene_table + script_table
++        ▲
++        └── index.html / app.js 均无调用点（只剩 understandDone 回调）
++```
++
++结果：“看画面”是死代码。
++
++### 断头路 3：深度理解 → 决策
++
++```text
++toolcatalog.understand_material ──► understanding.analyze ──► understanding.json
++                                                              │
++                                        edit_plan 不读 ◄──────┘
++                                        UI 不读
++                                        时间线不读
++```
++
++结果：理解层产出的“人物/事件/情绪/证据”没有任何消费者。
++
++---
++
++## 四、缺陷清单（摘要）
++
++完整版：`docs/verification/round99/defects.md`。
++
++### P0（阻断完整产品）
++
++1. **AI 剪辑决策断头**：`edit_plan` 无入口、无工具。
++2. **多模态理解不进产品**：`understanding` 仅 MCP；`understand` 无 UI。
++3. **决策不消费理解**：`edit_plan` 只看文本。
++4. **自动结果只覆盖 V1**：无多轨包装。
++5. **无自主编排器**：Agent 不会自己剪完一条。
++
++### P1（决定质量）
++
++6. 无内容价值评分；
++7. 无叙事重排/节奏；
++8. 说话人分离是传统声纹；
++9. 逐字精度 B/C BLOCKED；
++10. 事件不能直接变片段；
++11. 1–3 h 全流程未验证；
++12. 预览/导出两套渲染器。
++
++### P2（包装与工程）
++
++13. 自动包装策略缺失；
++14. 无声音事件检测；
++15. 转场预览近似；
++16. 剪映只保结构；
++17. 长视频不自动建代理；
++18. 多素材生成单源；
++19. 场景检测只有阈值。
++
++### P3（体验）
++
++20. Agent 步骤噪声；
++21. 时间线滚动/居中 UX；
++22. 模型下载管理；
++23. 错误提示混英文。
++
++---
++
++## 五、端到端验收：现在到底能做到哪
++
++完整 10 场景：`docs/verification/round99/e2e_scenarios.md`。
++
++| 场景 | 当前 |
++|---|---|
++| 20 min 多人对话 | 理解有产物，决策未接 → UNVERIFIED |
++| 60 min 直播 | ASR/人脸通过，全片导出未测 → UNVERIFIED |
++| 1 h+ 长视频 | 60 min 验证，3 h 未测 → UNVERIFIED |
++| 多人争论 | 3A 有修复，无人工评分 → UNVERIFIED |
++| 长停顿/无效内容 | 规则剪 DONE → 具备条件 |
++| 快速对话/抢话 | 无神经 diarization → 能力不足 |
++| 情绪升级 | PARTIAL |
++| 笑点/反转 | 事件可找，包装缺失 → UNVERIFIED |
++| 数字/英文 | medium 热词更好，逐字精度 BLOCKED → PARTIAL |
++| 多轨包装/导出 | 手工工程 DONE；自动生成 UNVERIFIED |
++
++**最短可复现闭环（真实可跑）**：
++
++```text
++导入 → 识别台词 → 智能剪口播 → 字幕 → 手工包装 → 导出
++```
++
++**目标闭环（尚不存在）**：
++
++```text
++导入 → 深度理解 → 自主选题/排片 → 多轨包装 → 自检 → 成片
++```
++
++---
++
++## 六、回答十个问题
++
++### 1. RefCut 目前真正完成了多少核心能力？
++
++按“能稳定交付”的口径：**工程侧约 70%，决策侧约 10%**。
++
++- 已完成：导入、ASR、逐字对齐工程链路、字幕、多轨编辑、关键帧、预览、导出、
++  保存恢复、Agent 接入、人脸/ASR/编码 GPU。
++- 未完成：内容价值判断、叙事重排、节奏、自动包装、自主编排。
++
++### 2. 哪些能力只是表面实现？
++
++- **“AI 剪辑方案”**：`edit_plan.py` 存在，但产品不可达，只吃文本、只套 V1；
++- **“看画面”**：`Bridge.understand` 存在，UI 无调用；
++- **“深度素材理解”**：`understanding.py` 很厚，产品不可见、决策不消费；
++- **“自动综艺包装”**：只有手动零件，没有自动策略；
++- **“GPU 全链路”**：只有三项真实落地，合成/跟踪/对齐仍 CPU。
++
++### 3. 最大的三个技术瓶颈？
++
++1. **没有内容决策层**：事件/情绪/人物不能变成“留哪段、怎么排、怎么包”。
++2. **理解与决策断链**：最强的理解能力没有消费者。
++3. **没有自主编排器**：Agent 有手（42 工具）没有“剪辑方法”。
++
++### 4. 当前能否独立完成一条完整综艺切片？
++
++**不能。**
++
++- 能自动做：口播粗剪 + 字幕 + 导出；
++- 不能自动做：多人冲突/笑点识别 → 叙事重排 → 花字/贴纸/音效/推拉 → 自检。
++
++### 5. Agent 是否真正具备自主执行能力？
++
++**执行层：是。** ACP 真实接管，能读工程、调 42 工具、自检修复、取消继续、自动保存。
++**自主层：否。** 没有“理解→决策→多轨→导出”的固定工作流；需要用户逐步下指令。
++
++### 6. 时间线是否是真正的多轨编辑系统？
++
++**是。** V/A/T 多轨、层级、关键帧、转场、图片/贴纸/字幕、撤销重做、保存恢复均有
++`stage1-final` 实测；真实 6 轨/78 段工程通过。限制是跨软件属性映射不全。
++
++### 7. 预览与导出是否一致？
++
++**数据层一致，像素层有容差。**
++
++- 几何/音频/转场参数同源（`compose`）；
++- 128 clips → 128 ASS，drift 0.0 ms；
++- 字幕字形、转场中间帧因渲染器不同存在差异，已有容差文档。
++
++### 8. GPU 加速哪些环节已真实落地？
++
++- 人脸检测：YuNet + DirectML（产品路径）；
++- ASR：Whisper medium DirectCompute（auto 默认，60 min RTF 0.104）；
++- 导出：FFmpeg h264_amf；
++- 解码：d3d11va 可用，按实测选择 CPU/GPU；
++- 未落地：合成、跟踪、声纹、对齐。
++
++### 9. 下一轮最应该开发什么？
++
++**第 100 轮：决策层闭环 MVP。**
++
++新增 `core/decide.py` + `decide_apply.py`：
++
++- 消费 `understanding.json`；
++- 规则层算时间/去重/预算，LLM 只做取舍与命名；
++- 产出带 `eventId` 的多轨方案；
++- 落到 V1/V2/T1/A2；
++- 加 `plan_edit/apply_plan` 工具与 UI 入口；
++- 用 4 min / 20 min 真实素材端到端验收。
++
++理由：这是唯一能把“理解能力”变成“产品价值”的环节，也是所有后续包装/节奏的基础。
++
++### 10. 距离最终产品还有哪些关键阶段？
++
++1. 决策闭环（100）；
++2. 叙事重排与节奏（101）；
++3. 自动包装策略（102）；
++4. 1–3 h 长视频产品化（103）；
++5. 声音事件 + 神经说话人（104）；
++6. 产品化与人工真值闭环（105）。
++
++---
++
++## 七、下一阶段路线（摘要）
++
++完整版：`docs/verification/round99/roadmap_100_105.md`。
++
++### 第 100 轮（P0）
++
++| 项 | 内容 |
++|---|---|
++| 新增 | `app/core/decide.py`、`app/core/decide_apply.py` |
++| 修改 | `toolcatalog.py`（+plan_edit/apply_plan）、`webapp.py`（+Bridge）、`app.js/index.html`（+按钮） |
++| 输入 | `understanding.json` + `asr.json` + 目标时长 |
++| 输出 | `edit_decision.json`（segments/order/tracks/eventIds/confidence） |
++| 落地 | V1 主片段 + V2 推拉/贴纸 + T1 重点字幕 + A2 音效占位 + marker |
++| 验收 | 4 min ≥3 轨/≥6 段且有 eventId；20 min ≥10 段；导出成功；人工评审 10 段 |
++| 风险 | LLM 不稳 → 规则层兜底；不改现有规则粗剪；可整目录回滚 |
++
++### 101–105
++
++- 101 叙事重排与节奏曲线；
++- 102 事件→包装映射（花字/贴纸/音效/推拉）；
++- 103 1–3 h 长视频（代理/断点/成本）；
++- 104 声音事件 + 神经 diarization；
++- 105 产品化 + 第 98 轮人工真值闭环。
++
++---
++
++## 八、交付物
++
++```text
++docs/第99轮-全项目能力审计与下一阶段路线图.md      ← 本文件
++docs/verification/round99/
++  ├─ dependency_graph.md        模块依赖图 + 三条断头路
++  ├─ call_chains.md             8 条核心调用链（源码行号）
++  ├─ capability_matrix.md       60+ 行能力矩阵（9 字段）
++  ├─ defects.md                 P0–P3 缺陷清单
++  ├─ e2e_scenarios.md           10 个端到端验收场景
++  ├─ tests_run.md               本轮实际测试输出
++  ├─ evidence_index.md          历史真实证据索引
++  ├─ roadmap_100_105.md         第 100–105 轮路线
++  └─ git99-diff.patch           本轮审计 Diff
++```
++
++---
++
++## 九、Git 与状态
++
++- 本轮只新增审计文档，不改核心算法、不改 UI、不改 Agent Runtime；
++- 第 98 轮 B/C 保持 **BLOCKED**，未改成 PASS；
++- 第 97 轮 115 项回归全绿；
++- 提交与推送信息见本轮最终汇报（Commit SHA / master 推送状态）。
++
++**最终原则：这份报告不展示“功能很多”，只说明“现在能做什么、不能做什么、下一步先修什么”。**
