@@ -153,9 +153,11 @@ def test_apply_cleanup():
     audit = {}
     cut2 = [{"start": 5, "end": 7, "kind": "pause", "reasons": ["pause"]}]
     out = decide._apply_cleanup_units([dict(core)], cut2, {"uCore"}, audit)
-    check("核心段允许删停顿（切成两片）",
-          len(out) == 2 and out[0]["end"] == 5 and out[1]["start"] == 7
-          and audit.get("removedSeconds") == 2.0,
+    # 第107轮：核心段的停顿不再整段删除，只缩短一半，保留呼吸。
+    check("核心段停顿缩短一半（切成两片）",
+          len(out) == 2 and out[0]["end"] == 5.5 and out[1]["start"] == 6.5
+          and audit.get("removedSeconds") == 1.0
+          and audit.get("shrunkPauses") == 1,
           ([(x["unitId"], x["start"], x["end"]) for x in out], audit))
 
     audit = {}
@@ -404,9 +406,11 @@ def test_chunk_retry():
         labels.append(kw.get("label") or "")
         if calls["n"] == 1:
             return None, "bad_json"
-        uid = ch[0]["unitId"]
-        return {"keep": [{"id": uid, "role": "冲突", "reason": "r"}],
-                "cut": [], "hook": uid, "ending": uid, "notes": "ok",
+        keep = [{"id": u["unitId"], "role": "冲突", "reason": "r"}
+                for u in ch]
+        return {"keep": keep,
+                "cut": [], "hook": ch[0]["unitId"],
+                "ending": ch[-1]["unitId"], "notes": "ok",
                 "contract": {}}, ""
 
     decide._llm_pick_once = fake
@@ -416,7 +420,7 @@ def test_chunk_retry():
         decide._llm_pick_once = orig
     check("单块解析失败自动重试一次", calls["n"] == 3, calls["n"])
     check("重试后保留两块的候选",
-          bool(r) and len(r["keep"]) == 2 and not err,
+          bool(r) and len(r["keep"]) >= 40 and not err,
           (len(r["keep"]) if r else None, err))
     # 重试必须沿用同一 label：否则提示词指纹变化，缓存里存的变成
     # “重试版提示词”，下一次正常生成会整块重新请求。

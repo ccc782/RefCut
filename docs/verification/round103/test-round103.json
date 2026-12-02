@@ -259,7 +259,7 @@
   {
    "name": "fit_budget 超 1.08 丢弃",
    "ok": true,
-   "detail": "(700, [{'unitId': 'uX', 'eventId': 'e-uX', 'eventIds': ['e-uX'], 'groupId': 'g-uX', 'types': ['调侃'], 'type': '调侃', 'start': 300, 'end': 600, 'summary': 'suX', 'quotes': ['q'], 'importance': 0.6, 'value': {}}])"
+   "detail": "(700, [{'unitId': 'uX', 'eventId': 'e-uX', 'eventIds': ['e-uX'], 'groupId': 'g-uX', 'types': ['调侃'], 'type': '调侃', 'start': 300, 'end': 600, 'summary': 'suX', 'quotes': ['q'], 'importance': 0.6, 'value': {}, 'dropReason': '可丢弃层级不足，按最小超额裁剪', 'dropAlternatives': []}])"
   },
   {
    "name": "fit_budget hook/ending 不动",
@@ -299,7 +299,7 @@
   {
    "name": "单飞锁：同素材两次提交被串行化（不并发重复跑）",
    "ok": true,
-   "detail": "[(1796210212.7307465, 1796210213.9312465), (1796210213.9312465, 1796210215.1316755)]"
+   "detail": "[(1796212822.389885, 1796212823.590467), (1796212823.590467, 1796212824.7910545)]"
   },
   {
    "name": "单飞锁：第二条标记 deduped",
@@ -309,7 +309,7 @@
   {
    "name": "单飞锁：第二条等了第一条一整轮",
    "ok": true,
-   "detail": "[1.26, 2.46]"
+   "detail": "[1.28, 2.48]"
   },
   {
    "name": "单飞锁：排队时长写进 performance",
@@ -334,7 +334,7 @@
   {
    "name": "recall 坏 JSON 落 llm_incidents.jsonl",
    "ok": true,
-   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r103-64mguk03\\r-bad\\llm_incidents.jsonl"
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r103-_5fikgi4\\r-bad\\llm_incidents.jsonl"
   },
   {
    "name": "recall 留档含 kind=understand.recall",

@@ -115,12 +115,12 @@
   {
    "name": "核心段不删台词（非 pause 一律跳过）",
    "ok": true,
-   "detail": "{'appliedCuts': 0, 'removedSeconds': 0.0, 'skippedCoreSpeech': 1, 'skippedUnsafe': 0, 'pieces': 1}"
+   "detail": "{'appliedCuts': 0, 'removedSeconds': 0.0, 'skippedCoreSpeech': 1, 'skippedUnsafe': 0, 'shrunkPauses': 0, 'pieces': 1}"
   },
   {
-   "name": "核心段允许删停顿（切成两片）",
+   "name": "核心段停顿缩短一半（切成两片）",
    "ok": true,
-   "detail": "([('uCore~c1', 0.0, 5.0), ('uCore~c2', 7.0, 20.0)], {'byReason': {'pause': 1}, 'appliedCuts': 1, 'removedSeconds': 2.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 0, 'pieces': 2})"
+   "detail": "([('uCore~c1', 0.0, 5.5), ('uCore~c2', 6.5, 20.0)], {'byReason': {'pause': 1}, 'appliedCuts': 1, 'removedSeconds': 1.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 0, 'shrunkPauses': 1, 'pieces': 2})"
   },
   {
    "name": "上下文段被切两片且 baseUnitId 保留",
@@ -130,17 +130,17 @@
   {
    "name": "切片写入 cleanup 审计",
    "ok": true,
-   "detail": "{'byReason': {'filler': 1}, 'appliedCuts': 1, 'removedSeconds': 2.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 0, 'pieces': 2}"
+   "detail": "{'byReason': {'filler': 1}, 'appliedCuts': 1, 'removedSeconds': 2.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 0, 'shrunkPauses': 0, 'pieces': 2}"
   },
   {
    "name": "会剪成碎片/过短的清理被拒绝",
    "ok": true,
-   "detail": "{'appliedCuts': 0, 'removedSeconds': 0.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 1, 'pieces': 1}"
+   "detail": "{'appliedCuts': 0, 'removedSeconds': 0.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 1, 'shrunkPauses': 0, 'pieces': 1}"
   },
   {
    "name": "同输入快照指纹一致",
    "ok": true,
-   "detail": "('c1ce8dac67329cc7b692ec74efaeea0c0cc205cd4e5e205baeb9e6fa4f06e80e', 'c1ce8dac67329cc7b692ec74efaeea0c0cc205cd4e5e205baeb9e6fa4f06e80e')"
+   "detail": "('fe3a13943fd0db23fb886e1644ae3683b1760037127ac0c23ab21fe61eabbd32', 'fe3a13943fd0db23fb886e1644ae3683b1760037127ac0c23ab21fe61eabbd32')"
   },
   {
    "name": "重要度变化 → 指纹变化",
@@ -165,7 +165,7 @@
   {
    "name": "缓存 history 落盘",
    "ok": true,
-   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut-r106-cache-z3_t1cao\\decisions\\history\\aaaaaaaaaaaa-g001-5573e39b66.json"
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut-r106-cache-awvbgow6\\decisions\\history\\aaaaaaaaaaaa-g001-5573e39b66.json"
   },
   {
    "name": "缓存可按输入指纹读回",
@@ -325,7 +325,7 @@
   {
    "name": "重试后保留两块的候选",
    "ok": true,
-   "detail": "(2, '')"
+   "detail": "(60, '')"
   },
   {
    "name": "重试沿用同一提示词 label",
@@ -350,7 +350,7 @@
   {
    "name": "方案带决策输入指纹",
    "ok": true,
-   "detail": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d"
+   "detail": "81a0f2d51fcfdc952426b992f70c3d48c046fa623d029f44da4a3340b23e23d4"
   },
   {
    "name": "方案带决策快照版本",
@@ -365,12 +365,12 @@
   {
    "name": "方案带最终校验",
    "ok": true,
-   "detail": "{'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'precedenceComplete': True, 'overHardLimit': False, 'underTarget85': False, 'protectedIntact': True, 'candidateIdsValid': True}, 'precedenceMissing': [], 'hardLimit': 129.6, 'total': 129.139}"
+   "detail": "{'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'precedenceComplete': True, 'overHardLimit': False, 'underTarget85': False, 'protectedIntact': True, 'candidateIdsValid': True}, 'precedenceMissing': [], 'hardLimit': 129.6, 'total': 127.699}"
   },
   {
    "name": "contract 同步清理与覆盖字段",
    "ok": true,
-   "detail": "{'version': 'refcut.cut-contract.v1', 'strict': True, 'candidates': 7, 'decided': 7, 'explicitKept': 7, 'explicitCut': 0, 'keepSeconds': 193.499, 'uncovered': [], 'uncoveredCount': 0, 'duplicateCount': 0, 'cutKinds': {}, 'replacementCuts': 0, 'sourceOrder': ['u492ddfa26c', 'uc7969f2e8c', 'u528931bc8f', 'u4f423341d7', 'ub1683a89d3', 'ue903e0f501', 'u7f6a97c78a'], 'errors': [], 'violations': 0, 'llm"
+   "detail": "{'version': 'refcut.cut-contract.v1', 'strict': True, 'candidates': 7, 'decided': 7, 'explicitKept': 7, 'explicitCut': 0, 'keepSeconds': 193.499, 'uncovered': [], 'uncoveredCount': 0, 'duplicateCount': 0, 'cutKinds': {}, 'replacementCuts': 0, 'sourceOrder': ['u492ddfa26c', 'uc7969f2e8c', 'u528931bc8f', 'u4f423341d7', 'ub1683a89d3', 'ue903e0f501', 'u7f6a97c78a'], 'completion': [{'chunk': 1, 'candid"
   },
   {
    "name": "清理无候选时明确记录 0",

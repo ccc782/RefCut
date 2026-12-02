@@ -1,0 +1,1014 @@
+{
+ "tag": "real-60min",
+ "video": "C:\\RefCutTest\\v60.mp4",
+ "target": 300.0,
+ "style": "variety",
+ "time": "2026-12-02 19:59:25",
+ "runs": [
+  {
+   "tag": "real-60min",
+   "run": 1,
+   "time": "2026-12-02 19:57:53",
+   "planId": "p_ed02d2283dc4",
+   "target": 300.0,
+   "duration": 288.77,
+   "deviation": -11.23,
+   "segments": 15,
+   "keptEventIds": [
+    "e42",
+    "e27",
+    "e40",
+    "e50",
+    "e108",
+    "e114",
+    "e164",
+    "e177",
+    "e178",
+    "e181",
+    "e183",
+    "e188",
+    "e195",
+    "e197",
+    "e224"
+   ],
+   "cacheHit": false,
+   "cacheGeneration": 4,
+   "decisionInputSha256": "d8265ef09d3ce0410f7fa327c27911f03ef936a18499d076e6487883715c6457",
+   "promptVersion": "r107.1",
+   "callKeys": [
+    "chunk001",
+    "chunk002",
+    "chunk003",
+    "chunk003-fill1",
+    "chunk003-fill2"
+   ],
+   "modelCalls": 6,
+   "completion": {
+    "initialMissing": 16,
+    "filledByLlm": 16,
+    "modelOmitted": 0,
+    "fillCalls": 2,
+    "chunks": [
+     {
+      "chunk": 1,
+      "candidates": 60,
+      "initialMissing": 0,
+      "filled": 0,
+      "rounds": [],
+      "finalMissing": 0
+     },
+     {
+      "chunk": 2,
+      "candidates": 60,
+      "initialMissing": 0,
+      "filled": 0,
+      "rounds": [],
+      "finalMissing": 0
+     },
+     {
+      "chunk": 3,
+      "candidates": 33,
+      "initialMissing": 16,
+      "filled": 16,
+      "rounds": [
+       {
+        "round": 1,
+        "requested": 16,
+        "filled": 8,
+        "remaining": 8,
+        "key": "chunk003-fill1",
+        "error": ""
+       },
+       {
+        "round": 2,
+        "requested": 8,
+        "filled": 8,
+        "remaining": 0,
+        "key": "chunk003-fill2",
+        "error": ""
+       }
+      ],
+      "finalMissing": 0
+     }
+    ]
+   },
+   "narrative": {
+    "events": 13,
+    "segments": 15,
+    "avgSegmentSeconds": 19.251,
+    "avgEventSeconds": 22.213,
+    "shortSegments": 0,
+    "isolatedSegments": 0,
+    "incompleteDialogues": 2,
+    "fragmentation": 1.154
+   },
+   "cleanup": {
+    "ok": true,
+    "error": "",
+    "stats": {
+     "pages": 21,
+     "semanticUnits": 640,
+     "candidates": 602,
+     "accepted": 439,
+     "rejected": 157,
+     "cuts": 282,
+     "cutSeconds": 496.783,
+     "byReason": {
+      "filler": 214,
+      "pause": 52,
+      "stutter": 136,
+      "retake": 36,
+      "discourse_marker": 1
+     }
+    },
+    "protectedRanges": 0,
+    "candidateCuts": 282,
+    "appliedCuts": 1,
+    "removedSeconds": 16.47,
+    "skippedCoreSpeech": 16,
+    "skippedUnsafe": 0,
+    "shrunkPauses": 1,
+    "byReason": {
+     "filler": 1,
+     "pause": 1,
+     "retake": 1
+    },
+    "pieces": 15
+   },
+   "coverage": {
+    "coveragePct": 9.8,
+    "counts": {
+     "llm_cut:low_value": 66,
+     "llm_cut:duplicate": 7,
+     "not_selected": 26,
+     "llm_cut:context_only": 18,
+     "llm_cut:filler": 17,
+     "llm_cut:repeat": 4
+    }
+   },
+   "validation": {
+    "ok": true,
+    "errors": [],
+    "checks": {
+     "segmentsPositive": true,
+     "timelineContinuous": true,
+     "cutRespected": true,
+     "hookPresent": true,
+     "endingPresent": true,
+     "precedenceComplete": true,
+     "overHardLimit": false,
+     "underTarget85": false,
+     "protectedIntact": true,
+     "candidateIdsValid": true
+    },
+    "precedenceMissing": [],
+    "hardLimit": 324.0,
+    "total": 288.77
+   },
+   "budget": {
+    "target": 300.0,
+    "hardLimit": 324.0,
+    "predicted": 288.77,
+    "beforeCleanup": 305.24,
+    "afterCleanup": 288.77,
+    "cleanupRemovedSeconds": 16.47,
+    "final": 288.77,
+    "deviationPct": -3.7,
+    "mustKeepSeconds": 37.92,
+    "compressibleSeconds": 250.85,
+    "dropped": [],
+    "compressed": [],
+    "overrunReason": ""
+   },
+   "elapsedSeconds": 49.77,
+   "recordPath": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\plans\\p_ed02d2283dc4.decision.json",
+   "recordCopy": "C:\\CLuda\\RefCut\\docs\\verification\\round107\\real-60min\\run1-decision.json"
+  },
+  {
+   "tag": "real-60min",
+   "run": 2,
+   "time": "2026-12-02 19:58:31",
+   "planId": "p_86ed44a6019c",
+   "target": 300.0,
+   "duration": 323.28,
+   "deviation": 23.28,
+   "segments": 12,
+   "keptEventIds": [
+    "e4",
+    "e27",
+    "e54",
+    "e108",
+    "e114",
+    "e127",
+    "e177",
+    "e178",
+    "e188",
+    "e205",
+    "e210",
+    "e222"
+   ],
+   "cacheHit": false,
+   "cacheGeneration": 5,
+   "decisionInputSha256": "d8265ef09d3ce0410f7fa327c27911f03ef936a18499d076e6487883715c6457",
+   "promptVersion": "r107.1",
+   "callKeys": [
+    "chunk001",
+    "chunk002",
+    "chunk002-fill1",
+    "chunk003",
+    "chunk003-fill1"
+   ],
+   "modelCalls": 5,
+   "completion": {
+    "initialMissing": 2,
+    "filledByLlm": 2,
+    "modelOmitted": 0,
+    "fillCalls": 2,
+    "chunks": [
+     {
+      "chunk": 1,
+      "candidates": 60,
+      "initialMissing": 0,
+      "filled": 0,
+      "rounds": [],
+      "finalMissing": 0
+     },
+     {
+      "chunk": 2,
+      "candidates": 60,
+      "initialMissing": 1,
+      "filled": 1,
+      "rounds": [
+       {
+        "round": 1,
+        "requested": 1,
+        "filled": 1,
+        "remaining": 0,
+        "key": "chunk002-fill1",
+        "error": ""
+       }
+      ],
+      "finalMissing": 0
+     },
+     {
+      "chunk": 3,
+      "candidates": 33,
+      "initialMissing": 1,
+      "filled": 1,
+      "rounds": [
+       {
+        "round": 1,
+        "requested": 1,
+        "filled": 1,
+        "remaining": 0,
+        "key": "chunk003-fill1",
+        "error": ""
+       }
+      ],
+      "finalMissing": 0
+     }
+    ]
+   },
+   "narrative": {
+    "events": 12,
+    "segments": 12,
+    "avgSegmentSeconds": 26.94,
+    "avgEventSeconds": 26.94,
+    "shortSegments": 0,
+    "isolatedSegments": 3,
+    "incompleteDialogues": 8,
+    "fragmentation": 1.0
+   },
+   "cleanup": {
+    "ok": true,
+    "error": "",
+    "stats": {
+     "pages": 21,
+     "semanticUnits": 640,
+     "candidates": 602,
+     "accepted": 439,
+     "rejected": 157,
+     "cuts": 282,
+     "cutSeconds": 496.783,
+     "byReason": {
+      "filler": 214,
+      "pause": 52,
+      "stutter": 136,
+      "retake": 36,
+      "discourse_marker": 1
+     }
+    },
+    "protectedRanges": 0,
+    "candidateCuts": 282,
+    "appliedCuts": 0,
+    "removedSeconds": 0.0,
+    "skippedCoreSpeech": 18,
+    "skippedUnsafe": 2,
+    "shrunkPauses": 0,
+    "byReason": {},
+    "pieces": 13
+   },
+   "coverage": {
+    "coveragePct": 8.5,
+    "counts": {
+     "llm_cut:low_value": 46,
+     "not_selected": 13,
+     "llm_cut:context_only": 30,
+     "llm_cut:duplicate": 9,
+     "llm_cut:other": 6,
+     "llm_cut:filler": 29,
+     "context_only": 2,
+     "llm_cut:repeat": 5
+    }
+   },
+   "validation": {
+    "ok": true,
+    "errors": [],
+    "checks": {
+     "segmentsPositive": true,
+     "timelineContinuous": true,
+     "cutRespected": true,
+     "hookPresent": true,
+     "endingPresent": true,
+     "precedenceComplete": true,
+     "overHardLimit": false,
+     "underTarget85": false,
+     "protectedIntact": true,
+     "candidateIdsValid": true
+    },
+    "precedenceMissing": [],
+    "hardLimit": 324.0,
+    "total": 323.28
+   },
+   "budget": {
+    "target": 300.0,
+    "hardLimit": 324.0,
+    "predicted": 333.6,
+    "beforeCleanup": 333.6,
+    "afterCleanup": 333.6,
+    "cleanupRemovedSeconds": 0.0,
+    "final": 323.28,
+    "deviationPct": 7.8,
+    "mustKeepSeconds": 72.84,
+    "compressibleSeconds": 260.76,
+    "dropped": [],
+    "compressed": [
+     {
+      "unitId": "ud40c728c01",
+      "type": "回应",
+      "originalStart": 868.16,
+      "originalEnd": 901.96,
+      "start": 878.48,
+      "end": 901.96,
+      "seconds": 10.32,
+      "importance": 0.487,
+      "reason": "先压缩上下文，保留核心事件"
+     }
+    ],
+    "overrunReason": ""
+   },
+   "elapsedSeconds": 37.47,
+   "recordPath": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\plans\\p_86ed44a6019c.decision.json",
+   "recordCopy": "C:\\CLuda\\RefCut\\docs\\verification\\round107\\real-60min\\run2-decision.json"
+  },
+  {
+   "tag": "real-60min",
+   "run": 3,
+   "time": "2026-12-02 19:59:23",
+   "planId": "p_3adad8f403a4",
+   "target": 300.0,
+   "duration": 323.133,
+   "deviation": 23.133,
+   "segments": 16,
+   "keptEventIds": [
+    "e4",
+    "e11",
+    "e27",
+    "e40",
+    "e50",
+    "e114",
+    "e117",
+    "e118",
+    "e137",
+    "e158",
+    "e177",
+    "e183",
+    "e193",
+    "e210",
+    "e222",
+    "e219"
+   ],
+   "cacheHit": false,
+   "cacheGeneration": 6,
+   "decisionInputSha256": "d8265ef09d3ce0410f7fa327c27911f03ef936a18499d076e6487883715c6457",
+   "promptVersion": "r107.1",
+   "callKeys": [
+    "chunk001",
+    "chunk001-fill1",
+    "chunk002",
+    "chunk003",
+    "chunk003-fill1"
+   ],
+   "modelCalls": 5,
+   "completion": {
+    "initialMissing": 3,
+    "filledByLlm": 3,
+    "modelOmitted": 0,
+    "fillCalls": 2,
+    "chunks": [
+     {
+      "chunk": 1,
+      "candidates": 60,
+      "initialMissing": 2,
+      "filled": 2,
+      "rounds": [
+       {
+        "round": 1,
+        "requested": 2,
+        "filled": 2,
+        "remaining": 0,
+        "key": "chunk001-fill1",
+        "error": ""
+       }
+      ],
+      "finalMissing": 0
+     },
+     {
+      "chunk": 2,
+      "candidates": 60,
+      "initialMissing": 0,
+      "filled": 0,
+      "rounds": [],
+      "finalMissing": 0
+     },
+     {
+      "chunk": 3,
+      "candidates": 33,
+      "initialMissing": 1,
+      "filled": 1,
+      "rounds": [
+       {
+        "round": 1,
+        "requested": 1,
+        "filled": 1,
+        "remaining": 0,
+        "key": "chunk003-fill1",
+        "error": ""
+       }
+      ],
+      "finalMissing": 0
+     }
+    ]
+   },
+   "narrative": {
+    "events": 14,
+    "segments": 16,
+    "avgSegmentSeconds": 20.196,
+    "avgEventSeconds": 23.081,
+    "shortSegments": 0,
+    "isolatedSegments": 0,
+    "incompleteDialogues": 9,
+    "fragmentation": 1.143
+   },
+   "cleanup": {
+    "ok": true,
+    "error": "",
+    "stats": {
+     "pages": 21,
+     "semanticUnits": 640,
+     "candidates": 602,
+     "accepted": 439,
+     "rejected": 157,
+     "cuts": 282,
+     "cutSeconds": 496.783,
+     "byReason": {
+      "filler": 214,
+      "pause": 52,
+      "stutter": 136,
+      "retake": 36,
+      "discourse_marker": 1
+     }
+    },
+    "protectedRanges": 0,
+    "candidateCuts": 282,
+    "appliedCuts": 2,
+    "removedSeconds": 2.374,
+    "skippedCoreSpeech": 26,
+    "skippedUnsafe": 0,
+    "shrunkPauses": 0,
+    "byReason": {
+     "pause": 1,
+     "stutter": 1
+    },
+    "pieces": 22
+   },
+   "coverage": {
+    "coveragePct": 11.1,
+    "counts": {
+     "llm_cut:context_only": 21,
+     "llm_cut:low_value": 24,
+     "not_selected": 25,
+     "llm_cut:duplicate": 12,
+     "llm_cut:filler": 45,
+     "llm_cut:other": 6,
+     "budget_drop": 3
+    }
+   },
+   "validation": {
+    "ok": true,
+    "errors": [],
+    "checks": {
+     "segmentsPositive": true,
+     "timelineContinuous": true,
+     "cutRespected": true,
+     "hookPresent": true,
+     "endingPresent": true,
+     "precedenceComplete": true,
+     "overHardLimit": false,
+     "underTarget85": false,
+     "protectedIntact": true,
+     "candidateIdsValid": true
+    },
+    "precedenceMissing": [],
+    "hardLimit": 324.0,
+    "total": 323.133
+   },
+   "budget": {
+    "target": 300.0,
+    "hardLimit": 324.0,
+    "predicted": 367.186,
+    "beforeCleanup": 369.56,
+    "afterCleanup": 367.186,
+    "cleanupRemovedSeconds": 2.374,
+    "final": 323.133,
+    "deviationPct": 7.7,
+    "mustKeepSeconds": 51.84,
+    "compressibleSeconds": 315.346,
+    "dropped": [
+     {
+      "unitId": "ufaa771996e~c2",
+      "eventId": "e117",
+      "type": "解释",
+      "tier": "context",
+      "start": 2029.827,
+      "end": 2032.64,
+      "seconds": 2.81,
+      "duration": 2.813,
+      "importance": 0.463,
+      "valueScore": 0.493,
+      "reason": "超硬上限 43.19s；按价值分牺牲最低的可丢组",
+      "alternativesConsidered": [
+       {
+        "tier": 3,
+        "seconds": 44.053,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.306,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 48.733,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.973,
+        "value": 2.556,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "u43078cac23"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.546,
+        "value": 2.566,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.733,
+        "value": 2.7,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub1b2302c72"
+        ]
+       }
+      ]
+     },
+     {
+      "unitId": "ufaa771996e~c3",
+      "eventId": "e117",
+      "type": "解释",
+      "tier": "context",
+      "start": 2034.8,
+      "end": 2042.04,
+      "seconds": 7.24,
+      "duration": 7.24,
+      "importance": 0.463,
+      "valueScore": 0.493,
+      "reason": "超硬上限 43.19s；按价值分牺牲最低的可丢组",
+      "alternativesConsidered": [
+       {
+        "tier": 3,
+        "seconds": 44.053,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.306,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 48.733,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.973,
+        "value": 2.556,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "u43078cac23"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.546,
+        "value": 2.566,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.733,
+        "value": 2.7,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub1b2302c72"
+        ]
+       }
+      ]
+     },
+     {
+      "unitId": "ub38018804b",
+      "eventId": "e172",
+      "type": "解释",
+      "tier": "core",
+      "start": 2950.8,
+      "end": 2960.8,
+      "seconds": 10.0,
+      "duration": 10.0,
+      "importance": 0.407,
+      "valueScore": 0.537,
+      "reason": "超硬上限 43.19s；按价值分牺牲最低的可丢组",
+      "alternativesConsidered": [
+       {
+        "tier": 3,
+        "seconds": 44.053,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.306,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 48.733,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.973,
+        "value": 2.556,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "u43078cac23"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.546,
+        "value": 2.566,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.733,
+        "value": 2.7,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub1b2302c72"
+        ]
+       }
+      ]
+     },
+     {
+      "unitId": "u539347bb33",
+      "eventId": "e197",
+      "type": "解释",
+      "tier": "context",
+      "start": 3270.8,
+      "end": 3277.8,
+      "seconds": 7.0,
+      "duration": 7.0,
+      "importance": 0.407,
+      "valueScore": 0.407,
+      "reason": "超硬上限 43.19s；按价值分牺牲最低的可丢组",
+      "alternativesConsidered": [
+       {
+        "tier": 3,
+        "seconds": 44.053,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.306,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 48.733,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.973,
+        "value": 2.556,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "u43078cac23"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.546,
+        "value": 2.566,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.733,
+        "value": 2.7,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub1b2302c72"
+        ]
+       }
+      ]
+     },
+     {
+      "unitId": "u469d9d7fdc",
+      "eventId": "e203",
+      "type": "调侃",
+      "tier": "optional",
+      "start": 3361.8,
+      "end": 3378.8,
+      "seconds": 17.0,
+      "duration": 17.0,
+      "importance": 0.55,
+      "valueScore": 0.55,
+      "reason": "超硬上限 43.19s；按价值分牺牲最低的可丢组",
+      "alternativesConsidered": [
+       {
+        "tier": 3,
+        "seconds": 44.053,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.306,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "u539347bb33",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 48.733,
+        "value": 2.48,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.973,
+        "value": 2.556,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "u43078cac23"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 44.546,
+        "value": 2.566,
+        "unitIds": [
+         "u469d9d7fdc",
+         "ufaa771996e~c2",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub38018804b"
+        ]
+       },
+       {
+        "tier": 3,
+        "seconds": 46.733,
+        "value": 2.7,
+        "unitIds": [
+         "u469d9d7fdc",
+         "u539347bb33",
+         "ufaa771996e~c3",
+         "ufaa771996e~c1",
+         "ub1b2302c72"
+        ]
+       }
+      ]
+     }
+    ],
+    "compressed": [],
+    "overrunReason": ""
+   },
+   "elapsedSeconds": 51.92,
+   "recordPath": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\plans\\p_3adad8f403a4.decision.json",
+   "recordCopy": "C:\\CLuda\\RefCut\\docs\\verification\\round107\\real-60min\\run3-decision.json"
+  }
+ ],
+ "replay": {
+  "tag": "real-60min",
+  "time": "2026-12-02 19:59:25",
+  "ok": true,
+  "error": "",
+  "identical": true,
+  "modelCalls": 0,
+  "elapsedSeconds": 1.78,
+  "diffs": [],
+  "inputSame": true
+ },
+ "distinctDurations": [
+  288.77,
+  323.133,
+  323.28
+ ],
+ "distinctPlanIds": [
+  "p_3adad8f403a4",
+  "p_86ed44a6019c",
+  "p_ed02d2283dc4"
+ ],
+ "distinctEventSets": 3
+}

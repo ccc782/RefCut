@@ -215,14 +215,18 @@ def main():
     calls = []
 
     # 第102轮把 _llm_pick_once 的签名扩了 key/sink/replay（决策记录用），
-    # 第103轮又加了 log_path（坏 JSON 留档）；这里同步补上，断言本身不动。
+    # 第103轮又加了 log_path（坏 JSON 留档），第107轮加了漏答补齐的
+    # fill_note / allow_empty_keep；这里同步补上，断言本身不动。
+    # fake 必须对本块全部候选给出 keep/cut，否则会被当成漏答而触发补齐，
+    # 那时 calls 就不止 4 次——这与“分块不截断”的断言无关，属于测试夹具。
     def fake_once(units, target, style, extra, on_event, label="",
                   key="single", sink=None, replay=None, log_path="",
                   strict=False, ctx_before="", ctx_after="",
-                  global_brief="", verify_prompt=False):
+                  global_brief="", verify_prompt=False, fill_note="",
+                  allow_empty_keep=False):
         calls.append((len(units), label))
-        return {"keep": [{"id": units[0]["unitId"], "role": "冲突",
-                          "reason": "t"}], "cut": [], "hook": "",
+        return {"keep": [{"id": u["unitId"], "role": "冲突",
+                          "reason": "t"} for u in units], "cut": [], "hook": "",
                 "ending": "", "notes": ""}, ""
 
     old = decide._llm_pick_once

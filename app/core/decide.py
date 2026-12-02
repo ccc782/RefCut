@@ -42,9 +42,9 @@ ORDER_POLICY = "chronological; variety/punchy: hook-first+ending-last"
 # 云端模型不保证两次请求得到同一答案；能固定的是“同一输入 → 同一候选、
 # 同一提示词、同一条模型响应”。所以把生成结果按输入指纹缓存：默认复用，
 # 需要新想法时显式 refresh=True。重放仍然只读记录里的原始响应，不联网。
-PROMPT_VERSION = "r106.2"
-SNAPSHOT_VERSION = "r106.1"
-CACHE_SCHEMA = "refcut.decision-cache/1"
+PROMPT_VERSION = "r107.1"
+SNAPSHOT_VERSION = "r107.1"
+CACHE_SCHEMA = "refcut.decision-cache/2"
 
 # 这些类型/角色是叙事核心：预算与清理都不能先动它们。
 CORE_TYPES = {"冲突", "现场冲突", "互怼", "争论", "反转", "笑点",
@@ -645,6 +645,24 @@ def _normalize_pick(data, units, strict=False):
     return out
 
 
+def _missing_ids(picked, units):
+    """候选里还没有被模型明确 keep/cut 的 unitId。
+
+    第107轮：漏答不是取舍。必须单独识别，交给补齐请求，不能混进
+    “未覆盖”后直接由补足规则代替模型判断。
+    """
+    have = set()
+    for row in (picked or {}).get("keep") or []:
+        uid = str((row or {}).get("id") or "")
+        if uid:
+            have.add(uid)
+    for row in (picked or {}).get("cut") or []:
+        uid = str((row or {}).get("id") or "")
+        if uid:
+            have.add(uid)
+    return [u["unitId"] for u in units if u["unitId"] not in have]
+
+
 def _thread_brief(units, include_ids=True):
     """给模型一条事件线，避免它只看到单段候选就做取舍。
 
@@ -825,7 +843,8 @@ def _pick_prompt(units, target, style, extra, label="", ctx_before="",
 def _llm_pick_once(units, target, style, extra, on_event, label="",
                    key="single", sink=None, replay=None, log_path="",
                    strict=False, ctx_before="", ctx_after="",
-                   global_brief="", verify_prompt=False):
+                   global_brief="", verify_prompt=False,
+                   fill_note="", allow_empty_keep=False):
     """LLM 只做取舍：给它候选 id，不让它算时间。
 
     sink          : 收集每次调用的原始响应/参数/归一化结果（决策记录用）
@@ -835,6 +854,8 @@ def _llm_pick_once(units, target, style, extra, on_event, label="",
     prompt = _pick_prompt(units, target, style, extra, label=label,
                           ctx_before=ctx_before, ctx_after=ctx_after,
                           global_brief=global_brief)
+    if fill_note:
+        prompt += "\n" + fill_note
     on_event("让模型做取舍（%d 个候选，目标 %d 秒）…" % (len(units), target))
     rec = {"key": key, "label": label, "candidates": len(units),
            "target": target, "promptSha1":
@@ -860,6 +881,10 @@ def _llm_pick_once(units, target, style, extra, on_event, label="",
                     "seconds": item.get("seconds")})
         ok = True
     else:
+        if replay is not None:
+            # 离线重放必须自包含：记录里没有这一块就明确失败，
+            # 绝不能静默联网补一次，否则“重放不请求模型”就是假的。
+            return None, "replay 缺少调用记录：%s" % key
         r = _post(prompt)
         ok = bool(r.get("ok"))
         raw = r.get("text") or ""
@@ -886,7 +911,13 @@ def _llm_pick_once(units, target, style, extra, on_event, label="",
         # 这些 id 对当前块只是越界引用，安全做法是丢弃后继续消费本块，
         # 不能因为 3 个越界 id 把整块 60 个候选判失败（会丢 25 分钟内容）。
         canon, _ = _canonicalize_pick(o, units)
-        return LJ.validate_pick(canon, ids, ROLE_SET)
+        errs = LJ.validate_pick(canon, ids, ROLE_SET)
+        if allow_empty_keep:
+            # 第107轮实测：补齐请求里模型可能把缺失候选全部判 cut，
+            # 返回 {"keep": [], "cut": [...]}。这是有效决定，不是格式错误；
+            # 若继续按 keep_empty 判失败，会把它当成“漏答”丢掉。
+            errs = [e for e in errs if e != "keep_empty"]
+        return errs
 
     info = LJ.ensure(
         raw,
@@ -923,8 +954,10 @@ def _llm_pick_once(units, target, style, extra, on_event, label="",
         return None, ("LLM 没给出可解析 JSON（%s，已尝试一次格式修复；"
                       "原始响应见 llm_incidents.jsonl）"
                       % (info.get("status") or "parse_failed"))
-    if not picked["keep"]:
+    if not picked["keep"] and not allow_empty_keep:
         return None, "LLM keep 为空"
+    if not picked["keep"] and not picked["cut"]:
+        return None, "补齐没有给出任何决定"
     return picked, ""
 
 
@@ -969,6 +1002,46 @@ def _trim_chunk_keeps(keeps, by_id, share, protect=None):
         dropped, removed
 
 
+def _merge_picked(base, extra):
+    """把补齐结果并回原块：只补缺，不覆盖已完成的决定。"""
+    keep, seen = [], set()
+    for row in (base.get("keep") or []) + (extra.get("keep") or []):
+        uid = str((row or {}).get("id") or "")
+        if not uid or uid in seen:
+            continue
+        seen.add(uid)
+        keep.append(row)
+    cut, cseen = [], set()
+    for row in (base.get("cut") or []) + (extra.get("cut") or []):
+        uid = str((row or {}).get("id") or "")
+        if not uid or uid in cseen or uid in seen:
+            continue
+        cseen.add(uid)
+        cut.append(row)
+    return {
+        "keep": keep,
+        "cut": cut,
+        "hook": base.get("hook") or "",
+        "ending": base.get("ending") or extra.get("ending") or "",
+        "notes": "；".join(x for x in (base.get("notes"), extra.get("notes"))
+                          if x)[:400],
+        "contract": base.get("contract") or {},
+    }
+
+
+def _fill_note(missing, total, round_no, missing_units):
+    """补齐请求只给缺失候选，不重问已完成项。"""
+    rows = "\n".join(
+        "- %s（%s–%s，%s）" % (u["unitId"], u.get("start"), u.get("end"),
+                               str(u.get("summary") or "")[:60])
+        for u in missing_units[:8])
+    return (
+        "【补齐请求 第%d轮】上一轮只完成了 %d/%d 个候选，还有 %d 个候选"
+        "没有给出 keep/cut。请只判断下面这些缺失候选，每个 id 必须且只能"
+        "出现一次；已经完成的候选不要重复、不要再提。\n缺失候选预览：\n%s"
+        % (round_no, total - missing, total, missing, rows))
+
+
 def _llm_pick(units, target, style, extra, on_event, sink=None, replay=None,
               log_path="", strict=False, verify_prompt=False):
     """候选多时分块取舍。
@@ -988,6 +1061,50 @@ def _llm_pick(units, target, style, extra, on_event, sink=None, replay=None,
                                     key="single", sink=sink, replay=replay,
                                     log_path=log_path, strict=strict,
                                     verify_prompt=verify_prompt)
+        if r:
+            missing = _missing_ids(r, units)
+            comp = {"chunk": 1, "candidates": len(units),
+                    "initialMissing": len(missing), "filled": 0,
+                    "rounds": [], "finalMissing": len(missing)}
+            for rnd in (1, 2):
+                if not missing:
+                    break
+                fill_units = [u for u in units
+                              if u["unitId"] in set(missing)]
+                fkey = "single-fill%d" % rnd
+                before = len(missing)
+                fr, ferr = _llm_pick_once(
+                    fill_units, max(10, int(target)), style, extra, on_event,
+                    label="", key=fkey, sink=sink, replay=replay,
+                    log_path=log_path, strict=strict,
+                    verify_prompt=verify_prompt,
+                    fill_note=_fill_note(before, len(units), rnd, fill_units),
+                    allow_empty_keep=True)
+                if not fr:
+                    comp["rounds"].append({
+                        "round": rnd, "requested": before, "filled": 0,
+                        "error": ferr or "补齐没有可消费结果"})
+                    break
+                r = _merge_picked(r, fr)
+                missing = _missing_ids(r, units)
+                comp["filled"] += before - len(missing)
+                comp["rounds"].append({
+                    "round": rnd, "requested": before,
+                    "filled": before - len(missing),
+                    "remaining": len(missing), "key": fkey, "error": ""})
+            comp["finalMissing"] = len(missing)
+            r["contract"] = _normalize_pick(
+                {"keep": r.get("keep") or [], "cut": r.get("cut") or [],
+                 "hook": r.get("hook") or "", "ending": r.get("ending") or "",
+                 "notes": r.get("notes") or ""}, units,
+                strict=bool(strict and replay is None))["contract"]
+            r["contract"].update({
+                "completion": [comp],
+                "initialMissing": comp["initialMissing"],
+                "filledByLlm": comp["filled"],
+                "modelOmitted": comp["finalMissing"],
+                "fillCalls": len(comp["rounds"]),
+            })
         return r, err
     chunks, cur = [], []
     for u in units:
@@ -1001,6 +1118,7 @@ def _llm_pick(units, target, style, extra, on_event, sink=None, replay=None,
     by_id = {u["unitId"]: u for u in units}
     keeps, cuts, notes = [], [], []
     contracts = []
+    comp_stats = []
     hook = ending = ""
     # 分块取舍时每块都带上全片事件线；否则模型只看本块，跨块因果会断。
     full_brief = _thread_brief(units, include_ids=False) if len(chunks) > 1 else ""
@@ -1043,6 +1161,62 @@ def _llm_pick(units, target, style, extra, on_event, sink=None, replay=None,
         if not r:
             notes.append("%s失败：%s" % (label, err))
             continue
+        # 第107轮：模型漏答定向补齐。只对缺失 id 发问，最多两轮，
+        # 每轮仍走同一套解析/契约/缓存/重放；补不齐如实记 model_omitted。
+        completion = {"chunk": i, "candidates": len(ch),
+                      "initialMissing": 0, "filled": 0, "rounds": [],
+                      "finalMissing": 0}
+        missing = _missing_ids(r, ch)
+        completion["initialMissing"] = len(missing)
+        if missing:
+            on_event("%s 漏答 %d/%d，发起定向补齐…"
+                     % (label, len(missing), len(ch)))
+        for rnd in (1, 2):
+            if not missing:
+                break
+            fill_units = [u for u in ch if u["unitId"] in set(missing)]
+            fill_target = max(10.0, float(share) * len(fill_units)
+                              / max(1, len(ch)))
+            fkey = "chunk%03d-fill%d" % (i, rnd)
+            before = len(missing)
+            fr, ferr = _llm_pick_once(
+                fill_units, int(fill_target), style, extra, on_event,
+                # label 不变：缓存/重放靠 key 区分补齐，提示词主体保持一致。
+                label=label, key=fkey, sink=sink, replay=replay,
+                log_path=log_path, strict=strict,
+                verify_prompt=verify_prompt,
+                ctx_before=_ctx(chunks[i - 2][-3:]) if i > 1 else "",
+                ctx_after=_ctx(chunks[i][:3]) if i < len(chunks) else "",
+                global_brief=full_brief,
+                fill_note=_fill_note(before, len(ch), rnd, fill_units),
+                allow_empty_keep=True)
+            if not fr:
+                completion["rounds"].append({
+                    "round": rnd, "requested": before, "filled": 0,
+                    "error": ferr or "补齐没有可消费结果"})
+                notes.append("%s 补齐第%d轮失败：%s"
+                             % (label, rnd, ferr or "无结果"))
+                break
+            r = _merge_picked(r, fr)
+            missing = _missing_ids(r, ch)
+            filled = before - len(missing)
+            completion["rounds"].append({
+                "round": rnd, "requested": before, "filled": filled,
+                "remaining": len(missing), "key": fkey,
+                "error": ""})
+            completion["filled"] += filled
+            on_event("%s 补齐第%d轮：补上 %d，剩 %d"
+                     % (label, rnd, filled, len(missing)))
+        completion["finalMissing"] = len(missing)
+        # 用补齐后的最终 keep/cut 重算本块契约，避免把“补齐前”的
+        # uncovered 当成最终结果。
+        repicked = _normalize_pick(
+            {"keep": r.get("keep") or [], "cut": r.get("cut") or [],
+             "hook": r.get("hook") or "", "ending": r.get("ending") or "",
+             "notes": r.get("notes") or ""}, ch,
+            strict=bool(strict and replay is None))
+        r["contract"] = repicked["contract"]
+        comp_stats.append(completion)
         chunk_keeps, trimmed, cut_seconds = _trim_chunk_keeps(
             r["keep"], by_id, share, protect={r.get("hook"), r.get("ending")})
         if trimmed:
@@ -1104,6 +1278,13 @@ def _llm_pick(units, target, style, extra, on_event, sink=None, replay=None,
         "errors": violations[:16],
         "uncoveredIds": [x for c in contracts
                          for x in (c.get("uncovered") or [])][:200],
+        "completion": comp_stats,
+        "initialMissing": sum(int(x.get("initialMissing") or 0)
+                              for x in comp_stats),
+        "filledByLlm": sum(int(x.get("filled") or 0) for x in comp_stats),
+        "modelOmitted": sum(int(x.get("finalMissing") or 0)
+                            for x in comp_stats),
+        "fillCalls": sum(len(x.get("rounds") or []) for x in comp_stats),
     }
     return {"keep": merged, "cut": cuts, "hook": hook,
             "ending": ending, "notes": "；".join(notes)[:400],
@@ -1232,6 +1413,31 @@ def _tier_rank(u):
             "core": 3}.get(str(u.get("contextTier") or ""), 1)
 
 
+HIGH_VALUE_TYPES = ("笑点", "反转", "冲突", "现场冲突", "互怼", "情绪爆发",
+                    "高潮", "质疑")
+
+
+def _value_score(u):
+    """预算用的多维价值分：不只看 importance。
+
+    第107轮真实问题：importance 0.853 的 25 秒笑点被“最小超额”删掉，
+    而更长的低价值段留下。这里把类型、叙事核心、关系、线程长度、
+    置信度叠进去，只用于**决定谁先被牺牲**，不参与模型取舍。
+    """
+    v = float(u.get("importance") or 0)
+    if str(u.get("type") or "") in HIGH_VALUE_TYPES:
+        v += 0.12
+    if u.get("narrativeCore"):
+        v += 0.10
+    if u.get("requires") or u.get("setupFor"):
+        v += 0.06
+    if int(u.get("threadSize") or 0) >= 3:
+        v += 0.04
+    if float(u.get("confidence") or 0) >= 0.8:
+        v += 0.03
+    return round(v, 3)
+
+
 def _snap_trim(u, desired, from_start, utterances):
     """把压缩边界贴到句界；贴不到就放弃这一段的压缩。"""
     if not utterances or desired <= 0:
@@ -1260,7 +1466,7 @@ def _snap_trim(u, desired, from_start, utterances):
     return round(start, 3), round(best, 3)
 
 
-def _compress_context(chosen, hard, protect, utterances):
+def _compress_context(chosen, hard, protect, utterances, max_tier=1):
     """预算不足时先压上下文，不动核心事件。
 
     只压 optional/context（以及 autoFilled）且必须贴句界；压缩后仍保留
@@ -1273,7 +1479,9 @@ def _compress_context(chosen, hard, protect, utterances):
     items = []
     for idx, u in enumerate(chosen):
         base = u.get("baseUnitId") or u["unitId"]
-        if base in protected or _tier_rank(u) >= 2:
+        if base in protected or _tier_rank(u) > int(max_tier):
+            continue
+        if u.get("compressed"):
             continue
         if _dur(u) < 8.0:
             continue
@@ -1312,7 +1520,14 @@ def _compress_context(chosen, hard, protect, utterances):
     return out, compressed
 
 
-def _pick_drop_options(pool, excess, durs):
+def _pick_drop_options(pool, excess, durs, total=None, floor=None):
+    """在可丢池里选一组要牺牲的段。
+
+    第107轮：先按价值分从低到高，而不是先按“刚好够”的时长。
+    这样 25 秒高价值笑点不会被单独拎出来牺牲；宁可多删一段更长的
+    低价值内容，也不破坏笑点/反转/冲突。floor 保证不会因此掉到
+    目标 85% 以下；若所有组合都会掉下去，才退回最小超额。
+    """
     options = []
     for u in pool:
         if durs[u["unitId"]] >= excess:
@@ -1331,16 +1546,32 @@ def _pick_drop_options(pool, excess, durs):
     if prefix and acc >= excess:
         options.append(prefix)
     if not options:
-        return list(pool)
-    options.sort(key=lambda ps: (
+        return list(pool), []
+
+    def _key(ps):
+        return (
         max(_tier_rank(x) for x in ps),
         sum(_tier_rank(x) for x in ps),
+        round(sum(_value_score(x) for x in ps), 3),
         round(sum(durs[x["unitId"]] for x in ps), 3),
         len(ps),
-        round(sum(float(x.get("importance") or 0) for x in ps), 4),
         [x["unitId"] for x in ps],
-    ))
-    return options[0]
+        )
+
+    options.sort(key=_key)
+    audit = [{
+        "tier": max(_tier_rank(x) for x in ps),
+        "seconds": round(sum(durs[x["unitId"]] for x in ps), 3),
+        "value": round(sum(_value_score(x) for x in ps), 3),
+        "unitIds": [x["unitId"] for x in ps][:8],
+    } for ps in options[:6]]
+    if floor is not None and total is not None:
+        safe = [ps for ps in options
+                if total - sum(durs[x["unitId"]] for x in ps)
+                >= float(floor) - 0.01]
+        if safe:
+            options = safe
+    return options[0], audit
 
 
 def _fit_budget(chosen, target, hook_id="", ending_id="", protect=None,
@@ -1367,11 +1598,20 @@ def _fit_budget(chosen, target, hook_id="", ending_id="", protect=None,
     if has_tiers:
         chosen, _compressed = _compress_context(
             chosen, hard, set(protect or ()) | {hook_id, ending_id},
-            utterances or [])
+            utterances or [], max_tier=1)
+        total = sum(_dur(u) for u in chosen)
+        if total <= hard:
+            return chosen, []
+        # 第一层只压 optional/context；仍超预算时再把 setup 的尾部
+        # 压短（保留开头和语义锚点），而不是直接删掉必要铺垫。
+        chosen, _compressed2 = _compress_context(
+            chosen, hard, set(protect or ()) | {hook_id, ending_id},
+            utterances or [], max_tier=2)
         total = sum(_dur(u) for u in chosen)
         if total <= hard:
             return chosen, []
     excess = total - hard
+    floor = float(target) * 0.85
     keep_always = {hook_id, ending_id} | set(protect or ())
     removable = [u for u in chosen
                  if u["unitId"] not in keep_always
@@ -1390,10 +1630,16 @@ def _fit_budget(chosen, target, hook_id="", ending_id="", protect=None,
                                          u["unitId"]))
             if not pool:
                 continue
-            picks = _pick_drop_options(pool, excess, durs)
+            picks, considered = _pick_drop_options(
+                pool, excess, durs, total=total, floor=floor)
             if sum(durs[x["unitId"]] for x in picks) >= excess:
                 drop_ids = {u["unitId"] for u in picks}
                 dropped = [u for u in chosen if u["unitId"] in drop_ids]
+                for x in dropped:
+                    x["dropAlternatives"] = considered
+                    x["dropReason"] = (
+                        "超硬上限 %.2fs；按价值分牺牲最低的可丢组"
+                        % excess)
                 chosen = [u for u in chosen if u["unitId"] not in drop_ids]
                 return chosen, dropped
     order = sorted(removable, key=lambda u: (round(durs[u["unitId"]], 3),
@@ -1432,6 +1678,11 @@ def _fit_budget(chosen, target, hook_id="", ending_id="", protect=None,
         picks = options[0]
     drop_ids = {u["unitId"] for u in picks}
     dropped = [u for u in chosen if u["unitId"] in drop_ids]
+    for x in dropped:
+        x["dropReason"] = ("可丢弃层级不足，按最小超额裁剪"
+                           if not has_tiers
+                           else "无层级信息，按最小超额裁剪")
+        x["dropAlternatives"] = []
     chosen = [u for u in chosen if u["unitId"] not in drop_ids]
     return chosen, dropped
 
@@ -1609,6 +1860,145 @@ def _build_segments(units, role_map, source_id, source_path):
     return rows
 
 
+def _merge_contiguous_segments(segments):
+    """把真正首尾相接、同一叙事线程的片段合成一段。
+
+    只合并 source 上 gap≈0（<=1ms）且 thread 相同的片段：不改变总时长，
+    不跨话题，不引入额外画面。时间上不连续的片段只做事件级组接，
+    绝不为了“段数少”把中间内容拼进来。
+    """
+    rows = [dict(s) for s in (segments or [])]
+    if len(rows) < 2:
+        return rows
+    out = [rows[0]]
+    for cur in rows[1:]:
+        prev = out[-1]
+        gap = float(cur.get("sourceStart") or 0) - float(
+            prev.get("sourceEnd") or 0)
+        same_thread = (str((prev.get("evidence") or {}).get("thread") or "")
+                       and (prev.get("evidence") or {}).get("thread")
+                       == (cur.get("evidence") or {}).get("thread"))
+        same_group = (prev.get("groupId") and prev.get("groupId")
+                      == cur.get("groupId"))
+        if (abs(gap) <= 0.001 and (same_thread or same_group)
+                and prev.get("sourceId") == cur.get("sourceId")):
+            prev["sourceEnd"] = cur.get("sourceEnd")
+            prev["eventIds"] = list(dict.fromkeys(
+                (prev.get("eventIds") or []) + (cur.get("eventIds") or [])))
+            prev["linkedEvents"] = [x for x in prev["eventIds"]
+                                    if x != prev.get("eventId")]
+            prev["importance"] = max(float(prev.get("importance") or 0),
+                                     float(cur.get("importance") or 0))
+            prev["confidence"] = max(float(prev.get("confidence") or 0),
+                                     float(cur.get("confidence") or 0))
+            prev["reason"] = ((str(prev.get("reason") or "") + " / "
+                               + str(cur.get("reason") or ""))[:300])
+            ev = prev.setdefault("evidence", {})
+            cev = cur.get("evidence") or {}
+            ev["quotes"] = list(dict.fromkeys(
+                (ev.get("quotes") or []) + (cev.get("quotes") or [])))[:6]
+            ev["persons"] = list(dict.fromkeys(
+                (ev.get("persons") or []) + (cev.get("persons") or [])))
+            prev["mergedFrom"] = list(dict.fromkeys(
+                (prev.get("mergedFrom") or [prev.get("segmentId")])
+                + [cur.get("segmentId")]))
+        else:
+            out.append(cur)
+    # 时间线必须连续：按合并后的实际时长重排。
+    cursor = 0.0
+    for i, s in enumerate(out, 1):
+        dur = float(s.get("sourceEnd") or 0) - float(s.get("sourceStart") or 0)
+        s["segmentId"] = "s%d" % i
+        s["timelineStart"] = round(cursor, 3)
+        s["timelineEnd"] = round(cursor + dur, 3)
+        cursor += dur
+    return out
+
+
+def _annotate_narrative(segments):
+    """给片段挂叙事事件 id：同一 thread 的连续片段属于同一事件。
+
+    不合并媒体，只建立事件级组接关系，供报告、审计和后续剪辑使用。
+    """
+    groups = []
+    current = None
+    for s in segments or []:
+        thread = str((s.get("evidence") or {}).get("thread") or "")
+        key = thread or ("seg:" + str(s.get("segmentId")))
+        start = float(s.get("sourceStart") or 0)
+        prev_end = (float(s.get("sourceEnd") or 0)
+                    if current and current["segments"] else None)
+        if (current is not None and current["key"] == key
+                and prev_end is not None
+                and start - current["lastEnd"] <= 120.0):
+            current["segments"].append(s.get("segmentId"))
+            current["lastEnd"] = float(s.get("sourceEnd") or 0)
+        else:
+            current = {"key": key, "thread": thread,
+                       "segments": [s.get("segmentId")],
+                       "start": start,
+                       "lastEnd": float(s.get("sourceEnd") or 0)}
+            groups.append(current)
+    for i, g in enumerate(groups, 1):
+        g["id"] = "nev%03d" % i
+        g["start"] = round(g["start"], 3)
+        g["end"] = round(g["lastEnd"], 3)
+        g.pop("lastEnd", None)
+        g.pop("key", None)
+        for idx, sid in enumerate(g["segments"], 1):
+            seg = next((x for x in segments if x.get("segmentId") == sid),
+                       None)
+            if seg is not None:
+                seg["narrativeEventId"] = g["id"]
+                seg["narrativeIndex"] = idx
+    for g in groups:
+        g["segments"] = [x for x in g["segments"] if x]
+        g["segmentCount"] = len(g["segments"])
+        g["seconds"] = round(sum(
+            float(s.get("sourceEnd") or 0) - float(s.get("sourceStart") or 0)
+            for s in segments if s.get("narrativeEventId") == g["id"]), 3)
+    return groups
+
+
+def _narrative_metrics(segments, groups):
+    segs = segments or []
+    groups = groups or []
+    total = sum(float(s.get("timelineEnd") or 0)
+                - float(s.get("timelineStart") or 0) for s in segs)
+    short = sum(1 for s in segs
+                if float(s.get("timelineEnd") or 0)
+                - float(s.get("timelineStart") or 0) < 3.0)
+    isolated = 0
+    incomplete = 0
+    for g in groups:
+        rows = [s for s in segs
+                if s.get("narrativeEventId") == g.get("id")]
+        if len(rows) == 1:
+            arc = str((rows[0].get("evidence") or {}).get("arcRole") or "")
+            prev_thread = None
+            nxt_thread = None
+            idx = segs.index(rows[0])
+            if idx > 0:
+                prev_thread = (segs[idx - 1].get("evidence") or {}).get("thread")
+            if idx + 1 < len(segs):
+                nxt_thread = (segs[idx + 1].get("evidence") or {}).get("thread")
+            if ((prev_thread != g.get("thread"))
+                    and (nxt_thread != g.get("thread"))):
+                isolated += 1
+            if arc in ("提出问题", "铺垫", "冲突"):
+                incomplete += 1
+    return {
+        "segments": len(segs),
+        "narrativeEvents": len(groups),
+        "avgSegmentSeconds": round(total / len(segs), 3) if segs else 0.0,
+        "avgEventSeconds": round(total / len(groups), 3) if groups else 0.0,
+        "shortSegments": short,
+        "isolatedSegments": isolated,
+        "incompleteDialogues": incomplete,
+        "fragmentation": round(len(segs) / len(groups), 3) if groups else 0.0,
+    }
+
+
 def _plan_id(source_id, target, style, segments, extra):
     raw = "|".join([str(source_id), "%.1f" % target, style, str(extra or ""),
                     ",".join("%s:%.2f-%.2f" % (s["eventId"], s["sourceStart"], s["sourceEnd"])
@@ -1748,8 +2138,10 @@ def _load_decision_cache(out_dir, input_sha, expected_keys, target, style,
     if obj.get("params") != _cache_params(target, style, extra):
         return None
     calls = obj.get("calls") or {}
-    if not calls or set(calls.keys()) != set(expected_keys):
+    if not calls:
         return None
+    # 第107轮：补齐调用是动态产生的，缓存里可能多出 *-fillN。
+    # 只要基础块齐全就允许复用；补不补由本次实际漏答决定。
     for k in expected_keys:
         if not isinstance(calls.get(k), dict) or not calls[k].get("raw"):
             return None
@@ -1866,7 +2258,9 @@ def _apply_cleanup_units(chosen, cuts, protect_ids, audit, keep_whole=None):
     protect_ids = set(protect_ids or ())
     keep_whole = set(keep_whole or ())
     out, applied, skipped_core, skipped_unsafe = [], 0, 0, 0
+    shrunk_pauses = 0
     removed = 0.0
+    hits = []
     for u in chosen:
         if u.get("cleanupApplied") or not cuts:
             out.append(u)
@@ -1885,9 +2279,22 @@ def _apply_cleanup_units(chosen, cuts, protect_ids, audit, keep_whole=None):
         core = (base in protect_ids or u.get("contextTier") in ("core", "setup")
                 or u.get("narrativeCore"))
         if core:
-            keep = [c for c in relevant if c.get("kind") == "pause"]
-            if len(keep) != len(relevant):
-                skipped_core += len(relevant) - len(keep)
+            # 核心/必要前置不删台词；停顿也不整段删，只缩短一半，
+            # 保留人物呼吸和表演节奏（第107轮）。
+            keep = []
+            for c in relevant:
+                if c.get("kind") != "pause":
+                    skipped_core += 1
+                    continue
+                dur = float(c.get("end") or 0) - float(c.get("start") or 0)
+                if dur < 0.4:
+                    skipped_core += 1
+                    continue
+                c2 = dict(c)
+                c2["start"] = round(float(c["start"]) + dur * 0.25, 3)
+                c2["end"] = round(float(c["end"]) - dur * 0.25, 3)
+                c2["shrunkPause"] = True
+                keep.append(c2)
             relevant = keep
         if not relevant:
             out.append(u)
@@ -1904,6 +2311,7 @@ def _apply_cleanup_units(chosen, cuts, protect_ids, audit, keep_whole=None):
             out.append(u)
             continue
         applied += len(hits)
+        shrunk_pauses += sum(1 for c in hits if c.get("shrunkPause"))
         removed += removed_here
         reasons = sorted({r for c in hits for r in (c.get("reasons") or
                                                     [c.get("kind") or ""]) if r})
@@ -1933,6 +2341,7 @@ def _apply_cleanup_units(chosen, cuts, protect_ids, audit, keep_whole=None):
                              + skipped_core,
         "skippedUnsafe": int(audit.get("skippedUnsafe") or 0)
                          + skipped_unsafe,
+        "shrunkPauses": int(audit.get("shrunkPauses") or 0) + shrunk_pauses,
         "pieces": len(out),
     })
     return out
@@ -2211,6 +2620,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         "candidateCuts": len(cleanup_res.get("cuts") or []),
         "appliedCuts": 0, "removedSeconds": 0.0,
         "skippedCoreSpeech": 0, "skippedUnsafe": 0,
+        "shrunkPauses": 0,
         "byReason": {}, "pieces": 0,
     }
     if cleanup_res.get("ok"):
@@ -2287,11 +2697,18 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         "mustKeepSeconds": round(must_keep, 3),
         "compressibleSeconds": round(max(0.0, pre_fit_seconds - must_keep), 3),
         "dropped": [{
-            "unitId": x["unitId"], "type": x.get("type"),
+            "unitId": x["unitId"],
+            "eventId": x.get("eventId"),
+            "type": x.get("type"),
+            "tier": x.get("contextTier") or "unknown",
             "start": x.get("start"), "end": x.get("end"),
             "seconds": round(_dur(x), 2),
+            "duration": round(_dur(x), 3),
             "importance": round(float(x.get("importance") or 0), 3),
-            "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）",
+            "valueScore": _value_score(x),
+            "reason": x.get("dropReason")
+            or "超出硬上限，按价值分牺牲最低的可丢组（不切碎事件）",
+            "alternativesConsidered": x.get("dropAlternatives") or [],
         } for x in dropped],
         "compressed": [{
             "unitId": x["unitId"], "type": x.get("type"),
@@ -2311,6 +2728,19 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         budget_report["overrunReason"] = (
             "裁剪后低于目标下限：宁可短，也不拿低价值内容或切碎事件凑时长")
     segments = _build_segments(chosen, per, m.get("id") or "", resolved)
+    segments = _merge_contiguous_segments(segments)
+    narrative_groups = _annotate_narrative(segments)
+    narrative_metrics = _narrative_metrics(segments, narrative_groups)
+    # 合并只发生在 gap≈0 的连续片段上，正常不会改总时长；这里仍以
+    # 实际时间线为准，避免任何边界误差让校验和导出对不上。
+    seg_total = round(sum(float(s.get("timelineEnd") or 0)
+                          - float(s.get("timelineStart") or 0)
+                          for s in segments), 3)
+    if abs(seg_total - total) > 0.01:
+        total = seg_total
+        budget_report["final"] = total
+        budget_report["deviationPct"] = (
+            round((total - target) / target * 100, 1) if target else 0.0)
     plan_id = _plan_id(m.get("id"), target, style, segments, extra)
     cache_used = bool(cache_hit and llm_calls
                       and all(c.get("replayed") for c in llm_calls))
@@ -2386,7 +2816,16 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
                           "llmUsed": False}
     contract_audit.setdefault("candidates", len(kept))
     contract_audit.setdefault("uncoveredCount", 0)
+    contract_audit.setdefault("initialMissing", 0)
+    contract_audit.setdefault("filledByLlm", 0)
+    contract_audit.setdefault("modelOmitted", 0)
+    contract_audit.setdefault("fillCalls", 0)
     contract_audit.setdefault("cutKinds", {})
+    if contract_audit.get("modelOmitted"):
+        warnings.append(
+            "定向补齐后仍有 %d 个候选没有得到模型明确判断"
+            "（model_omitted，未伪装成已决定；明细见 contract.completion）"
+            % int(contract_audit.get("modelOmitted") or 0))
     if contract_audit.get("violations"):
         warnings.append(
             "取舍契约未完全满足：%d 项（按 keep 优先归一，未覆盖候选仍可被"
@@ -2405,6 +2844,9 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     contract_audit["cutRespected"] = all(
         (x.get("baseUnitId") or x["unitId"]) not in cut_ids for x in chosen)
     contract_audit["finalSegments"] = len(segments)
+    contract_audit["narrativeEvents"] = narrative_metrics.get("narrativeEvents")
+    contract_audit["avgSegmentSeconds"] = narrative_metrics.get(
+        "avgSegmentSeconds")
     contract_audit["finalSeconds"] = total
     contract_audit["cacheHit"] = cache_used
     contract_audit["cleanupAppliedCuts"] = cleanup_audit.get("appliedCuts")
@@ -2439,6 +2881,15 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
             "explicitKept": contract_audit.get("explicitKept"),
             "explicitCut": contract_audit.get("explicitCut"),
             "uncovered": contract_audit.get("uncoveredCount"),
+            "initialMissing": contract_audit.get("initialMissing"),
+            "filledByLlm": contract_audit.get("filledByLlm"),
+            "modelOmitted": contract_audit.get("modelOmitted"),
+            "fillCalls": contract_audit.get("fillCalls"),
+            "narrativeEvents": narrative_metrics.get("narrativeEvents"),
+            "avgSegmentSeconds": narrative_metrics.get("avgSegmentSeconds"),
+            "isolatedSegments": narrative_metrics.get("isolatedSegments"),
+            "incompleteDialogues":
+                narrative_metrics.get("incompleteDialogues"),
             "antecedentsAdded": len(antecedents_added),
             "orphanAntecedentsPruned": len(orphan_antecedents),
             "takeGroups": len(take_groups_found),
@@ -2464,6 +2915,8 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
             "truncated": False,
         },
         "segments": segments,
+        "narrative": dict(narrative_metrics,
+                          groups=narrative_groups[:60]),
         "budget": budget_report,
         "contract": contract_audit,
         "decisionInputSha256": input_sha,
@@ -2494,7 +2947,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     if (use_llm and llm_used and replay is None and not cache_used
             and llm_calls):
         calls_map = {c.get("key") or "single": c for c in llm_calls}
-        if set(calls_map.keys()) == set(expected_keys):
+        if set(expected_keys) <= set(calls_map.keys()):
             saved = _save_decision_cache(
                 store, input_sha, _cache_params(target, style, extra),
                 calls_map, plan, generation)

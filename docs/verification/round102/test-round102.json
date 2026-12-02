@@ -165,7 +165,7 @@
   {
    "name": "同一模型响应 → 3 次方案指纹一致",
    "ok": true,
-   "detail": "['72d7c4385be3b131f22ebcc0cdf2d3499faed918', '72d7c4385be3b131f22ebcc0cdf2d3499faed918', '72d7c4385be3b131f22ebcc0cdf2d3499faed918']"
+   "detail": "['a9bca56096217cf8c53e5dddf70961fb428e43c5', 'a9bca56096217cf8c53e5dddf70961fb428e43c5', 'a9bca56096217cf8c53e5dddf70961fb428e43c5']"
   },
   {
    "name": "同一模型响应 → 3 次时间线逐段一致",
@@ -180,7 +180,7 @@
   {
    "name": "复用命中写进方案 decision.cacheHit",
    "ok": true,
-   "detail": "{'snapshotVersion': 'r106.1', 'promptVersion': 'r106.2', 'inputSha256': '5342694bddd8642dc9bfa4bfc0b17385cf1bd6bdb1035a32169a156e9cd1f5bd', 'reuseEnabled': True, 'cacheHit': True, 'cacheGeneration': 2, 'cacheSaved': '', 'callKeys': ['single'], 'promptSha1': {'single': '5d13c2a7fbab76d6'}, 'rawSha1': {'single': 'f32782c7ce679910'}}"
+   "detail": "{'snapshotVersion': 'r107.1', 'promptVersion': 'r107.1', 'inputSha256': '48743af43952306f2c34669b3c5ac9ffe5170e99207f2bade48502773aeefe2a', 'reuseEnabled': True, 'cacheHit': True, 'cacheGeneration': 2, 'cacheSaved': '', 'callKeys': ['single'], 'promptSha1': {'single': '5d13c2a7fbab76d6'}, 'rawSha1': {'single': 'f32782c7ce679910'}}"
   },
   {
    "name": "成片时长不低于目标 85%",
@@ -230,7 +230,7 @@
   {
    "name": "重新生成不覆盖输入指纹",
    "ok": true,
-   "detail": "('5342694bddd8642dc9bfa4bfc0b17385cf1bd6bdb1035a32169a156e9cd1f5bd', '5342694bddd8642dc9bfa4bfc0b17385cf1bd6bdb1035a32169a156e9cd1f5bd')"
+   "detail": "('48743af43952306f2c34669b3c5ac9ffe5170e99207f2bade48502773aeefe2a', '48743af43952306f2c34669b3c5ac9ffe5170e99207f2bade48502773aeefe2a')"
   },
   {
    "name": "对照能识别时间线差异",

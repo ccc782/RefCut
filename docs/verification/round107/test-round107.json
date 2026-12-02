@@ -1,0 +1,151 @@
+{
+ "total": 29,
+ "pass": 29,
+ "results": [
+  {
+   "name": "漏答识别只报未决 id",
+   "ok": true,
+   "detail": "['u2']"
+  },
+  {
+   "name": "keep+cut 覆盖后无漏答",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "补齐只追加新 keep，不重复",
+   "ok": true,
+   "detail": "['u1', 'u2', 'u4']"
+  },
+  {
+   "name": "补齐 cut 去重且不与 keep 冲突",
+   "ok": true,
+   "detail": "['u3', 'u5']"
+  },
+  {
+   "name": "补齐不覆盖原 hook",
+   "ok": true,
+   "detail": "u1"
+  },
+  {
+   "name": "首块漏答触发 fill1 且只补一次",
+   "ok": true,
+   "detail": "['chunk001', 'chunk001-fill1', 'chunk002', 'chunk002-fill1']"
+  },
+  {
+   "name": "补齐后本块不再漏答",
+   "ok": true,
+   "detail": "{'version': 'refcut.cut-contract.v1', 'strict': False, 'candidates': 100, 'decided': 100, 'explicitKept': 100, 'explicitCut': 0, 'keepSeconds': 100.0, 'uncoveredCount': 0, 'duplicateCount': 0, 'cutKinds': {}, 'replacementCuts': 0, 'chunks': 2, 'violations': 0, 'errors': [], 'uncoveredIds': [], 'completion': [{'chunk': 1, 'candidates': 60, 'initialMissing': 50, 'filled': 50, 'rounds': [{'round': 1,"
+  },
+  {
+   "name": "补齐不重复请求已完成块",
+   "ok": true,
+   "detail": "['chunk001', 'chunk001-fill1', 'chunk002', 'chunk002-fill1']"
+  },
+  {
+   "name": "补齐轮次和数量入账",
+   "ok": true,
+   "detail": "[{'chunk': 1, 'candidates': 60, 'initialMissing': 50, 'filled': 50, 'rounds': [{'round': 1, 'requested': 50, 'filled': 50, 'remaining': 0, 'key': 'chunk001-fill1', 'error': ''}], 'finalMissing': 0}, {'chunk': 2, 'candidates': 40, 'initialMissing': 30, 'filled': 30, 'rounds': [{'round': 1, 'requested': 30, 'filled': 30, 'remaining': 0, 'key': 'chunk002-fill1', 'error': ''}], 'finalMissing': 0}]"
+  },
+  {
+   "name": "补齐失败如实记 model_omitted",
+   "ok": true,
+   "detail": "80"
+  },
+  {
+   "name": "全 cut 补齐不被 keep_empty 丢弃",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "全 cut 的删除决定完整保留",
+   "ok": true,
+   "detail": "['u1', 'u2']"
+  },
+  {
+   "name": "离线重放缺 fill 记录也不联网",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "重放缺补齐记录标记 omitted",
+   "ok": true,
+   "detail": "59"
+  },
+  {
+   "name": "缓存允许额外 fill 调用",
+   "ok": true,
+   "detail": "['schema', 'inputSha256', 'params', 'generation', 'createdAt', 'rawSetSha1', 'calls', 'planId', 'result']"
+  },
+  {
+   "name": "缓存仍要求基础块齐全",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "高价值笑点优先于低价值上下文保留",
+   "ok": true,
+   "detail": "['uHook', 'uEnd', 'uLaugh', 'uLow', 'uSetup']"
+  },
+  {
+   "name": "删除项带价值分与备选记录",
+   "ok": true,
+   "detail": "['超硬上限 47.00s；按价值分牺牲最低的可丢组', '超硬上限 47.00s；按价值分牺牲最低的可丢组']"
+  },
+  {
+   "name": "预算不低于目标 85%",
+   "ok": true,
+   "detail": "95.0"
+  },
+  {
+   "name": "为守住下限不牺牲高价值笑点",
+   "ok": true,
+   "detail": "['h', 'e', 'L', 'B']"
+  },
+  {
+   "name": "优先牺牲两段低价值上下文",
+   "ok": true,
+   "detail": "['h', 'e', 'L', 'B']"
+  },
+  {
+   "name": "价值分不只看 importance",
+   "ok": true,
+   "detail": "(0.63, 0.95)"
+  },
+  {
+   "name": "同线程首尾相接合并",
+   "ok": true,
+   "detail": "[('s1', 0, 10), ('s2', 10, 15), ('s3', 15.2, 20)]"
+  },
+  {
+   "name": "不同线程即使相接也不合并",
+   "ok": true,
+   "detail": "(10, 15)"
+  },
+  {
+   "name": "有间隔的片段不合并",
+   "ok": true,
+   "detail": "15.2"
+  },
+  {
+   "name": "同一线程归为一个叙事事件",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "叙事指标输出段数/事件数/均值",
+   "ok": true,
+   "detail": "{'segments': 3, 'narrativeEvents': 2, 'avgSegmentSeconds': 10.0, 'avgEventSeconds': 15.0, 'shortSegments': 0, 'isolatedSegments': 1, 'incompleteDialogues': 1, 'fragmentation': 1.5}"
+  },
+  {
+   "name": "孤立提问计入不完整对话",
+   "ok": true,
+   "detail": "{'segments': 3, 'narrativeEvents': 2, 'avgSegmentSeconds': 10.0, 'avgEventSeconds': 15.0, 'shortSegments': 0, 'isolatedSegments': 1, 'incompleteDialogues': 1, 'fragmentation': 1.5}"
+  },
+  {
+   "name": "核心停顿只缩短一半",
+   "ok": true,
+   "detail": "{'byReason': {'pause': 1}, 'appliedCuts': 1, 'removedSeconds': 1.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 0, 'shrunkPauses': 1, 'pieces': 2}"
+  }
+ ]
+}

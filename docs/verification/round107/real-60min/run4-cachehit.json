@@ -1,0 +1,13 @@
+{
+ "tag": "real-60min",
+ "compareRun": "run3",
+ "cacheHit": true,
+ "cacheGeneration": 7,
+ "modelCalls": 0,
+ "planId": "p_3adad8f403a4",
+ "prevPlanId": "p_3adad8f403a4",
+ "fingerprintSame": true,
+ "segmentsSame": true,
+ "duration": 323.133,
+ "validationOk": true
+}

@@ -1,0 +1,179 @@
+{
+ "tag": "real-60min",
+ "run": 1,
+ "time": "2026-12-02 19:57:53",
+ "planId": "p_ed02d2283dc4",
+ "target": 300.0,
+ "duration": 288.77,
+ "deviation": -11.23,
+ "segments": 15,
+ "keptEventIds": [
+  "e42",
+  "e27",
+  "e40",
+  "e50",
+  "e108",
+  "e114",
+  "e164",
+  "e177",
+  "e178",
+  "e181",
+  "e183",
+  "e188",
+  "e195",
+  "e197",
+  "e224"
+ ],
+ "cacheHit": false,
+ "cacheGeneration": 4,
+ "decisionInputSha256": "d8265ef09d3ce0410f7fa327c27911f03ef936a18499d076e6487883715c6457",
+ "promptVersion": "r107.1",
+ "callKeys": [
+  "chunk001",
+  "chunk002",
+  "chunk003",
+  "chunk003-fill1",
+  "chunk003-fill2"
+ ],
+ "modelCalls": 6,
+ "completion": {
+  "initialMissing": 16,
+  "filledByLlm": 16,
+  "modelOmitted": 0,
+  "fillCalls": 2,
+  "chunks": [
+   {
+    "chunk": 1,
+    "candidates": 60,
+    "initialMissing": 0,
+    "filled": 0,
+    "rounds": [],
+    "finalMissing": 0
+   },
+   {
+    "chunk": 2,
+    "candidates": 60,
+    "initialMissing": 0,
+    "filled": 0,
+    "rounds": [],
+    "finalMissing": 0
+   },
+   {
+    "chunk": 3,
+    "candidates": 33,
+    "initialMissing": 16,
+    "filled": 16,
+    "rounds": [
+     {
+      "round": 1,
+      "requested": 16,
+      "filled": 8,
+      "remaining": 8,
+      "key": "chunk003-fill1",
+      "error": ""
+     },
+     {
+      "round": 2,
+      "requested": 8,
+      "filled": 8,
+      "remaining": 0,
+      "key": "chunk003-fill2",
+      "error": ""
+     }
+    ],
+    "finalMissing": 0
+   }
+  ]
+ },
+ "narrative": {
+  "events": 13,
+  "segments": 15,
+  "avgSegmentSeconds": 19.251,
+  "avgEventSeconds": 22.213,
+  "shortSegments": 0,
+  "isolatedSegments": 0,
+  "incompleteDialogues": 2,
+  "fragmentation": 1.154
+ },
+ "cleanup": {
+  "ok": true,
+  "error": "",
+  "stats": {
+   "pages": 21,
+   "semanticUnits": 640,
+   "candidates": 602,
+   "accepted": 439,
+   "rejected": 157,
+   "cuts": 282,
+   "cutSeconds": 496.783,
+   "byReason": {
+    "filler": 214,
+    "pause": 52,
+    "stutter": 136,
+    "retake": 36,
+    "discourse_marker": 1
+   }
+  },
+  "protectedRanges": 0,
+  "candidateCuts": 282,
+  "appliedCuts": 1,
+  "removedSeconds": 16.47,
+  "skippedCoreSpeech": 16,
+  "skippedUnsafe": 0,
+  "shrunkPauses": 1,
+  "byReason": {
+   "filler": 1,
+   "pause": 1,
+   "retake": 1
+  },
+  "pieces": 15
+ },
+ "coverage": {
+  "coveragePct": 9.8,
+  "counts": {
+   "llm_cut:low_value": 66,
+   "llm_cut:duplicate": 7,
+   "not_selected": 26,
+   "llm_cut:context_only": 18,
+   "llm_cut:filler": 17,
+   "llm_cut:repeat": 4
+  }
+ },
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "checks": {
+   "segmentsPositive": true,
+   "timelineContinuous": true,
+   "cutRespected": true,
+   "hookPresent": true,
+   "endingPresent": true,
+   "precedenceComplete": true,
+   "overHardLimit": false,
+   "underTarget85": false,
+   "protectedIntact": true,
+   "candidateIdsValid": true
+  },
+  "precedenceMissing": [],
+  "hardLimit": 324.0,
+  "total": 288.77
+ },
+ "budget": {
+  "target": 300.0,
+  "hardLimit": 324.0,
+  "predicted": 288.77,
+  "beforeCleanup": 305.24,
+  "afterCleanup": 288.77,
+  "cleanupRemovedSeconds": 16.47,
+  "final": 288.77,
+  "deviationPct": -3.7,
+  "mustKeepSeconds": 37.92,
+  "compressibleSeconds": 250.85,
+  "dropped": [],
+  "compressed": [],
+  "overrunReason": ""
+ },
+ "elapsedSeconds": 49.77,
+ "recordPath": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\plans\\p_ed02d2283dc4.decision.json",
+ "recordCopy": "C:\\CLuda\\RefCut\\docs\\verification\\round107\\real-60min\\run1-decision.json"
+}

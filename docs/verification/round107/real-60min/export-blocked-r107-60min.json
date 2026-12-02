@@ -1,0 +1,60 @@
+{
+ "planId": "p_3adad8f403a4",
+ "plan": "run3-plan.json",
+ "video": "C:\\RefCutTest\\v60.mp4",
+ "status": "BLOCKED",
+ "testedAt": "2026-12-02 21:44:51",
+ "checksBeforeExport": {
+  "passed": 7,
+  "total": 7,
+  "items": [
+   "方案落地",
+   "V1 片段数=方案段数",
+   "多轨结构保留",
+   "时间线时长=方案时长",
+   "保存重开片段数一致",
+   "重开 planId/eventId 仍在",
+   "重开时长一致"
+  ]
+ },
+ "attempts": [
+  {
+   "id": 1,
+   "note": "与 4 分钟导出并行执行",
+   "result": "FAIL",
+   "error": "RuntimeError: [fc#0] Error while filtering: Cannot allocate memory / moov atom not found",
+   "outputBytes": 0
+  },
+  {
+   "id": 2,
+   "note": "单独执行 run3 方案",
+   "result": "KILLED_AFTER_25MIN",
+   "ffmpegReadTransferBytes": 6680289727,
+   "ffmpegWriteTransferBytes": 73,
+   "pageFileUsageBytes": 18162180096,
+   "outputBytes": 0
+  },
+  {
+   "id": 3,
+   "note": "单独执行 run1 方案（15 段）",
+   "result": "KILLED_AFTER_2MIN",
+   "ffmpegWriteTransferBytes": 0,
+   "pageFileUsageBytes": 8728707072,
+   "outputBytes": 0,
+   "cpuDeltaSeconds": 167,
+   "wallSeconds": 60
+  }
+ ],
+ "diagnosis": {
+  "observed": "ffmpeg 持续解码（CPU 约 3 核）但输出文件 0 字节；进程提交内存涨到 8.5–17.7GB，写入计数约 0。",
+  "cause": "render.py 的每条 V2 推拉/叠层输入用 setpts=PTS+start/TB 把 PTS 直接推到时间线位置；overlay 的 framesync 在等待该输入首帧期间持续缓存基础画面。偏移越大，缓存越大，最终吃满内存并停止出帧。4 分钟素材偏移小，未触发。",
+  "notFixedThisRound": "render.py 属于导出管线，本轮范围是决策层；未在本轮改动，避免影响已验收的预览/导出契约。",
+  "proposedFix": "对叠层输入改用 tpad=start_duration=<offset>:color=black@0 + setpts=PTS-STARTPTS 生成透明前导帧；或先把每段时间线预剪成临时文件再 concat，避免 framesync 缓存。修复后需重跑 4min/60min 导出回归。"
+ },
+ "evidenceFiles": [
+  "export-run.log",
+  "export-run.err.log",
+  "export-run1.log",
+  "export-run1.err.log"
+ ]
+}

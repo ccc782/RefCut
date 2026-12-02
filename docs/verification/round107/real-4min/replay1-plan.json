@@ -1,0 +1,643 @@
+{
+ "schema": "refcut.edit-decision/1",
+ "planId": "p_25f5275c6795",
+ "sourceId": "b78cbdde15fa",
+ "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "sourceName": "clip_talk_4min.mp4",
+ "sourceDuration": 245.659,
+ "targetDuration": 120.0,
+ "style": "variety",
+ "engine": "rules+llm",
+ "createdAt": "2026-12-02 19:57:01",
+ "summary": {
+  "segments": 4,
+  "duration": 109.499,
+  "target": 120.0,
+  "eventCount": 15,
+  "candidateCount": 7,
+  "unitsTotal": 7,
+  "lowConfidence": 0,
+  "recallCandidates": 0,
+  "poolSeconds": 193.5,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitKept": 4,
+  "explicitCut": 3,
+  "uncovered": 0,
+  "initialMissing": 0,
+  "filledByLlm": 0,
+  "modelOmitted": 0,
+  "fillCalls": 0,
+  "narrativeEvents": 3,
+  "avgSegmentSeconds": 27.375,
+  "isolatedSegments": 2,
+  "incompleteDialogues": 1,
+  "antecedentsAdded": 0,
+  "orphanAntecedentsPruned": 0,
+  "takeGroups": 0,
+  "takeCollapsed": 0,
+  "cacheHit": false,
+  "cleanupRemovedSeconds": 0.0,
+  "coveragePct": 57.1,
+  "validationOk": true,
+  "llmNote": "总时长约101.4s（25.1+5.7+46.2+32.5），低于120s目标但符合±15%下限（90s）。节奏设计为：铺垫澄清 -> 核心互怼冲突 -> 短笑点调节（可选，若删则更紧凑）-> 身份坦白收尾。为保证叙事完整，保留了最强冲突u528931bc8f及其必要前置u492ddfa26c。"
+ },
+ "coverage": {
+  "analyzedWindows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "pendingWindows": [],
+  "failedWindows": [],
+  "windowsTotal": 9,
+  "windowsAnalyzed": 9,
+  "allWindows": 9,
+  "skippedSilentWindows": [],
+  "coverageRatio": 1.0,
+  "coveredSeconds": 245.66,
+  "totalSeconds": 245.66,
+  "analyzedRanges": [
+   {
+    "start": 0.0,
+    "end": 245.66,
+    "seconds": 245.66
+   }
+  ],
+  "unprocessedRanges": [],
+  "partial": false,
+  "complete": true,
+  "reason": "",
+  "budgetLimited": false,
+  "note": "所有含语音的窗口都已分析",
+  "silentWindows": []
+ },
+ "analysisComplete": true,
+ "coverageLimited": false,
+ "candidatePool": {
+  "events": 15,
+  "units": 7,
+  "scored": 7,
+  "sentToLlm": 7,
+  "mode": "single",
+  "truncated": false
+ },
+ "segments": [
+  {
+   "segmentId": "s1",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e1",
+   "eventIds": [
+    "e1"
+   ],
+   "linkedEvents": [],
+   "groupId": "g1",
+   "sourceStart": 0.0,
+   "sourceEnd": 25.08,
+   "timelineStart": 0.0,
+   "timelineEnd": 25.08,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "开场",
+   "reason": "核心铺垫，确立'水谷电竞全是剧本'的话题及澄清售后的前提，后续所有冲突均基于此展开，必须保留以保障叙事完整性。",
+   "importance": 0.5,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本",
+     "然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱",
+     "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以"
+    ],
+    "visual": [
+     "画面00:01-00:08，右侧男子边说边做手势"
+    ],
+    "persons": [],
+    "who": [
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "arcRole": "提出问题",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.0,
+     "info": 0.9,
+     "narrative": 0.8,
+     "person": 0.5,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {},
+   "cleanup": {},
+   "narrativeEventId": "nev001",
+   "narrativeIndex": 1
+  },
+  {
+   "segmentId": "s2",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e3",
+   "eventIds": [
+    "e3"
+   ],
+   "linkedEvents": [],
+   "groupId": "g2",
+   "sourceStart": 25.36,
+   "sourceEnd": 31.12,
+   "timelineStart": 25.08,
+   "timelineEnd": 30.84,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "笑点",
+   "reason": "紧接开场后的轻快调侃，利用'2块钱'作为笑点调节节奏，增加趣味性，时长短且重要度适中，适合穿插在冲突之前或之后作为缓冲。",
+   "importance": 0.64,
+   "confidence": 0.8,
+   "evidence": {
+    "quotes": [
+     "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对"
+    ],
+    "visual": [
+     "画面00:26，左侧男子明显张嘴大笑，表情愉悦"
+    ],
+    "persons": [
+     "P1"
+    ],
+    "who": [
+     "右侧戴眼镜男子",
+     "左侧黑衣短发男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.92,
+     "info": 0.25,
+     "narrative": 0.7,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "对不对两块也没刷对不对对对对",
+    "zoom": 1.0,
+    "sfx": "laugh"
+   },
+   "cleanup": {},
+   "narrativeEventId": "nev002",
+   "narrativeIndex": 1
+  },
+  {
+   "segmentId": "s3",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e5",
+   "eventIds": [
+    "e4",
+    "e2",
+    "e5",
+    "e7"
+   ],
+   "linkedEvents": [
+    "e4",
+    "e2",
+    "e7"
+   ],
+   "groupId": "g2",
+   "sourceStart": 50.0,
+   "sourceEnd": 96.16,
+   "timelineStart": 30.84,
+   "timelineEnd": 77.0,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "全片最高冲突点（重要度0.93），双方针对'剧本'进行连珠炮互怼，是综艺感最强的核心段落，需配合前置u492ddfa26c。",
+   "importance": 0.932,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "我订单了 所以这才是导致我来售后的原因",
+     "就是6500个钻石吗",
+     "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛"
+    ],
+    "visual": [
+     "左侧男子在01:01-01:13期间持续陈述，画面中表情相对平稳"
+    ],
+    "persons": [
+     "P1",
+     "P3"
+    ],
+    "who": [
+     "右侧戴眼镜男子",
+     "左侧黑衣男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.94,
+     "humor": 0.6,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "deep",
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "我订单了所以这才是导致我来售",
+    "zoom": 1.12,
+    "sfx": "hit"
+   },
+   "cleanup": {},
+   "narrativeEventId": "nev003",
+   "narrativeIndex": 1
+  },
+  {
+   "segmentId": "s4",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e15",
+   "eventIds": [
+    "e14",
+    "e15"
+   ],
+   "linkedEvents": [
+    "e14"
+   ],
+   "groupId": "g5",
+   "sourceStart": 213.16,
+   "sourceEnd": 245.659,
+   "timelineStart": 77.0,
+   "timelineEnd": 109.499,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "收尾",
+   "reason": "叙事闭环，通过店长身份的坦白和道歉（转述打手行为）将前面的'剧本/打手'指控落地为具体的纠纷结果，提供信息增量并结束话题。",
+   "importance": 0.698,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "以前有不好的体验给你道个歉",
+     "我是店长",
+     "第一时间对接到我下来的时候"
+    ],
+    "visual": [
+     "右侧男子身体前倾"
+    ],
+    "persons": [
+     "P3",
+     "P1"
+    ],
+    "who": [
+     "右侧戴眼镜黑发男子"
+    ],
+    "emotionType": "紧张",
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.62,
+     "humor": 0.0,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "deep",
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "以前有不好的体验给你道个歉",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {},
+   "narrativeEventId": "nev003",
+   "narrativeIndex": 2
+  }
+ ],
+ "narrative": {
+  "segments": 4,
+  "narrativeEvents": 3,
+  "avgSegmentSeconds": 27.375,
+  "avgEventSeconds": 36.5,
+  "shortSegments": 0,
+  "isolatedSegments": 2,
+  "incompleteDialogues": 1,
+  "fragmentation": 1.333,
+  "groups": [
+   {
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "segments": [
+     "s1"
+    ],
+    "start": 0.0,
+    "id": "nev001",
+    "end": 25.08,
+    "segmentCount": 1,
+    "seconds": 25.08
+   },
+   {
+    "thread": "",
+    "segments": [
+     "s2"
+    ],
+    "start": 25.36,
+    "id": "nev002",
+    "end": 31.12,
+    "segmentCount": 1,
+    "seconds": 5.76
+   },
+   {
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "segments": [
+     "s3",
+     "s4"
+    ],
+    "start": 50.0,
+    "id": "nev003",
+    "end": 245.659,
+    "segmentCount": 2,
+    "seconds": 78.659
+   }
+  ]
+ },
+ "budget": {
+  "target": 120.0,
+  "hardLimit": 129.6,
+  "predicted": 109.499,
+  "beforeCleanup": 109.499,
+  "afterCleanup": 109.499,
+  "cleanupRemovedSeconds": 0.0,
+  "final": 109.499,
+  "deviationPct": -8.8,
+  "mustKeepSeconds": 57.579,
+  "compressibleSeconds": 51.92,
+  "dropped": [],
+  "compressed": [],
+  "overrunReason": ""
+ },
+ "contract": {
+  "version": "refcut.cut-contract.v1",
+  "strict": false,
+  "candidates": 7,
+  "decided": 7,
+  "explicitKept": 4,
+  "explicitCut": 3,
+  "keepSeconds": 109.499,
+  "uncovered": [],
+  "uncoveredCount": 0,
+  "duplicateCount": 0,
+  "cutKinds": {
+   "duplicate": 1,
+   "context_only": 1,
+   "filler": 1
+  },
+  "replacementCuts": 0,
+  "sourceOrder": [
+   "u492ddfa26c",
+   "uc7969f2e8c",
+   "u528931bc8f",
+   "u7f6a97c78a"
+  ],
+  "completion": [
+   {
+    "chunk": 1,
+    "candidates": 7,
+    "initialMissing": 0,
+    "filled": 0,
+    "rounds": [],
+    "finalMissing": 0
+   }
+  ],
+  "initialMissing": 0,
+  "filledByLlm": 0,
+  "modelOmitted": 0,
+  "fillCalls": 0,
+  "llmUsed": true,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitlyCut": 3,
+  "antecedentsAdded": 0,
+  "orphanAntecedentsPruned": 0,
+  "antecedentCutOverrides": 0,
+  "takeGroups": 0,
+  "takeCollapsed": 0,
+  "takeGroupDetails": [],
+  "cutRespected": true,
+  "finalSegments": 4,
+  "narrativeEvents": 3,
+  "avgSegmentSeconds": 27.375,
+  "finalSeconds": 109.499,
+  "cacheHit": false,
+  "cleanupAppliedCuts": 0,
+  "cleanupRemovedSeconds": 0.0,
+  "coveragePct": 57.1,
+  "validationOk": true
+ },
+ "decisionInputSha256": "81a0f2d51fcfdc952426b992f70c3d48c046fa623d029f44da4a3340b23e23d4",
+ "decision": {
+  "snapshotVersion": "r107.1",
+  "promptVersion": "r107.1",
+  "inputSha256": "81a0f2d51fcfdc952426b992f70c3d48c046fa623d029f44da4a3340b23e23d4",
+  "reuseEnabled": true,
+  "cacheHit": false,
+  "cacheGeneration": 1,
+  "cacheSaved": "",
+  "callKeys": [
+   "single"
+  ],
+  "promptSha1": {
+   "single": "cf4eba1e5b44e7a0"
+  },
+  "rawSha1": {
+   "single": "615b35575c4c50ca"
+  }
+ },
+ "cleanup": {
+  "ok": true,
+  "error": "",
+  "stats": {
+   "pages": 2,
+   "semanticUnits": 26,
+   "candidates": 55,
+   "accepted": 47,
+   "rejected": 8,
+   "cuts": 21,
+   "cutSeconds": 24.914,
+   "byReason": {
+    "filler": 24,
+    "stutter": 15,
+    "retake": 7,
+    "pause": 1
+   }
+  },
+  "protectedRanges": 0,
+  "candidateCuts": 21,
+  "appliedCuts": 0,
+  "removedSeconds": 0.0,
+  "skippedCoreSpeech": 4,
+  "skippedUnsafe": 0,
+  "shrunkPauses": 0,
+  "byReason": {},
+  "pieces": 4
+ },
+ "coverageAudit": {
+  "candidates": 7,
+  "selected": 4,
+  "coveragePct": 57.1,
+  "uncoveredCount": 0,
+  "counts": {
+   "llm_cut:duplicate": 1,
+   "llm_cut:context_only": 1,
+   "llm_cut:filler": 1
+  },
+  "chosenTiers": {
+   "setup": 1,
+   "core": 3
+  },
+  "rows": [
+   {
+    "unitId": "u4f423341d7",
+    "eventId": "e9",
+    "start": 119.68,
+    "end": 161.84,
+    "type": "互怼",
+    "importance": 0.764,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "内容与u528931bc8f高度重合，均为关于'是否剧本'的互怼，但趣味性和冲突强度远低于u528931bc8f，且u528931bc8f已包含该叙事节点，故删除。"
+   },
+   {
+    "unitId": "ub1683a89d3",
+    "eventId": "e11",
+    "start": 170.56,
+    "end": 188.76,
+    "type": "调侃",
+    "importance": 0.681,
+    "contextTier": "optional",
+    "reason": "llm_cut:context_only",
+    "detail": "关于'狗都不去飘柔'的调侃虽有趣味，但属于次要支线话题，与主线的'水谷电竞澄清/打手纠纷'无关，且时长较长，挤占核心冲突空间，故删除。"
+   },
+   {
+    "unitId": "ue903e0f501",
+    "eventId": "e13",
+    "start": 189.52,
+    "end": 213.16,
+    "type": "调侃",
+    "importance": 0.669,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "作为u528931bc8f和u7f6a97c78a之间的过渡段，信息密度低（趣味0.60，信息0.87但多为重复确认），在预算紧张时可作为非核心上下文删除，不影响主线从冲突到收尾的逻辑。"
+   }
+  ]
+ },
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "checks": {
+   "segmentsPositive": true,
+   "timelineContinuous": true,
+   "cutRespected": true,
+   "hookPresent": true,
+   "endingPresent": true,
+   "precedenceComplete": true,
+   "overHardLimit": false,
+   "underTarget85": false,
+   "protectedIntact": true,
+   "candidateIdsValid": true
+  },
+  "precedenceMissing": [],
+  "hardLimit": 129.6,
+  "total": 109.499
+ },
+ "takeGroups": [],
+ "cut": [
+  {
+   "id": "u4f423341d7",
+   "eventId": "e6",
+   "start": 119.68,
+   "end": 161.84,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "内容与u528931bc8f高度重合，均为关于'是否剧本'的互怼，但趣味性和冲突强度远低于u528931bc8f，且u528931bc8f已包含该叙事节点，故删除。"
+  },
+  {
+   "id": "ub1683a89d3",
+   "eventId": "e11",
+   "start": 170.56,
+   "end": 188.76,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "关于'狗都不去飘柔'的调侃虽有趣味，但属于次要支线话题，与主线的'水谷电竞澄清/打手纠纷'无关，且时长较长，挤占核心冲突空间，故删除。"
+  },
+  {
+   "id": "ue903e0f501",
+   "eventId": "e12",
+   "start": 189.52,
+   "end": 213.16,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "作为u528931bc8f和u7f6a97c78a之间的过渡段，信息密度低（趣味0.60，信息0.87但多为重复确认），在预算紧张时可作为非核心上下文删除，不影响主线从冲突到收尾的逻辑。"
+  }
+ ],
+ "invalidEvents": [],
+ "warnings": []
+}

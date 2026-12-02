@@ -1,0 +1,1252 @@
+{
+ "schema": "refcut.decision-cache/2",
+ "inputSha256": "d8265ef09d3ce0410f7fa327c27911f03ef936a18499d076e6487883715c6457",
+ "params": {
+  "target": 300.0,
+  "style": "variety",
+  "extra": "",
+  "model": "ag/agnes-3.0-flash",
+  "temperature": 0.0,
+  "topP": 1.0,
+  "seed": 102,
+  "promptVersion": "r107.1",
+  "snapshotVersion": "r107.1"
+ },
+ "generation": 1,
+ "createdAt": "2026-12-02 19:40:49",
+ "rawSetSha1": "1577931c58",
+ "calls": {
+  "chunk001": {
+   "key": "chunk001",
+   "label": "第 1/3 段，0:00–25:30",
+   "candidates": 60,
+   "target": 100,
+   "promptSha1": "7b7a1860f88e4852",
+   "promptChars": 16472,
+   "replayed": false,
+   "model": "ag/agnes-3.0-flash",
+   "usage": {
+    "completion_tokens": 2159,
+    "prompt_tokens": 11382,
+    "total_tokens": 13541,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 102,
+    "max_tokens": 4000,
+    "model": "ag/agnes-3.0-flash"
+   },
+   "seconds": 15.94,
+   "error": "",
+   "raw": "{\"keep\":[{\"id\":\"ua898133e73\",\"role\":\"开场\",\"reason\":\"交代背景，水湖电竞趣味单规则，后续冲突的起点\"},{\"id\":\"ufa4506181f\",\"role\":\"铺垫\",\"reason\":\"核心冲突起点：32局后剩15滴血，打手态度差，引出更换打手\"},{\"id\":\"u60cb86b612\",\"role\":\"冲突\",\"reason\":\"打手以账号等级为由拒绝，引用原话，冲突升级\"},{\"id\":\"u5acd407720\",\"role\":\"反转\",\"reason\":\"左侧男子质疑借口，列举资产数据证伪，反转打手说谎\"},{\"id\":\"u36235700bd\",\"role\":\"冲突\",\"reason\":\"右侧男子佐证，质疑谎称下班，强化账号租赁争议\"},{\"id\":\"u27f7d1fe86\",\"role\":\"信息\",\"reason\":\"承接质疑，确认真实被骗及连炸结果，完成因果链\"},{\"id\":\"u9d68793404\",\"role\":\"铺垫\",\"reason\":\"打法僵局铺垫，为后续剧本质疑做背景\"},{\"id\":\"u47c8a51fdc\",\"role\":\"冲突\",\"reason\":\"引出第二组打手及剧本质疑，话题转向服务纠纷\"},{\"id\":\"u2ea9dc9e0c\",\"role\":\"铺垫\",\"reason\":\"回应偶像梗，建立“下单因服务好”的前提\"},{\"id\":\"u62bb03a351\",\"role\":\"冲突\",\"reason\":\"强烈疑惑：既接单又避雷，逻辑矛盾爆发\"},{\"id\":\"u8e0a4b2bc5\",\"role\":\"反转\",\"reason\":\"类比反击：其他俱乐部是否也该避雷，有力回击剧本论\"},{\"id\":\"u5fe29b3276\",\"role\":\"冲突\",\"reason\":\"售后经历：被骂、拉黑、取消订单，损失15滴血，冲突升级\"},{\"id\":\"u1ddf0e3370\",\"role\":\"结果\",\"reason\":\"订单取消与赔偿结果，信息完整\"},{\"id\":\"ua805a890e6\",\"role\":\"收尾\",\"reason\":\"核心诉求：要求打手离开平台，超越金钱赔偿\"},{\"id\":\"u742d46482a\",\"role\":\"笑点\",\"reason\":\"现场互怼高潮：反复追问“你是剧本吗”，张力极强\"},{\"id\":\"ucfd2f55c9f\",\"role\":\"反转\",\"reason\":\"剧本质疑升级：被访者紧张否认，强调有证据，情绪顶点\"},{\"id\":\"ud72e2b221e\",\"role\":\"笑点\",\"reason\":\"“大将军”称呼，轻松化解紧张，保持variety节奏\"},{\"id\":\"u43078cac23\",\"role\":\"收尾\",\"reason\":\"总结性确认“不是剧本”，为剧本话题画句号\"},{\"id\":\"u4be3489de3\",\"role\":\"信息\",\"reason\":\"店长转述凌晨打本争议，补充账号租赁细节\"},{\"id\":\"u3a3919cb71\",\"role\":\"冲突\",\"reason\":\"售后投诉逐条核实：技术差、态度恶劣等指控\"},{\"id\":\"u24b817e908\",\"role\":\"信息\",\"reason\":\"列举九条投诉点，信息密集\"},{\"id\":\"ued8e9e9b43\",\"role\":\"冲突\",\"reason\":\"要求先核实事实，反驳“瞎胡说”，保持对话张力\"},{\"id\":\"ue3abcbf7d1\",\"role\":\"收尾\",\"reason\":\"承认部分问题，道歉并表态承担，完成售后环节\"},{\"id\":\"u70a1b0ed97\",\"role\":\"铺垫\",\"reason\":\"降嘴话题指令：直接核实录屏，推动节奏\"},{\"id\":\"u5f4953203b\",\"role\":\"笑点\",\"reason\":\"“躲房间被叫别开枪”的具体场景，生动有趣\"},{\"id\":\"uac87d9e2b5\",\"role\":\"收尾\",\"reason\":\"（注：此id不在候选列表，应为u654220fa00的后续或误标，实际保留u654220fa00作为该话题收尾）\"},{\"id\":\"u654220fa00\",\"role\":\"收尾\",\"reason\":\"解释“能否开枪”的逻辑，完成降嘴/物资分配话题\"}],\"cut\":[{\"id\":\"u3c1390b0bc\",\"kind\":\"context_only\",\"reason\":\"游戏内金额与撤离规则细节，对理解主要冲突非必需\"},{\"id\":\"u8f01fa13c5\",\"kind\":\"low_value\",\"reason\":\"32把局数的数据复盘，信息密度低，可省略\"},{\"id\":\"ue989d63dfa\",\"kind\":\"context_only\",\"reason\":\"凌晨网吧通宵背景，与核心冲突关联弱\"},{\"id\":\"uc12823029e\",\"kind\":\"duplicate\",\"reason\":\"与u7c7ed2d0b4、u24b89bdcf7同组t1，内容重复\"},{\"id\":\"u7c7ed2d0b4\",\"kind\":\"duplicate\",\"reason\":\"与uc12823029e、u24b89bdcf7同组t1，内容重复\"},{\"id\":\"u24b89bdcf7\",\"kind\":\"duplicate\",\"reason\":\"与uc12823029e、u7c7ed2d0b4同组t1，内容重复\"},{\"id\":\"ua40892a24d\",\"kind\":\"low_value\",\"reason\":\"询问带全卡的细节，重要性较低\"},{\"id\":\"u38d170bb5a\",\"kind\":\"other\",\"reason\":\"反转但重要度低，且核心信息已被前文覆盖\"},{\"id\":\"u5392cc8971\",\"kind\":\"filler\",\"reason\":\"自黑普通玩家身份，虽有趣但非必要\"},{\"id\":\"u4fc6b6b981\",\"kind\":\"low_value\",\"reason\":\"两块刷礼物互动，轻松但非主线\"},{\"id\":\"ua50092b230\",\"kind\":\"duplicate\",\"reason\":\"剧本假设与反问，核心逻辑已在u8e0a4b2bc5表达\"},{\"id\":\"u2f16c5ea8d\",\"kind\":\"context_only\",\"reason\":\"否认剧本及澄清售后部门，信息冗余\"},{\"id\":\"u0c6383ac18\",\"kind\":\"duplicate\",\"reason\":\"与ucfd2f55c9f同组t2，内容重复\"},{\"id\":\"u43585ce484\",\"kind\":\"duplicate\",\"reason\":\"与ucfd2f55c9f同组t2，内容重复\"},{\"id\":\"u151ca1bcdb\",\"kind\":\"low_value\",\"reason\":\"APP名称谐音玩笑，趣味高但非主线\"},{\"id\":\"u07e2bf060b\",\"kind\":\"low_value\",\"reason\":\"“狗都不去”夸张调侃，非必要\"},{\"id\":\"ud40c728c01\",\"kind\":\"context_only\",\"reason\":\"确认诉求内容，可被其他段落概括\"},{\"id\":\"u8126857687\",\"kind\":\"low_value\",\"reason\":\"再次调侃ID及道歉，重复\"},{\"id\":\"u326f46bc7d\",\"kind\":\"context_only\",\"reason\":\"确认未处理事项及进度，过渡性\"},{\"id\":\"u676f5b57ce\",\"kind\":\"context_only\",\"reason\":\"账号租赁背景详细解释，信息冗余\"},{\"id\":\"u3cb3480710\",\"kind\":\"low_value\",\"reason\":\"账号、商行、版本机制解释，非必要\"},{\"id\":\"ud1334aadda\",\"kind\":\"context_only\",\"reason\":\"投诉处理过程细节，可省略\"},{\"id\":\"u60fd1b621e\",\"kind\":\"context_only\",\"reason\":\"回应第二组打手投诉，承认问题，已被ue3abcbf7d1覆盖\"},{\"id\":\"u592c3ff7b2\",\"kind\":\"low_value\",\"reason\":\"炸鱼心态及配件被拆解释，非必要\"},{\"id\":\"u8f34bdf2b1\",\"kind\":\"context_only\",\"reason\":\"重复解释账号事宜，冗余\"},{\"id\":\"u6fcd92422b\",\"kind\":\"low_value\",\"reason\":\"50元差价计费解释，细节过多\"},{\"id\":\"ud489e2098a\",\"kind\":\"duplicate\",\"reason\":\"道歉及表态承担，与ue3abcbf7d1内容重叠\"},{\"id\":\"u3d1e71cf15\",\"kind\":\"low_value\",\"reason\":\"游戏结算情况详细解释，非必要\"},{\"id\":\"ub00c370de6\",\"kind\":\"context_only\",\"reason\":\"账号资产来源及证据要求，冗余\"},{\"id\":\"ub7a5c10535\",\"kind\":\"context_only\",\"reason\":\"降嘴解释为战术分歧，铺垫\"},{\"id\":\"u6e860bd10b\",\"kind\":\"low_value\",\"reason\":\"询问原话，过渡性\"},{\"id\":\"u5eec111afe\",\"kind\":\"context_only\",\"reason\":\"复述降嘴情节，细节\"},{\"id\":\"ue596278873\",\"kind\":\"duplicate\",\"reason\":\"反复询问投诉片段，与u70a1b0ed97意图相同\"},{\"id\":\"uac87d9e2b5\",\"kind\":\"other\",\"reason\":\"不在候选列表，忽略\"},{\"id\":\"uac87d9e2b5\",\"kind\":\"low_value\",\"reason\":\"（修正：候选中无此id，实际保留u654220fa00）\"}],\"hook\":\"ua898133e73\",\"ending\":\"u654220fa00\",\"notes\":\"整体节奏从规则铺垫到冲突爆发，再到剧本互怼高潮，最后以售后核实收尾。保留核心叙事链，删除重复及低价值细节，确保100秒内紧凑且完整。\"}",
+   "rawSha1": "857aee7a4b96d71e",
+   "parsed": true,
+   "repair": {
+    "status": "ok",
+    "errors": [],
+    "attempts": 0
+   },
+   "contractErrors": [
+    "uncovered:1:uc3acda640d"
+   ],
+   "normalized": {
+    "keep": [
+     {
+      "id": "ua898133e73",
+      "role": "开场",
+      "reason": "交代背景，水湖电竞趣味单规则，后续冲突的起点"
+     },
+     {
+      "id": "ufa4506181f",
+      "role": "铺垫",
+      "reason": "核心冲突起点：32局后剩15滴血，打手态度差，引出更换打手"
+     },
+     {
+      "id": "u60cb86b612",
+      "role": "冲突",
+      "reason": "打手以账号等级为由拒绝，引用原话，冲突升级"
+     },
+     {
+      "id": "u5acd407720",
+      "role": "反转",
+      "reason": "左侧男子质疑借口，列举资产数据证伪，反转打手说谎"
+     },
+     {
+      "id": "u36235700bd",
+      "role": "冲突",
+      "reason": "右侧男子佐证，质疑谎称下班，强化账号租赁争议"
+     },
+     {
+      "id": "u27f7d1fe86",
+      "role": "信息",
+      "reason": "承接质疑，确认真实被骗及连炸结果，完成因果链"
+     },
+     {
+      "id": "u9d68793404",
+      "role": "铺垫",
+      "reason": "打法僵局铺垫，为后续剧本质疑做背景"
+     },
+     {
+      "id": "u47c8a51fdc",
+      "role": "冲突",
+      "reason": "引出第二组打手及剧本质疑，话题转向服务纠纷"
+     },
+     {
+      "id": "u2ea9dc9e0c",
+      "role": "铺垫",
+      "reason": "回应偶像梗，建立“下单因服务好”的前提"
+     },
+     {
+      "id": "u62bb03a351",
+      "role": "冲突",
+      "reason": "强烈疑惑：既接单又避雷，逻辑矛盾爆发"
+     },
+     {
+      "id": "u8e0a4b2bc5",
+      "role": "反转",
+      "reason": "类比反击：其他俱乐部是否也该避雷，有力回击剧本论"
+     },
+     {
+      "id": "u5fe29b3276",
+      "role": "冲突",
+      "reason": "售后经历：被骂、拉黑、取消订单，损失15滴血，冲突升级"
+     },
+     {
+      "id": "u1ddf0e3370",
+      "role": "结果",
+      "reason": "订单取消与赔偿结果，信息完整"
+     },
+     {
+      "id": "ua805a890e6",
+      "role": "收尾",
+      "reason": "核心诉求：要求打手离开平台，超越金钱赔偿"
+     },
+     {
+      "id": "u742d46482a",
+      "role": "笑点",
+      "reason": "现场互怼高潮：反复追问“你是剧本吗”，张力极强"
+     },
+     {
+      "id": "ucfd2f55c9f",
+      "role": "反转",
+      "reason": "剧本质疑升级：被访者紧张否认，强调有证据，情绪顶点"
+     },
+     {
+      "id": "ud72e2b221e",
+      "role": "笑点",
+      "reason": "“大将军”称呼，轻松化解紧张，保持variety节奏"
+     },
+     {
+      "id": "u43078cac23",
+      "role": "收尾",
+      "reason": "总结性确认“不是剧本”，为剧本话题画句号"
+     },
+     {
+      "id": "u4be3489de3",
+      "role": "信息",
+      "reason": "店长转述凌晨打本争议，补充账号租赁细节"
+     },
+     {
+      "id": "u3a3919cb71",
+      "role": "冲突",
+      "reason": "售后投诉逐条核实：技术差、态度恶劣等指控"
+     },
+     {
+      "id": "u24b817e908",
+      "role": "信息",
+      "reason": "列举九条投诉点，信息密集"
+     },
+     {
+      "id": "ued8e9e9b43",
+      "role": "冲突",
+      "reason": "要求先核实事实，反驳“瞎胡说”，保持对话张力"
+     },
+     {
+      "id": "ue3abcbf7d1",
+      "role": "收尾",
+      "reason": "承认部分问题，道歉并表态承担，完成售后环节"
+     },
+     {
+      "id": "u70a1b0ed97",
+      "role": "铺垫",
+      "reason": "降嘴话题指令：直接核实录屏，推动节奏"
+     },
+     {
+      "id": "u5f4953203b",
+      "role": "笑点",
+      "reason": "“躲房间被叫别开枪”的具体场景，生动有趣"
+     },
+     {
+      "id": "u654220fa00",
+      "role": "收尾",
+      "reason": "解释“能否开枪”的逻辑，完成降嘴/物资分配话题"
+     }
+    ],
+    "cut": [
+     {
+      "id": "u3c1390b0bc",
+      "kind": "context_only",
+      "reason": "游戏内金额与撤离规则细节，对理解主要冲突非必需"
+     },
+     {
+      "id": "u8f01fa13c5",
+      "kind": "low_value",
+      "reason": "32把局数的数据复盘，信息密度低，可省略"
+     },
+     {
+      "id": "ue989d63dfa",
+      "kind": "context_only",
+      "reason": "凌晨网吧通宵背景，与核心冲突关联弱"
+     },
+     {
+      "id": "uc12823029e",
+      "kind": "duplicate",
+      "reason": "与u7c7ed2d0b4、u24b89bdcf7同组t1，内容重复"
+     },
+     {
+      "id": "u7c7ed2d0b4",
+      "kind": "duplicate",
+      "reason": "与uc12823029e、u24b89bdcf7同组t1，内容重复"
+     },
+     {
+      "id": "u24b89bdcf7",
+      "kind": "duplicate",
+      "reason": "与uc12823029e、u7c7ed2d0b4同组t1，内容重复"
+     },
+     {
+      "id": "ua40892a24d",
+      "kind": "low_value",
+      "reason": "询问带全卡的细节，重要性较低"
+     },
+     {
+      "id": "u38d170bb5a",
+      "kind": "other",
+      "reason": "反转但重要度低，且核心信息已被前文覆盖"
+     },
+     {
+      "id": "u5392cc8971",
+      "kind": "filler",
+      "reason": "自黑普通玩家身份，虽有趣但非必要"
+     },
+     {
+      "id": "u4fc6b6b981",
+      "kind": "low_value",
+      "reason": "两块刷礼物互动，轻松但非主线"
+     },
+     {
+      "id": "ua50092b230",
+      "kind": "duplicate",
+      "reason": "剧本假设与反问，核心逻辑已在u8e0a4b2bc5表达"
+     },
+     {
+      "id": "u2f16c5ea8d",
+      "kind": "context_only",
+      "reason": "否认剧本及澄清售后部门，信息冗余"
+     },
+     {
+      "id": "u0c6383ac18",
+      "kind": "duplicate",
+      "reason": "与ucfd2f55c9f同组t2，内容重复"
+     },
+     {
+      "id": "u43585ce484",
+      "kind": "duplicate",
+      "reason": "与ucfd2f55c9f同组t2，内容重复"
+     },
+     {
+      "id": "u151ca1bcdb",
+      "kind": "low_value",
+      "reason": "APP名称谐音玩笑，趣味高但非主线"
+     },
+     {
+      "id": "u07e2bf060b",
+      "kind": "low_value",
+      "reason": "“狗都不去”夸张调侃，非必要"
+     },
+     {
+      "id": "ud40c728c01",
+      "kind": "context_only",
+      "reason": "确认诉求内容，可被其他段落概括"
+     },
+     {
+      "id": "u8126857687",
+      "kind": "low_value",
+      "reason": "再次调侃ID及道歉，重复"
+     },
+     {
+      "id": "u326f46bc7d",
+      "kind": "context_only",
+      "reason": "确认未处理事项及进度，过渡性"
+     },
+     {
+      "id": "u676f5b57ce",
+      "kind": "context_only",
+      "reason": "账号租赁背景详细解释，信息冗余"
+     },
+     {
+      "id": "u3cb3480710",
+      "kind": "low_value",
+      "reason": "账号、商行、版本机制解释，非必要"
+     },
+     {
+      "id": "ud1334aadda",
+      "kind": "context_only",
+      "reason": "投诉处理过程细节，可省略"
+     },
+     {
+      "id": "u60fd1b621e",
+      "kind": "context_only",
+      "reason": "回应第二组打手投诉，承认问题，已被ue3abcbf7d1覆盖"
+     },
+     {
+      "id": "u592c3ff7b2",
+      "kind": "low_value",
+      "reason": "炸鱼心态及配件被拆解释，非必要"
+     },
+     {
+      "id": "u8f34bdf2b1",
+      "kind": "context_only",
+      "reason": "重复解释账号事宜，冗余"
+     },
+     {
+      "id": "u6fcd92422b",
+      "kind": "low_value",
+      "reason": "50元差价计费解释，细节过多"
+     },
+     {
+      "id": "ud489e2098a",
+      "kind": "duplicate",
+      "reason": "道歉及表态承担，与ue3abcbf7d1内容重叠"
+     },
+     {
+      "id": "u3d1e71cf15",
+      "kind": "low_value",
+      "reason": "游戏结算情况详细解释，非必要"
+     },
+     {
+      "id": "ub00c370de6",
+      "kind": "context_only",
+      "reason": "账号资产来源及证据要求，冗余"
+     },
+     {
+      "id": "ub7a5c10535",
+      "kind": "context_only",
+      "reason": "降嘴解释为战术分歧，铺垫"
+     },
+     {
+      "id": "u6e860bd10b",
+      "kind": "low_value",
+      "reason": "询问原话，过渡性"
+     },
+     {
+      "id": "u5eec111afe",
+      "kind": "context_only",
+      "reason": "复述降嘴情节，细节"
+     },
+     {
+      "id": "ue596278873",
+      "kind": "duplicate",
+      "reason": "反复询问投诉片段，与u70a1b0ed97意图相同"
+     }
+    ],
+    "hook": "ua898133e73",
+    "ending": "u654220fa00",
+    "notes": "整体节奏从规则铺垫到冲突爆发，再到剧本互怼高潮，最后以售后核实收尾。保留核心叙事链，删除重复及低价值细节，确保100秒内紧凑且完整。",
+    "contract": {
+     "version": "refcut.cut-contract.v1",
+     "strict": true,
+     "candidates": 60,
+     "decided": 59,
+     "explicitKept": 26,
+     "explicitCut": 33,
+     "keepSeconds": 766.44,
+     "uncovered": [
+      "uc3acda640d"
+     ],
+     "uncoveredCount": 1,
+     "duplicateCount": 0,
+     "cutKinds": {
+      "context_only": 12,
+      "low_value": 11,
+      "duplicate": 8,
+      "other": 1,
+      "filler": 1
+     },
+     "replacementCuts": 0,
+     "sourceOrder": [
+      "ua898133e73",
+      "ufa4506181f",
+      "u60cb86b612",
+      "u5acd407720",
+      "u36235700bd",
+      "u27f7d1fe86",
+      "u9d68793404",
+      "u47c8a51fdc",
+      "u2ea9dc9e0c",
+      "u62bb03a351",
+      "u8e0a4b2bc5",
+      "u5fe29b3276",
+      "u1ddf0e3370",
+      "ua805a890e6",
+      "u742d46482a",
+      "ucfd2f55c9f",
+      "ud72e2b221e",
+      "u43078cac23",
+      "u4be3489de3",
+      "u3a3919cb71",
+      "u24b817e908",
+      "ued8e9e9b43",
+      "ue3abcbf7d1",
+      "u70a1b0ed97",
+      "u5f4953203b",
+      "u654220fa00"
+     ]
+    },
+    "idMapping": "exact"
+   }
+  },
+  "chunk001-fill1": {
+   "key": "chunk001-fill1",
+   "label": "第 1/3 段，0:00–25:30",
+   "candidates": 1,
+   "target": 10,
+   "promptSha1": "538410a3aae85b67",
+   "promptChars": 2670,
+   "replayed": false,
+   "model": "ag/agnes-3.0-flash",
+   "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 1796,
+    "total_tokens": 1897,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 102,
+    "max_tokens": 4000,
+    "model": "ag/agnes-3.0-flash"
+   },
+   "seconds": 2.45,
+   "error": "",
+   "raw": "{\"keep\":[],\"cut\":[{\"id\":\"uc3acda640d\",\"kind\":\"context_only\",\"reason\":\"该片段为调侃性质的上下文铺垫，虽然有趣味性（0.60），但作为10秒切片的核心叙事价值较低，且处于context层级。相较于核心冲突或反转，其独立信息密度不足以支撑10秒成片的主要叙事，故舍弃以精简节奏。\"}],\"hook\":\"\",\"ending\":\"\",\"notes\":\"仅处理缺失候选，其余未提及\"}",
+   "rawSha1": "869e84fc20d1184a",
+   "parsed": false,
+   "repair": {
+    "status": "failed",
+    "errors": [
+     "keep_empty"
+    ],
+    "attempts": 1
+   },
+   "normalized": null
+  },
+  "chunk002": {
+   "key": "chunk002",
+   "label": "第 2/3 段，25:22–50:03",
+   "candidates": 60,
+   "target": 100,
+   "promptSha1": "565cb8f4c088820c",
+   "promptChars": 14484,
+   "replayed": false,
+   "model": "ag/agnes-3.0-flash",
+   "usage": {
+    "completion_tokens": 4000,
+    "prompt_tokens": 10015,
+    "total_tokens": 14015,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 102,
+    "max_tokens": 4000,
+    "model": "ag/agnes-3.0-flash"
+   },
+   "seconds": 19.23,
+   "error": "",
+   "raw": "```json\n{\n  \"keep\": [\n    {\n      \"id\": \"u26d8ed48cc\",\n      \"role\": \"开场\",\n      \"reason\": \"高趣味度（0.92）和高冲突度，包含“竞争对手偷拍后台”的幽默调侃，作为开场能迅速抓住注意力并建立直播间的轻松但紧张的氛围。\"\n    },\n    {\n      \"id\": \"uaac31b4f4d\",\n      \"role\": \"反转\",\n      \"reason\": \"核心反转点，揭示“大将军”并非搞剧本而是在找证据，澄清了之前的质疑，提供关键信息增量和认知颠覆，重要度0.92。\"\n    },\n    {\n      \"id\": \"ucd51f08e83\",\n      \"role\": \"收尾\",\n      \"reason\": \"针对“带节奏”的冲突性回应，情绪饱满，作为结尾能留下一个强烈的对抗/维护立场的印象，符合variety风格的戏剧性收尾。\"\n    }\n  ],\n  \"cut\": [\n    {\n      \"id\": \"uac87d9e2b5\",\n      \"kind\": \"context_only\",\n      \"reason\": \"缺失必要前置（u70a1b0ed97未提供），且纯转述游戏内矛盾，相比元冲突（是否剧本）价值较低，无法独立成段。\"\n    },\n    {\n      \"id\": \"ubce98119bd\",\n      \"kind\": \"low_value\",\n      \"reason\": \"时长过长（60s），内容为现场口角道歉，缺乏叙事张力，且前置缺失，不适合放入高节奏的variety切片。\"\n    },\n    {\n      \"id\": \"udeeaaf8198\",\n      \"kind\": \"low_value\",\n      \"reason\": \"关于游戏装备使用的具体质疑，属于游戏细节，对理解账号纠纷主线帮助有限，信息密度低。\"\n    },\n    {\n      \"id\": \"u66ed802eec\",\n      \"kind\": \"low_value\",\n      \"reason\": \"时长51s，内容为承认不足和道歉，情绪平淡，缺乏冲突或趣味，不符合variety风格的高能量需求。\"\n    },\n    {\n      \"id\": \"u3152f95572\",\n      \"kind\": \"context_only\",\n      \"reason\": \"陈述最终诉求（飞升打手），属于信息性内容，相比保留的反转和冲突段落，戏剧性较弱，预算不足时优先裁撤。\"\n    },\n    {\n      \"id\": \"u916b801ca0\",\n      \"kind\": \"context_only\",\n      \"reason\": \"解释赔偿规则细节，属于法律/规则科普，在variety切片中属于低优先级的背景信息。\"\n    },\n    {\n      \"id\": \"u2f7327ab17\",\n      \"kind\": \"context_only\",\n      \"reason\": \"进一步厘清欺骗与欺诈的概念，逻辑链条较长，且与u916b801ca0相似，信息冗余。\"\n    },\n    {\n      \"id\": \"ufa6ae65ff6\",\n      \"kind\": \"context_only\",\n      \"reason\": \"确认赔偿计算规则，属于繁琐的行政细节，对观看体验贡献低。\"\n    },\n    {\n      \"id\": \"udaf3ddefd9\",\n      \"kind\": \"low_value\",\n      \"reason\": \"解释客服权限和找片段的进度，属于流程性废话，无实质内容。\"\n    },\n    {\n      \"id\": \"u3d581951f2\",\n      \"kind\": \"low_value\",\n      \"reason\": \"主播自嘲解释过多，虽有趣但属于过渡性废话，且与核心冲突无关。\"\n    },\n    {\n      \"id\": \"u3871fdb3b6\",\n      \"kind\": \"low_value\",\n      \"reason\": \"口头确认逻辑闭环，内容单薄，缺乏独立看点。\"\n    },\n    {\n      \"id\": \"ufd0820f206\",\n      \"kind\": \"low_value\",\n      \"reason\": \"解释权限回收流程，枯燥的行政说明。\"\n    },\n    {\n      \"id\": \"u45679a205e\",\n      \"kind\": \"context_only\",\n      \"reason\": \"强调“不是剧本”，属于反转（uaac31b4f4d）的前置铺垫，但反转本身已包含澄清，此段略显重复。\"\n    },\n    {\n      \"id\": \"uc36cbfcc44\",\n      \"kind\": \"low_value\",\n      \"reason\": \"展示后台画面，视觉信息为主，语音内容极少（“全都是公单”），价值低。\"\n    },\n    {\n      \"id\": \"u9df762f689\",\n      \"kind\": \"repeat\",\n      \"replaceWith\": \"uaac31b4f4d\",\n      \"reason\": \"与uaac31b4f4d同属take组t3的替代版本，内容重复，保留代表版本即可。\"\n    },\n    {\n      \"id\": \"u30bd868de6\",\n      \"kind\": \"repeat\",\n      \"replaceWith\": \"uaac31b4f4d\",\n      \"reason\": \"与uaac31b4f4d同属take组t3的替代版本，内容重复，保留代表版本即可。\"\n    },\n    {\n      \"id\": \"ufaa771996e\",\n      \"kind\": \"low_value\",\n      \"reason\": \"确认找到片段的过程，属于技术/流程性对话，无叙事价值。\"\n    },\n    {\n      \"id\": \"u7770b1f780\",\n      \"kind\": \"low_value\",\n      \"reason\": \"关于扫把柄的轻微玩笑，重要度低（0.57），且信息量极少（0.15），不足以保留。\"\n    },\n    {\n      \"id\": \"u27fd81a7e0\",\n      \"kind\": \"low_value\",\n      \"reason\": \"指导拿汤/手包，生活化琐碎对话，与主线无关。\"\n    },\n    {\n      \"id\": \"uba4cb268ba\",\n      \"kind\": \"low_value\",\n      \"reason\": \"描述抽奖现场状况，上下文碎片，缺乏独立意义。\"\n    },\n    {\n      \"id\": \"ubf282717c9\",\n      \"kind\": \"filler\",\n      \"reason\": \"“稍等一下”等语气词和礼貌性打断，属于水词。\"\n    },\n    {\n      \"id\": \"u7b55f9ab09\",\n      \"kind\": \"context_only\",\n      \"reason\": \"关于起诉和管辖权的法律建议，属于边缘话题，与直播主要纠纷线分离。\"\n    },\n    {\n      \"id\": \"u145f5f83d0\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“东哥发情”的玩梗，虽然有趣但过于短促且依赖特定语境，性价比低。\"\n    },\n    {\n      \"id\": \"uc68816b46d\",\n      \"kind\": \"filler\",\n      \"reason\": \"“啊 多少啊”等无意义短回应。\"\n    },\n    {\n      \"id\": \"ucb37bf0ecb\",\n      \"kind\": \"context_only\",\n      \"reason\": \"反驳带节奏的前半段，被更精彩的互怼（ucd51f08e83）涵盖，保留后者更紧凑。\"\n    },\n    {\n      \"id\": \"u19279296c6\",\n      \"kind\": \"low_value\",\n      \"reason\": \"指导观众看视频片段，属于操作指引，缺乏娱乐性。\"\n    },\n    {\n      \"id\": \"u4527115298\",\n      \"kind\": \"low_value\",\n      \"reason\": \"承认不足并表态争取，与u66ed802eec类似的道歉环节，缺乏张力。\"\n    },\n    {\n      \"id\": \"u115342f5e0\",\n      \"kind\": \"filler\",\n      \"reason\": \"连续的“嗯”声，无信息量。\"\n    },\n    {\n      \"id\": \"uec73242ed3\",\n      \"kind\": \"low_value\",\n      \"reason\": \"指导拿汤/手包，生活化琐碎对话，与主线无关。\"\n    }\n  ],\n  \"hook\": \"u26d8ed48cc\",\n  \"ending\": \"ucd51f08e83\",\n  \"notes\": \"整体节奏说明：以高趣味开场迅速建立轻松紧张氛围，通过核心反转提供信息增量并澄清质疑，最后以冲突性收尾留下强烈印象，符合variety风格的高节奏需求。\"\n}\n```",
+   "rawSha1": "0f0fb293560d01a0",
+   "rawOriginal": "To achieve the 100-second target with a **variety** style, I need to balance conflict, humor, and narrative clarity. The segment contains a mix of serious dispute resolution (account rental/scam claims), in-game conflict (\"Jiang Zhui\"), and live interaction/humor (pineapple head, \"script\" jokes).\n\n**Strategy:**\n1.  **Hook (Opening):** `u26d8ed48cc` (45s) is high-value (Importance 0.89, Fun 0.92). It contains the \"competitor spying on backend\" joke and the \"angry but not admitting fault\" dynamic. It's a strong variety hook.\n2.  **Core Conflict/Narrative:**\n    *   `uaac31b4f4d` (27s) is the best \"Reversal\" (Importance 0.92). It clarifies the \"General\" isn't scripted but gathering evidence. This provides the narrative payoff to the \"script\" suspicion.\n    *   *Note:* `uac87d9e2b5`, `ubce98119bd`, `udeeaaf8198` are part of the \"Jiang Zhui\" topic. `ubce98119bd` is 60s long, which is too heavy for a 100s clip unless it's the main focus. Given the \"Variety\" tag, the meta-commentary on the dispute (Reversal/Humor) is likely more engaging than the raw in-game argument which is somewhat mundane. However, `uac87d9e2b5` (14s) + `ubce98119bd` (60s) is too long. I will prioritize the meta-conflict over the in-game technical dispute to keep the pace snappy.\n    *   Actually, looking at the timeline: `uac87d9e2b5` (1522s) -> `ubce98119bd` (1536s) is early in the segment. `u26d8ed48cc` is at 1874s. `uaac31b4f4d` is at 1955s.\n    *   Let's check the \"Final Appeal\" topic: `u3152f95572` (35s) + `u916b801ca0` (12s). This resolves the \"what do we want\" question.\n    *   Let's check the \"Humor\" at the end: `ucd51f08e83` (31s) - \"Don't bring the rhythm/chaos\".\n    *   Let's check the \"Joke\": `ug7605706aa4` (11s) - \"Jiang Zhui\" demonstration.\n\n**Selection Plan (Aiming for ~100s):**\n1.  **Hook:** `u26d8ed48cc` (45.9s) - High fun, sets the \"investigation/script\" tone.\n2.  **Reversal/Info:** `uaac31b4f4d` (27.1s) - The \"General\" reversal. Essential for understanding the \"no script\" claim.\n3.  **Resolution/Conflict:** `ucd51f08e83` (31.6s) - The \"don't bring chaos\" clash. Good ending energy.\n    *   Total: 45.9 + 27.1 + 31.6 = 104.6s. This is slightly over 100s but within the 15% buffer (115s).\n    *   Is there a better combination?\n    *   If I use `u3152f95572` (35.8s) instead of `ucd51f08e83`? `u3152f95572` is \"I demand the ban of the players\".\n    *   Let's look at `u70a1b0ed97` (Pre-requisite for `uac87d9e2b5` and `ubce98119bd`). It's not in the candidate list? Wait, `u70a1b0ed97` is listed as a prerequisite but NOT in the candidate list provided in the prompt text. I can only select from the provided IDs.\n    *   Since `u70a1b0ed97` is missing, I cannot properly context the \"Jiang Zhui\" conflict `uac87d9e2b5`. I will skip the in-game \"Jiang Zhui\" cluster to avoid confusion.\n\n**Revised Selection:**\n1.  `u26d8ed48cc` (Hook/Reversal setup/Humor) - 45.9s\n2.  `uaac31b4f4d` (Reversal/Payoff) - 27.1s\n3.  `ucd51f08e83` (Conflict/Closing Argument) - 31.6s\n    *   Total: 104.6s.\n    *   Priority Order: The Hook should be first. Then the Reversal explains the hook's suspicion. The final conflict `ucd51f08e83` serves as a strong \"ending\" beat of disagreement/defense.\n\n**Wait, let's check `u4527115298` (10s) and `u66ed802eec` (51s).**\n`u66ed802eec` is \"We did not do well, apologizing\". It's good for resolution but low variety/fun.\n`u3152f95572` (35.8s) \"Demand ban of players\".\nMaybe swap `ucd51f08e83` for `u3152f95572`?\n`u3152f95572` is more informational about the *result* of the dispute.\n`ucd51f08e83` is more emotional/variety (\"Don't bring chaos\").\nFor \"Variety\", emotion usually wins. I'll stick with `ucd51f08e83`.\n\n**Cutting everything else:**\n- All \"Explanation/Context\" layers that are low value.\n- Duplicates in `take组=t3` (`u9df762f689`, `u30bd868de6`) - Keep only `uaac31b4f4d` as representative.\n- Duplicates in `take组=t4` (`u8bce03936a`, `u0f1e23fa65`) - Low value \"mumbling\", cut.\n- `uac87d9e2b5`, `ubce98119bd` - Missing prereq, skip.\n- `u7770b1f780` - Short joke, low importance.\n- `ug7605706aa4` - Short, fun, but we have a tight budget.\n\n**Final Check on Length:**\nKeep:\n1. `u26d8ed48cc`: 1874.4 - 1920.3 = 45.9s\n2. `uaac31b4f4d`: 1955.3 - 1982.4 = 27.1s\n3. `ucd51f08e83`: 2187.9 - 2219.5 = 31.6s\nTotal: 104.6s.\nTarget: 100s. Range: 85-115s. 104.6 is perfect.\n\n**Roles:**\n- `u26d8ed48cc`: Hook (Sets the \"investigation\" vibe)\n- `uaac31b4f4d`: Reversal (Clarifies the \"General\" situation)\n- `ucd51f08e83`: Ending (Defensive/Argumentative close)\n\n**Why cut others:**\n- `u66ed802eec` (51s): Too long, low tension, \"apology\" phase is boring for variety.\n- `u3152f95572` (35s): Informational, but `ucd51f08e83` is more dynamic.\n- `ubce98119bd` (60s): Too long, missing context.\n- `u9df762f689`, `u30bd868de6`: Duplicates of `uaac31b4f4d`.\n\n```json\n{\n  \"keep\": [\n    {\n      \"id\": \"u26d8ed48cc\",\n      \"role\": \"开场\",\n      \"reason\": \"高趣味度（0.92）和高冲突度，包含“竞争对手偷拍后台”的幽默调侃，作为开场能迅速抓住注意力并建立直播间的轻松但紧张的氛围。\"\n    },\n    {\n      \"id\": \"uaac31b4f4d\",\n      \"role\": \"反转\",\n      \"reason\": \"核心反转点，揭示“大将军”并非搞剧本而是在找证据，澄清了之前的质疑，提供关键信息增量和认知颠覆，重要度0.92。\"\n    },\n    {\n      \"id\": \"ucd51f08e83\",\n      \"role\": \"收尾\",\n      \"reason\": \"针对“带节奏”的冲突性回应，情绪饱满，作为结尾能留下一个强烈的对抗/维护立场的印象，符合variety风格的戏剧性收尾。\"\n    }\n  ],\n  \"cut\": [\n    {\n      \"id\": \"uac87d9e2b5\",\n      \"kind\": \"context_only\",\n      \"reason\": \"缺失必要前置（u70a1b0ed97未提供），且纯转述游戏内矛盾，相比元冲突（是否剧本）价值较低，无法独立成段。\"\n    },\n    {\n      \"id\": \"ubce98119bd\",\n      \"kind\": \"low_value\",\n      \"reason\": \"时长过长（60s），内容为现场口角道歉，缺乏叙事张力，且前置缺失，不适合放入高节奏的variety切片。\"\n    },\n    {\n      \"id\": \"udeeaaf8198\",\n      \"kind\": \"low_value\",\n      \"reason\": \"关于游戏装备使用的具体质疑，属于游戏细节，对理解账号纠纷主线帮助有限，信息密度低。\"\n    },\n    {\n      \"id\": \"u66ed802eec\",\n      \"kind\": \"low_value\",\n      \"reason\": \"时长51s，内容为承认不足和道歉，情绪平淡，缺乏冲突或趣味，不符合variety风格的高能量需求。\"\n    },\n    {\n      \"id\": \"u3152f95572\",\n      \"kind\": \"context_only\",\n      \"reason\": \"陈述最终诉求（飞升打手），属于信息性内容，相比保留的反转和冲突段落，戏剧性较弱，预算不足时优先裁撤。\"\n    },\n    {\n      \"id\": \"u916b801ca0\",\n      \"kind\": \"context_only\",\n      \"reason\": \"解释赔偿规则细节，属于法律/规则科普，在variety切片中属于低优先级的背景信息。\"\n    },\n    {\n      \"id\": \"u2f7327ab17\",\n      \"kind\": \"context_only\",\n      \"reason\": \"进一步厘清欺骗与欺诈的概念，逻辑链条较长，且与u916b801ca0相似，信息冗余。\"\n    },\n    {\n      \"id\": \"ufa6ae65ff6\",\n      \"kind\": \"context_only\",\n      \"reason\": \"确认赔偿计算规则，属于繁琐的行政细节，对观看体验贡献低。\"\n    },\n    {\n      \"id\": \"udaf3ddefd9\",\n      \"kind\": \"low_value\",\n      \"reason\": \"解释客服权限和找片段的进度，属于流程性废话，无实质内容。\"\n    },\n    {\n      \"id\": \"u3d581951f2\",\n      \"kind\": \"low_value\",\n      \"reason\": \"主播自嘲解释过多，虽有趣但属于过渡性废话，且与核心冲突无关。\"\n    },\n    {\n      \"id\": \"u3871fdb3b6\",\n      \"kind\": \"low_value\",\n      \"reason\": \"口头确认逻辑闭环，内容单薄，缺乏独立看点。\"\n    },\n    {\n      \"id\": \"ufd0820f206\",\n      \"kind\": \"low_value\",\n      \"reason\": \"解释权限回收流程，枯燥的行政说明。\"\n    },\n    {\n      \"id\": \"u45679a205e\",\n      \"kind\": \"context_only\",\n      \"reason\": \"强调“不是剧本”，属于反转（uaac31b4f4d）的前置铺垫，但反转本身已包含澄清，此段略显重复。\"\n    },\n    {\n      \"id\": \"uc36cbfcc44\",\n      \"kind\": \"low_value\",\n      \"reason\": \"展示后台画面，视觉信息为主，语音内容极少（“全都是公单”），价值低。\"\n    },\n    {\n      \"id\": \"u9df762f689\",\n      \"kind\": \"repeat\",\n      \"replaceWith\": \"uaac31b4f4d\",\n      \"reason\": \"与uaac31b4f4d同属take组t3的替代版本，内容重复，保留代表版本即可。\"\n    },\n    {\n      \"id\": \"u30bd868de6\",\n      \"kind\": \"repeat\",\n      \"replaceWith\": \"uaac31b4f4d\",\n      \"reason\": \"与uaac31b4f4d同属take组t3的替代版本，内容重复，保留代表版本即可。\"\n    },\n    {\n      \"id\": \"ufaa771996e\",\n      \"kind\": \"low_value\",\n      \"reason\": \"确认找到片段的过程，属于技术/流程性对话，无叙事价值。\"\n    },\n    {\n      \"id\": \"u7770b1f780\",\n      \"kind\": \"low_value\",\n      \"reason\": \"关于扫把柄的轻微玩笑，重要度低（0.57），且信息量极少（0.15），不足以保留。\"\n    },\n    {\n      \"id\": \"u27fd81a7e0\",\n      \"kind\": \"low_value\",\n      \"reason\": \"指导拿汤/手包，生活化琐碎对话，与主线无关。\"\n    },\n    {\n      \"id\": \"uba4cb268ba\",\n      \"kind\": \"low_value\",\n      \"reason\": \"描述抽奖现场状况，上下文碎片，缺乏独立意义。\"\n    },\n    {\n      \"id\": \"ubf282717c9\",\n      \"kind\": \"filler\",\n      \"reason\": \"“稍等一下”等语气词和礼貌性打断，属于水词。\"\n    },\n    {\n      \"id\": \"u7b55f9ab09\",\n      \"kind\": \"context_only\",\n      \"reason\": \"关于起诉和管辖权的法律建议，属于边缘话题，与直播主要纠纷线分离。\"\n    },\n    {\n      \"id\": \"u145f5f83d0\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“东哥发情”的玩梗，虽然有趣但过于短促且依赖特定语境，性价比低。\"\n    },\n    {\n      \"id\": \"uc68816b46d\",\n      \"kind\": \"filler\",\n      \"reason\": \"“啊 多少啊”等无意义短回应。\"\n    },\n    {\n      \"id\": \"ucb37bf0ecb\",\n      \"kind\": \"context_only\",\n      \"reason\": \"反驳带节奏的前半段，被更精彩的互怼（ucd51f08e83）涵盖，保留后者更紧凑。\"\n    },\n    {\n      \"id\": \"u19279296c6\",\n      \"kind\": \"low_value\",\n      \"reason\": \"指导观众看视频片段，属于操作指引，缺乏娱乐性。\"\n    },\n    {\n      \"id\": \"u4527115298\",\n      \"kind\": \"low_value\",\n      \"reason\": \"承认不足并表态争取，与u66ed802eec类似的道歉环节，缺乏张力。\"\n    },\n    {\n      \"id\": \"u115342f5e0\",\n      \"kind\": \"filler\",\n      \"reason\": \"连续的“嗯”声，无信息量。\"\n    },\n    {\n      \"id\": \"uec73242ed3\",\n      \"kind\": \"low_value\",\n      \"",
+   "rawOriginalSha1": "ac31e6acd38810c4",
+   "repairedRaw": true,
+   "parsed": true,
+   "repair": {
+    "status": "repaired",
+    "errors": [],
+    "attempts": 1
+   },
+   "contractErrors": [
+    "uncovered:28:u7605706aa4,u0d22fbd840,u4b207c1303,u27aeedb876,u3de7b16822,u160520adba,u37b952c352,uc834c45f12"
+   ],
+   "normalized": {
+    "keep": [
+     {
+      "id": "u26d8ed48cc",
+      "role": "开场",
+      "reason": "高趣味度（0.92）和高冲突度，包含“竞争对手偷拍后台”的幽默调侃，作为开场能迅速抓住注意力并建立直播间的轻松但紧张的氛围。"
+     },
+     {
+      "id": "uaac31b4f4d",
+      "role": "反转",
+      "reason": "核心反转点，揭示“大将军”并非搞剧本而是在找证据，澄清了之前的质疑，提供关键信息增量和认知颠覆，重要度0.92。"
+     },
+     {
+      "id": "ucd51f08e83",
+      "role": "收尾",
+      "reason": "针对“带节奏”的冲突性回应，情绪饱满，作为结尾能留下一个强烈的对抗/维护立场的印象，符合variety风格的戏剧性收尾。"
+     }
+    ],
+    "cut": [
+     {
+      "id": "uac87d9e2b5",
+      "kind": "context_only",
+      "reason": "缺失必要前置（u70a1b0ed97未提供），且纯转述游戏内矛盾，相比元冲突（是否剧本）价值较低，无法独立成段。"
+     },
+     {
+      "id": "ubce98119bd",
+      "kind": "low_value",
+      "reason": "时长过长（60s），内容为现场口角道歉，缺乏叙事张力，且前置缺失，不适合放入高节奏的variety切片。"
+     },
+     {
+      "id": "udeeaaf8198",
+      "kind": "low_value",
+      "reason": "关于游戏装备使用的具体质疑，属于游戏细节，对理解账号纠纷主线帮助有限，信息密度低。"
+     },
+     {
+      "id": "u66ed802eec",
+      "kind": "low_value",
+      "reason": "时长51s，内容为承认不足和道歉，情绪平淡，缺乏冲突或趣味，不符合variety风格的高能量需求。"
+     },
+     {
+      "id": "u3152f95572",
+      "kind": "context_only",
+      "reason": "陈述最终诉求（飞升打手），属于信息性内容，相比保留的反转和冲突段落，戏剧性较弱，预算不足时优先裁撤。"
+     },
+     {
+      "id": "u916b801ca0",
+      "kind": "context_only",
+      "reason": "解释赔偿规则细节，属于法律/规则科普，在variety切片中属于低优先级的背景信息。"
+     },
+     {
+      "id": "u2f7327ab17",
+      "kind": "context_only",
+      "reason": "进一步厘清欺骗与欺诈的概念，逻辑链条较长，且与u916b801ca0相似，信息冗余。"
+     },
+     {
+      "id": "ufa6ae65ff6",
+      "kind": "context_only",
+      "reason": "确认赔偿计算规则，属于繁琐的行政细节，对观看体验贡献低。"
+     },
+     {
+      "id": "udaf3ddefd9",
+      "kind": "low_value",
+      "reason": "解释客服权限和找片段的进度，属于流程性废话，无实质内容。"
+     },
+     {
+      "id": "u3d581951f2",
+      "kind": "low_value",
+      "reason": "主播自嘲解释过多，虽有趣但属于过渡性废话，且与核心冲突无关。"
+     },
+     {
+      "id": "u3871fdb3b6",
+      "kind": "low_value",
+      "reason": "口头确认逻辑闭环，内容单薄，缺乏独立看点。"
+     },
+     {
+      "id": "ufd0820f206",
+      "kind": "low_value",
+      "reason": "解释权限回收流程，枯燥的行政说明。"
+     },
+     {
+      "id": "u45679a205e",
+      "kind": "context_only",
+      "reason": "强调“不是剧本”，属于反转（uaac31b4f4d）的前置铺垫，但反转本身已包含澄清，此段略显重复。"
+     },
+     {
+      "id": "uc36cbfcc44",
+      "kind": "low_value",
+      "reason": "展示后台画面，视觉信息为主，语音内容极少（“全都是公单”），价值低。"
+     },
+     {
+      "id": "u9df762f689",
+      "kind": "repeat",
+      "reason": "与uaac31b4f4d同属take组t3的替代版本，内容重复，保留代表版本即可。",
+      "replacementUnits": [
+       "uaac31b4f4d"
+      ]
+     },
+     {
+      "id": "u30bd868de6",
+      "kind": "repeat",
+      "reason": "与uaac31b4f4d同属take组t3的替代版本，内容重复，保留代表版本即可。",
+      "replacementUnits": [
+       "uaac31b4f4d"
+      ]
+     },
+     {
+      "id": "ufaa771996e",
+      "kind": "low_value",
+      "reason": "确认找到片段的过程，属于技术/流程性对话，无叙事价值。"
+     },
+     {
+      "id": "u7770b1f780",
+      "kind": "low_value",
+      "reason": "关于扫把柄的轻微玩笑，重要度低（0.57），且信息量极少（0.15），不足以保留。"
+     },
+     {
+      "id": "u27fd81a7e0",
+      "kind": "low_value",
+      "reason": "指导拿汤/手包，生活化琐碎对话，与主线无关。"
+     },
+     {
+      "id": "uba4cb268ba",
+      "kind": "low_value",
+      "reason": "描述抽奖现场状况，上下文碎片，缺乏独立意义。"
+     },
+     {
+      "id": "ubf282717c9",
+      "kind": "filler",
+      "reason": "“稍等一下”等语气词和礼貌性打断，属于水词。"
+     },
+     {
+      "id": "u7b55f9ab09",
+      "kind": "context_only",
+      "reason": "关于起诉和管辖权的法律建议，属于边缘话题，与直播主要纠纷线分离。"
+     },
+     {
+      "id": "u145f5f83d0",
+      "kind": "low_value",
+      "reason": "“东哥发情”的玩梗，虽然有趣但过于短促且依赖特定语境，性价比低。"
+     },
+     {
+      "id": "uc68816b46d",
+      "kind": "filler",
+      "reason": "“啊 多少啊”等无意义短回应。"
+     },
+     {
+      "id": "ucb37bf0ecb",
+      "kind": "context_only",
+      "reason": "反驳带节奏的前半段，被更精彩的互怼（ucd51f08e83）涵盖，保留后者更紧凑。"
+     },
+     {
+      "id": "u19279296c6",
+      "kind": "low_value",
+      "reason": "指导观众看视频片段，属于操作指引，缺乏娱乐性。"
+     },
+     {
+      "id": "u4527115298",
+      "kind": "low_value",
+      "reason": "承认不足并表态争取，与u66ed802eec类似的道歉环节，缺乏张力。"
+     },
+     {
+      "id": "u115342f5e0",
+      "kind": "filler",
+      "reason": "连续的“嗯”声，无信息量。"
+     },
+     {
+      "id": "uec73242ed3",
+      "kind": "low_value",
+      "reason": "指导拿汤/手包，生活化琐碎对话，与主线无关。"
+     }
+    ],
+    "hook": "u26d8ed48cc",
+    "ending": "ucd51f08e83",
+    "notes": "整体节奏说明：以高趣味开场迅速建立轻松紧张氛围，通过核心反转提供信息增量并澄清质疑，最后以冲突性收尾留下强烈印象，符合variety风格的高节奏需求。",
+    "contract": {
+     "version": "refcut.cut-contract.v1",
+     "strict": true,
+     "candidates": 60,
+     "decided": 32,
+     "explicitKept": 3,
+     "explicitCut": 29,
+     "keepSeconds": 104.56,
+     "uncovered": [
+      "u7605706aa4",
+      "u0d22fbd840",
+      "u4b207c1303",
+      "u27aeedb876",
+      "u3de7b16822",
+      "u160520adba",
+      "u37b952c352",
+      "uc834c45f12",
+      "u381bfc55ed",
+      "u1efa36ac1f",
+      "u9f998652b1",
+      "ufc8756db03",
+      "uf6ea74f82b",
+      "u138c6b9b2b",
+      "ubd35ec46c7",
+      "u83e0ea14d7",
+      "u9872613056",
+      "u6d36447cd8",
+      "u620764ad5a",
+      "u763e7ad4b2",
+      "u8bce03936a",
+      "u0f1e23fa65",
+      "u50049df86a",
+      "uac4e54a659",
+      "u1781264cec",
+      "uf06a2af03c",
+      "ub38018804b",
+      "uad769761b1"
+     ],
+     "uncoveredCount": 28,
+     "duplicateCount": 0,
+     "cutKinds": {
+      "context_only": 8,
+      "low_value": 16,
+      "repeat": 2,
+      "filler": 3
+     },
+     "replacementCuts": 2,
+     "sourceOrder": [
+      "u26d8ed48cc",
+      "uaac31b4f4d",
+      "ucd51f08e83"
+     ],
+     "errors": [
+      "uncovered:28:u7605706aa4,u0d22fbd840,u4b207c1303,u27aeedb876,u3de7b16822,u160520adba,u37b952c352,uc834c45f12"
+     ],
+     "violations": 1
+    },
+    "idMapping": "exact"
+   }
+  },
+  "chunk002-fill1": {
+   "key": "chunk002-fill1",
+   "label": "第 2/3 段，25:22–50:03",
+   "candidates": 28,
+   "target": 46,
+   "promptSha1": "01aa597f05dd7abd",
+   "promptChars": 8058,
+   "replayed": false,
+   "model": "ag/agnes-3.0-flash",
+   "usage": {
+    "completion_tokens": 2787,
+    "prompt_tokens": 5639,
+    "total_tokens": 8426,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 102,
+    "max_tokens": 4000,
+    "model": "ag/agnes-3.0-flash"
+   },
+   "seconds": 18.35,
+   "error": "",
+   "raw": "{\"keep\":[{\"id\":\"u4b207c1303\",\"role\":\"冲突\",\"reason\":\"这是'物资分配争议'的爆发点，重要度0.69，层级core。包含了情绪激动质问（'你是跟我降嘴吗'）和冲突升级，是后续'嘲讽'和'最终定性'的前置必要铺垫，必须保留以构建完整叙事。\"},{\"id\":\"uc834c45f12\",\"role\":\"质疑\",\"reason\":\"这是关于'乱开枪'片段的直接质疑，重要度0.56，层级core。它提出了关键问题（'谁开的枪'），是后续解释和嘲讽的逻辑起点，必须保留以维持'质疑->回应'的叙事完整性。\"},{\"id\":\"uf6ea74f82b\",\"role\":\"冲突\",\"reason\":\"核心冲突片段，重要度0.75，层级core。包含'还有枪吗'的质问与'争嘴'的反驳，是情绪张力的最高点之一，必须保留作为主要冲突事件。\"},{\"id\":\"u138c6b9b2b\",\"role\":\"冲突\",\"reason\":\"关于装备状态（'你身上什么枪'）的持续质疑与不耐烦回应，重要度0.48，层级core。虽比前段冲突弱，但它是u4b207c1303（降嘴质问）的具体化延续，构成完整的'质疑链条'，需保留以展现冲突升级。\"},{\"id\":\"ubd35ec46c7\",\"role\":\"冲突\",\"reason\":\"重要度0.77，层级core，最高冲突值。'打不过也是你菜吧'的嘲讽与指责，是情绪爆发的顶峰，属于必须保留的'高光时刻'，能极大提升视频吸引力。\"},{\"id\":\"u83e0ea14d7\",\"role\":\"冲突\",\"reason\":\"'解释不是降嘴吗'的直接指责，重要度0.67，层级core。这是冲突性质的最终定性时刻，将之前零散的争执上升到态度层面的对抗，必须保留以完成叙事闭环。\"},{\"id\":\"u9872613056\",\"role\":\"笑点\",\"reason\":\"'灯泡'梗带来的荒诞喜感，重要度0.66，层级core。在高压冲突后提供情绪释放点，符合variety风格所需的节奏调剂，且趣味度高，适合保留作为结尾或过渡。\"},{\"id\":\"u763e7ad4b2\",\"role\":\"收尾\",\"reason\":\"队伍结果播报，重要度0.45，层级core（representative）。作为冲突后的状态确认，提供叙事落点。虽重要度不高，但作为'结果'类节点，有助于交代事件结局，且比alternative版本更优。\"}],\"cut\":[{\"id\":\"u7605706aa4\",\"kind\":\"filler\",\"reason\":\"该片段是主播调侃自己'降嘴'状态的轻松闲聊，重要度低（0.63）但冲突/信息/剧情推进贡献极少，在46秒紧张剪辑中属于可丢弃的过渡性水词，且后续有更高优先级的冲突内容。\"},{\"id\":\"u0d22fbd840\",\"kind\":\"context_only\",\"reason\":\"此段为游戏内战术讨论（抢包/应对第二队），层级为optional，信息量虽高（0.70）但属于背景解释，与核心矛盾（账号租赁/冲突升级）关联度低，且在46秒篇幅中占用空间过大，不如将时间留给更直接的情绪爆点。\"},{\"id\":\"u27aeedb876\",\"kind\":\"low_value\",\"reason\":\"该段为队伍组成和撤退结果的平淡播报（'组一队了'、'吃完走黑车走了'），重要度0.42，缺乏情绪起伏或叙事张力，属于低价值过场，在紧凑剪辑中应被剔除。\"},{\"id\":\"u3de7b16822\",\"kind\":\"filler\",\"reason\":\"外部声音（弹幕）的插嘴互动，重要度0.32，信息量为0，属于直播常见的非核心噪音，对主线剧情无推动作用，直接删除。\"},{\"id\":\"u160520adba\",\"kind\":\"filler\",\"reason\":\"直播者之间关于移动位置的琐碎对话（'你跟我来'、'那我们来这边'），层级context，重要度0.45，属于无效填充内容，不服务于任何关键叙事节点。\"},{\"id\":\"u37b952c352\",\"kind\":\"context_only\",\"reason\":\"指示丢弃/取回'包子'及整理物资的过程描述，层级context，重要度0.46。虽然涉及物资，但属于执行层面的细节，非冲突焦点，在46秒内无保留必要。\"},{\"id\":\"u381bfc55ed\",\"kind\":\"context_only\",\"reason\":\"对为何不能说话的推测性解释（'打手制止了他'），层级optional，重要度0.45。属于对前文的过度解读，非核心冲突，删除后不影响观众对主要矛盾的理解。\"},{\"id\":\"u1efa36ac1f\",\"kind\":\"filler\",\"reason\":\"'再找一找'、'稍等'等等待性对话，层级context，重要度0.40。属于操作过程中的停顿填充，无信息增量，直接删除。\"},{\"id\":\"u9f998652b1\",\"kind\":\"filler\",\"reason\":\"'吃完走'、'可以回答了吗'等重复性轻松互动，层级context，重要度0.51。虽有幽默感，但与主线冲突脱节，且篇幅较长（25秒），在46秒预算中性价比极低。\"},{\"id\":\"ufc8756db03\",\"kind\":\"duplicate\",\"reason\":\"解释'为何第一时间开包'及'路纳'目标的内容，与前文u0d22fbd840（抢包战术）高度同义重复，层级context，重要度0.36。根据去重原则，保留一次即可，此处删除。\"},{\"id\":\"u6d36447cd8\",\"kind\":\"filler\",\"reason\":\"'拿上吧'、'还没说有用'等无厘头短调侃，层级optional，重要度0.44。与核心冲突线无关，属于碎片化闲聊，删除以节省时间。\"},{\"id\":\"u620764ad5a\",\"kind\":\"context_only\",\"reason\":\"'看到老板来骗他'的突发调侃，层级optional，重要度0.56。虽有趣味性，但打断了冲突叙事的连贯性，且非核心剧情，在46秒紧凑剪辑中应舍弃。\"},{\"id\":\"u8bce03936a\",\"kind\":\"repeat\",\"reason\":\"与u763e7ad4b2完全同义的重复结果播报，层级core（alternative）。根据去重原则，保留representative版本，删除此alternative版本。\",\"replaceWith\":\"u763e7ad4b2\"},{\"id\":\"u0f1e23fa65\",\"kind\":\"repeat\",\"reason\":\"与u763e7ad4b2完全同义的重复结果播报，层级core（alternative）。根据去重原则，保留representative版本，删除此alternative版本。\",\"replaceWith\":\"u763e7ad4b2\"},{\"id\":\"u50049df86a\",\"kind\":\"filler\",\"reason\":\"'背甲'、'开枪片段缺失'等穿插现实互动与调侃，层级context，重要度0.69。虽有趣味和冲突分，但偏离主线'账号租赁/物资冲突'，属于旁支内容，在46秒内优先级低于核心冲突。\"},{\"id\":\"uac4e54a659\",\"kind\":\"filler\",\"reason\":\"'背甲背进去'的游戏内玩笑话，层级optional，重要度0.51。非核心剧情，属于碎片化幽默，删除以聚焦主线。\"},{\"id\":\"u1781264cec\",\"kind\":\"context_only\",\"reason\":\"'遭遇对手'、'往里爬'的战术指令，层级core但重要度0.67。虽为现场冲突，但属于游戏操作层面，与'人际冲突/账号争议'的主线叙事关联较弱，且后续有更核心的人际冲突，故此处删除以保主线清晰。\"},{\"id\":\"uf06a2af03c\",\"kind\":\"context_only\",\"reason\":\"'背进去'执行战术后的剧烈晃动特效，层级core但重要度0.54。属于视觉特效描述，缺乏语言和剧情信息量，非剪辑重点，删除。\"},{\"id\":\"ub38018804b\",\"kind\":\"context_only\",\"reason\":\"整理物资、确认武器位置的操作描述，层级optional，重要度0.41。纯操作性内容，无冲突或信息增量，删除。\"},{\"id\":\"uad769761b1\",\"kind\":\"low_value\",\"reason\":\"'包让我开吗'、'我要拿背甲'的抱怨，层级core但重要度0.61。虽为现场冲突，但相比前面的'嘲讽/降嘴'等高光人际冲突，此段偏向游戏内操作争执，优先级较低，在预算受限时删除。\"},{\"id\":\"u4b207c1303\",\"kind\":\"other\",\"reason\":\"（重复保留确认）该片段为物资分配争议爆发点，是u138c6b9b2b和ubd35ec46c7的前置铺垫，层级core，重要度0.69，必须保留以构建完整冲突链。\"},{\"id\":\"uc834c45f12\",\"kind\":\"other\",\"reason\":\"（重复保留确认）该片段为'乱开枪'质疑，是u4b207c1303的具体化延伸，层级core，重要度0.56，必须保留以维持叙事逻辑。\"},{\"id\":\"uf6ea74f82b\",\"kind\":\"other\",\"reason\":\"（重复保留确认）该片段为'还有枪吗'质问，层级core，重要度0.75，是冲突升级关键，必须保留。\"},{\"id\":\"u138c6b9b2b\",\"kind\":\"other\",\"reason\":\"（重复保留确认）该片段为装备状态持续质疑，层级core，重要度0.48，是冲突链条中间环节，必须保留。\"},{\"id\":\"ubd35ec46c7\",\"kind\":\"other\",\"reason\":\"（重复保留确认）该片段为'打不过是你菜'嘲讽，层级core，重要度0.77，是情绪最高点，必须保留。\"},{\"id\":\"u83e0ea14d7\",\"kind\":\"other\",\"reason\":\"（重复保留确认）该片段为'解释是降嘴'定性，层级core，重要度0.67，是冲突结果，必须保留。\"},{\"id\":\"u9872613056\",\"kind\":\"other\",\"reason\":\"（重复保留确认）该片段为'灯泡'笑点，层级core，重要度0.66，提供节奏调剂，必须保留。\"},{\"id\":\"u763e7ad4b2\",\"kind\":\"other\",\"reason\":\"（重复保留确认）该片段为队伍结果，层级core，重要度0.45，提供叙事落点，必须保留。\"},{\"id\":\"u1781264cec\",\"kind\":\"context_only\",\"reason\":\"（重复删除确认）该片段为游戏战术指令，层级core但偏离人际冲突主线，重要度0.67，在46秒预算中优先级低于核心人际冲突，删除。\"},{\"id\":\"uf06a2af03c\",\"kind\":\"context_only\",\"reason\":\"（重复删除确认）该片段为视觉特效，无语言信息量，重要度0.54，删除。\"},{\"id\":\"ub38018804b\",\"kind\":\"context_only\",\"reason\":\"（重复删除确认）该片段为操作性描述，层级optional，重要度0.41，删除。\"},{\"id\":\"uad769761b1\",\"kind\":\"low_value\",\"reason\":\"（重复删除确认）该片段为游戏内操作争执，重要度0.61，低于核心人际冲突优先级，删除。\"}],\"hook\":\"u4b207c1303\",\"ending\":\"u763e7ad4b2\",\"notes\":\"整体节奏说明\"}",
+   "rawSha1": "754be34546c1679c",
+   "rawOriginal": "[{\"id\":\"u7605706aa4\",\"decision\":\"cut\",\"kind\":\"filler\",\"reason\":\"该片段是主播调侃自己'降嘴'状态的轻松闲聊，重要度低（0.63）但冲突/信息/剧情推进贡献极少，在46秒紧张剪辑中属于可丢弃的过渡性水词，且后续有更高优先级的冲突内容。\"},{\"id\":\"u0d22fbd840\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"此段为游戏内战术讨论（抢包/应对第二队），层级为optional，信息量虽高（0.70）但属于背景解释，与核心矛盾（账号租赁/冲突升级）关联度低，且在46秒篇幅中占用空间过大，不如将时间留给更直接的情绪爆点。\"},{\"id\":\"u4b207c1303\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"这是'物资分配争议'的爆发点，重要度0.69，层级core。包含了情绪激动质问（'你是跟我降嘴吗'）和冲突升级，是后续'嘲讽'和'最终定性'的前置必要铺垫，必须保留以构建完整叙事。\"},{\"id\":\"u27aeedb876\",\"decision\":\"cut\",\"kind\":\"low_value\",\"reason\":\"该段为队伍组成和撤退结果的平淡播报（'组一队了'、'吃完走黑车走了'），重要度0.42，缺乏情绪起伏或叙事张力，属于低价值过场，在紧凑剪辑中应被剔除。\"},{\"id\":\"u3de7b16822\",\"decision\":\"cut\",\"kind\":\"filler\",\"reason\":\"外部声音（弹幕）的插嘴互动，重要度0.32，信息量为0，属于直播常见的非核心噪音，对主线剧情无推动作用，直接删除。\"},{\"id\":\"u160520adba\",\"decision\":\"cut\",\"kind\":\"filler\",\"reason\":\"直播者之间关于移动位置的琐碎对话（'你跟我来'、'那我们来这边'），层级context，重要度0.45，属于无效填充内容，不服务于任何关键叙事节点。\"},{\"id\":\"u37b952c352\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"指示丢弃/取回'包子'及整理物资的过程描述，层级context，重要度0.46。虽然涉及物资，但属于执行层面的细节，非冲突焦点，在46秒内无保留必要。\"},{\"id\":\"uc834c45f12\",\"decision\":\"keep\",\"role\":\"质疑\",\"reason\":\"这是关于'乱开枪'片段的直接质疑，重要度0.56，层级core。它提出了关键问题（'谁开的枪'），是后续解释和嘲讽的逻辑起点，必须保留以维持'质疑->回应'的叙事完整性。\"},{\"id\":\"u381bfc55ed\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"对为何不能说话的推测性解释（'打手制止了他'），层级optional，重要度0.45。属于对前文的过度解读，非核心冲突，删除后不影响观众对主要矛盾的理解。\"},{\"id\":\"u1efa36ac1f\",\"decision\":\"cut\",\"kind\":\"filler\",\"reason\":\"'再找一找'、'稍等'等等待性对话，层级context，重要度0.40。属于操作过程中的停顿填充，无信息增量，直接删除。\"},{\"id\":\"u9f998652b1\",\"decision\":\"cut\",\"kind\":\"filler\",\"reason\":\"'吃完走'、'可以回答了吗'等重复性轻松互动，层级context，重要度0.51。虽有幽默感，但与主线冲突脱节，且篇幅较长（25秒），在46秒预算中性价比极低。\"},{\"id\":\"ufc8756db03\",\"decision\":\"cut\",\"kind\":\"duplicate\",\"reason\":\"解释'为何第一时间开包'及'路纳'目标的内容，与前文u0d22fbd840（抢包战术）高度同义重复，层级context，重要度0.36。根据去重原则，保留一次即可，此处删除。\"},{\"id\":\"uf6ea74f82b\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"核心冲突片段，重要度0.75，层级core。包含'还有枪吗'的质问与'争嘴'的反驳，是情绪张力的最高点之一，必须保留作为主要冲突事件。\"},{\"id\":\"u138c6b9b2b\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"关于装备状态（'你身上什么枪'）的持续质疑与不耐烦回应，重要度0.48，层级core。虽比前段冲突弱，但它是u4b207c1303（降嘴质问）的具体化延续，构成完整的'质疑链条'，需保留以展现冲突升级。\"},{\"id\":\"ubd35ec46c7\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"重要度0.77，层级core，最高冲突值。'打不过也是你菜吧'的嘲讽与指责，是情绪爆发的顶峰，属于必须保留的'高光时刻'，能极大提升视频吸引力。\"},{\"id\":\"u83e0ea14d7\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"'解释不是降嘴吗'的直接指责，重要度0.67，层级core。这是冲突性质的最终定性时刻，将之前零散的争执上升到态度层面的对抗，必须保留以完成叙事闭环。\"},{\"id\":\"u9872613056\",\"decision\":\"keep\",\"role\":\"笑点\",\"reason\":\"'灯泡'梗带来的荒诞喜感，重要度0.66，层级core。在高压冲突后提供情绪释放点，符合variety风格所需的节奏调剂，且趣味度高，适合保留作为结尾或过渡。\"},{\"id\":\"u6d36447cd8\",\"decision\":\"cut\",\"kind\":\"filler\",\"reason\":\"'拿上吧'、'还没说有用'等无厘头短调侃，层级optional，重要度0.44。与核心冲突线无关，属于碎片化闲聊，删除以节省时间。\"},{\"id\":\"u620764ad5a\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"'看到老板来骗他'的突发调侃，层级optional，重要度0.56。虽有趣味性，但打断了冲突叙事的连贯性，且非核心剧情，在46秒紧凑剪辑中应舍弃。\"},{\"id\":\"u763e7ad4b2\",\"decision\":\"keep\",\"role\":\"收尾\",\"reason\":\"队伍结果播报，重要度0.45，层级core（representative）。作为冲突后的状态确认，提供叙事落点。虽重要度不高，但作为'结果'类节点，有助于交代事件结局，且比alternative版本更优。\"},{\"id\":\"u8bce03936a\",\"decision\":\"cut\",\"kind\":\"repeat\",\"replaceWith\":\"u763e7ad4b2\",\"reason\":\"与u763e7ad4b2完全同义的重复结果播报，层级core（alternative）。根据去重原则，保留representative版本，删除此alternative版本。\"},{\"id\":\"u0f1e23fa65\",\"decision\":\"cut\",\"kind\":\"repeat\",\"replaceWith\":\"u763e7ad4b2\",\"reason\":\"与u763e7ad4b2完全同义的重复结果播报，层级core（alternative）。根据去重原则，保留representative版本，删除此alternative版本。\"},{\"id\":\"u50049df86a\",\"decision\":\"cut\",\"kind\":\"filler\",\"reason\":\"'背甲'、'开枪片段缺失'等穿插现实互动与调侃，层级context，重要度0.69。虽有趣味和冲突分，但偏离主线'账号租赁/物资冲突'，属于旁支内容，在46秒内优先级低于核心冲突。\"},{\"id\":\"uac4e54a659\",\"decision\":\"cut\",\"kind\":\"filler\",\"reason\":\"'背甲背进去'的游戏内玩笑话，层级optional，重要度0.51。非核心剧情，属于碎片化幽默，删除以聚焦主线。\"},{\"id\":\"u1781264cec\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"'遭遇对手'、'往里爬'的战术指令，层级core但重要度0.67。虽为现场冲突，但属于游戏操作层面，与'人际冲突/账号争议'的主线叙事关联较弱，且后续有更核心的人际冲突，故此处删除以保主线清晰。\"},{\"id\":\"uf06a2af03c\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"'背进去'执行战术后的剧烈晃动特效，层级core但重要度0.54。属于视觉特效描述，缺乏语言和剧情信息量，非剪辑重点，删除。\"},{\"id\":\"ub38018804b\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"整理物资、确认武器位置的操作描述，层级optional，重要度0.41。纯操作性内容，无冲突或信息增量，删除。\"},{\"id\":\"uad769761b1\",\"decision\":\"cut\",\"kind\":\"low_value\",\"reason\":\"'包让我开吗'、'我要拿背甲'的抱怨，层级core但重要度0.61。虽为现场冲突，但相比前面的'嘲讽/降嘴'等高光人际冲突，此段偏向游戏内操作争执，优先级较低，在预算受限时删除。\"},{\"id\":\"u4b207c1303\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"（重复保留确认）该片段为物资分配争议爆发点，是u138c6b9b2b和ubd35ec46c7的前置铺垫，层级core，重要度0.69，必须保留以构建完整冲突链。\"},{\"id\":\"uc834c45f12\",\"decision\":\"keep\",\"role\":\"质疑\",\"reason\":\"（重复保留确认）该片段为'乱开枪'质疑，是u4b207c1303的具体化延伸，层级core，重要度0.56，必须保留以维持叙事逻辑。\"},{\"id\":\"uf6ea74f82b\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"（重复保留确认）该片段为'还有枪吗'质问，层级core，重要度0.75，是冲突升级关键，必须保留。\"},{\"id\":\"u138c6b9b2b\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"（重复保留确认）该片段为装备状态持续质疑，层级core，重要度0.48，是冲突链条中间环节，必须保留。\"},{\"id\":\"ubd35ec46c7\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"（重复保留确认）该片段为'打不过是你菜'嘲讽，层级core，重要度0.77，是情绪最高点，必须保留。\"},{\"id\":\"u83e0ea14d7\",\"decision\":\"keep\",\"role\":\"冲突\",\"reason\":\"（重复保留确认）该片段为'解释是降嘴'定性，层级core，重要度0.67，是冲突结果，必须保留。\"},{\"id\":\"u9872613056\",\"decision\":\"keep\",\"role\":\"笑点\",\"reason\":\"（重复保留确认）该片段为'灯泡'笑点，层级core，重要度0.66，提供节奏调剂，必须保留。\"},{\"id\":\"u763e7ad4b2\",\"decision\":\"keep\",\"role\":\"收尾\",\"reason\":\"（重复保留确认）该片段为队伍结果，层级core，重要度0.45，提供叙事落点，必须保留。\"},{\"id\":\"u1781264cec\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"（重复删除确认）该片段为游戏战术指令，层级core但偏离人际冲突主线，重要度0.67，在46秒预算中优先级低于核心人际冲突，删除。\"},{\"id\":\"uf06a2af03c\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"（重复删除确认）该片段为视觉特效，无语言信息量，重要度0.54，删除。\"},{\"id\":\"ub38018804b\",\"decision\":\"cut\",\"kind\":\"context_only\",\"reason\":\"（重复删除确认）该片段为操作性描述，层级optional，重要度0.41，删除。\"},{\"id\":\"uad769761b1\",\"decision\":\"cut\",\"kind\":\"low_value\",\"reason\":\"（重复删除确认）该片段为游戏内操作争执，重要度0.61，低于核心人际冲突优先级，删除。\"}]",
+   "rawOriginalSha1": "e4f1f8d858e9260d",
+   "repairedRaw": true,
+   "parsed": true,
+   "repair": {
+    "status": "repaired",
+    "errors": [],
+    "attempts": 1
+   },
+   "contractErrors": [
+    "dup_id:u4b207c1303",
+    "dup_id:uc834c45f12",
+    "dup_id:uf6ea74f82b",
+    "dup_id:u138c6b9b2b",
+    "dup_id:ubd35ec46c7",
+    "dup_id:u83e0ea14d7",
+    "dup_id:u9872613056",
+    "dup_id:u763e7ad4b2",
+    "dup_id:u1781264cec",
+    "dup_id:uf06a2af03c",
+    "dup_id:ub38018804b",
+    "dup_id:uad769761b1"
+   ],
+   "normalized": {
+    "keep": [
+     {
+      "id": "u4b207c1303",
+      "role": "冲突",
+      "reason": "这是'物资分配争议'的爆发点，重要度0.69，层级core。包含了情绪激动质问（'你是跟我降嘴吗'）和冲突升级，是后续'嘲讽'和'最终定性'的前置必要铺垫，必须保留以构建完整叙事。"
+     },
+     {
+      "id": "uc834c45f12",
+      "role": "",
+      "reason": "这是关于'乱开枪'片段的直接质疑，重要度0.56，层级core。它提出了关键问题（'谁开的枪'），是后续解释和嘲讽的逻辑起点，必须保留以维持'质疑->回应'的叙事完整性。"
+     },
+     {
+      "id": "uf6ea74f82b",
+      "role": "冲突",
+      "reason": "核心冲突片段，重要度0.75，层级core。包含'还有枪吗'的质问与'争嘴'的反驳，是情绪张力的最高点之一，必须保留作为主要冲突事件。"
+     },
+     {
+      "id": "u138c6b9b2b",
+      "role": "冲突",
+      "reason": "关于装备状态（'你身上什么枪'）的持续质疑与不耐烦回应，重要度0.48，层级core。虽比前段冲突弱，但它是u4b207c1303（降嘴质问）的具体化延续，构成完整的'质疑链条'，需保留以展现冲突升级。"
+     },
+     {
+      "id": "ubd35ec46c7",
+      "role": "冲突",
+      "reason": "重要度0.77，层级core，最高冲突值。'打不过也是你菜吧'的嘲讽与指责，是情绪爆发的顶峰，属于必须保留的'高光时刻'，能极大提升视频吸引力。"
+     },
+     {
+      "id": "u83e0ea14d7",
+      "role": "冲突",
+      "reason": "'解释不是降嘴吗'的直接指责，重要度0.67，层级core。这是冲突性质的最终定性时刻，将之前零散的争执上升到态度层面的对抗，必须保留以完成叙事闭环。"
+     },
+     {
+      "id": "u9872613056",
+      "role": "笑点",
+      "reason": "'灯泡'梗带来的荒诞喜感，重要度0.66，层级core。在高压冲突后提供情绪释放点，符合variety风格所需的节奏调剂，且趣味度高，适合保留作为结尾或过渡。"
+     },
+     {
+      "id": "u763e7ad4b2",
+      "role": "收尾",
+      "reason": "队伍结果播报，重要度0.45，层级core（representative）。作为冲突后的状态确认，提供叙事落点。虽重要度不高，但作为'结果'类节点，有助于交代事件结局，且比alternative版本更优。"
+     }
+    ],
+    "cut": [
+     {
+      "id": "u7605706aa4",
+      "kind": "filler",
+      "reason": "该片段是主播调侃自己'降嘴'状态的轻松闲聊，重要度低（0.63）但冲突/信息/剧情推进贡献极少，在46秒紧张剪辑中属于可丢弃的过渡性水词，且后续有更高优先级的冲突内容。"
+     },
+     {
+      "id": "u0d22fbd840",
+      "kind": "context_only",
+      "reason": "此段为游戏内战术讨论（抢包/应对第二队），层级为optional，信息量虽高（0.70）但属于背景解释，与核心矛盾（账号租赁/冲突升级）关联度低，且在46秒篇幅中占用空间过大，不如将时间留给更直接的情绪爆点。"
+     },
+     {
+      "id": "u27aeedb876",
+      "kind": "low_value",
+      "reason": "该段为队伍组成和撤退结果的平淡播报（'组一队了'、'吃完走黑车走了'），重要度0.42，缺乏情绪起伏或叙事张力，属于低价值过场，在紧凑剪辑中应被剔除。"
+     },
+     {
+      "id": "u3de7b16822",
+      "kind": "filler",
+      "reason": "外部声音（弹幕）的插嘴互动，重要度0.32，信息量为0，属于直播常见的非核心噪音，对主线剧情无推动作用，直接删除。"
+     },
+     {
+      "id": "u160520adba",
+      "kind": "filler",
+      "reason": "直播者之间关于移动位置的琐碎对话（'你跟我来'、'那我们来这边'），层级context，重要度0.45，属于无效填充内容，不服务于任何关键叙事节点。"
+     },
+     {
+      "id": "u37b952c352",
+      "kind": "context_only",
+      "reason": "指示丢弃/取回'包子'及整理物资的过程描述，层级context，重要度0.46。虽然涉及物资，但属于执行层面的细节，非冲突焦点，在46秒内无保留必要。"
+     },
+     {
+      "id": "u381bfc55ed",
+      "kind": "context_only",
+      "reason": "对为何不能说话的推测性解释（'打手制止了他'），层级optional，重要度0.45。属于对前文的过度解读，非核心冲突，删除后不影响观众对主要矛盾的理解。"
+     },
+     {
+      "id": "u1efa36ac1f",
+      "kind": "filler",
+      "reason": "'再找一找'、'稍等'等等待性对话，层级context，重要度0.40。属于操作过程中的停顿填充，无信息增量，直接删除。"
+     },
+     {
+      "id": "u9f998652b1",
+      "kind": "filler",
+      "reason": "'吃完走'、'可以回答了吗'等重复性轻松互动，层级context，重要度0.51。虽有幽默感，但与主线冲突脱节，且篇幅较长（25秒），在46秒预算中性价比极低。"
+     },
+     {
+      "id": "ufc8756db03",
+      "kind": "duplicate",
+      "reason": "解释'为何第一时间开包'及'路纳'目标的内容，与前文u0d22fbd840（抢包战术）高度同义重复，层级context，重要度0.36。根据去重原则，保留一次即可，此处删除。"
+     },
+     {
+      "id": "u6d36447cd8",
+      "kind": "filler",
+      "reason": "'拿上吧'、'还没说有用'等无厘头短调侃，层级optional，重要度0.44。与核心冲突线无关，属于碎片化闲聊，删除以节省时间。"
+     },
+     {
+      "id": "u620764ad5a",
+      "kind": "context_only",
+      "reason": "'看到老板来骗他'的突发调侃，层级optional，重要度0.56。虽有趣味性，但打断了冲突叙事的连贯性，且非核心剧情，在46秒紧凑剪辑中应舍弃。"
+     },
+     {
+      "id": "u8bce03936a",
+      "kind": "repeat",
+      "reason": "与u763e7ad4b2完全同义的重复结果播报，层级core（alternative）。根据去重原则，保留representative版本，删除此alternative版本。",
+      "replacementUnits": [
+       "u763e7ad4b2"
+      ]
+     },
+     {
+      "id": "u0f1e23fa65",
+      "kind": "repeat",
+      "reason": "与u763e7ad4b2完全同义的重复结果播报，层级core（alternative）。根据去重原则，保留representative版本，删除此alternative版本。",
+      "replacementUnits": [
+       "u763e7ad4b2"
+      ]
+     },
+     {
+      "id": "u50049df86a",
+      "kind": "filler",
+      "reason": "'背甲'、'开枪片段缺失'等穿插现实互动与调侃，层级context，重要度0.69。虽有趣味和冲突分，但偏离主线'账号租赁/物资冲突'，属于旁支内容，在46秒内优先级低于核心冲突。"
+     },
+     {
+      "id": "uac4e54a659",
+      "kind": "filler",
+      "reason": "'背甲背进去'的游戏内玩笑话，层级optional，重要度0.51。非核心剧情，属于碎片化幽默，删除以聚焦主线。"
+     },
+     {
+      "id": "u1781264cec",
+      "kind": "context_only",
+      "reason": "'遭遇对手'、'往里爬'的战术指令，层级core但重要度0.67。虽为现场冲突，但属于游戏操作层面，与'人际冲突/账号争议'的主线叙事关联较弱，且后续有更核心的人际冲突，故此处删除以保主线清晰。"
+     },
+     {
+      "id": "uf06a2af03c",
+      "kind": "context_only",
+      "reason": "'背进去'执行战术后的剧烈晃动特效，层级core但重要度0.54。属于视觉特效描述，缺乏语言和剧情信息量，非剪辑重点，删除。"
+     },
+     {
+      "id": "ub38018804b",
+      "kind": "context_only",
+      "reason": "整理物资、确认武器位置的操作描述，层级optional，重要度0.41。纯操作性内容，无冲突或信息增量，删除。"
+     },
+     {
+      "id": "uad769761b1",
+      "kind": "low_value",
+      "reason": "'包让我开吗'、'我要拿背甲'的抱怨，层级core但重要度0.61。虽为现场冲突，但相比前面的'嘲讽/降嘴'等高光人际冲突，此段偏向游戏内操作争执，优先级较低，在预算受限时删除。"
+     }
+    ],
+    "hook": "u4b207c1303",
+    "ending": "u763e7ad4b2",
+    "notes": "整体节奏说明",
+    "contract": {
+     "version": "refcut.cut-contract.v1",
+     "strict": true,
+     "candidates": 28,
+     "decided": 28,
+     "explicitKept": 8,
+     "explicitCut": 20,
+     "keepSeconds": 251.4,
+     "uncovered": [],
+     "uncoveredCount": 0,
+     "duplicateCount": 12,
+     "cutKinds": {
+      "filler": 8,
+      "context_only": 7,
+      "low_value": 2,
+      "duplicate": 1,
+      "repeat": 2
+     },
+     "replacementCuts": 2,
+     "sourceOrder": [
+      "u4b207c1303",
+      "uc834c45f12",
+      "uf6ea74f82b",
+      "u138c6b9b2b",
+      "ubd35ec46c7",
+      "u83e0ea14d7",
+      "u9872613056",
+      "u763e7ad4b2"
+     ],
+     "errors": [
+      "dup_id:u4b207c1303",
+      "dup_id:uc834c45f12",
+      "dup_id:uf6ea74f82b",
+      "dup_id:u138c6b9b2b",
+      "dup_id:ubd35ec46c7",
+      "dup_id:u83e0ea14d7",
+      "dup_id:u9872613056",
+      "dup_id:u763e7ad4b2",
+      "dup_id:u1781264cec",
+      "dup_id:uf06a2af03c",
+      "dup_id:ub38018804b",
+      "dup_id:uad769761b1"
+     ],
+     "violations": 12
+    },
+    "idMapping": "exact"
+   }
+  },
+  "chunk003": {
+   "key": "chunk003",
+   "label": "第 3/3 段，50:04–59:54",
+   "candidates": 33,
+   "target": 100,
+   "promptSha1": "d6a6f621786eb17e",
+   "promptChars": 8018,
+   "replayed": false,
+   "model": "ag/agnes-3.0-flash",
+   "usage": {
+    "completion_tokens": 1711,
+    "prompt_tokens": 5571,
+    "total_tokens": 7282,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 102,
+    "max_tokens": 4000,
+    "model": "ag/agnes-3.0-flash"
+   },
+   "seconds": 8.7,
+   "error": "",
+   "raw": "```json\n{\n  \"keep\": [\n    {\n      \"id\": \"u8c3a372b70\",\n      \"role\": \"笑点\",\n      \"reason\": \"重要度0.85，核心笑点：对方声称发了辱骂视频结果发的是照片，误解造成喜剧效果。\"\n    },\n    {\n      \"id\": \"u307701950c\",\n      \"role\": \"铺垫\",\n      \"reason\": \"重要度0.74，为笑点提供背景：老板打架不回消息的反差喜剧，为后续内容做铺垫。\"\n    },\n    {\n      \"id\": \"ud23ae0b6dd\",\n      \"role\": \"冲突\",\n      \"reason\": \"重要度0.71，现场实战冲突与紧张战术沟通，体现游戏实况。\"\n    },\n    {\n      \"id\": \"u74307490da\",\n      \"role\": \"冲突\",\n      \"reason\": \"重要度0.70，关于游戏策略和资源的观点交锋，推动叙事。\"\n    },\n    {\n      \"id\": \"u59a6f07301\",\n      \"role\": \"嘲讽\",\n      \"reason\": \"重要度0.65，对‘飞升’打手的嘲讽，增加情绪色彩和喜剧效果。\"\n    },\n    {\n      \"id\": \"ub1b2302c72\",\n      \"role\": \"信息\",\n      \"reason\": \"重要度0.63，转述冲突背景：开录屏的原因，提供信息量。\"\n    },\n    {\n      \"id\": \"u570f344e7c\",\n      \"role\": \"信息\",\n      \"reason\": \"重要度0.60，展示‘粒米电竞’榜单信息，语气轻松，作为收尾内容。\"\n    },\n    {\n      \"id\": \"u3f49c4ebcc\",\n      \"role\": \"冲突\",\n      \"reason\": \"重要度0.60，调侃式确认‘没飞是吧’，增加冲突和喜剧效果。\"\n    }\n  ],\n  \"cut\": [\n    {\n      \"id\": \"u50e2e6888\",\n      \"kind\": \"context_only\",\n      \"reason\": \"层级为optional，内容重复解释了架枪情况，信息量有限。\"\n    },\n    {\n      \"id\": \"u36c2584549\",\n      \"kind\": \"context_only\",\n      \"reason\": \"争执细节较多，但核心冲突已由其他保留项表达。\"\n    },\n    {\n      \"id\": \"ud9ce953879\",\n      \"kind\": \"low_value\",\n      \"reason\": \"重复口述‘电刺’状态，缺乏新增信息价值。\"\n    },\n    {\n      \"id\": \"u1b6b04430c\",\n      \"kind\": \"duplicate\",\n      \"reason\": \"与u8c3a372b70同义重复，保留其一即可。\"\n    },\n    {\n      \"id\": \"uc23734352d\",\n      \"kind\": \"context_only\",\n      \"reason\": \"仅作为解释视频内容的上下文，非核心冲突或笑点。\"\n    },\n    {\n      \"id\": \"u74b9f97b8b\",\n      \"kind\": \"context_only\",\n      \"reason\": \"细节冲突但非核心叙事推进点，保留其他冲突已足够。\"\n    },\n    {\n      \"id\": \"ua9bcccff34\",\n      \"kind\": \"filler\",\n      \"reason\": \"内容为软件操作展示，水词/废话。\"\n    },\n    {\n      \"id\": \"u154bdca679\",\n      \"kind\": \"context_only\",\n      \"reason\": \"游戏调侃，非核心叙事内容。\"\n    },\n    {\n      \"id\": \"u539347bb33\",\n      \"kind\": \"context_only\",\n      \"reason\": \"辨认角色的细节，仅作为上下文。\"\n    },\n    {\n      \"id\": \"ube068395e8\",\n      \"kind\": \"low_value\",\n      \"reason\": \"自嘲未听到对方说话，价值有限。\"\n    },\n    {\n      \"id\": \"u79a40182cf\",\n      \"kind\": \"filler\",\n      \"reason\": \"询问枪的位置，属于操作性水词。\"\n    },\n    {\n      \"id\": \"ub1af85c1f3\",\n      \"kind\": \"duplicate\",\n      \"reason\": \"与ub5e85e32ef重叠，保留ub5e85e32ef即可。\"\n    },\n    {\n      \"id\": \"ub5e85e32ef\",\n      \"kind\": \"context_only\",\n      \"reason\": \"调侃某人没说话，非核心内容。\"\n    },\n    {\n      \"id\": \"u469d9d7fdc\",\n      \"kind\": \"context_only\",\n      \"reason\": \"讨论是否点陪玩，非核心冲突。\"\n    },\n    {\n      \"id\": \"ude1fea48c4\",\n      \"kind\": \"context_only\",\n      \"reason\": \"对ID的解释，信息价值低。\"\n    },\n    {\n      \"id\": \"u0b0cc9c0e9\",\n      \"kind\": \"context_only\",\n      \"reason\": \"铺垫轻互动，但非核心冲突。\"\n    },\n    {\n      \"id\": \"u38a6744792\",\n      \"kind\": \"context_only\",\n      \"reason\": \"质疑内容太假，但已由其他冲突项涵盖。\"\n    },\n    {\n      \"id\": \"ud6f628d25c\",\n      \"kind\": \"low_value\",\n      \"reason\": \"突发异物笑点，信息价值有限。\"\n    },\n    {\n      \"id\": \"u2ef9e0baff\",\n      \"kind\": \"context_only\",\n      \"reason\": \"调侃局势，非核心内容。\"\n    },\n    {\n      \"id\": \"ub384beedce\",\n      \"kind\": \"context_only\",\n      \"reason\": \"调侃游戏选择，非核心冲突。\"\n    },\n    {\n      \"id\": \"u2aa5b13060\",\n      \"kind\": \"filler\",\n      \"reason\": \"粗口表达无奈，缺乏核心叙事价值。\"\n    },\n    {\n      \"id\": \"u166792875e\",\n      \"kind\": \"filler\",\n      \"reason\": \"要求快进视频，操作性废话。\"\n    },\n    {\n      \"id\": \"u6a242f19d5\",\n      \"kind\": \"context_only\",\n      \"reason\": \"调侃未采取行动，信息价值低。\"\n    }\n  ],\n  \"hook\": \"u8c3a372b70\",\n  \"ending\": \"u570f344e7c\",\n  \"notes\": \"整体节奏以笑点和冲突为核心，保留前因后果，避免纯废话，确保叙事完整。\"\n}\n```",
+   "rawSha1": "9e528a3c1c9de9d1",
+   "parsed": true,
+   "repair": {
+    "status": "ok",
+    "errors": [],
+    "attempts": 0
+   },
+   "contractErrors": [
+    "uncovered:3:u50e2e68888,u30f88e83af,ua86d3aa80f"
+   ],
+   "normalized": {
+    "keep": [
+     {
+      "id": "u8c3a372b70",
+      "role": "笑点",
+      "reason": "重要度0.85，核心笑点：对方声称发了辱骂视频结果发的是照片，误解造成喜剧效果。"
+     },
+     {
+      "id": "u307701950c",
+      "role": "铺垫",
+      "reason": "重要度0.74，为笑点提供背景：老板打架不回消息的反差喜剧，为后续内容做铺垫。"
+     },
+     {
+      "id": "ud23ae0b6dd",
+      "role": "冲突",
+      "reason": "重要度0.71，现场实战冲突与紧张战术沟通，体现游戏实况。"
+     },
+     {
+      "id": "u74307490da",
+      "role": "冲突",
+      "reason": "重要度0.70，关于游戏策略和资源的观点交锋，推动叙事。"
+     },
+     {
+      "id": "u59a6f07301",
+      "role": "",
+      "reason": "重要度0.65，对‘飞升’打手的嘲讽，增加情绪色彩和喜剧效果。"
+     },
+     {
+      "id": "ub1b2302c72",
+      "role": "信息",
+      "reason": "重要度0.63，转述冲突背景：开录屏的原因，提供信息量。"
+     },
+     {
+      "id": "u570f344e7c",
+      "role": "信息",
+      "reason": "重要度0.60，展示‘粒米电竞’榜单信息，语气轻松，作为收尾内容。"
+     },
+     {
+      "id": "u3f49c4ebcc",
+      "role": "冲突",
+      "reason": "重要度0.60，调侃式确认‘没飞是吧’，增加冲突和喜剧效果。"
+     }
+    ],
+    "cut": [
+     {
+      "id": "u36c2584549",
+      "kind": "context_only",
+      "reason": "争执细节较多，但核心冲突已由其他保留项表达。"
+     },
+     {
+      "id": "ud9ce953879",
+      "kind": "low_value",
+      "reason": "重复口述‘电刺’状态，缺乏新增信息价值。"
+     },
+     {
+      "id": "u1b6b04430c",
+      "kind": "duplicate",
+      "reason": "与u8c3a372b70同义重复，保留其一即可。"
+     },
+     {
+      "id": "uc23734352d",
+      "kind": "context_only",
+      "reason": "仅作为解释视频内容的上下文，非核心冲突或笑点。"
+     },
+     {
+      "id": "u74b9f97b8b",
+      "kind": "context_only",
+      "reason": "细节冲突但非核心叙事推进点，保留其他冲突已足够。"
+     },
+     {
+      "id": "ua9bcccff34",
+      "kind": "filler",
+      "reason": "内容为软件操作展示，水词/废话。"
+     },
+     {
+      "id": "u154bdca679",
+      "kind": "context_only",
+      "reason": "游戏调侃，非核心叙事内容。"
+     },
+     {
+      "id": "u539347bb33",
+      "kind": "context_only",
+      "reason": "辨认角色的细节，仅作为上下文。"
+     },
+     {
+      "id": "ube068395e8",
+      "kind": "low_value",
+      "reason": "自嘲未听到对方说话，价值有限。"
+     },
+     {
+      "id": "u79a40182cf",
+      "kind": "filler",
+      "reason": "询问枪的位置，属于操作性水词。"
+     },
+     {
+      "id": "ub1af85c1f3",
+      "kind": "duplicate",
+      "reason": "与ub5e85e32ef重叠，保留ub5e85e32ef即可。"
+     },
+     {
+      "id": "ub5e85e32ef",
+      "kind": "context_only",
+      "reason": "调侃某人没说话，非核心内容。"
+     },
+     {
+      "id": "u469d9d7fdc",
+      "kind": "context_only",
+      "reason": "讨论是否点陪玩，非核心冲突。"
+     },
+     {
+      "id": "ude1fea48c4",
+      "kind": "context_only",
+      "reason": "对ID的解释，信息价值低。"
+     },
+     {
+      "id": "u0b0cc9c0e9",
+      "kind": "context_only",
+      "reason": "铺垫轻互动，但非核心冲突。"
+     },
+     {
+      "id": "u38a6744792",
+      "kind": "context_only",
+      "reason": "质疑内容太假，但已由其他冲突项涵盖。"
+     },
+     {
+      "id": "ud6f628d25c",
+      "kind": "low_value",
+      "reason": "突发异物笑点，信息价值有限。"
+     },
+     {
+      "id": "u2ef9e0baff",
+      "kind": "context_only",
+      "reason": "调侃局势，非核心内容。"
+     },
+     {
+      "id": "ub384beedce",
+      "kind": "context_only",
+      "reason": "调侃游戏选择，非核心冲突。"
+     },
+     {
+      "id": "u2aa5b13060",
+      "kind": "filler",
+      "reason": "粗口表达无奈，缺乏核心叙事价值。"
+     },
+     {
+      "id": "u166792875e",
+      "kind": "filler",
+      "reason": "要求快进视频，操作性废话。"
+     },
+     {
+      "id": "u6a242f19d5",
+      "kind": "context_only",
+      "reason": "调侃未采取行动，信息价值低。"
+     }
+    ],
+    "hook": "u8c3a372b70",
+    "ending": "u570f344e7c",
+    "notes": "整体节奏以笑点和冲突为核心，保留前因后果，避免纯废话，确保叙事完整。",
+    "contract": {
+     "version": "refcut.cut-contract.v1",
+     "strict": true,
+     "candidates": 33,
+     "decided": 30,
+     "explicitKept": 8,
+     "explicitCut": 22,
+     "keepSeconds": 141.0,
+     "uncovered": [
+      "u50e2e68888",
+      "u30f88e83af",
+      "ua86d3aa80f"
+     ],
+     "uncoveredCount": 3,
+     "duplicateCount": 0,
+     "cutKinds": {
+      "context_only": 13,
+      "low_value": 3,
+      "duplicate": 2,
+      "filler": 4
+     },
+     "replacementCuts": 0,
+     "sourceOrder": [
+      "ud23ae0b6dd",
+      "u307701950c",
+      "u8c3a372b70",
+      "u74307490da",
+      "ub1b2302c72",
+      "u59a6f07301",
+      "u3f49c4ebcc",
+      "u570f344e7c"
+     ]
+    },
+    "idMapping": "exact"
+   }
+  },
+  "chunk003-fill1": {
+   "key": "chunk003-fill1",
+   "label": "第 3/3 段，50:04–59:54",
+   "candidates": 3,
+   "target": 10,
+   "promptSha1": "8cd7b5201a0b7474",
+   "promptChars": 3014,
+   "replayed": false,
+   "model": "ag/agnes-3.0-flash",
+   "usage": {
+    "completion_tokens": 288,
+    "prompt_tokens": 2067,
+    "total_tokens": 2355,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 102,
+    "max_tokens": 4000,
+    "model": "ag/agnes-3.0-flash"
+   },
+   "seconds": 2.68,
+   "error": "",
+   "raw": "```json\n{\n  \"keep\": [],\n  \"cut\": [\n    {\n      \"id\": \"u50e2e68888\",\n      \"kind\": \"low_value\",\n      \"reason\": \"该片段主要解释当时在架枪并确认目标状态，信息价值低且非冲突核心，无趣味或反转。\"\n    },\n    {\n      \"id\": \"u30f88e83af\",\n      \"kind\": \"low_value\",\n      \"reason\": \"玩家确认队友交火状态，属于常规游戏沟通，未推进叙事或产生冲突/笑点，且无前置铺垫需要。\"\n    },\n    {\n      \"id\": \"ua86d3aa80f\",\n      \"kind\": \"low_value\",\n      \"reason\": \"解释“一手包”的开启情况，层级为optional，非核心冲突或反转点，对完整小叙事贡献极低。\"\n    }\n  ],\n  \"hook\": \"u50e2e68888\",\n  \"ending\": \"ua86d3aa80f\",\n  \"notes\": \"本段3个缺失候选均为低价值解释或常规沟通，无独立保留必要，全部删除以控制时长。\"\n}\n```",
+   "rawSha1": "5b45546f684474d7",
+   "parsed": false,
+   "repair": {
+    "status": "failed",
+    "errors": [
+     "keep_empty"
+    ],
+    "attempts": 1
+   },
+   "normalized": null
+  }
+ },
+ "planId": "p_d0b285fa6388",
+ "result": {
+  "segments": 15,
+  "duration": 305.68
+ }
+}

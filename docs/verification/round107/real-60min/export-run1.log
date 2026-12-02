@@ -1,0 +1,7 @@
+PASS 方案落地  | {'ok': True, 'planId': 'p_ed02d2283dc4', 'applied': 15, 'punchIns': 4, 'captions': 10, 'tracks': ['T1', 'V1', 'V2'], 'duration': 288.77, 'warnings': ['7 段带音效提示，但本轮没有音效素材，未写入 A2']}
+PASS V1 片段数=方案段数  | (15, 15)
+PASS 多轨结构保留  | ['V1', 'V2', 'A1', 'T1']
+PASS 时间线时长=方案时长  | (288.77, 288.77)
+PASS 保存重开片段数一致  | 15
+PASS 重开 planId/eventId 仍在
+PASS 重开时长一致  | (288.77, 288.77)
