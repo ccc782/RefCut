@@ -1,0 +1,1153 @@
+{
+ "schema": "refcut.edit-decision/1",
+ "planId": "p_5d6ab5547736",
+ "sourceId": "69f95224cf47",
+ "sourcePath": "C:\\RefCutTest\\v60.mp4",
+ "sourceName": "v60.mp4",
+ "sourceDuration": 3600.022,
+ "targetDuration": 300.0,
+ "style": "variety",
+ "engine": "rules+llm",
+ "createdAt": "2026-12-02 17:00:26",
+ "summary": {
+  "segments": 11,
+  "duration": 320.72,
+  "target": 300.0,
+  "eventCount": 224,
+  "candidateCount": 153,
+  "unitsTotal": 153,
+  "lowConfidence": 1,
+  "recallCandidates": 8,
+  "poolSeconds": 3469.6,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitKept": null,
+  "explicitCut": null,
+  "uncovered": 0,
+  "antecedentsAdded": 1,
+  "orphanAntecedentsPruned": 0,
+  "takeGroups": 5,
+  "takeCollapsed": 1,
+  "llmNote": "回退规则：分块取舍全部失败"
+ },
+ "coverage": {
+  "analyzedWindows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119
+  ],
+  "pendingWindows": [],
+  "failedWindows": [],
+  "windowsTotal": 120,
+  "windowsAnalyzed": 120,
+  "allWindows": 120,
+  "skippedSilentWindows": [],
+  "coverageRatio": 1.0,
+  "coveredSeconds": 3600.0,
+  "totalSeconds": 3600.0,
+  "analyzedRanges": [
+   {
+    "start": 0.0,
+    "end": 3600.0,
+    "seconds": 3600.0
+   }
+  ],
+  "unprocessedRanges": [],
+  "partial": false,
+  "complete": true,
+  "reason": "",
+  "budgetLimited": false,
+  "note": "所有含语音的窗口都已分析",
+  "silentWindows": []
+ },
+ "analysisComplete": true,
+ "coverageLimited": false,
+ "candidatePool": {
+  "events": 224,
+  "units": 153,
+  "scored": 153,
+  "sentToLlm": 153,
+  "mode": "chunked",
+  "truncated": false
+ },
+ "segments": [
+  {
+   "segmentId": "s1",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e27",
+   "eventIds": [
+    "e27",
+    "e28"
+   ],
+   "linkedEvents": [
+    "e28"
+   ],
+   "groupId": "g18",
+   "sourceStart": 511.04,
+   "sourceEnd": 539.32,
+   "timelineStart": 0.0,
+   "timelineEnd": 28.28,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "铺垫",
+   "reason": "叙事前置（后续 u742d46482a 需要它）",
+   "importance": 0.655,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "他就算私底下说您是个是剧本 还有说粒米电竞是剧本的好了 他为什么为什么要我让我避雷 就是去别的剧局不下单 那我觉得的话",
+     "那我觉得的话 就是那其他电竞是不是也可以说你们水湖电竞全是剧本 让我不要去下单",
+     "他就算私底下说您是个是剧本 还有说粒米电竞是剧本的好了"
+    ],
+    "visual": [
+     "右侧男子全程保持坐姿，眼神平视前方，通过手势配合说话"
+    ],
+    "persons": [
+     "P2",
+     "P3"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "服务纠纷升级与‘剧本’质疑",
+    "arcRole": "提出问题",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.0,
+     "info": 0.7,
+     "narrative": 0.8,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "去别的剧局不下单那我觉得的话",
+    "zoom": 1.0,
+    "sfx": ""
+   }
+  },
+  {
+   "segmentId": "s2",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e38",
+   "eventIds": [
+    "e37",
+    "e38"
+   ],
+   "linkedEvents": [
+    "e37"
+   ],
+   "groupId": "g23",
+   "sourceStart": 659.52,
+   "sourceEnd": 699.92,
+   "timelineStart": 28.28,
+   "timelineEnd": 68.68,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "面试官/主持人与被访者发生直接对话冲突，反复追问“你是剧本吗”，被访者回答模糊导致质疑升级，典型的现场互动张力",
+   "importance": 0.79,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "为什么这种毒瘤还要留在",
+     "你是剧本吗",
+     "我应该不是吧"
+    ],
+    "visual": [
+     "左侧男子激动比划，右侧男子手扶额头，表情尴尬"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "服务纠纷升级与‘剧本’质疑",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 0.9,
+     "conflict": 0.5,
+     "humor": 0.6,
+     "info": 0.45,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "为什么这种毒瘤还要留在",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s3",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e42",
+   "eventIds": [
+    "e42",
+    "e43",
+    "e44",
+    "e45",
+    "e46",
+    "e47"
+   ],
+   "linkedEvents": [
+    "e43",
+    "e44",
+    "e45",
+    "e46",
+    "e47"
+   ],
+   "groupId": "g27",
+   "sourceStart": 724.76,
+   "sourceEnd": 751.68,
+   "timelineStart": 68.68,
+   "timelineEnd": 95.6,
+   "trackId": "V1",
+   "decision": "split",
+   "role": "冲突",
+   "reason": "右侧男子质疑左侧男子描述的遭遇是否为安排好的“剧本”，左侧男子在紧张中支吾否认，随后再次强调自己确实遭遇过且留有证据，对被质疑动机表示不满。",
+   "importance": 0.911,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "那你到那你是我找的剧本吗",
+     "应该不是 我不是不是咋是应该不是",
+     "所有录屏也在啊"
+    ],
+    "visual": [
+     "右侧男子在12:08-12:16期间一直面带笑容，甚至前倾身体，呈现出轻松调侃的姿态。"
+    ],
+    "persons": [
+     "P2",
+     "P1"
+    ],
+    "who": [
+     "右侧眼镜男子",
+     "左侧黑衣男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "服务纠纷升级与‘剧本’质疑",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.895,
+     "humor": 0.6,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "你到那你是我找的剧本吗",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s4",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e48",
+   "eventIds": [
+    "e48",
+    "e49"
+   ],
+   "linkedEvents": [
+    "e49"
+   ],
+   "groupId": "g28",
+   "sourceStart": 789.4,
+   "sourceEnd": 802.56,
+   "timelineStart": 95.6,
+   "timelineEnd": 108.76,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "互动",
+   "reason": "左侧男子使用“大将军”的称呼进行调侃，并反复确认对方是否承认这是真实直播而非剧本。",
+   "importance": 0.771,
+   "confidence": 0.8,
+   "evidence": {
+    "quotes": [
+     "大将军觉得我这个是剧本吗",
+     "我觉得不是 那就不是肯定不是哎呀我那就不是",
+     "我觉得不是 那就不是肯定不是哎呀我那就不是 我说你这个是不是剧本 不是说前面的是不是剧本 就说你这个是不是剧本"
+    ],
+    "visual": [
+     "13:06右侧男子微笑，13:08表情较平静"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [
+     "左侧黑衣男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.6,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "大将军觉得我这个是剧本吗",
+    "zoom": 1.0,
+    "sfx": ""
+   }
+  },
+  {
+   "segmentId": "s5",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e108",
+   "eventIds": [
+    "e107",
+    "e108",
+    "e109"
+   ],
+   "linkedEvents": [
+    "e107",
+    "e109"
+   ],
+   "groupId": "g69",
+   "sourceStart": 1874.4,
+   "sourceEnd": 1920.28,
+   "timelineStart": 108.76,
+   "timelineEnd": 154.64,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "笑点",
+   "reason": "左侧男子催促右侧男子提供录屏片段，右侧男子解释需要快进查找，左侧男子随后开玩笑说右侧男子的举动就像竞争对手偷拍自己后台的‘剧本’一样，场面轻松幽默。",
+   "importance": 0.889,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "好吧 我脑子里还在想上一个事 气坏我了 我不认不认不认 他用的可以是",
+     "啊 那个录屏有了吧",
+     "呃 我还还还在找那个具体的片段 不好意思 哥 确实有好几个小时裸在一块了 我才快进找 稍等一下"
+    ],
+    "visual": [
+     "面部表情较为平静，没有愤怒的面部扭曲（咬牙、皱眉等）"
+    ],
+    "persons": [
+     "P3",
+     "P2"
+    ],
+    "who": [
+     "左侧穿黑衣短发男子",
+     "左侧黑衣年轻男子",
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.65,
+     "humor": 0.92,
+     "info": 0.25,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "deep",
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "了我不认不认不认他用的可以是",
+    "zoom": 1.0,
+    "sfx": "laugh"
+   }
+  },
+  {
+   "segmentId": "s6",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e114",
+   "eventIds": [
+    "e112",
+    "e113",
+    "e114",
+    "e115",
+    "e116"
+   ],
+   "linkedEvents": [
+    "e112",
+    "e113",
+    "e115",
+    "e116"
+   ],
+   "groupId": "g72",
+   "sourceStart": 1955.28,
+   "sourceEnd": 1982.36,
+   "timelineStart": 154.64,
+   "timelineEnd": 181.72,
+   "trackId": "V1",
+   "decision": "split",
+   "role": "反转",
+   "reason": "讲述者揭示大将军坐旁边的真正目的是找证据，并随即表示对方确实没搞剧本，形成认知反转。",
+   "importance": 0.92,
+   "confidence": 0.85,
+   "evidence": {
+    "quotes": [
+     "这大将军等着我暴露呢",
+     "大将军从下了车之后就一直嚷嚷着跟我说 刘旭东你啥时候开庭啊",
+     "他就找证据来了 结果一看刘旭东真是不搞剧本"
+    ],
+    "visual": [
+     "右侧男子全程主导讲述，情绪从平静叙述逐渐转为带有调侃和惊讶的表达"
+    ],
+    "persons": [
+     "P2",
+     "P3",
+     "P1"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "反转",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.92,
+     "info": 0.7,
+     "narrative": 0.95,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "这大将军等着我暴露呢",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s7",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e153",
+   "eventIds": [
+    "e153",
+    "e152"
+   ],
+   "linkedEvents": [
+    "e152"
+   ],
+   "groupId": "g99",
+   "sourceStart": 2610.8,
+   "sourceEnd": 2639.8,
+   "timelineStart": 181.72,
+   "timelineEnd": 210.72,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "一方询问是否有枪，另一方反问是否争嘴，前否认并警告这是最后一次激情，呈现明显的言语摩擦和张力。",
+   "importance": 0.752,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "哥你那边还有枪吗",
+     "你是跟我争嘴吗",
+     "我说下次不要再开口了 最后一次激情"
+    ],
+    "visual": [
+     "全程画面以第一人称狙击视角为主，右下角两人脸部特写显示他们正在交谈。"
+    ],
+    "persons": [
+     "P2",
+     "P9"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 0.9,
+     "conflict": 0.5,
+     "humor": 0.6,
+     "info": 0.25,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "哥你那边还有枪吗",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s8",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e156",
+   "eventIds": [
+    "e155",
+    "e156",
+    "e157"
+   ],
+   "linkedEvents": [
+    "e155",
+    "e157"
+   ],
+   "groupId": "g101",
+   "sourceStart": 2641.8,
+   "sourceEnd": 2701.8,
+   "timelineStart": 210.72,
+   "timelineEnd": 270.72,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "互动",
+   "reason": "一方指责对方“打不过也是你菜吧”、“怎么不厉害一点”、“怎么不带个备枪”，通过反问和贬低进行嘲讽和指责。",
+   "importance": 0.772,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "你身上是什么枪",
+     "你身上什么枪哥 还有一把 我看一下",
+     "而且换句话来说 就算打不过也是你菜吧 怎么不厉害一点呢"
+    ],
+    "visual": [
+     "游戏画面保持在狙击镜视角，右下角摄像头显示一名短发男性"
+    ],
+    "persons": [
+     "P2"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.6,
+     "info": 0.667,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "你身上是什么枪",
+    "zoom": 1.0,
+    "sfx": ""
+   }
+  },
+  {
+   "segmentId": "s9",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e178",
+   "eventIds": [
+    "e179",
+    "e178"
+   ],
+   "linkedEvents": [
+    "e179"
+   ],
+   "groupId": "g115",
+   "sourceStart": 3025.8,
+   "sourceEnd": 3043.8,
+   "timelineStart": 270.72,
+   "timelineEnd": 288.72,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "游戏进入实战阶段，双方报点、确认敌人数量（两个），气氛从争论转为紧张的战术沟通",
+   "importance": 0.709,
+   "confidence": 0.7,
+   "evidence": {
+    "quotes": [
+     "外面一个无名 休假的",
+     "左边 左边"
+    ],
+    "visual": [
+     "切回背包界面"
+    ],
+    "persons": [],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.6,
+     "info": 0.125,
+     "narrative": 0.85,
+     "person": 0.5,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "外面一个无名休假的",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s10",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e185",
+   "eventIds": [
+    "e185"
+   ],
+   "linkedEvents": [],
+   "groupId": "g119",
+   "sourceStart": 3097.8,
+   "sourceEnd": 3104.8,
+   "timelineStart": 288.72,
+   "timelineEnd": 295.72,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "信息",
+   "reason": "解释关于“一手包”（疑似游戏术语，指首个包/物资）的开启情况",
+   "importance": 0.424,
+   "confidence": 0.8,
+   "evidence": {
+    "quotes": [
+     "继续讨论一手包的问题",
+     "确实开了一手包了"
+    ],
+    "visual": [
+     "展示游戏地图和界面"
+    ],
+    "persons": [
+     "P3"
+    ],
+    "who": [
+     "左侧黑衣男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.0,
+     "info": 0.6,
+     "narrative": 0.7,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {}
+  },
+  {
+   "segmentId": "s11",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e188",
+   "eventIds": [
+    "e187",
+    "e186",
+    "e188",
+    "e189",
+    "e190"
+   ],
+   "linkedEvents": [
+    "e187",
+    "e186",
+    "e189",
+    "e190"
+   ],
+   "groupId": "g120",
+   "sourceStart": 3105.8,
+   "sourceEnd": 3130.8,
+   "timelineStart": 295.72,
+   "timelineEnd": 320.72,
+   "trackId": "V1",
+   "decision": "split",
+   "role": "笑点",
+   "reason": "对方声称已发送辱骂视频，结果一看发现发的是照片，产生误解与喜剧效果。",
+   "importance": 0.853,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "哥你看这边你方便把你那边那个视频发过来吧",
+     "我上面已经发了",
+     "这好像是个照片而不是视频"
+    ],
+    "visual": [
+     "左侧男子做出手势指向屏幕"
+    ],
+    "persons": [
+     "P3",
+     "P2",
+     "P1"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.7,
+     "humor": 0.6,
+     "info": 0.617,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "方便把你那边那个视频发过来吧",
+    "zoom": 1.0,
+    "sfx": "laugh"
+   }
+  }
+ ],
+ "budget": {
+  "target": 300.0,
+  "hardLimit": 324.0,
+  "predicted": 345.56,
+  "final": 320.72,
+  "deviationPct": 6.9,
+  "mustKeepSeconds": 0,
+  "compressibleSeconds": 345.56,
+  "dropped": [
+   {
+    "unitId": "ua50092b230",
+    "type": "质疑",
+    "start": 699.92,
+    "end": 724.76,
+    "seconds": 24.84,
+    "importance": 0.449,
+    "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+   }
+  ],
+  "overrunReason": ""
+ },
+ "contract": {
+  "version": "refcut.cut-contract.v1",
+  "strict": false,
+  "llmUsed": false,
+  "fallbackReason": "分块取舍全部失败",
+  "candidates": 153,
+  "uncoveredCount": 0,
+  "cutKinds": {},
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitlyCut": 1,
+  "antecedentsAdded": 1,
+  "orphanAntecedentsPruned": 0,
+  "antecedentCutOverrides": 0,
+  "takeGroups": 5,
+  "takeCollapsed": 1,
+  "takeGroupDetails": [
+   {
+    "takeGroupId": "t1",
+    "unitIds": [
+     "uc12823029e",
+     "u7c7ed2d0b4",
+     "u24b89bdcf7"
+    ],
+    "representativeId": "uc12823029e",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 280.56
+   },
+   {
+    "takeGroupId": "t2",
+    "unitIds": [
+     "ucfd2f55c9f",
+     "u0c6383ac18",
+     "u43585ce484"
+    ],
+    "representativeId": "ucfd2f55c9f",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 724.76
+   },
+   {
+    "takeGroupId": "t3",
+    "unitIds": [
+     "uaac31b4f4d",
+     "u9df762f689",
+     "u30bd868de6"
+    ],
+    "representativeId": "uaac31b4f4d",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 1955.28
+   },
+   {
+    "takeGroupId": "t4",
+    "unitIds": [
+     "u763e7ad4b2",
+     "u8bce03936a",
+     "u0f1e23fa65"
+    ],
+    "representativeId": "u763e7ad4b2",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 2780.8
+   },
+   {
+    "takeGroupId": "t5",
+    "unitIds": [
+     "u8c3a372b70",
+     "u1b6b04430c"
+    ],
+    "representativeId": "u8c3a372b70",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 3105.8
+   }
+  ],
+  "cutRespected": true,
+  "finalSegments": 11,
+  "finalSeconds": 320.72
+ },
+ "takeGroups": [
+  {
+   "takeGroupId": "t1",
+   "unitIds": [
+    "uc12823029e",
+    "u7c7ed2d0b4",
+    "u24b89bdcf7"
+   ],
+   "representativeId": "uc12823029e",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 280.56
+  },
+  {
+   "takeGroupId": "t2",
+   "unitIds": [
+    "ucfd2f55c9f",
+    "u0c6383ac18",
+    "u43585ce484"
+   ],
+   "representativeId": "ucfd2f55c9f",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 724.76
+  },
+  {
+   "takeGroupId": "t3",
+   "unitIds": [
+    "uaac31b4f4d",
+    "u9df762f689",
+    "u30bd868de6"
+   ],
+   "representativeId": "uaac31b4f4d",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 1955.28
+  },
+  {
+   "takeGroupId": "t4",
+   "unitIds": [
+    "u763e7ad4b2",
+    "u8bce03936a",
+    "u0f1e23fa65"
+   ],
+   "representativeId": "u763e7ad4b2",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 2780.8
+  },
+  {
+   "takeGroupId": "t5",
+   "unitIds": [
+    "u8c3a372b70",
+    "u1b6b04430c"
+   ],
+   "representativeId": "u8c3a372b70",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 3105.8
+  }
+ ],
+ "cut": [
+  {
+   "id": "u43585ce484",
+   "eventId": "e42",
+   "start": 780.8,
+   "end": 786.4,
+   "kind": "duplicate",
+   "replaceWith": "ucfd2f55c9f",
+   "reason": "take 组 t2 的替代版本（exact_text，置信 1.00）",
+   "source": "take_group"
+  }
+ ],
+ "invalidEvents": [],
+ "warnings": [
+  "超预算丢弃 1 段",
+  "take 组折叠 1 段重复内容（只留代表段，见 contract.takeGroupDetails）"
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "fps": 30.0,
+ "fields": 20,
+ "maxErrorMs": 13.333,
+ "meanErrorMs": 5.433,
+ "overHalfFrameMs": 0,
+ "over8ms": 4,
+ "rows": [
+  {
+   "segment": "e1",
+   "field": "sourceStart",
+   "seconds": 0.0,
+   "frame": 0,
+   "snapped": 0.0,
+   "errorMs": 0.0
+  },
+  {
+   "segment": "e1",
+   "field": "sourceEnd",
+   "seconds": 25.08,
+   "frame": 752,
+   "snapped": 25.066667,
+   "errorMs": 13.333
+  },
+  {
+   "segment": "e1",
+   "field": "timelineStart",
+   "seconds": 0.0,
+   "frame": 0,
+   "snapped": 0.0,
+   "errorMs": 0.0
+  },
+  {
+   "segment": "e1",
+   "field": "timelineEnd",
+   "seconds": 25.08,
+   "frame": 752,
+   "snapped": 25.066667,
+   "errorMs": 13.333
+  },
+  {
+   "segment": "e3",
+   "field": "sourceStart",
+   "seconds": 25.36,
+   "frame": 761,
+   "snapped": 25.366667,
+   "errorMs": 6.667
+  },
+  {
+   "segment": "e3",
+   "field": "sourceEnd",
+   "seconds": 31.12,
+   "frame": 934,
+   "snapped": 31.133333,
+   "errorMs": 13.333
+  },
+  {
+   "segment": "e3",
+   "field": "timelineStart",
+   "seconds": 25.08,
+   "frame": 752,
+   "snapped": 25.066667,
+   "errorMs": 13.333
+  },
+  {
+   "segment": "e3",
+   "field": "timelineEnd",
+   "seconds": 30.84,
+   "frame": 925,
+   "snapped": 30.833333,
+   "errorMs": 6.667
+  },
+  {
+   "segment": "e5",
+   "field": "sourceStart",
+   "seconds": 50.0,
+   "frame": 1500,
+   "snapped": 50.0,
+   "errorMs": 0.0
+  },
+  {
+   "segment": "e5",
+   "field": "sourceEnd",
+   "seconds": 96.16,
+   "frame": 2885,
+   "snapped": 96.166667,
+   "errorMs": 6.667
+  },
+  {
+   "segment": "e5",
+   "field": "timelineStart",
+   "seconds": 30.84,
+   "frame": 925,
+   "snapped": 30.833333,
+   "errorMs": 6.667
+  },
+  {
+   "segment": "e5",
+   "field": "timelineEnd",
+   "seconds": 77.0,
+   "frame": 2310,
+   "snapped": 77.0,
+   "errorMs": 0.0
+  },
+  {
+   "segment": "e11",
+   "field": "sourceStart",
+   "seconds": 170.56,
+   "frame": 5117,
+   "snapped": 170.566667,
+   "errorMs": 6.667
+  },
+  {
+   "segment": "e11",
+   "field": "sourceEnd",
+   "seconds": 188.76,
+   "frame": 5663,
+   "snapped": 188.766667,
+   "errorMs": 6.667
+  },
+  {
+   "segment": "e11",
+   "field": "timelineStart",
+   "seconds": 77.0,
+   "frame": 2310,
+   "snapped": 77.0,
+   "errorMs": 0.0
+  },
+  {
+   "segment": "e11",
+   "field": "timelineEnd",
+   "seconds": 95.2,
+   "frame": 2856,
+   "snapped": 95.2,
+   "errorMs": 0.0
+  },
+  {
+   "segment": "e15",
+   "field": "sourceStart",
+   "seconds": 213.16,
+   "frame": 6395,
+   "snapped": 213.166667,
+   "errorMs": 6.667
+  },
+  {
+   "segment": "e15",
+   "field": "sourceEnd",
+   "seconds": 245.659,
+   "frame": 7370,
+   "snapped": 245.666667,
+   "errorMs": 7.667
+  },
+  {
+   "segment": "e15",
+   "field": "timelineStart",
+   "seconds": 95.2,
+   "frame": 2856,
+   "snapped": 95.2,
+   "errorMs": 0.0
+  },
+  {
+   "segment": "e15",
+   "field": "timelineEnd",
+   "seconds": 127.699,
+   "frame": 3831,
+   "snapped": 127.7,
+   "errorMs": 1.0
+  }
+ ],
+ "decision": "不把内部秒坐标改成帧坐标：导出仍写微秒，剪映加载时按帧 round；当前最大误差 <= 半帧，且预览/导出共用同一套 compose 时间，强行改会破坏旧工程和精确切点。",
+ "source": "C:\\CLuda\\RefCut\\docs\\verification\\round104\\real-4min\\after-plan.json"
+}

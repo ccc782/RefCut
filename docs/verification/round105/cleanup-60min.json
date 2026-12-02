@@ -1,0 +1,651 @@
+{
+ "schema": "refcut.round105.cleanup-60min/1",
+ "source": "C:\\RefCutTest\\v60.transcript.json",
+ "sourceCount": 640,
+ "elapsedSeconds": 2.56,
+ "stats": {
+  "pages": 21,
+  "semanticUnits": 988,
+  "candidates": 1872,
+  "accepted": 635,
+  "rejected": 1219,
+  "cuts": 317,
+  "cutSeconds": 1200.345,
+  "byReason": {
+   "pause": 214,
+   "filler": 210,
+   "discourse_marker": 29,
+   "retake": 54,
+   "stutter": 128
+  }
+ },
+ "facts": {
+  "utterances": 640,
+  "words": 12998,
+  "gaps": 1289,
+  "strongGaps": 216,
+  "exactRepeatRuns": 4
+ },
+ "reviewStats": {
+  "candidates": 1872,
+  "accepted": 635,
+  "rejected": 1219,
+  "naturalPausesKept": 1033,
+  "protected": 0
+ },
+ "policy": {
+  "gapAddressableMs": 300,
+  "gapStrongMs": 2000,
+  "gapNaturalMs": 1000,
+  "maxRetakeUtterances": 3,
+  "boundaryContext": 6
+ },
+ "sampleCuts": [
+  {
+   "start": 1.0,
+   "end": 3.14,
+   "duration": 2.14,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 18.78,
+   "end": 19.08,
+   "duration": 0.3,
+   "kind": "spoken",
+   "reasons": [
+    "discourse_marker"
+   ],
+   "confidence": 0.7
+  },
+  {
+   "start": 23.56,
+   "end": 25.94,
+   "duration": 2.38,
+   "kind": "pause",
+   "reasons": [
+    "discourse_marker",
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 30.96,
+   "end": 50.68,
+   "duration": 19.72,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 59.98,
+   "end": 60.22,
+   "duration": 0.24,
+   "kind": "spoken",
+   "reasons": [
+    "discourse_marker"
+   ],
+   "confidence": 0.7
+  },
+  {
+   "start": 76.04,
+   "end": 78.0,
+   "duration": 1.96,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 82.18,
+   "end": 83.2,
+   "duration": 1.02,
+   "kind": "spoken",
+   "reasons": [
+    "retake"
+   ],
+   "confidence": 0.8
+  },
+  {
+   "start": 86.04,
+   "end": 89.3,
+   "duration": 3.26,
+   "kind": "pause",
+   "reasons": [
+    "discourse_marker",
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 95.04,
+   "end": 97.12,
+   "duration": 2.08,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 116.58,
+   "end": 116.82,
+   "duration": 0.24,
+   "kind": "spoken",
+   "reasons": [
+    "discourse_marker"
+   ],
+   "confidence": 0.7
+  },
+  {
+   "start": 155.24,
+   "end": 155.48,
+   "duration": 0.24,
+   "kind": "spoken",
+   "reasons": [
+    "discourse_marker"
+   ],
+   "confidence": 0.7
+  },
+  {
+   "start": 166.04,
+   "end": 168.06,
+   "duration": 2.02,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 280.6,
+   "end": 283.52,
+   "duration": 2.92,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 292.08,
+   "end": 295.04,
+   "duration": 2.96,
+   "kind": "pause",
+   "reasons": [
+    "discourse_marker",
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 316.4,
+   "end": 316.64,
+   "duration": 0.24,
+   "kind": "spoken",
+   "reasons": [
+    "discourse_marker"
+   ],
+   "confidence": 0.7
+  },
+  {
+   "start": 318.8,
+   "end": 321.48,
+   "duration": 2.68,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 370.28,
+   "end": 372.82,
+   "duration": 2.54,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 383.68,
+   "end": 385.82,
+   "duration": 2.14,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 398.36,
+   "end": 402.34,
+   "duration": 3.98,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  },
+  {
+   "start": 414.16,
+   "end": 416.3,
+   "duration": 2.14,
+   "kind": "pause",
+   "reasons": [
+    "pause"
+   ],
+   "confidence": 0.95
+  }
+ ],
+ "sampleAccepted": [
+  {
+   "kind": "pause",
+   "gapUnitId": "gap1",
+   "startMs": 960,
+   "endMs": 3180,
+   "reasonCode": "pause",
+   "confidence": 0.95,
+   "text": "2.2s"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w22",
+   "endUnitId": "w22",
+   "startMs": 5960,
+   "endMs": 6020,
+   "reasonCode": "filler",
+   "confidence": 0.85,
+   "text": "嗯"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w65",
+   "endUnitId": "w66",
+   "startMs": 18780,
+   "endMs": 19080,
+   "reasonCode": "discourse_marker",
+   "confidence": 0.7,
+   "text": "然后"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap14",
+   "startMs": 23520,
+   "endMs": 25700,
+   "reasonCode": "pause",
+   "confidence": 0.95,
+   "text": "2.2s"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w86",
+   "endUnitId": "w87",
+   "startMs": 25700,
+   "endMs": 25940,
+   "reasonCode": "discourse_marker",
+   "confidence": 0.7,
+   "text": "然后"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap17",
+   "startMs": 30920,
+   "endMs": 50720,
+   "reasonCode": "pause",
+   "confidence": 0.95,
+   "text": "19.8s"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w110",
+   "endUnitId": "w110",
+   "startMs": 52100,
+   "endMs": 52160,
+   "reasonCode": "filler",
+   "confidence": 0.85,
+   "text": "啊"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w114",
+   "endUnitId": "w114",
+   "startMs": 53840,
+   "endMs": 53900,
+   "reasonCode": "filler",
+   "confidence": 0.85,
+   "text": "啊"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w139",
+   "endUnitId": "w140",
+   "startMs": 59980,
+   "endMs": 60220,
+   "reasonCode": "discourse_marker",
+   "confidence": 0.7,
+   "text": "然后"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap32",
+   "startMs": 76000,
+   "endMs": 78040,
+   "reasonCode": "pause",
+   "confidence": 0.95,
+   "text": "2.0s"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w226",
+   "endUnitId": "w234",
+   "startMs": 82180,
+   "endMs": 83200,
+   "reasonCode": "retake",
+   "confidence": 0.8,
+   "text": "700万 一把是1"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w244",
+   "endUnitId": "w245",
+   "startMs": 84640,
+   "endMs": 84820,
+   "reasonCode": "stutter",
+   "confidence": 0.9,
+   "text": "00"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap34",
+   "startMs": 86000,
+   "endMs": 89000,
+   "reasonCode": "pause",
+   "confidence": 0.95,
+   "text": "3.0s"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w257",
+   "endUnitId": "w258",
+   "startMs": 89000,
+   "endMs": 89300,
+   "reasonCode": "discourse_marker",
+   "confidence": 0.7,
+   "text": "然后"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap37",
+   "startMs": 95000,
+   "endMs": 97160,
+   "reasonCode": "pause",
+   "confidence": 0.95,
+   "text": "2.2s"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w290",
+   "endUnitId": "w290",
+   "startMs": 97160,
+   "endMs": 97220,
+   "reasonCode": "filler",
+   "confidence": 0.85,
+   "text": "啊"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w306",
+   "endUnitId": "w306",
+   "startMs": 99200,
+   "endMs": 99260,
+   "reasonCode": "filler",
+   "confidence": 0.85,
+   "text": "呢"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w325",
+   "endUnitId": "w326",
+   "startMs": 102260,
+   "endMs": 102320,
+   "reasonCode": "filler",
+   "confidence": 0.85,
+   "text": "呢"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w376",
+   "endUnitId": "w376",
+   "startMs": 115980,
+   "endMs": 116040,
+   "reasonCode": "filler",
+   "confidence": 0.85,
+   "text": "嘛"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w378",
+   "endUnitId": "w379",
+   "startMs": 116580,
+   "endMs": 116820,
+   "reasonCode": "discourse_marker",
+   "confidence": 0.7,
+   "text": "然后"
+  }
+ ],
+ "sampleRejected": [
+  {
+   "kind": "pause",
+   "gapUnitId": "gap2",
+   "startMs": 3290,
+   "endMs": 3600,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.3s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap3",
+   "startMs": 5120,
+   "endMs": 5960,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.8s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap4",
+   "startMs": 6070,
+   "endMs": 7220,
+   "reasonCode": "pause",
+   "confidence": 0.7,
+   "text": "1.2s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w24",
+   "endUnitId": "w25",
+   "startMs": 7220,
+   "endMs": 7460,
+   "reasonCode": "discourse_marker",
+   "confidence": 0.55,
+   "text": "就是",
+   "rejectedReason": "weak_filler_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap5",
+   "startMs": 9680,
+   "endMs": 10100,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.4s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap6",
+   "startMs": 10640,
+   "endMs": 11240,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.6s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap7",
+   "startMs": 11480,
+   "endMs": 12920,
+   "reasonCode": "pause",
+   "confidence": 0.7,
+   "text": "1.4s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w44",
+   "endUnitId": "w45",
+   "startMs": 12920,
+   "endMs": 13220,
+   "reasonCode": "discourse_marker",
+   "confidence": 0.55,
+   "text": "然后",
+   "rejectedReason": "weak_filler_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap8",
+   "startMs": 14060,
+   "endMs": 14480,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.4s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap9",
+   "startMs": 15360,
+   "endMs": 17040,
+   "reasonCode": "pause",
+   "confidence": 0.7,
+   "text": "1.7s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap10",
+   "startMs": 18410,
+   "endMs": 18780,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.4s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap11",
+   "startMs": 19080,
+   "endMs": 20040,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "1.0s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap12",
+   "startMs": 20100,
+   "endMs": 20460,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.4s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap13",
+   "startMs": 21650,
+   "endMs": 22500,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.8s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w78",
+   "endUnitId": "w79",
+   "startMs": 22500,
+   "endMs": 22740,
+   "reasonCode": "discourse_marker",
+   "confidence": 0.55,
+   "text": "然后",
+   "rejectedReason": "weak_filler_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap15",
+   "startMs": 25940,
+   "endMs": 26360,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.4s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap16",
+   "startMs": 27020,
+   "endMs": 27320,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.3s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "spoken",
+   "startUnitId": "w98",
+   "endUnitId": "w100",
+   "startMs": 27920,
+   "endMs": 30920,
+   "reasonCode": "discourse_marker",
+   "confidence": 0.55,
+   "text": "然后",
+   "rejectedReason": "weak_filler_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap18",
+   "startMs": 51790,
+   "endMs": 52100,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.3s",
+   "rejectedReason": "natural_pause_kept"
+  },
+  {
+   "kind": "pause",
+   "gapUnitId": "gap19",
+   "startMs": 52210,
+   "endMs": 52640,
+   "reasonCode": "pause",
+   "confidence": 0.45,
+   "text": "0.4s",
+   "rejectedReason": "natural_pause_kept"
+  }
+ ],
+ "note": "这是清理规则给出的候选删除计划，尚未应用到任何工程，也没有经过模型/人工二次确认。cutSeconds 是候选删除总时长，不能当成成片已经剪掉这么多。"
+}

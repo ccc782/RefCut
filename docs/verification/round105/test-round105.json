@@ -1,0 +1,168 @@
+{
+ "schema": "refcut.round105.test/1",
+ "total": 32,
+ "passed": 32,
+ "failed": 0,
+ "rows": [
+  {
+   "name": "归一化：utterance / word 两层",
+   "ok": true,
+   "detail": "{'utterances': 4, 'words': 26, 'gaps': 3, 'strongGaps': 1, 'exactRepeatRuns': 1}"
+  },
+  {
+   "name": "归一化：word 用 wN 短 ID",
+   "ok": true,
+   "detail": "{'unitId': 'w1', 'text': '嗯', 'utteranceOrdinal': 0, 'startOffsetMs': 0, 'durationMs': 96, 'startMs': 0, 'endMs': 96}"
+  },
+  {
+   "name": "结构事实：>=300ms gap 可寻址",
+   "ok": true,
+   "detail": "[{'unitId': 'gap1', 'startMs': 696, 'durationMs': 1904, 'beforeUnitId': 'w6', 'afterUnitId': 'w7'}, {'unitId': 'gap2', 'startMs': 3536, 'durationMs': 1464, 'beforeUnitId': 'w14', 'afterUnitId': 'w15'}, {'unitId': 'gap3', 'startMs': 5696, 'durationMs': 3504, 'beforeUnitId': 'w20', 'afterUnitId': 'w21'}]"
+  },
+  {
+   "name": "结构事实：NFKC 整句重复 run",
+   "ok": true,
+   "detail": "[{'startUtteranceOrdinal': 2, 'endUtteranceOrdinal': 3, 'text': '这个真的不行'}]"
+  },
+  {
+   "name": "结构事实：片尾 terminal",
+   "ok": true,
+   "detail": "{'utteranceOrdinal': 3, 'trailingGapId': '', 'trailingGapDurationMs': 0}"
+  },
+  {
+   "name": "分页：按单元数切开",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "分页：每页带前后只读上下文",
+   "ok": true,
+   "detail": "{'previous': [], 'next': [{'side': 'next', 'text': '这个真的不行', 'speaker': 'S1'}, {'side': 'next', 'text': '这个真的不行', 'speaker': 'S1'}]}"
+  },
+  {
+   "name": "分页：上下文不含可执行 unit ID",
+   "ok": true,
+   "detail": "[{'side': 'next', 'text': '这个真的不行', 'speaker': 'S1'}, {'side': 'next', 'text': '这个真的不行', 'speaker': 'S1'}]"
+  },
+  {
+   "name": "语义单元：只给末词 ID 且覆盖全量",
+   "ok": true,
+   "detail": "['w6', 'w14', 'w20', 'w26']"
+  },
+  {
+   "name": "候选：从 filler 召回并映射到 gap/wN",
+   "ok": true,
+   "detail": "[{'kind': 'spoken', 'startUnitId': 'w1', 'endUnitId': 'w1', 'startMs': 0, 'endMs': 96, 'reasonCode': 'filler', 'confidence': 0.85, 'text': '嗯'}, {'kind': 'pause', 'gapUnitId': 'gap1', 'startMs': 696, 'endMs': 2600, 'reasonCode': 'pause', 'confidence': 0.7, 'text': '1.9s'}]"
+  },
+  {
+   "name": "终审：300–2000ms 自然换气默认保留",
+   "ok": true,
+   "detail": "{'candidates': 6, 'accepted': 3, 'rejected': 3, 'naturalPausesKept': 2, 'protected': 0}"
+  },
+  {
+   "name": "终审：>2000ms 停顿可删",
+   "ok": true,
+   "detail": "[{'kind': 'spoken', 'startUnitId': 'w1', 'endUnitId': 'w1', 'startMs': 0, 'endMs': 96, 'reasonCode': 'filler', 'confidence': 0.85, 'text': '嗯'}, {'kind': 'pause', 'gapUnitId': 'gap3', 'startMs': 5696, 'endMs': 9200, 'reasonCode': 'pause', 'confidence': 0.95, 'text': '3.5s'}, {'kind': 'spoken', 'startUnitId': 'w21', 'endUnitId': 'w26', 'startMs': 9200, 'endMs': 9896, 'reasonCode': 'retake', 'confid"
+  },
+  {
+   "name": "终审：表演/情绪区间受保护",
+   "ok": true,
+   "detail": "{'candidates': 6, 'accepted': 1, 'rejected': 5, 'naturalPausesKept': 2, 'protected': 2}"
+  },
+  {
+   "name": "产出：cuts 按时间排序且不重叠",
+   "ok": true,
+   "detail": "[{'start': 5.736, 'end': 9.896, 'duration': 4.16, 'kind': 'pause', 'reasons': ['pause', 'retake'], 'confidence': 0.95}]"
+  },
+  {
+   "name": "产出：每个 cut 带 reason",
+   "ok": true,
+   "detail": "[{'start': 5.736, 'end': 9.896, 'duration': 4.16, 'kind': 'pause', 'reasons': ['pause', 'retake'], 'confidence': 0.95}]"
+  },
+  {
+   "name": "管线：九阶段一次跑通",
+   "ok": true,
+   "detail": "{'pages': 1, 'semanticUnits': 4, 'candidates': 6, 'accepted': 3, 'rejected': 3, 'cuts': 1, 'cutSeconds': 4.16, 'byReason': {'filler': 1, 'pause': 1, 'retake': 1}}"
+  },
+  {
+   "name": "管线：compact 不丢统计",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "take 组：整句重复被归组",
+   "ok": true,
+   "detail": "[{'takeGroupId': 't1', 'unitIds': ['u1', 'u2'], 'representativeId': 'u2', 'confidence': 1.0, 'basis': 'exact_text', 'autoCollapse': True, 'start': 0.0}]"
+  },
+  {
+   "name": "take 组：代表段按价值选，不机械留第一遍",
+   "ok": true,
+   "detail": "{'takeGroupId': 't1', 'unitIds': ['u1', 'u2'], 'representativeId': 'u2', 'confidence': 1.0, 'basis': 'exact_text', 'autoCollapse': True, 'start': 0.0}"
+  },
+  {
+   "name": "take 组：高置信只留代表段",
+   "ok": true,
+   "detail": "[{'unitId': 'u2', 'start': 20.0, 'end': 25.0, 'importance': 0.9, 'quotes': ['我觉得这个真的不行 我们准备下周上线'], 'summary': '', 'thread': 't', 'type': '冲突', 'takeGroupId': 't1', 'takeGroupRole': 'representative'}, {'unitId': 'u3', 'start': 40.0, 'end': 45.0, 'importance': 0.5, 'quotes': ['今天天气很好 我们去吃饭'], 'summary': '', 'thread': 't', 'type': '解释'}]"
+  },
+  {
+   "name": "take 组：替代关系写入 cut",
+   "ok": true,
+   "detail": "[{'id': 'u1', 'eventId': '', 'start': 0.0, 'end': 5.0, 'kind': 'duplicate', 'replaceWith': 'u2', 'reason': 'take 组 t1 的替代版本（exact_text，置信 1.00）', 'source': 'take_group'}]"
+  },
+  {
+   "name": "take 组：被前置保护的段不被折叠",
+   "ok": true,
+   "detail": "[{'unitId': 'u1', 'start': 0.0, 'end': 5.0, 'importance': 0.6, 'quotes': ['我觉得这个真的不行 我们准备下周上线'], 'summary': '', 'thread': 't', 'type': '冲突', 'takeGroupId': 't1', 'takeGroupRole': 'alternative'}, {'unitId': 'u2', 'start': 20.0, 'end': 25.0, 'importance': 0.9, 'quotes': ['我觉得这个真的不行 我们准备下周上线'], 'summary': '', 'thread': 't', 'type': '冲突', 'takeGroupId': 't1', 'takeGroupRole': 'representative'}, {'unit"
+  },
+  {
+   "name": "叙事前置：保留后文时补前置",
+   "ok": true,
+   "detail": "[{'unitId': 'b', 'start': 10.0, 'end': 18.0, 'importance': 0.5, 'eventId': 'e0', 'antecedent': True, 'antecedentFor': 'a'}]"
+  },
+  {
+   "name": "叙事前置：撤销模型对前置的误删",
+   "ok": true,
+   "detail": "['b']"
+  },
+  {
+   "name": "叙事前置：不产生重复片段",
+   "ok": true,
+   "detail": "[{'unitId': 'a', 'start': 0.0, 'end': 10.0, 'importance': 0.8, 'requires': ['b'], 'eventId': 'e1'}, {'unitId': 'c', 'start': 20.0, 'end': 30.0, 'importance': 0.7, 'eventId': 'e2'}, {'unitId': 'b', 'start': 10.0, 'end': 18.0, 'importance': 0.5, 'eventId': 'e0', 'antecedent': True, 'antecedentFor': 'a'}]"
+  },
+  {
+   "name": "孤立前置：后文不在就撤掉",
+   "ok": true,
+   "detail": "([{'unitId': 'c'}], ['p'])"
+  },
+  {
+   "name": "前置：后文还在就保留",
+   "ok": true,
+   "detail": "([{'unitId': 'p', 'antecedent': True}, {'unitId': 'c', 'requires': ['p']}], [])"
+  },
+  {
+   "name": "预算：受保护的前置不被丢弃",
+   "ok": true,
+   "detail": "['b']"
+  },
+  {
+   "name": "决策上下文：候选行带人物/情绪/叙事/前置",
+   "ok": true,
+   "detail": "u9 | 冲突 | 1.0-2.0s | 重要度0.80 | 冲突0.90 趣味0.00 信息0.00 完整0.00 | 人物=左侧男子,P1 | 情绪=愤怒0.7 | 叙事=冲突 | 话题=剧本争议 | 前=u8(铺垫) | 后=u10(回应) | 需前置=u8 | 两人争执 | 你到底是不是剧本"
+  },
+  {
+   "name": "决策上下文：全片事件线进入提示词",
+   "ok": true,
+   "detail": "话题：剧本争议\n  u1(铺垫/解释) -> u2(冲突/互怼)"
+  },
+  {
+   "name": "分块事件线不带可误选的 id",
+   "ok": true,
+   "detail": "话题：剧本争议\n  00:00 铺垫/解释 -> 00:10 冲突/互怼"
+  },
+  {
+   "name": "分块越界 id：丢掉越界引用但不丢整块",
+   "ok": true,
+   "detail": "([{'id': 'u1', 'role': '', 'reason': ''}], '')"
+  }
+ ]
+}

@@ -2893,6 +2893,16 @@ class Bridge:
                                      audioPadMs=int(sil_lib.MIN_SEC * 1000))
         except Exception:
             pass
+        # 第105轮：九阶段清理计划（归一化/分页/语义单元/候选/终审/编译）。
+        # 只加数据，不改前端；原有 items 仍是唯一落时间线的入口。
+        try:
+            from core import cleanup as cleanup_lib
+            res["cleanup"] = cleanup_lib.build(
+                a.get("transcript") or [], asset_id=a.get("id") or "",
+                compact=True)
+        except Exception as exc:
+            res["cleanup"] = {"ok": False,
+                              "error": f"{type(exc).__name__}: {exc}"}
         return res
 
     def cut_fillers(self, ranges=None):

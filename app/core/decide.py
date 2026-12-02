@@ -18,6 +18,7 @@ import urllib.request
 from pathlib import Path
 
 from core import cut_contract as CC
+from core import take_groups as TG
 
 APP_DIR = Path(__file__).resolve().parent.parent
 BASE = os.environ.get("REFCUT_MAGPIE", "http://127.0.0.1:3425/v1").rstrip("/")
@@ -177,6 +178,76 @@ def _thread_map(u):
         for eid in ids:
             out[eid] = th.get("topic") or ""
     return out
+
+
+def _thread_sequences(u):
+    """把 threads[].events 解析成按叙事顺序的 eventId 列表。"""
+    by_num, by_id = {}, {}
+    for i, e in enumerate(u.get("events") or [], 1):
+        by_num[str(i)] = str(e.get("id"))
+        by_id[str(e.get("id"))] = str(e.get("id"))
+    out = []
+    for th in (u.get("threads") or []):
+        ids = []
+        for x in (th.get("events") or []):
+            key = str(x)
+            eid = by_num.get(key) or by_id.get(key)
+            if eid and eid not in ids:
+                ids.append(eid)
+        if len(ids) >= 2:
+            out.append({
+                "topic": str(th.get("topic") or ""),
+                "eventIds": ids,
+                "arc": [str(x) for x in (th.get("arc") or [])],
+            })
+    return out
+
+
+def _attach_links(units, u):
+    """把事件线（threads）真正接进候选，而不是只留一个话题字符串。
+
+    第105轮：决策层以前只拿到 `thread` 这个词，看不到“谁回应谁”。
+    这里补 prev/next，并把「冲突/反转/结果」需要的铺垫段标成 requires，
+    后续由 build() 做前置保护，避免只留孤立的一句话。
+    """
+    by_event = {}
+    for unit in units:
+        for eid in unit.get("eventIds") or [unit.get("eventId")]:
+            by_event.setdefault(str(eid), unit)
+    for seq in _thread_sequences(u):
+        rows = []
+        for eid in seq["eventIds"]:
+            unit = by_event.get(eid)
+            if unit and unit not in rows:
+                rows.append(unit)
+        for i, unit in enumerate(rows):
+            unit["thread"] = unit.get("thread") or seq["topic"]
+            unit["threadTopic"] = seq["topic"]
+            unit["threadIndex"] = i
+            unit["threadSize"] = len(rows)
+            if i > 0:
+                unit["prevUnitId"] = rows[i - 1]["unitId"]
+                unit["prevType"] = rows[i - 1].get("type") or ""
+            if i + 1 < len(rows):
+                unit["nextUnitId"] = rows[i + 1]["unitId"]
+                unit["nextType"] = rows[i + 1].get("type") or ""
+        for i, unit in enumerate(rows):
+            role = unit.get("arcRole") or ""
+            if role not in ("冲突", "反转", "结果", "高潮"):
+                continue
+            setup = None
+            for prev in reversed(rows[:i]):
+                if prev.get("arcRole") in ("铺垫", "提出问题"):
+                    setup = prev
+                    break
+            if not setup:
+                continue
+            if float(unit.get("start") or 0) - float(setup.get("end") or 0) > 180:
+                continue
+            unit["requires"] = [setup["unitId"]]
+            unit["requiresReason"] = "叙事前置：%s" % (
+                setup.get("arcRole") or "铺垫")
+    return units
 
 
 def _snap(s, t, utterances, duration):
@@ -348,6 +419,7 @@ def _units(u, duration):
     out.sort(key=lambda x: (round(float(x["start"]), 3),
                             round(float(x["end"]), 3),
                             x["unitId"]))
+    _attach_links(out, u)
     return out, bad
 
 
@@ -525,30 +597,91 @@ def _normalize_pick(data, units, strict=False):
     return out
 
 
+def _thread_brief(units, include_ids=True):
+    """给模型一条事件线，避免它只看到单段候选就做取舍。
+
+    include_ids=False 用于分块时的「全片事件线」：只给时间和角色，
+    不给 unitId。第105轮实测，事件线里夹带其他块的 id 时，模型会
+    跨块引用它们，导致 keep 的 id 全部越界、整块被丢弃。
+    """
+    by_thread = {}
+    for u in units:
+        topic = str(u.get("thread") or "").strip()
+        if topic:
+            by_thread.setdefault(topic, []).append(u)
+    lines = []
+    for topic, rows in sorted(by_thread.items(),
+                              key=lambda kv: min(float(x.get("start") or 0)
+                                                 for x in kv[1])):
+        if len(rows) < 2:
+            continue
+        ordered = sorted(rows, key=lambda y: float(y.get("start") or 0))
+        if include_ids:
+            seq = " -> ".join(
+                "%s(%s/%s)" % (x["unitId"], x.get("arcRole") or "-",
+                               x.get("type") or "-") for x in ordered)
+        else:
+            seq = " -> ".join(
+                "%02d:%02d %s/%s" % (int(float(x.get("start") or 0)) // 60,
+                                     int(float(x.get("start") or 0)) % 60,
+                                     x.get("arcRole") or "-",
+                                     x.get("type") or "-")
+                for x in ordered)
+        lines.append("话题：%s\n  %s" % (topic[:90], seq))
+    return "\n".join(lines)
+
+
+def _candidate_line(u):
+    quotes = " / ".join((u.get("quotes") or [])[:2])[:120]
+    v = u.get("value") or {}
+    bits = [
+        u["unitId"], u["type"], "%.1f-%.1fs" % (u["start"], u["end"]),
+        "重要度%.2f" % u["importance"],
+        "冲突%.2f 趣味%.2f 信息%.2f 完整%.2f" % (
+            float(v.get("conflict") or 0), float(v.get("humor") or 0),
+            float(v.get("info") or 0), float(v.get("completeness") or 0)),
+    ]
+    if u.get("who") or u.get("personIds"):
+        bits.append("人物=" + ",".join(
+            [str(x) for x in (u.get("who") or [])[:2]]
+            + [str(x) for x in (u.get("personIds") or [])[:2]]))
+    if u.get("emotionType") and u.get("emotionType") != "unknown":
+        bits.append("情绪=%s%.1f" % (u["emotionType"],
+                                    float(u.get("emotionIntensity") or 0)))
+    if u.get("arcRole"):
+        bits.append("叙事=" + str(u["arcRole"]))
+    if u.get("thread"):
+        bits.append("话题=" + str(u["thread"])[:36])
+    if u.get("prevUnitId"):
+        bits.append("前=%s(%s)" % (u["prevUnitId"], u.get("prevType") or "-"))
+    if u.get("nextUnitId"):
+        bits.append("后=%s(%s)" % (u["nextUnitId"], u.get("nextType") or "-"))
+    if u.get("requires"):
+        bits.append("需前置=" + ",".join(u["requires"]))
+    if u.get("takeGroupId"):
+        bits.append("take组=%s/%s" % (u["takeGroupId"],
+                                      u.get("takeGroupRole") or ""))
+    bits.append((u.get("summary") or "")[:110])
+    if quotes:
+        bits.append(quotes)
+    return " | ".join(bits)
+
+
 def _llm_pick_once(units, target, style, extra, on_event, label="",
                    key="single", sink=None, replay=None, log_path="",
-                   strict=False):
+                   strict=False, ctx_before="", ctx_after="",
+                   global_brief=""):
     """LLM 只做取舍：给它候选 id，不让它算时间。
 
     sink    : 收集每次调用的原始响应/参数/归一化结果（决策记录用）
     replay  : {key: call} —— 重放时直接用记录里的原始响应，不再请求模型
     """
-    lines = []
-    for u in units:
-        quotes = " / ".join((u.get("quotes") or [])[:2])[:120]
-        v = u.get("value") or {}
-        lines.append(
-            "%s | %s | %.1f-%.1fs | 重要度%.2f | "
-            "冲突%.2f 趣味%.2f 信息%.2f 完整%.2f | %s | %s"
-            % (u["unitId"], u["type"], u["start"], u["end"],
-               u["importance"],
-               float(v.get("conflict") or 0), float(v.get("humor") or 0),
-               float(v.get("info") or 0), float(v.get("completeness") or 0),
-               (u.get("summary") or "")[:110], quotes))
+    lines = [_candidate_line(u) for u in units]
     prompt = (
         "你是直播/综艺切片剪辑师。目标成片 " + str(int(target))
         + " 秒，风格：" + str(style) + "。\n"
-        "下面是已经理解过的事件候选（id | 类型 | 原片时间 | 重要度 | 摘要 | 原话）。\n"
+        "下面是已经理解过的事件候选（id | 类型 | 原片时间 | 重要度 | 多维分 | "
+        "人物/情绪/叙事/前后文 | 摘要 | 原话）。\n"
         "请只从候选里选，输出 JSON，不要解释、不要 markdown：\n"
         '{"keep":[{"id":"u1","role":"开场|铺垫|冲突|笑点|反转|收尾|信息","reason":"为什么留"}],'
         '"cut":[{"id":"u3","reason":"为什么删"}],'
@@ -565,6 +698,12 @@ def _llm_pick_once(units, target, style, extra, on_event, label="",
         "指向同一批候选中已经保留的 id；替代版本不能是另一个被删的 id。\n"
         "- 删除的理由要写具体，不能只写“不重要”。\n"
         "- 必须保留冲突/反转/笑点的前因，不许只留情绪最高的一句。\n"
+        "- 候选里的「前置」是同一话题里更早的铺垫/提问；如果保留后文，"
+        "必须同时保留它需要的前置，否则观众看不懂。\n"
+        "- 标了「需前置」的候选，保留它时前置必须一起保留；程序也会补，"
+        "但你主动选能保证节奏。\n"
+        "- 「前后」「话题」「人物」「情绪」是理解层给的上下文，不是让你改写；"
+        "只在取舍时用。\n"
         "- 同一件事的重复描述只留一次。\n"
         "- 候选足够时，keep 总时长必须 ≥ 目标的 85%；不够算漏选。\n"
         "- 总时长尽量接近目标，允许 ±15%。\n"
@@ -573,8 +712,16 @@ def _llm_pick_once(units, target, style, extra, on_event, label="",
         "超了必须自己写进 cut 删够——程序只会在超预算时按最小超额丢弃，"
         "它不知道哪段最精彩，可能正好丢掉你最想留的段落。\n"
         "- 拿不准的可以不选，但 keep 不能为空。\n"
-        "候选：\n" + "\n".join(lines)
     )
+    # 分块时用全片事件线（global_brief）；单块时用本批事件线，保持原提示词不变。
+    brief = global_brief or _thread_brief(units)
+    if brief:
+        prompt += "全片事件线（按叙事顺序，供理解前因后果）：\n" + brief + "\n"
+    if ctx_before:
+        prompt += "本段之前（只读，不要选）：\n" + ctx_before + "\n"
+    if ctx_after:
+        prompt += "本段之后（只读，不要选）：\n" + ctx_after + "\n"
+    prompt += "候选：\n" + "\n".join(lines)
     if label:
         prompt += ("\n本次候选只是全片的一段：%s。"
                    "只从本段选，不要假设别段内容。" % label)
@@ -616,7 +763,11 @@ def _llm_pick_once(units, target, style, extra, on_event, label="",
         # 属于取舍质量问题，应该如实记进 contract.errors 并让未覆盖候选
         # 继续参与补足；如果把它塞进解析校验，一次漏选就会触发「只修格式」
         # 的修复请求（修不好），最后整块候选被丢弃，等于静默降级。
-        return LJ.validate_pick(o, ids, ROLE_SET)
+        # 第105轮实测：分块时模型会从「全片事件线」里挑到本块以外的 id。
+        # 这些 id 对当前块只是越界引用，安全做法是丢弃后继续消费本块，
+        # 不能因为 3 个越界 id 把整块 60 个候选判失败（会丢 25 分钟内容）。
+        canon, _ = _canonicalize_pick(o, units)
+        return LJ.validate_pick(canon, ids, ROLE_SET)
 
     info = LJ.ensure(
         raw,
@@ -673,6 +824,14 @@ def _llm_pick(units, target, style, extra, on_event, sink=None, replay=None,
     keeps, cuts, notes = [], [], []
     contracts = []
     hook = ending = ""
+    # 分块取舍时每块都带上全片事件线；否则模型只看本块，跨块因果会断。
+    full_brief = _thread_brief(units, include_ids=False) if len(chunks) > 1 else ""
+
+    def _ctx(rows):
+        # 只给摘要，不给 id：相邻块是只读上下文，不能拿来生成删除范围。
+        return "\n".join("- " + (str(u.get("summary") or "")[:80])
+                         for u in rows if u.get("summary"))
+
     for i, ch in enumerate(chunks, 1):
         label = "第 %d/%d 段，%s–%s" % (
             i, len(chunks),
@@ -681,7 +840,10 @@ def _llm_pick(units, target, style, extra, on_event, sink=None, replay=None,
         r, err = _llm_pick_once(ch, int(share), style, extra,
                                 on_event, label=label,
                                 key="chunk%03d" % i, sink=sink, replay=replay,
-                                log_path=log_path, strict=strict)
+                                log_path=log_path, strict=strict,
+                                ctx_before=_ctx(chunks[i - 2][-3:]) if i > 1 else "",
+                                ctx_after=_ctx(chunks[i][:3]) if i < len(chunks) else "",
+                                global_brief=full_brief)
         if not r:
             notes.append("%s失败：%s" % (label, err))
             continue
@@ -798,7 +960,41 @@ def _merge_order(chosen, added, hook_id="", ending_id=""):
     return base
 
 
-def _fit_budget(chosen, target, hook_id="", ending_id=""):
+def _ensure_antecedents(chosen, pool, cut_rows, ev=None, max_rounds=6):
+    """保留后文时把叙事前置一起留下，并撤销模型对前置的误删。"""
+    by_id = {u["unitId"]: u for u in pool}
+    chosen = list(chosen)
+    have = {u["unitId"] for u in chosen}
+    added = []
+    overrode = []
+    for _ in range(max_rounds):
+        fresh = []
+        for u in list(chosen):
+            for rid in (u.get("requires") or []):
+                if rid not in have and rid in by_id:
+                    fresh.append((u, by_id[rid]))
+        if not fresh:
+            break
+        for child, parent in fresh:
+            if parent["unitId"] in have:
+                continue
+            parent = dict(parent)
+            parent["antecedent"] = True
+            parent["antecedentFor"] = child["unitId"]
+            chosen.append(parent)
+            have.add(parent["unitId"])
+            added.append(parent)
+            hit = [r for r in cut_rows if r.get("id") == parent["unitId"]]
+            if hit:
+                overrode.append(parent["unitId"])
+                cut_rows[:] = [r for r in cut_rows
+                               if r.get("id") != parent["unitId"]]
+            if ev:
+                ev("补叙事前置 %s（后文 %s）" % (parent["unitId"], child["unitId"]))
+    return chosen, added, overrode
+
+
+def _fit_budget(chosen, target, hook_id="", ending_id="", protect=None):
     """超预算时做「最小超额裁剪」：只丢刚好够的段，绝不为了减 2 秒砍掉 42 秒。
 
     第101轮的实现是一段一段往下丢，直到 total <= hard 为止。7 段共 193.5 秒、
@@ -817,7 +1013,8 @@ def _fit_budget(chosen, target, hook_id="", ending_id=""):
     if total <= hard:
         return chosen, []
     excess = total - hard
-    removable = [u for u in chosen if u["unitId"] not in (hook_id, ending_id)]
+    keep_always = {hook_id, ending_id} | set(protect or ())
+    removable = [u for u in chosen if u["unitId"] not in keep_always]
     if not removable:
         return chosen, []
     durs = {u["unitId"]: _dur(u) for u in chosen}
@@ -859,6 +1056,31 @@ def _fit_budget(chosen, target, hook_id="", ending_id=""):
     dropped = [u for u in chosen if u["unitId"] in drop_ids]
     chosen = [u for u in chosen if u["unitId"] not in drop_ids]
     return chosen, dropped
+
+
+def _prune_orphan_antecedents(chosen):
+    """预算裁掉后文时，把它专用的前置一起撤掉。
+
+    第105轮实测：60 分钟素材里模型选了「冲突」，程序补了它的铺垫；
+    随后预算又把冲突裁掉，铺垫单独留下，成片出现没头没尾的一句。
+    前置只有在「它服务的后文仍在最终选择里」时才有意义。
+    """
+    chosen = list(chosen or [])
+    live = {u["unitId"] for u in chosen}
+    needed = set()
+    for u in chosen:
+        if u.get("antecedent"):
+            continue
+        for rid in (u.get("requires") or []):
+            if rid in live:
+                needed.add(rid)
+    kept, pruned = [], []
+    for u in chosen:
+        if u.get("antecedent") and u["unitId"] not in needed:
+            pruned.append(u["unitId"])
+            continue
+        kept.append(u)
+    return kept, pruned
 
 
 def _order(chosen, hook_id, ending_id, style):
@@ -1101,6 +1323,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         kept.append(unit)
     if not kept:
         return {"ok": False, "error": "事件价值都过低，无法形成方案"}
+    take_groups_found = TG.build(kept)
 
     llm_note = ""
     per = {}
@@ -1150,6 +1373,18 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         contract_audit = {"version": CC.DECISION_VERSION, "strict": False,
                           "llmUsed": False, "fallbackReason": "规则模式"}
 
+    # 第105轮：先补叙事前置，再折叠高置信 take 组。顺序不能反：
+    # 前置段不能被当成“重复内容”折掉，否则后文还是孤立一句。
+    chosen, antecedents_added, antecedent_overrides = _ensure_antecedents(
+        chosen, kept, cut_rows, ev)
+    for x in antecedents_added:
+        per.setdefault(x["unitId"], {
+            "role": "铺垫",
+            "reason": "叙事前置（后续 %s 需要它）" % x.get("antecedentFor"),
+        })
+    antecedent_ids = {x["unitId"] for x in antecedents_added}
+    chosen, cut_rows, take_folded = TG.collapse(
+        chosen, take_groups_found, cut_rows, protect=antecedent_ids)
     cut_ids = {r["id"] for r in cut_rows}
     chosen, auto_filled = _topup(chosen, kept, target, hook_id, ending_id,
                                  exclude=cut_ids)
@@ -1158,7 +1393,9 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         ev("模型少选，按时长补 %d 段（autoFilled，可审计）" % len(auto_filled))
     pre_fit = list(chosen)
     pre_fit_seconds = round(sum(_dur(x) for x in pre_fit), 3)
-    chosen, dropped = _fit_budget(chosen, target, hook_id, ending_id)
+    chosen, dropped = _fit_budget(chosen, target, hook_id, ending_id,
+                                  protect=antecedent_ids)
+    chosen, orphan_antecedents = _prune_orphan_antecedents(chosen)
     chosen = _order_canonical(chosen, hook_id, ending_id, style)
     if not chosen:
         return {"ok": False, "error": "预算过滤后没有可保留片段"}
@@ -1239,6 +1476,17 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     if auto_filled:
         warnings.append("模型少选，按时长自动补 %d 段（autoFilled，可审计）"
                         % len(auto_filled))
+    if take_folded:
+        warnings.append("take 组折叠 %d 段重复内容（只留代表段，见 contract.takeGroupDetails）"
+                        % sum(len(x.get("removed") or []) for x in take_folded))
+    if antecedent_overrides:
+        warnings.append("模型删掉了后文需要的前置，已恢复 %d 段（%s）"
+                        % (len(antecedent_overrides),
+                           ",".join(antecedent_overrides[:4])))
+    if orphan_antecedents:
+        warnings.append("后文被预算裁掉，撤回 %d 段孤立前置（%s）"
+                        % (len(orphan_antecedents),
+                           ",".join(orphan_antecedents[:4])))
     if not resolve_source(m.get("path") or ""):
         warnings.append("素材路径不可直接访问，应用时会再校验")
 
@@ -1257,6 +1505,12 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     contract_audit["autoFilledSeconds"] = round(
         sum(_dur(x) for x in auto_filled), 1)
     contract_audit["explicitlyCut"] = len(cut_ids)
+    contract_audit["antecedentsAdded"] = len(antecedents_added)
+    contract_audit["orphanAntecedentsPruned"] = len(orphan_antecedents)
+    contract_audit["antecedentCutOverrides"] = len(antecedent_overrides)
+    contract_audit["takeGroups"] = len(take_groups_found)
+    contract_audit["takeCollapsed"] = len(take_folded)
+    contract_audit["takeGroupDetails"] = take_groups_found[:12]
     contract_audit["cutRespected"] = all(x["unitId"] not in cut_ids
                                          for x in chosen)
     contract_audit["finalSegments"] = len(segments)
@@ -1289,6 +1543,11 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
             "explicitKept": contract_audit.get("explicitKept"),
             "explicitCut": contract_audit.get("explicitCut"),
             "uncovered": contract_audit.get("uncoveredCount"),
+            "antecedentsAdded": len(antecedents_added),
+            "orphanAntecedentsPruned": len(orphan_antecedents),
+            "takeGroups": len(take_groups_found),
+            "takeCollapsed": sum(len(x.get("removed") or [])
+                                 for x in take_folded),
             "llmNote": llm_note[:400],
         },
         "coverage": cov,
@@ -1307,6 +1566,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         "segments": segments,
         "budget": budget_report,
         "contract": contract_audit,
+        "takeGroups": take_groups_found,
         "cut": cut_rows,
         "invalidEvents": bad[:20],
         "warnings": warnings,

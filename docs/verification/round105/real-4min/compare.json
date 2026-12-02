@@ -1,0 +1,294 @@
+{
+ "schema": "refcut.round105.real-4min/1",
+ "material": "clip_talk_4min.mp4",
+ "understanding": "b78cbdde15fa（15 事件 / 9 窗，未重跑）",
+ "target": 120,
+ "style": "variety",
+ "note": "同一素材、同一理解快照、同一目标时长。104_after 是第104轮p_abd7dad938fe；105_run1/105_run2 是本轮改动后的两次真实运行，中间没有改代码。云端模型 temperature=0 / seed=102 仍会返回不同取舍，差异不能全部归因于本轮代码。",
+ "round104_after": {
+  "planId": "p_abd7dad938fe",
+  "segments": 5,
+  "seconds": 127.699,
+  "deviationPct": 6.4,
+  "explicitKept": 5,
+  "explicitCut": 2,
+  "cutKinds": {
+   "duplicate": 2
+  },
+  "antecedentsAdded": null,
+  "takeGroups": null,
+  "takeCollapsed": null,
+  "kept": [
+   {
+    "eventId": "e1",
+    "start": 0.0,
+    "end": 25.08,
+    "role": "开场"
+   },
+   {
+    "eventId": "e3",
+    "start": 25.36,
+    "end": 31.12,
+    "role": "笑点"
+   },
+   {
+    "eventId": "e5",
+    "start": 50.0,
+    "end": 96.16,
+    "role": "冲突"
+   },
+   {
+    "eventId": "e11",
+    "start": 170.56,
+    "end": 188.76,
+    "role": "反转"
+   },
+   {
+    "eventId": "e15",
+    "start": 213.16,
+    "end": 245.659,
+    "role": "收尾"
+   }
+  ],
+  "cut": [
+   {
+    "id": "u4f423341d7",
+    "eventId": "e6",
+    "start": 119.68,
+    "end": 161.84,
+    "kind": "duplicate"
+   },
+   {
+    "id": "ue903e0f501",
+    "eventId": "e12",
+    "start": 189.52,
+    "end": 213.16,
+    "kind": "duplicate"
+   }
+  ],
+  "budgetDropped": [],
+  "warnings": [],
+  "llmSeconds": 2.63,
+  "llmUsage": {
+   "single": {
+    "completion_tokens": 525,
+    "prompt_tokens": 1393,
+    "total_tokens": 1918,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  }
+ },
+ "round105_run1": {
+  "planId": "p_25f5275c6795",
+  "segments": 4,
+  "seconds": 109.499,
+  "deviationPct": -8.8,
+  "explicitKept": 4,
+  "explicitCut": 3,
+  "cutKinds": {
+   "context_only": 1,
+   "other": 1,
+   "low_value": 1
+  },
+  "antecedentsAdded": 0,
+  "takeGroups": 0,
+  "takeCollapsed": 0,
+  "kept": [
+   {
+    "eventId": "e1",
+    "start": 0.0,
+    "end": 25.08,
+    "role": "开场"
+   },
+   {
+    "eventId": "e3",
+    "start": 25.36,
+    "end": 31.12,
+    "role": "笑点"
+   },
+   {
+    "eventId": "e5",
+    "start": 50.0,
+    "end": 96.16,
+    "role": "冲突"
+   },
+   {
+    "eventId": "e15",
+    "start": 213.16,
+    "end": 245.659,
+    "role": "收尾"
+   }
+  ],
+  "cut": [
+   {
+    "id": "u4f423341d7",
+    "eventId": "e6",
+    "start": 119.68,
+    "end": 161.84,
+    "kind": "context_only"
+   },
+   {
+    "id": "ub1683a89d3",
+    "eventId": "e11",
+    "start": 170.56,
+    "end": 188.76,
+    "kind": "other"
+   },
+   {
+    "id": "ue903e0f501",
+    "eventId": "e12",
+    "start": 189.52,
+    "end": 213.16,
+    "kind": "low_value"
+   }
+  ],
+  "budgetDropped": [],
+  "warnings": [],
+  "llmSeconds": 14.26,
+  "llmUsage": {
+   "single": {
+    "completion_tokens": 548,
+    "prompt_tokens": 1981,
+    "total_tokens": 2529,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  }
+ },
+ "round105_run2": {
+  "planId": "p_ff6e453320f9",
+  "segments": 4,
+  "seconds": 127.379,
+  "deviationPct": 6.1,
+  "explicitKept": 5,
+  "explicitCut": 2,
+  "cutKinds": {
+   "context_only": 1,
+   "low_value": 1
+  },
+  "antecedentsAdded": 0,
+  "takeGroups": 0,
+  "takeCollapsed": 0,
+  "kept": [
+   {
+    "eventId": "e1",
+    "start": 0.0,
+    "end": 25.08,
+    "role": "开场"
+   },
+   {
+    "eventId": "e5",
+    "start": 50.0,
+    "end": 96.16,
+    "role": "冲突"
+   },
+   {
+    "eventId": "e13",
+    "start": 189.52,
+    "end": 213.16,
+    "role": "笑点"
+   },
+   {
+    "eventId": "e15",
+    "start": 213.16,
+    "end": 245.659,
+    "role": "反转"
+   }
+  ],
+  "cut": [
+   {
+    "id": "u4f423341d7",
+    "eventId": "e6",
+    "start": 119.68,
+    "end": 161.84,
+    "kind": "context_only"
+   },
+   {
+    "id": "ub1683a89d3",
+    "eventId": "e11",
+    "start": 170.56,
+    "end": 188.76,
+    "kind": "low_value"
+   }
+  ],
+  "budgetDropped": [
+   "uc7969f2e8c"
+  ],
+  "warnings": [
+   "超预算丢弃 1 段"
+  ],
+  "llmSeconds": 14.38,
+  "llmUsage": {
+   "single": {
+    "completion_tokens": 560,
+    "prompt_tokens": 1981,
+    "total_tokens": 2541,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   }
+  }
+ },
+ "delta": {
+  "run1_vs_104": {
+   "seconds": -18.2,
+   "segments": -1,
+   "sameKept": [
+    "e1",
+    "e15",
+    "e3",
+    "e5"
+   ],
+   "onlyA": [
+    "e11"
+   ],
+   "onlyB": []
+  },
+  "run2_vs_104": {
+   "seconds": -0.32,
+   "segments": -1,
+   "sameKept": [
+    "e1",
+    "e15",
+    "e5"
+   ],
+   "onlyA": [
+    "e11",
+    "e3"
+   ],
+   "onlyB": [
+    "e13"
+   ]
+  },
+  "run2_vs_run1": {
+   "seconds": 17.88,
+   "segments": 0,
+   "sameKept": [
+    "e1",
+    "e15",
+    "e5"
+   ],
+   "onlyA": [
+    "e3"
+   ],
+   "onlyB": [
+    "e13"
+   ]
+  }
+ },
+ "observed": [
+  "第104轮 after：5 段 / 127.699s / 106.4% / 显式 cut 2 / 无程序强丢，保留了 e11 反转与 e3 笑点。",
+  "第105轮 run1：4 段 / 109.499s / 91.2% / 显式 cut 3（e6 context_only、e11 other、e12 low_value），丢掉 e11 反转与 e12 过渡调侃。",
+  "第105轮 run2：4 段 / 127.379s / 106.1% / 显式 keep 5 / cut 2，但程序因预算丢掉了 5.76s 的 e3 笑点段。",
+  "两次 run 的代码完全相同，却给出不同取舍与时长：4min 素材上的差异主要来自云端模型选择，而不是本轮迁移的清理/前置/ take 组逻辑。",
+  "本轮新增的 antecedents（叙事前置）与 take 组在 4min 快照上触发数为 0；它们的作用需要在有重复录制/前置依赖的长素材上验证（见 long60-rule-analysis.json）。"
+ ],
+ "limits": [
+  "没有人工观看评审，不能宣称本轮成片质量更好或更差；只证明工程链路可用与模型输出存在波动。",
+  "单次/双次运行不能代表模型分布；第102轮已有同配置 5 次重复与重放机制，本轮不重复。",
+  "105_run2 的 e13 与 105_run1 的 e12 覆盖同一时间段，eventId 不同说明模型对重叠事件的选择也不同；不能按主题相似强行合并。"
+ ]
+}

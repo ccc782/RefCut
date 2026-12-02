@@ -294,27 +294,27 @@
   {
    "name": "budget final = 片段总时长",
    "ok": true,
-   "detail": "(120.819, 3)"
+   "detail": "(113.4, 3)"
   },
   {
    "name": "单飞锁：同素材两次提交被串行化（不并发重复跑）",
    "ok": true,
-   "detail": "[(1796198989.118629, 1796198990.3190675), (1796198990.3190675, 1796198991.5195727)]"
+   "detail": "[(1796202918.1923785, 1796202919.3929067), (1796202919.3929067, 1796202920.5932086)]"
   },
   {
    "name": "单飞锁：第二条标记 deduped",
    "ok": true,
-   "detail": "[True, False]"
+   "detail": "[False, True]"
   },
   {
    "name": "单飞锁：第二条等了第一条一整轮",
    "ok": true,
-   "detail": "[2.47, 1.26]"
+   "detail": "[1.26, 2.46]"
   },
   {
    "name": "单飞锁：排队时长写进 performance",
    "ok": true,
-   "detail": "[1.2, 0.0]"
+   "detail": "[0.0, 1.2]"
   },
   {
    "name": "_merge_people 忽略字符串项",
@@ -334,7 +334,7 @@
   {
    "name": "recall 坏 JSON 落 llm_incidents.jsonl",
    "ok": true,
-   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r103-k0rgyz5r\\r-bad\\llm_incidents.jsonl"
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r103-qeh3mr23\\r-bad\\llm_incidents.jsonl"
   },
   {
    "name": "recall 留档含 kind=understand.recall",

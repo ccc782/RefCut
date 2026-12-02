@@ -1,0 +1,3794 @@
+{
+ "schema": "refcut.decision-record/1",
+ "planId": "p_f8d0e6d09abb",
+ "createdAt": "2026-12-02 16:58:47",
+ "source": {
+  "id": "69f95224cf47",
+  "path": "C:\\RefCutTest\\v60.mp4",
+  "name": "v60.mp4",
+  "duration": 3600.022,
+  "size": 6803650747,
+  "mtime": 1796097793.96
+ },
+ "understanding": {
+  "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\understanding.json",
+  "sha256": "340979cda7d62b5ab8e40724ed29e780e68d4ae5a6f72bb6c84c13af3569c2c7",
+  "events": 224,
+  "windows": 120,
+  "analysisComplete": true,
+  "coverageRatio": 1.0
+ },
+ "params": {
+  "target": 300.0,
+  "style": "variety",
+  "extra": "",
+  "use_llm": true,
+  "model": "ag/agnes-3.0-flash",
+  "seed": 102,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "orderPolicy": "chronological; variety/punchy: hook-first+ending-last"
+ },
+ "candidates": [
+  {
+   "order": 1,
+   "unitId": "ua898133e73",
+   "eventId": "e1",
+   "start": 0.96,
+   "end": 30.92,
+   "type": "解释",
+   "importance": 0.473,
+   "stage": "window"
+  },
+  {
+   "order": 2,
+   "unitId": "u3c1390b0bc",
+   "eventId": "e2",
+   "start": 25.52,
+   "end": 63.72,
+   "type": "解释",
+   "importance": 0.464,
+   "stage": "window"
+  },
+  {
+   "order": 3,
+   "unitId": "u8f01fa13c5",
+   "eventId": "e3",
+   "start": 58.0,
+   "end": 95.0,
+   "type": "解释",
+   "importance": 0.4398,
+   "stage": "window"
+  },
+  {
+   "order": 4,
+   "unitId": "ufa4506181f",
+   "eventId": "e4",
+   "start": 86.0,
+   "end": 122.84,
+   "type": "转述冲突",
+   "importance": 0.6663,
+   "stage": "window"
+  },
+  {
+   "order": 5,
+   "unitId": "u60cb86b612",
+   "eventId": "e6",
+   "start": 122.84,
+   "end": 135.96,
+   "type": "转述冲突",
+   "importance": 0.6198,
+   "stage": "window"
+  },
+  {
+   "order": 6,
+   "unitId": "u5acd407720",
+   "eventId": "e8",
+   "start": 136.76,
+   "end": 166.0,
+   "type": "质疑",
+   "importance": 0.6348,
+   "stage": "window"
+  },
+  {
+   "order": 7,
+   "unitId": "ue989d63dfa",
+   "eventId": "e10",
+   "start": 167.92,
+   "end": 182.08,
+   "type": "解释",
+   "importance": 0.4513,
+   "stage": "window"
+  },
+  {
+   "order": 8,
+   "unitId": "u36235700bd",
+   "eventId": "e11",
+   "start": 175.72,
+   "end": 204.16,
+   "type": "质疑",
+   "importance": 0.6078,
+   "stage": "window"
+  },
+  {
+   "order": 9,
+   "unitId": "u27f7d1fe86",
+   "eventId": "e12",
+   "start": 205.76,
+   "end": 233.92,
+   "type": "解释",
+   "importance": 0.4812,
+   "stage": "window"
+  },
+  {
+   "order": 10,
+   "unitId": "u9d68793404",
+   "eventId": "e15",
+   "start": 233.92,
+   "end": 273.28,
+   "type": "质疑",
+   "importance": 0.6497,
+   "stage": "window"
+  },
+  {
+   "order": 11,
+   "unitId": "uc12823029e",
+   "eventId": "e17",
+   "start": 280.56,
+   "end": 309.2,
+   "type": "转述冲突",
+   "importance": 0.6922,
+   "stage": "window"
+  },
+  {
+   "order": 12,
+   "unitId": "u7c7ed2d0b4",
+   "eventId": "e17",
+   "start": 309.2,
+   "end": 341.6,
+   "type": "转述冲突",
+   "importance": 0.469,
+   "stage": "window"
+  },
+  {
+   "order": 13,
+   "unitId": "u24b89bdcf7",
+   "eventId": "e17",
+   "start": 341.6,
+   "end": 370.24,
+   "type": "转述冲突",
+   "importance": 0.469,
+   "stage": "window"
+  },
+  {
+   "order": 14,
+   "unitId": "ua40892a24d",
+   "eventId": "e19",
+   "start": 372.68,
+   "end": 391.68,
+   "type": "转述冲突",
+   "importance": 0.5769,
+   "stage": "window"
+  },
+  {
+   "order": 15,
+   "unitId": "u38d170bb5a",
+   "eventId": "e20",
+   "start": 383.64,
+   "end": 398.32,
+   "type": "反转",
+   "importance": 0.386,
+   "stage": "recall"
+  },
+  {
+   "order": 16,
+   "unitId": "u47c8a51fdc",
+   "eventId": "e21",
+   "start": 402.2,
+   "end": 428.16,
+   "type": "转述冲突",
+   "importance": 0.6311,
+   "stage": "window"
+  },
+  {
+   "order": 17,
+   "unitId": "u5392cc8971",
+   "eventId": "e23",
+   "start": 429.92,
+   "end": 452.64,
+   "type": "调侃",
+   "importance": 0.6315,
+   "stage": "window"
+  },
+  {
+   "order": 18,
+   "unitId": "u2ea9dc9e0c",
+   "eventId": "e24",
+   "start": 442.12,
+   "end": 479.16,
+   "type": "质疑",
+   "importance": 0.5816,
+   "stage": "window"
+  },
+  {
+   "order": 19,
+   "unitId": "u62bb03a351",
+   "eventId": "e25",
+   "start": 482.04,
+   "end": 521.04,
+   "type": "质疑",
+   "importance": 0.6857,
+   "stage": "window"
+  },
+  {
+   "order": 20,
+   "unitId": "u8e0a4b2bc5",
+   "eventId": "e27",
+   "start": 511.04,
+   "end": 539.32,
+   "type": "质疑",
+   "importance": 0.6548,
+   "stage": "window"
+  },
+  {
+   "order": 21,
+   "unitId": "u4fc6b6b981",
+   "eventId": "e30",
+   "start": 540.64,
+   "end": 573.84,
+   "type": "调侃",
+   "importance": 0.6209,
+   "stage": "window"
+  },
+  {
+   "order": 22,
+   "unitId": "u5fe29b3276",
+   "eventId": "e31",
+   "start": 571.52,
+   "end": 601.96,
+   "type": "转述冲突",
+   "importance": 0.6175,
+   "stage": "window"
+  },
+  {
+   "order": 23,
+   "unitId": "u1ddf0e3370",
+   "eventId": "e33",
+   "start": 597.76,
+   "end": 630.68,
+   "type": "结果",
+   "importance": 0.4605,
+   "stage": "window"
+  },
+  {
+   "order": 24,
+   "unitId": "ua805a890e6",
+   "eventId": "e34",
+   "start": 625.52,
+   "end": 670.4,
+   "type": "转述冲突",
+   "importance": 0.6461,
+   "stage": "window"
+  },
+  {
+   "order": 25,
+   "unitId": "u742d46482a",
+   "eventId": "e38",
+   "start": 659.52,
+   "end": 699.92,
+   "type": "互怼",
+   "importance": 0.7897,
+   "stage": "window"
+  },
+  {
+   "order": 26,
+   "unitId": "uc3acda640d",
+   "eventId": "e39",
+   "start": 687.12,
+   "end": 711.68,
+   "type": "调侃",
+   "importance": 0.5742,
+   "stage": "window"
+  },
+  {
+   "order": 27,
+   "unitId": "ua50092b230",
+   "eventId": "e40",
+   "start": 699.92,
+   "end": 724.76,
+   "type": "质疑",
+   "importance": 0.4492,
+   "stage": "recall"
+  },
+  {
+   "order": 28,
+   "unitId": "u2f16c5ea8d",
+   "eventId": "e41",
+   "start": 713.12,
+   "end": 724.76,
+   "type": "解释",
+   "importance": 0.4554,
+   "stage": "window"
+  },
+  {
+   "order": 29,
+   "unitId": "ucfd2f55c9f",
+   "eventId": "e42",
+   "start": 724.76,
+   "end": 751.68,
+   "type": "互怼",
+   "importance": 0.911,
+   "stage": "window"
+  },
+  {
+   "order": 30,
+   "unitId": "u0c6383ac18",
+   "eventId": "e42",
+   "start": 751.68,
+   "end": 780.8,
+   "type": "互怼",
+   "importance": 0.6972,
+   "stage": "window"
+  },
+  {
+   "order": 31,
+   "unitId": "u43585ce484",
+   "eventId": "e42",
+   "start": 780.8,
+   "end": 786.4,
+   "type": "互怼",
+   "importance": 0.6972,
+   "stage": "window"
+  },
+  {
+   "order": 32,
+   "unitId": "ud72e2b221e",
+   "eventId": "e48",
+   "start": 789.4,
+   "end": 802.56,
+   "type": "嘲讽",
+   "importance": 0.7715,
+   "stage": "window"
+  },
+  {
+   "order": 33,
+   "unitId": "u43078cac23",
+   "eventId": "e50",
+   "start": 802.56,
+   "end": 810.8,
+   "type": "结果",
+   "importance": 0.383,
+   "stage": "recall"
+  },
+  {
+   "order": 34,
+   "unitId": "u151ca1bcdb",
+   "eventId": "e51",
+   "start": 814.16,
+   "end": 832.16,
+   "type": "调侃",
+   "importance": 0.6537,
+   "stage": "window"
+  },
+  {
+   "order": 35,
+   "unitId": "u07e2bf060b",
+   "eventId": "e52",
+   "start": 843.96,
+   "end": 858.96,
+   "type": "调侃",
+   "importance": 0.5897,
+   "stage": "window"
+  },
+  {
+   "order": 36,
+   "unitId": "ud40c728c01",
+   "eventId": "e54",
+   "start": 868.16,
+   "end": 901.96,
+   "type": "回应",
+   "importance": 0.4874,
+   "stage": "window"
+  },
+  {
+   "order": 37,
+   "unitId": "u8126857687",
+   "eventId": "e55",
+   "start": 904.48,
+   "end": 922.04,
+   "type": "调侃",
+   "importance": 0.5771,
+   "stage": "window"
+  },
+  {
+   "order": 38,
+   "unitId": "u326f46bc7d",
+   "eventId": "e56",
+   "start": 924.44,
+   "end": 941.92,
+   "type": "回应",
+   "importance": 0.4093,
+   "stage": "window"
+  },
+  {
+   "order": 39,
+   "unitId": "u4be3489de3",
+   "eventId": "e59",
+   "start": 941.92,
+   "end": 992.0,
+   "type": "转述冲突",
+   "importance": 0.6274,
+   "stage": "window"
+  },
+  {
+   "order": 40,
+   "unitId": "u676f5b57ce",
+   "eventId": "e60",
+   "start": 986.08,
+   "end": 1020.24,
+   "type": "解释",
+   "importance": 0.4539,
+   "stage": "window"
+  },
+  {
+   "order": 41,
+   "unitId": "u3cb3480710",
+   "eventId": "e61",
+   "start": 1011.16,
+   "end": 1052.28,
+   "type": "解释",
+   "importance": 0.4494,
+   "stage": "window"
+  },
+  {
+   "order": 42,
+   "unitId": "ud1334aadda",
+   "eventId": "e62",
+   "start": 1044.56,
+   "end": 1081.76,
+   "type": "转述冲突",
+   "importance": 0.6243,
+   "stage": "window"
+  },
+  {
+   "order": 43,
+   "unitId": "u60fd1b621e",
+   "eventId": "e65",
+   "start": 1071.72,
+   "end": 1114.88,
+   "type": "回应",
+   "importance": 0.4613,
+   "stage": "window"
+  },
+  {
+   "order": 44,
+   "unitId": "u592c3ff7b2",
+   "eventId": "e66",
+   "start": 1107.8,
+   "end": 1137.4,
+   "type": "解释",
+   "importance": 0.4076,
+   "stage": "window"
+  },
+  {
+   "order": 45,
+   "unitId": "u3a3919cb71",
+   "eventId": "e68",
+   "start": 1138.04,
+   "end": 1171.4,
+   "type": "转述冲突",
+   "importance": 0.6334,
+   "stage": "window"
+  },
+  {
+   "order": 46,
+   "unitId": "u24b817e908",
+   "eventId": "e69",
+   "start": 1163.44,
+   "end": 1217.16,
+   "type": "转述冲突",
+   "importance": 0.6296,
+   "stage": "window"
+  },
+  {
+   "order": 47,
+   "unitId": "u8f34bdf2b1",
+   "eventId": "e71",
+   "start": 1222.24,
+   "end": 1231.4,
+   "type": "解释",
+   "importance": 0.3958,
+   "stage": "window"
+  },
+  {
+   "order": 48,
+   "unitId": "ued8e9e9b43",
+   "eventId": "e72",
+   "start": 1234.6,
+   "end": 1245.2,
+   "type": "质疑",
+   "importance": 0.6389,
+   "stage": "window"
+  },
+  {
+   "order": 49,
+   "unitId": "ue3abcbf7d1",
+   "eventId": "e73",
+   "start": 1245.92,
+   "end": 1261.32,
+   "type": "解释",
+   "importance": 0.4634,
+   "stage": "window"
+  },
+  {
+   "order": 50,
+   "unitId": "u6fcd92422b",
+   "eventId": "e74",
+   "start": 1255.32,
+   "end": 1282.72,
+   "type": "解释",
+   "importance": 0.4395,
+   "stage": "window"
+  },
+  {
+   "order": 51,
+   "unitId": "ud489e2098a",
+   "eventId": "e75",
+   "start": 1282.72,
+   "end": 1305.88,
+   "type": "回应",
+   "importance": 0.495,
+   "stage": "window"
+  },
+  {
+   "order": 52,
+   "unitId": "u3d1e71cf15",
+   "eventId": "e77",
+   "start": 1305.88,
+   "end": 1356.88,
+   "type": "回应",
+   "importance": 0.4975,
+   "stage": "window"
+  },
+  {
+   "order": 53,
+   "unitId": "ub00c370de6",
+   "eventId": "e79",
+   "start": 1349.16,
+   "end": 1379.84,
+   "type": "解释",
+   "importance": 0.4336,
+   "stage": "window"
+  },
+  {
+   "order": 54,
+   "unitId": "ub7a5c10535",
+   "eventId": "e80",
+   "start": 1384.16,
+   "end": 1406.84,
+   "type": "解释",
+   "importance": 0.47,
+   "stage": "window"
+  },
+  {
+   "order": 55,
+   "unitId": "u6e860bd10b",
+   "eventId": "e81",
+   "start": 1406.84,
+   "end": 1409.64,
+   "type": "质疑",
+   "importance": 0.548,
+   "stage": "window"
+  },
+  {
+   "order": 56,
+   "unitId": "u5eec111afe",
+   "eventId": "e82",
+   "start": 1410.84,
+   "end": 1434.96,
+   "type": "解释",
+   "importance": 0.4826,
+   "stage": "window"
+  },
+  {
+   "order": 57,
+   "unitId": "u70a1b0ed97",
+   "eventId": "e83",
+   "start": 1434.96,
+   "end": 1439.8,
+   "type": "质疑",
+   "importance": 0.7684,
+   "stage": "window"
+  },
+  {
+   "order": 58,
+   "unitId": "ue596278873",
+   "eventId": "e86",
+   "start": 1440.92,
+   "end": 1469.96,
+   "type": "调侃",
+   "importance": 0.6509,
+   "stage": "window"
+  },
+  {
+   "order": 59,
+   "unitId": "u5f4953203b",
+   "eventId": "e87",
+   "start": 1469.96,
+   "end": 1502.6,
+   "type": "转述冲突",
+   "importance": 0.6177,
+   "stage": "window"
+  },
+  {
+   "order": 60,
+   "unitId": "u654220fa00",
+   "eventId": "e88",
+   "start": 1497.2,
+   "end": 1530.64,
+   "type": "解释",
+   "importance": 0.4366,
+   "stage": "window"
+  },
+  {
+   "order": 61,
+   "unitId": "uac87d9e2b5",
+   "eventId": "e89",
+   "start": 1522.4,
+   "end": 1536.72,
+   "type": "转述冲突",
+   "importance": 0.6176,
+   "stage": "window"
+  },
+  {
+   "order": 62,
+   "unitId": "ubce98119bd",
+   "eventId": "e91",
+   "start": 1536.72,
+   "end": 1596.6,
+   "type": "现场冲突",
+   "importance": 0.7177,
+   "stage": "window"
+  },
+  {
+   "order": 63,
+   "unitId": "udeeaaf8198",
+   "eventId": "e93",
+   "start": 1589.8,
+   "end": 1615.4,
+   "type": "质疑",
+   "importance": 0.6251,
+   "stage": "window"
+  },
+  {
+   "order": 64,
+   "unitId": "u66ed802eec",
+   "eventId": "e94",
+   "start": 1627.36,
+   "end": 1678.56,
+   "type": "解释",
+   "importance": 0.505,
+   "stage": "window"
+  },
+  {
+   "order": 65,
+   "unitId": "u3152f95572",
+   "eventId": "e97",
+   "start": 1678.56,
+   "end": 1714.4,
+   "type": "质疑",
+   "importance": 0.661,
+   "stage": "window"
+  },
+  {
+   "order": 66,
+   "unitId": "u916b801ca0",
+   "eventId": "e98",
+   "start": 1714.4,
+   "end": 1726.24,
+   "type": "解释",
+   "importance": 0.46,
+   "stage": "window"
+  },
+  {
+   "order": 67,
+   "unitId": "u2f7327ab17",
+   "eventId": "e99",
+   "start": 1727.32,
+   "end": 1753.04,
+   "type": "解释",
+   "importance": 0.4815,
+   "stage": "window"
+  },
+  {
+   "order": 68,
+   "unitId": "ufa6ae65ff6",
+   "eventId": "e100",
+   "start": 1754.48,
+   "end": 1770.84,
+   "type": "解释",
+   "importance": 0.4713,
+   "stage": "window"
+  },
+  {
+   "order": 69,
+   "unitId": "udaf3ddefd9",
+   "eventId": "e101",
+   "start": 1782.12,
+   "end": 1806.44,
+   "type": "解释",
+   "importance": 0.4436,
+   "stage": "window"
+  },
+  {
+   "order": 70,
+   "unitId": "u3d581951f2",
+   "eventId": "e103",
+   "start": 1797.56,
+   "end": 1830.68,
+   "type": "调侃",
+   "importance": 0.6285,
+   "stage": "window"
+  },
+  {
+   "order": 71,
+   "unitId": "u3871fdb3b6",
+   "eventId": "e105",
+   "start": 1825.04,
+   "end": 1860.04,
+   "type": "回应",
+   "importance": 0.4673,
+   "stage": "window"
+  },
+  {
+   "order": 72,
+   "unitId": "ufd0820f206",
+   "eventId": "e106",
+   "start": 1854.04,
+   "end": 1870.2,
+   "type": "解释",
+   "importance": 0.439,
+   "stage": "window"
+  },
+  {
+   "order": 73,
+   "unitId": "u26d8ed48cc",
+   "eventId": "e108",
+   "start": 1874.4,
+   "end": 1920.28,
+   "type": "笑点",
+   "importance": 0.8888,
+   "stage": "window"
+  },
+  {
+   "order": 74,
+   "unitId": "u45679a205e",
+   "eventId": "e110",
+   "start": 1920.28,
+   "end": 1930.36,
+   "type": "解释",
+   "importance": 0.4432,
+   "stage": "window"
+  },
+  {
+   "order": 75,
+   "unitId": "uc36cbfcc44",
+   "eventId": "e111",
+   "start": 1930.36,
+   "end": 1949.76,
+   "type": "unknown",
+   "importance": 0.4267,
+   "stage": "window"
+  },
+  {
+   "order": 76,
+   "unitId": "uaac31b4f4d",
+   "eventId": "e114",
+   "start": 1955.28,
+   "end": 1982.36,
+   "type": "反转",
+   "importance": 0.92,
+   "stage": "window"
+  },
+  {
+   "order": 77,
+   "unitId": "u9df762f689",
+   "eventId": "e114",
+   "start": 1982.36,
+   "end": 2012.52,
+   "type": "反转",
+   "importance": 0.6988,
+   "stage": "window"
+  },
+  {
+   "order": 78,
+   "unitId": "u30bd868de6",
+   "eventId": "e114",
+   "start": 2012.52,
+   "end": 2022.12,
+   "type": "反转",
+   "importance": 0.6988,
+   "stage": "window"
+  },
+  {
+   "order": 79,
+   "unitId": "ufaa771996e",
+   "eventId": "e117",
+   "start": 2022.12,
+   "end": 2042.04,
+   "type": "解释",
+   "importance": 0.4631,
+   "stage": "window"
+  },
+  {
+   "order": 80,
+   "unitId": "u7770b1f780",
+   "eventId": "e118",
+   "start": 2050.4,
+   "end": 2057.8,
+   "type": "互怼",
+   "importance": 0.566,
+   "stage": "window"
+  },
+  {
+   "order": 81,
+   "unitId": "u27fd81a7e0",
+   "eventId": "e119",
+   "start": 2061.72,
+   "end": 2072.76,
+   "type": "回应",
+   "importance": 0.4494,
+   "stage": "window"
+  },
+  {
+   "order": 82,
+   "unitId": "uba4cb268ba",
+   "eventId": "e120",
+   "start": 2069.8,
+   "end": 2079.96,
+   "type": "铺垫",
+   "importance": 0.4164,
+   "stage": "window"
+  },
+  {
+   "order": 83,
+   "unitId": "ubf282717c9",
+   "eventId": "e121",
+   "start": 2079.96,
+   "end": 2089.34,
+   "type": "回应",
+   "importance": 0.4032,
+   "stage": "window"
+  },
+  {
+   "order": 84,
+   "unitId": "u7b55f9ab09",
+   "eventId": "e123",
+   "start": 2089.34,
+   "end": 2134.04,
+   "type": "解释",
+   "importance": 0.4744,
+   "stage": "window"
+  },
+  {
+   "order": 85,
+   "unitId": "u145f5f83d0",
+   "eventId": "e124",
+   "start": 2148.76,
+   "end": 2157.8,
+   "type": "调侃",
+   "importance": 0.4937,
+   "stage": "window"
+  },
+  {
+   "order": 86,
+   "unitId": "uc68816b46d",
+   "eventId": "e125",
+   "start": 2159.84,
+   "end": 2166.2,
+   "type": "回应",
+   "importance": 0.3881,
+   "stage": "window"
+  },
+  {
+   "order": 87,
+   "unitId": "ucb37bf0ecb",
+   "eventId": "e126",
+   "start": 2181.0,
+   "end": 2191.72,
+   "type": "解释",
+   "importance": 0.4422,
+   "stage": "window"
+  },
+  {
+   "order": 88,
+   "unitId": "ucd51f08e83",
+   "eventId": "e127",
+   "start": 2187.92,
+   "end": 2219.52,
+   "type": "互怼",
+   "importance": 0.6808,
+   "stage": "window"
+  },
+  {
+   "order": 89,
+   "unitId": "u19279296c6",
+   "eventId": "e129",
+   "start": 2219.52,
+   "end": 2255.96,
+   "type": "解释",
+   "importance": 0.4292,
+   "stage": "window"
+  },
+  {
+   "order": 90,
+   "unitId": "u4527115298",
+   "eventId": "e130",
+   "start": 2265.24,
+   "end": 2275.4,
+   "type": "解释",
+   "importance": 0.4909,
+   "stage": "window"
+  },
+  {
+   "order": 91,
+   "unitId": "u115342f5e0",
+   "eventId": "e131",
+   "start": 2277.4,
+   "end": 2281.4,
+   "type": "回应",
+   "importance": 0.3996,
+   "stage": "window"
+  },
+  {
+   "order": 92,
+   "unitId": "uec73242ed3",
+   "eventId": "e132",
+   "start": 2301.0,
+   "end": 2302.6,
+   "type": "调侃",
+   "importance": 0.5282,
+   "stage": "window"
+  },
+  {
+   "order": 93,
+   "unitId": "u7605706aa4",
+   "eventId": "e133",
+   "start": 2332.8,
+   "end": 2343.8,
+   "type": "调侃",
+   "importance": 0.6292,
+   "stage": "window"
+  },
+  {
+   "order": 94,
+   "unitId": "u0d22fbd840",
+   "eventId": "e136",
+   "start": 2354.2,
+   "end": 2370.2,
+   "type": "解释",
+   "importance": 0.4113,
+   "stage": "window"
+  },
+  {
+   "order": 95,
+   "unitId": "u4b207c1303",
+   "eventId": "e137",
+   "start": 2367.2,
+   "end": 2390.6,
+   "type": "互怼",
+   "importance": 0.6876,
+   "stage": "window"
+  },
+  {
+   "order": 96,
+   "unitId": "u27aeedb876",
+   "eventId": "e139",
+   "start": 2396.6,
+   "end": 2419.6,
+   "type": "结果",
+   "importance": 0.424,
+   "stage": "window"
+  },
+  {
+   "order": 97,
+   "unitId": "u3de7b16822",
+   "eventId": "e140",
+   "start": 2421.6,
+   "end": 2431.6,
+   "type": "unknown",
+   "importance": 0.3172,
+   "stage": "window"
+  },
+  {
+   "order": 98,
+   "unitId": "u160520adba",
+   "eventId": "e143",
+   "start": 2439.6,
+   "end": 2492.6,
+   "type": "回应",
+   "importance": 0.4543,
+   "stage": "window"
+  },
+  {
+   "order": 99,
+   "unitId": "u37b952c352",
+   "eventId": "e144",
+   "start": 2492.6,
+   "end": 2533.8,
+   "type": "解释",
+   "importance": 0.4574,
+   "stage": "window"
+  },
+  {
+   "order": 100,
+   "unitId": "uc834c45f12",
+   "eventId": "e146",
+   "start": 2533.8,
+   "end": 2543.8,
+   "type": "质疑",
+   "importance": 0.5584,
+   "stage": "window"
+  },
+  {
+   "order": 101,
+   "unitId": "u381bfc55ed",
+   "eventId": "e147",
+   "start": 2543.8,
+   "end": 2555.8,
+   "type": "解释",
+   "importance": 0.4469,
+   "stage": "window"
+  },
+  {
+   "order": 102,
+   "unitId": "u1efa36ac1f",
+   "eventId": "e148",
+   "start": 2555.8,
+   "end": 2563.8,
+   "type": "回应",
+   "importance": 0.4036,
+   "stage": "window"
+  },
+  {
+   "order": 103,
+   "unitId": "u9f998652b1",
+   "eventId": "e149",
+   "start": 2560.8,
+   "end": 2585.8,
+   "type": "调侃",
+   "importance": 0.5065,
+   "stage": "window"
+  },
+  {
+   "order": 104,
+   "unitId": "ufc8756db03",
+   "eventId": "e151",
+   "start": 2587.8,
+   "end": 2607.8,
+   "type": "解释",
+   "importance": 0.3579,
+   "stage": "window"
+  },
+  {
+   "order": 105,
+   "unitId": "uf6ea74f82b",
+   "eventId": "e153",
+   "start": 2610.8,
+   "end": 2639.8,
+   "type": "互怼",
+   "importance": 0.7517,
+   "stage": "window"
+  },
+  {
+   "order": 106,
+   "unitId": "u138c6b9b2b",
+   "eventId": "e154",
+   "start": 2625.8,
+   "end": 2655.8,
+   "type": "质疑",
+   "importance": 0.4764,
+   "stage": "recall"
+  },
+  {
+   "order": 107,
+   "unitId": "ubd35ec46c7",
+   "eventId": "e156",
+   "start": 2641.8,
+   "end": 2701.8,
+   "type": "嘲讽",
+   "importance": 0.772,
+   "stage": "window"
+  },
+  {
+   "order": 108,
+   "unitId": "u83e0ea14d7",
+   "eventId": "e158",
+   "start": 2696.8,
+   "end": 2718.8,
+   "type": "质疑",
+   "importance": 0.6656,
+   "stage": "window"
+  },
+  {
+   "order": 109,
+   "unitId": "u9872613056",
+   "eventId": "e160",
+   "start": 2721.8,
+   "end": 2762.8,
+   "type": "笑点",
+   "importance": 0.6594,
+   "stage": "window"
+  },
+  {
+   "order": 110,
+   "unitId": "u6d36447cd8",
+   "eventId": "e161",
+   "start": 2764.8,
+   "end": 2769.8,
+   "type": "调侃",
+   "importance": 0.4368,
+   "stage": "recall"
+  },
+  {
+   "order": 111,
+   "unitId": "u620764ad5a",
+   "eventId": "e162",
+   "start": 2772.8,
+   "end": 2778.8,
+   "type": "调侃",
+   "importance": 0.5619,
+   "stage": "window"
+  },
+  {
+   "order": 112,
+   "unitId": "u763e7ad4b2",
+   "eventId": "e164",
+   "start": 2780.8,
+   "end": 2816.8,
+   "type": "结果",
+   "importance": 0.4511,
+   "stage": "window"
+  },
+  {
+   "order": 113,
+   "unitId": "u8bce03936a",
+   "eventId": "e164",
+   "start": 2816.8,
+   "end": 2841.8,
+   "type": "结果",
+   "importance": 0.223,
+   "stage": "window"
+  },
+  {
+   "order": 114,
+   "unitId": "u0f1e23fa65",
+   "eventId": "e164",
+   "start": 2841.8,
+   "end": 2855.8,
+   "type": "结果",
+   "importance": 0.223,
+   "stage": "window"
+  },
+  {
+   "order": 115,
+   "unitId": "u50049df86a",
+   "eventId": "e166",
+   "start": 2855.8,
+   "end": 2880.8,
+   "type": "调侃",
+   "importance": 0.6938,
+   "stage": "window"
+  },
+  {
+   "order": 116,
+   "unitId": "uac4e54a659",
+   "eventId": "e168",
+   "start": 2896.8,
+   "end": 2903.8,
+   "type": "调侃",
+   "importance": 0.5125,
+   "stage": "window"
+  },
+  {
+   "order": 117,
+   "unitId": "u1781264cec",
+   "eventId": "e169",
+   "start": 2909.8,
+   "end": 2920.8,
+   "type": "现场冲突",
+   "importance": 0.6735,
+   "stage": "window"
+  },
+  {
+   "order": 118,
+   "unitId": "uf06a2af03c",
+   "eventId": "e171",
+   "start": 2923.8,
+   "end": 2945.8,
+   "type": "现场冲突",
+   "importance": 0.5414,
+   "stage": "window"
+  },
+  {
+   "order": 119,
+   "unitId": "ub38018804b",
+   "eventId": "e172",
+   "start": 2950.8,
+   "end": 2960.8,
+   "type": "解释",
+   "importance": 0.4069,
+   "stage": "window"
+  },
+  {
+   "order": 120,
+   "unitId": "uad769761b1",
+   "eventId": "e173",
+   "start": 2960.8,
+   "end": 3003.8,
+   "type": "现场冲突",
+   "importance": 0.6113,
+   "stage": "window"
+  },
+  {
+   "order": 121,
+   "unitId": "u50e2e68888",
+   "eventId": "e176",
+   "start": 3004.8,
+   "end": 3013.8,
+   "type": "解释",
+   "importance": 0.4036,
+   "stage": "window"
+  },
+  {
+   "order": 122,
+   "unitId": "u36c2584549",
+   "eventId": "e177",
+   "start": 3013.8,
+   "end": 3025.8,
+   "type": "互怼",
+   "importance": 0.5658,
+   "stage": "window"
+  },
+  {
+   "order": 123,
+   "unitId": "ud23ae0b6dd",
+   "eventId": "e178",
+   "start": 3025.8,
+   "end": 3043.8,
+   "type": "现场冲突",
+   "importance": 0.7091,
+   "stage": "window"
+  },
+  {
+   "order": 124,
+   "unitId": "u30f88e83af",
+   "eventId": "e180",
+   "start": 3043.8,
+   "end": 3045.8,
+   "type": "转述冲突",
+   "importance": 0.5018,
+   "stage": "window"
+  },
+  {
+   "order": 125,
+   "unitId": "ud9ce953879",
+   "eventId": "e181",
+   "start": 3050.8,
+   "end": 3059.8,
+   "type": "解释",
+   "importance": 0.3774,
+   "stage": "window"
+  },
+  {
+   "order": 126,
+   "unitId": "u307701950c",
+   "eventId": "e183",
+   "start": 3087.8,
+   "end": 3097.8,
+   "type": "调侃",
+   "importance": 0.7401,
+   "stage": "window"
+  },
+  {
+   "order": 127,
+   "unitId": "ua86d3aa80f",
+   "eventId": "e185",
+   "start": 3097.8,
+   "end": 3104.8,
+   "type": "解释",
+   "importance": 0.4238,
+   "stage": "window"
+  },
+  {
+   "order": 128,
+   "unitId": "u8c3a372b70",
+   "eventId": "e188",
+   "start": 3105.8,
+   "end": 3130.8,
+   "type": "笑点",
+   "importance": 0.8528,
+   "stage": "window"
+  },
+  {
+   "order": 129,
+   "unitId": "u1b6b04430c",
+   "eventId": "e188",
+   "start": 3130.8,
+   "end": 3173.8,
+   "type": "笑点",
+   "importance": 0.6314,
+   "stage": "window"
+  },
+  {
+   "order": 130,
+   "unitId": "uc23734352d",
+   "eventId": "e191",
+   "start": 3176.8,
+   "end": 3212.8,
+   "type": "解释",
+   "importance": 0.4622,
+   "stage": "window"
+  },
+  {
+   "order": 131,
+   "unitId": "u74b9f97b8b",
+   "eventId": "e193",
+   "start": 3209.8,
+   "end": 3224.8,
+   "type": "质疑",
+   "importance": 0.6238,
+   "stage": "window"
+  },
+  {
+   "order": 132,
+   "unitId": "ua9bcccff34",
+   "eventId": "e195",
+   "start": 3226.8,
+   "end": 3242.8,
+   "type": "unknown",
+   "importance": 0.3614,
+   "stage": "window"
+  },
+  {
+   "order": 133,
+   "unitId": "u154bdca679",
+   "eventId": "e196",
+   "start": 3244.8,
+   "end": 3256.8,
+   "type": "调侃",
+   "importance": 0.4969,
+   "stage": "window"
+  },
+  {
+   "order": 134,
+   "unitId": "u539347bb33",
+   "eventId": "e197",
+   "start": 3270.8,
+   "end": 3277.8,
+   "type": "解释",
+   "importance": 0.4067,
+   "stage": "window"
+  },
+  {
+   "order": 135,
+   "unitId": "ube068395e8",
+   "eventId": "e198",
+   "start": 3281.8,
+   "end": 3293.8,
+   "type": "调侃",
+   "importance": 0.549,
+   "stage": "window"
+  },
+  {
+   "order": 136,
+   "unitId": "u79a40182cf",
+   "eventId": "e199",
+   "start": 3314.8,
+   "end": 3320.8,
+   "type": "unknown",
+   "importance": 0.3178,
+   "stage": "window"
+  },
+  {
+   "order": 137,
+   "unitId": "ub1af85c1f3",
+   "eventId": "e200",
+   "start": 3327.8,
+   "end": 3332.8,
+   "type": "unknown",
+   "importance": 0.3681,
+   "stage": "window"
+  },
+  {
+   "order": 138,
+   "unitId": "ub5e85e32ef",
+   "eventId": "e201",
+   "start": 3327.8,
+   "end": 3360.8,
+   "type": "调侃",
+   "importance": 0.499,
+   "stage": "window"
+  },
+  {
+   "order": 139,
+   "unitId": "u469d9d7fdc",
+   "eventId": "e203",
+   "start": 3361.8,
+   "end": 3378.8,
+   "type": "调侃",
+   "importance": 0.5503,
+   "stage": "window"
+  },
+  {
+   "order": 140,
+   "unitId": "ude1fea48c4",
+   "eventId": "e204",
+   "start": 3378.8,
+   "end": 3388.8,
+   "type": "解释",
+   "importance": 0.4151,
+   "stage": "window"
+  },
+  {
+   "order": 141,
+   "unitId": "u74307490da",
+   "eventId": "e205",
+   "start": 3390.8,
+   "end": 3408.8,
+   "type": "质疑",
+   "importance": 0.6997,
+   "stage": "window"
+  },
+  {
+   "order": 142,
+   "unitId": "u0b0cc9c0e9",
+   "eventId": "e207",
+   "start": 3408.8,
+   "end": 3418.8,
+   "type": "回应",
+   "importance": 0.3068,
+   "stage": "recall"
+  },
+  {
+   "order": 143,
+   "unitId": "u38a6744792",
+   "eventId": "e208",
+   "start": 3420.8,
+   "end": 3433.8,
+   "type": "质疑",
+   "importance": 0.5716,
+   "stage": "window"
+  },
+  {
+   "order": 144,
+   "unitId": "ud6f628d25c",
+   "eventId": "e209",
+   "start": 3433.8,
+   "end": 3447.8,
+   "type": "笑点",
+   "importance": 0.4863,
+   "stage": "recall"
+  },
+  {
+   "order": 145,
+   "unitId": "ub1b2302c72",
+   "eventId": "e210",
+   "start": 3448.8,
+   "end": 3456.8,
+   "type": "转述冲突",
+   "importance": 0.6274,
+   "stage": "window"
+  },
+  {
+   "order": 146,
+   "unitId": "u2ef9e0baff",
+   "eventId": "e213",
+   "start": 3458.8,
+   "end": 3476.8,
+   "type": "调侃",
+   "importance": 0.5684,
+   "stage": "window"
+  },
+  {
+   "order": 147,
+   "unitId": "ub384beedce",
+   "eventId": "e214",
+   "start": 3479.8,
+   "end": 3490.8,
+   "type": "调侃",
+   "importance": 0.6184,
+   "stage": "window"
+  },
+  {
+   "order": 148,
+   "unitId": "u2aa5b13060",
+   "eventId": "e216",
+   "start": 3490.8,
+   "end": 3496.8,
+   "type": "调侃",
+   "importance": 0.4382,
+   "stage": "recall"
+  },
+  {
+   "order": 149,
+   "unitId": "u166792875e",
+   "eventId": "e217",
+   "start": 3499.8,
+   "end": 3518.8,
+   "type": "解释",
+   "importance": 0.4188,
+   "stage": "window"
+  },
+  {
+   "order": 150,
+   "unitId": "u6a242f19d5",
+   "eventId": "e218",
+   "start": 3518.8,
+   "end": 3524.8,
+   "type": "调侃",
+   "importance": 0.5191,
+   "stage": "window"
+  },
+  {
+   "order": 151,
+   "unitId": "u59a6f07301",
+   "eventId": "e219",
+   "start": 3526.8,
+   "end": 3541.8,
+   "type": "嘲讽",
+   "importance": 0.6453,
+   "stage": "window"
+  },
+  {
+   "order": 152,
+   "unitId": "u3f49c4ebcc",
+   "eventId": "e222",
+   "start": 3539.8,
+   "end": 3575.8,
+   "type": "互怼",
+   "importance": 0.5976,
+   "stage": "window"
+  },
+  {
+   "order": 153,
+   "unitId": "u570f344e7c",
+   "eventId": "e224",
+   "start": 3583.8,
+   "end": 3594.8,
+   "type": "调侃",
+   "importance": 0.5964,
+   "stage": "window"
+  }
+ ],
+ "llm": {
+  "used": true,
+  "model": "ag/agnes-3.0-flash",
+  "params": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "seed": 102
+  },
+  "calls": {
+   "chunk001": {
+    "key": "chunk001",
+    "label": "第 1/3 段，0:00–25:30",
+    "candidates": 60,
+    "target": 100,
+    "promptSha1": "cb6baca824ca3844",
+    "promptChars": 15642,
+    "replayed": false,
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 4000,
+     "prompt_tokens": 11048,
+     "total_tokens": 15048,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "params": {
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "seed": 102,
+     "max_tokens": 4000,
+     "model": "ag/agnes-3.0-flash"
+    },
+    "seconds": 33.91,
+    "error": "",
+    "raw": "To create a 100-second \"variety\" style clip, I need to select segments that are high in conflict, humor, or narrative tension, while ensuring necessary context (prerequisites) is included. I must balance the timeline so the total duration stays within 114 seconds (100s * 1.15) while covering at least 85% of the target (85s).\n\n**Strategy:**\n1.  **Hook/Opening:** Start with a clear conflict or a strong narrative setup. `ufa4506181f` (Conflict) is a good start, but `ua898133e73` is the beginning. However, `ua898133e73` is low importance. Let's look at the main story arc.\n2.  **Core Conflict:** The \"account rental dispute\" and \"script\" accusation are the main variety hooks.\n    *   `u60cb86b612` (Conflict): Player claims the pro didn't enter the map.\n    *   `u5acd407720` (Doubt): Player checks assets to prove the pro is lying.\n    *   `u27f7d1fe86` (Explanation): The result of the dispute (scam confirmed).\n    *   `u47c8a51fdc` (Conflict): Second group of players accuses the streamer of being a \"script\".\n    *   `u742d46482a` (Clash): High intensity clash about the \"script\" accusation.\n    *   `ucfd2f55c9f` (Clash): Peak of the \"script\" argument.\n    *   `u151ca1bcdb` (Joke): A lighter moment with the name \"Dog won't go to Piaoliu\".\n3.  **Selection for 100s:**\n    *   *Segment 1: The initial dispute.* `u5acd407720` (29.2s) + `u27f7d1fe86` (28.1s) = 57.3s. This covers the \"scam\" narrative well.\n    *   *Segment 2: The \"Script\" Accusation.* `u47c8a51fdc` (26.0s) is the setup. `u742d46482a` (40.4s) is the main clash. `ucfd2f55c9f` (26.9s) is the climax.\n    *   Let's refine. `u742d46482a` requires `u8e0a4b2bc5`? No, it says `需前置=u8e0a4b2bc5` is not explicitly stated for `u742d46482a`, but `ucfd2f55c9f` has `需前置=ua50092b230`.\n    *   Let's look at `u47c8a51fdc` (26s) -> `u2ea9dc9e0c` (37s) -> `u62bb03a351` (39s). This is too long.\n    *   Better approach: Focus on the *clash*.\n    *   `u47c8a51fdc` (26s) sets the scene \"Script\" accusation.\n    *   `u742d46482a` (40.4s) is the intense back-and-forth.\n    *   `ucfd2f55c9f` (26.9s) is the resolution/climax of that specific argument.\n    *   Total for \"Script\" arc: 26 + 40.4 + 26.9 = 93.3s.\n    *   This is very close to 100s.\n    *   Does `u742d46482a` need `u8e0a4b2bc5`? The prompt says \"If keeping subsequent, must keep its prerequisite\". `u8e0a4b2bc5` is a logical rebuttal. `u742d46482a` is a clash *after* that. To make sense, `u8e0a4b2bc5` (28.3s) might be needed.\n    *   If I add `u8e0a4b2bc5` (28.3s), the total becomes 93.3 + 28.3 = 121.6s. This exceeds the 114s limit.\n    *   I need to cut some.\n    *   Let's drop `u47c8a51fdc` (26s) and start with `u8e0a4b2bc5`? No, `u8e0a4b2bc5` refers to \"he said privately...\". It needs context.\n    *   Let's try the \"Account Scam\" arc instead. It's self-contained.\n    *   `u5acd407720` (29.2s) - Doubt/Proof.\n    *   `u27f7d1fe86` (28.1s) - Result (Scam confirmed).\n    *   `ua805a890e6` (44.9s) - The demand (Fire the player, not just money).\n    *   Total: 29.2 + 28.1 + 44.9 = 102.2s.\n    *   This fits perfectly (<= 114s, >= 85s).\n    *   Does `ua805a890e6` need prerequisites? It says `前=u1ddf0e3370`. `u1ddf0e3370` (32.9s) is the result of the first incident (500 yuan compensation). `ua805a890e6` is the *second* incident or escalation.\n    *   If I include `u1ddf0e3370`, total is 102.2 + 32.9 = 135.1s. Too long.\n    *   Can I skip `u1ddf0e3370`? `ua805a890e6` says \"Compensate 500... key is to fire him\". The 500 might be known or just the demand. But without `u1ddf0e3370`, the \"500\" reference might be slightly confusing, but in a variety clip, the *demand* is the punchline.\n    *   Alternatively, let's mix the two arcs for variety.\n    *   Arc 1 (Scam): `u5acd407720` (29.2s) + `u27f7d1fe86` (28.1s) = 57.3s.\n    *   Arc 2 (Script/Joke): `u151ca1bcdb` (18.0s) is a good closer or mid-break.\n    *   `u742d46482a` (40.4s) is the big clash.\n    *   57.3 + 40.4 = 97.7s.\n    *   This is a strong combination.\n    *   Check prerequisites:\n        *   `u742d46482a` does not have a `需前置` tag in the prompt, but it follows `u8e0a4b2bc5`. Is `u8e0a4b2bc5` mandatory? The narrative line is `u62bb03a351 -> u8e0a4b2bc5 -> u742d46482a`. `u8e0a4b2bc5` is a logical rebuttal (\"If that's a script, then everyone is a script\"). `u742d46482a` is the host firing back \"Are you a script?\".\n        *   Without `u8e0a4b2bc5`, `u742d46482a` might feel sudden.\n        *   If I add `u8e0a4b2bc5` (28.3s), total is 97.7 + 28.3 = 126s. Too long.\n        *   I can cut `u27f7d1fe86` (28.1s) if I keep the scam setup `u5acd407720`. But `u27f7d1fe86` confirms the scam.\n        *   Let's look at `u5acd407720` (29.2s). It includes checking assets.\n        *   Let's look at `u62bb03a351` (39.0s). It's the setup for the \"Script\" discussion.\n        *   Maybe: `u5acd407720` (29.2) + `u62bb03a351` (39.0) + `u151ca1bcdb` (18.0) = 86.2s. A bit short, but close to 85s.\n        *   `u62bb03a351` ends with \"I don't know why he said...\".\n        *   Let's try: `u5acd407720` (29.2) + `u27f7d1fe86` (28.1) + `u151ca1bcdb` (18.0) + `u43078cac23` (8.2s)?\n        *   Total: 29.2 + 28.1 + 18.0 + 8.2 = 83.5s. Slightly under 85s.\n        *   Add `u47c8a51fdc` (26.0s)? No, too long.\n        *   Add `u5392cc8971` (22.7s) \"Ordinary Boss\"?\n        *   83.5 + 22.7 = 106.2s. This is good.\n        *   Sequence:\n            1.  `u5acd407720` (Scam Doubt)\n            2.  `u27f7d1fe86` (Scam Confirmation)\n            3.  `u5392cc8971` (Joke about being an \"Idol/Ordinary Boss\" - transitions from conflict to variety)\n            4.  `u47c8a51fdc` (Introduction of \"Script\" accusation) - Wait, `u5392cc8971` is around 430s, `u47c8a51fdc` is around 400s. Chronology matters? The prompt says \"Play order is determined by program by original timeline\". So I just select IDs.\n            5.  `u47c8a51fdc` (402s) comes *before* `u5392cc8971` (429s).\n            6.  So order in film: `u5acd407720` (136s) -> `u27f7d1fe86` (205s) -> `u47c8a51fdc` (402s) -> `u5392cc8971` (429s).\n            7.  Durations: 29.2 + 28.1 + 26.0 + 22.7 = 106.0s.\n            8.  This is perfect.\n\n**Checking Prerequisites & Logic:**\n*   `u5acd407720`: Standalone doubt. OK.\n*   `u27f7d1fe86`: Result of doubt. OK.\n*   `u47c8a51fdc`: \"Most important thing... second group... said it's a script\". This introduces the new conflict. OK.\n*   `u5392cc8971`: \"I am just an ordinary boss... I think your service is good\". This is a reaction/deflection. It provides a \"variety\" tone shift.\n\n**Cuts:**\n*   `ua898133e73`: Intro, low value, slow.\n*   `u3c1390b0bc`: Rule explanation, boring.\n*   `u8f01fa13c5`: Data dump, boring.\n*   `ufa4506181f`: Setup, but long. `u5acd407720` is better.\n*   `u60cb86b612`: Setup for u5acd.\n*   `ue989d63dfa`: Explanation, low conflict.\n*   `u36235700bd`: Doubt, but `u5acd` covers the point better/stronger.\n*   `u9d68793404`: Tactic dispute, niche.\n*   `uc12823029e`, `u7c7ed2d0b4`, `u24b89bdcf7`: Repetitive conflict background.\n*   `ua40892a24d`: Card discussion, niche.\n*   `u38d170bb5a`: Reverse, but obscure.\n*   `u5392cc8971` is kept.\n*   `u2ea9dc9e0c`: Setup for u62bb.\n*   `u62bb03a351`: Good, but `u47c8` + `u5392` creates a better flow for 100s. Or should I swap `u5392` for `u62bb`?\n    *   `u62bb03a351` (39s) vs `u5392cc8971` (22.7s).\n    *   If I use `u62bb`, total is 29.2 + 28.1 + 26.0 + 39.0 = 122.3s. Too long.\n    *   So `u5392cc8971` is the right length choice.\n*   `u8e0a4b2bc5`: Logic rebuttal. Skipped for time.\n*   `u4fc6b6b981`: Joke, but `u5392` is better fit.\n*   `u5fe29b3276`: Complaint, low variety.\n*   `u1ddf0e3370`: Result, low variety.\n*   `ua805a890e6`: Demand, high importance but long (44.9s). If I use this, I lose `u5392`.\n    *   29.2 + 28.1 + 44.9 = 102.2s.\n    *   This is also a valid 100s clip. It focuses on the *resolution* of the scam.\n    *   Comparison:\n        *   Option A: Doubt -> Confirm -> Script Accusation -> Joke Deflection. (Variety tone, mixed conflict).\n        *   Option B: Doubt -> Confirm -> Demand Fire. (Pure conflict/resolution).\n    *   Target style is \"variety\". Option A has a joke (`u5392cc8971`). Option B is more serious. Option A is better.\n\n**Final Selection:**\nKeep:\n1.  `u5acd407720` (Doubt/Proof)\n2.  `u27f7d1fe86` (Confirmation)\n3.  `u47c8a51fdc` (Script Accusation Intro)\n4.  `u5392cc8971` (Joke/Deflection)\n\nHook: `u47c8a51fdc` (Stronger hook \"Script\" than just checking assets). Or `u5acd407720`? \"I checked his assets and he's lying\" is a good hook. Let's use `u5acd407720` as hook because it's the first kept item? No, Hook is just a pointer. `u47c8a51fdc` is \"The most important problem... script\". That's a strong variety hook.\nEnding: `u5392cc8971` (Light joke ending).\n\nLet's double check durations.\nu5acd407720: 29.2s\nu27f7d1fe86: 28.1s\nu47c8a51fdc: 26.0s\nu5392cc8971: 22.7s\nSum: 106.0s.\nConstraint: >= 85s (Yes), <=",
+    "rawSha1": "13124e1939210ffb",
+    "parsed": true,
+    "repair": {
+     "status": "repaired",
+     "errors": [],
+     "attempts": 1
+    },
+    "contractErrors": [
+     "uncovered:52:ua898133e73,u3c1390b0bc,u8f01fa13c5,ufa4506181f,u60cb86b612,ue989d63dfa,u36235700bd,u9d68793404"
+    ],
+    "normalized": {
+     "keep": [
+      {
+       "id": "u5acd407720",
+       "role": "铺垫",
+       "reason": "引入账号租用纠纷，展示玩家查证资产的动作，建立怀疑情境。"
+      },
+      {
+       "id": "u27f7d1fe86",
+       "role": "冲突",
+       "reason": "确认诈骗结果，推进第一层冲突，为后续剧情提供背景。"
+      },
+      {
+       "id": "u47c8a51fdc",
+       "role": "铺垫",
+       "reason": "引入“脚本”指控，开启第二层核心冲突，增加叙事张力。"
+      },
+      {
+       "id": "u5392cc8971",
+       "role": "笑点",
+       "reason": "关于“普通人/偶像”的调侃，调节节奏，体现综艺感，作为过渡或收尾点缀。"
+      }
+     ],
+     "cut": [
+      {
+       "id": "ucfd2f55c9f",
+       "kind": "context_only",
+       "reason": "虽然是高潮，但加入会导致总时长超过114秒限制，且u47c8a51fdc已足够引出争议。"
+      },
+      {
+       "id": "u742d46482a",
+       "kind": "low_value",
+       "reason": "时长过长（40.4s），加入后总时长超标，且其前置条件复杂，性价比低。"
+      },
+      {
+       "id": "u151ca1bcdb",
+       "kind": "filler",
+       "reason": "相对独立的梗，与核心冲突链关联度稍弱，为节省时长剔除。"
+      },
+      {
+       "id": "u8e0a4b2bc5",
+       "kind": "context_only",
+       "reason": "作为反驳逻辑存在，但非绝对必要，剔除以控制总时长在114s内。"
+      }
+     ],
+     "hook": "u5acd407720",
+     "ending": "u5392cc8971",
+     "notes": "选取了两组核心冲突：账号诈骗与脚本指控。总时长约97.7s，符合100s目标及114s上限。保留了诈骗线的查证与确认，以及脚本线的引入与调侃，节奏紧凑，兼顾冲突与综艺笑点。",
+     "contract": {
+      "version": "refcut.cut-contract.v1",
+      "strict": true,
+      "candidates": 60,
+      "decided": 8,
+      "explicitKept": 4,
+      "explicitCut": 4,
+      "keepSeconds": 106.08,
+      "uncovered": [
+       "ua898133e73",
+       "u3c1390b0bc",
+       "u8f01fa13c5",
+       "ufa4506181f",
+       "u60cb86b612",
+       "ue989d63dfa",
+       "u36235700bd",
+       "u9d68793404",
+       "uc12823029e",
+       "u7c7ed2d0b4",
+       "u24b89bdcf7",
+       "ua40892a24d",
+       "u38d170bb5a",
+       "u2ea9dc9e0c",
+       "u62bb03a351",
+       "u4fc6b6b981",
+       "u5fe29b3276",
+       "u1ddf0e3370",
+       "ua805a890e6",
+       "uc3acda640d",
+       "ua50092b230",
+       "u2f16c5ea8d",
+       "u0c6383ac18",
+       "u43585ce484",
+       "ud72e2b221e",
+       "u43078cac23",
+       "u07e2bf060b",
+       "ud40c728c01",
+       "u8126857687",
+       "u326f46bc7d",
+       "u4be3489de3",
+       "u676f5b57ce",
+       "u3cb3480710",
+       "ud1334aadda",
+       "u60fd1b621e",
+       "u592c3ff7b2",
+       "u3a3919cb71",
+       "u24b817e908",
+       "u8f34bdf2b1",
+       "ued8e9e9b43",
+       "ue3abcbf7d1",
+       "u6fcd92422b",
+       "ud489e2098a",
+       "u3d1e71cf15",
+       "ub00c370de6",
+       "ub7a5c10535",
+       "u6e860bd10b",
+       "u5eec111afe",
+       "u70a1b0ed97",
+       "ue596278873"
+      ],
+      "uncoveredCount": 52,
+      "duplicateCount": 0,
+      "cutKinds": {
+       "context_only": 2,
+       "low_value": 1,
+       "filler": 1
+      },
+      "replacementCuts": 0,
+      "sourceOrder": [
+       "u5acd407720",
+       "u27f7d1fe86",
+       "u47c8a51fdc",
+       "u5392cc8971"
+      ],
+      "errors": [
+       "uncovered:52:ua898133e73,u3c1390b0bc,u8f01fa13c5,ufa4506181f,u60cb86b612,ue989d63dfa,u36235700bd,u9d68793404"
+      ],
+      "violations": 1
+     },
+     "idMapping": "exact"
+    }
+   },
+   "chunk002": {
+    "key": "chunk002",
+    "label": "第 2/3 段，25:22–50:03",
+    "candidates": 60,
+    "target": 100,
+    "promptSha1": "9e1c98a0b547e38d",
+    "promptChars": 13773,
+    "replayed": false,
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 4000,
+     "prompt_tokens": 9756,
+     "total_tokens": 13756,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "params": {
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "seed": 102,
+     "max_tokens": 4000,
+     "model": "ag/agnes-3.0-flash"
+    },
+    "seconds": 40.75,
+    "error": "",
+    "raw": "```json\n{\n  \"keep\": [\n    {\n      \"id\": \"uac87d9e2b5\",\n      \"role\": \"铺垫\",\n      \"reason\": \"转述“嘴上说没开一手包，记录显示开了”的矛盾，是后续现场口角的逻辑起点，为冲突保留前因。\"\n    },\n    {\n      \"id\": \"ubce98119bd\",\n      \"role\": \"冲突\",\n      \"reason\": \"现场即时口角，老板指责打手插嘴、打手道歉解释，节奏紧凑且信息量大，适合做variety切片的冲突中段。\"\n    },\n    {\n      \"id\": \"u3152f95572\",\n      \"role\": \"冲突\",\n      \"reason\": \"提出核心诉求“飞升打手、出澄清视频”，是整段纠纷的结论性冲突点，必须保留。\"\n    },\n    {\n      \"id\": \"u26d8ed48cc\",\n      \"role\": \"笑点\",\n      \"reason\": \"“剧本”比喻和轻松调侃，提供高趣味度（0.92）和转折感，是variety风格的亮点。\"\n    },\n    {\n      \"id\": \"uuaac31b4f4d\",\n      \"role\": \"反转\",\n      \"reason\": \"揭示“大将军找证据”而非搞剧本的认知反转，重要度最高（0.92），是整段的情绪峰值与叙事高潮。\"\n    },\n    {\n      \"id\": \"ucd51f08e83\",\n      \"role\": \"收尾\",\n      \"reason\": \"就“带节奏”进行交锋，呼应之前的诉求和赔偿，提供冲突性收尾，避免结尾平淡。\"\n    }\n  ],\n  \"cut\": [\n    {\n      \"id\": \"udeeaaf8198\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“店长带红包不给老板”的质疑是前段口角后的延伸讨论，信息量一般（0.45），删除以保持节奏。\"\n    },\n    {\n      \"id\": \"u66ed802eec\",\n      \"kind\": \"context_only\",\n      \"reason\": \"主播致歉与解释售后环节，属于流程性对话，趣味度为0，保留核心诉求（u3152f95572）即可。\"\n    },\n    {\n      \"id\": \"u916b801ca0\",\n      \"kind\": \"low_value\",\n      \"reason\": \"对“退一赔三/赔200”规则认知的解释，信息虽完整但缺乏冲突与趣味，属于纯口述背景。\"\n    },\n    {\n      \"id\": \"u2f7327ab17\",\n      \"kind\": \"low_value\",\n      \"reason\": \"继续讨论赔付规则，与上一条（u916b801ca0）同属规则梳理，删去以避免信息过载。\"\n    },\n    {\n      \"id\": \"ufa6ae65ff6\",\n      \"kind\": \"low_value\",\n      \"reason\": \"确认赔偿金额计算规则，属于纯规则说明，对variety切片吸引力低。\"\n    },\n    {\n      \"id\": \"udaf3ddefd9\",\n      \"kind\": \"context_only\",\n      \"reason\": \"解释客服后台权限，属于技术细节，无冲突或笑点。\"\n    },\n    {\n      \"id\": \"u3d581951f2\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“解释太多显得狡辩”的自嘲，虽有轻微幽默（0.60）但整体节奏偏平，不如其他笑点亮眼。\"\n    },\n    {\n      \"id\": \"u3871fdb3b6\",\n      \"kind\": \"low_value\",\n      \"reason\": \"强调权限回收必要性，属于逻辑闭环的口头禅式总结，缺乏戏剧张力。\"\n    },\n    {\n      \"id\": \"ufd0820f206\",\n      \"kind\": \"low_value\",\n      \"reason\": \"对上报流程变慢的解释，纯事务性对话。\"\n    },\n    {\n      \"id\": \"u45679a205e\",\n      \"kind\": \"low_value\",\n      \"reason\": \"强调“全是公单”的辩解，与“剧本”反转段（uuaac31b4f4d）相比显得平淡且无趣。\"\n    },\n    {\n      \"id\": \"uc36cbfcc44\",\n      \"kind\": \"context_only\",\n      \"reason\": \"展示后台排班表的操作过程，无实质信息增量。\"\n    },\n    {\n      \"id\": \"u9df762f689\",\n      \"kind\": \"repeat\",\n      \"replaceWith\": \"uuaac31b4f4d\",\n      \"reason\": \"同take组（t3/alternative）的重复片段，保留代表版本uuaac31b4f4d即可。\"\n    },\n    {\n      \"id\": \"u30bd868de6\",\n      \"kind\": \"repeat\",\n      \"replaceWith\": \"uuaac31b4f4d\",\n      \"reason\": \"同take组（t3/alternative）的重复片段，保留代表版本uuaac31b4f4d即可。\"\n    },\n    {\n      \"id\": \"ufaa771996e\",\n      \"kind\": \"low_value\",\n      \"reason\": \"确认寻找“水虎片段”进度的流水账，无情绪起伏。\"\n    },\n    {\n      \"id\": \"u7770b1f780\",\n      \"kind\": \"filler\",\n      \"reason\": \"“摸扫把柄”的玩笑过于简短且上下文脱节，缺乏独立看点。\"\n    },\n    {\n      \"id\": \"u27fd81a7e0\",\n      \"kind\": \"context_only\",\n      \"reason\": \"指导拿汤/手包的动作描述，属碎片化现场互动。\"\n    },\n    {\n      \"id\": \"uba4cb268ba\",\n      \"kind\": \"context_only\",\n      \"reason\": \"模拟现场抽奖的铺垫性对话，无实质结果。\"\n    },\n    {\n      \"id\": \"ubf282717c9\",\n      \"kind\": \"filler\",\n      \"reason\": \"礼貌性致歉/等待（“稍等一下哥”），无信息量。\"\n    },\n    {\n      \"id\": \"u7b55f9ab09\",\n      \"kind\": \"low_value\",\n      \"reason\": \"关于“淮南起诉”和“管辖权”的法律操作建议，偏离variety主线。\"\n    },\n    {\n      \"id\": \"u145f5f83d0\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“东哥发情”玩梗简短且生硬，不如其他笑点自然。\"\n    },\n    {\n      \"id\": \"uc68816b46d\",\n      \"kind\": \"filler\",\n      \"reason\": \"“啊多少啊”等短促无意义回应。\"\n    },\n    {\n      \"id\": \"ucb37bf0ecb\",\n      \"kind\": \"low_value\",\n      \"reason\": \"对“带节奏”的初步反驳，被更激烈的ucd51f08e83替代，避免重复。\"\n    },\n    {\n      \"id\": \"u19279296c6\",\n      \"kind\": \"context_only\",\n      \"reason\": \"指导观众查看特定视频片段的说明，属于功能性对话。\"\n    },\n    {\n      \"id\": \"u4527115298\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“大家不用带节奏”的解释，情绪张力弱于保留的互怼片段。\"\n    },\n    {\n      \"id\": \"u115342f5e0\",\n      \"kind\": \"filler\",\n      \"reason\": \"单纯的“嗯”声回应，无内容。\"\n    },\n    {\n      \"id\": \"uec73242ed3\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“菠萝头套”特效调侃时间太短（1.6秒），视觉价值存疑且信息度极低（0.06）。\"\n    },\n    {\n      \"id\": \"ug7605706aa4\",\n      \"kind\": \"low_value\",\n      \"reason\": \"展示“降嘴”状态的口播，重复前文概念且无新冲突。\"\n    },\n    {\n      \"id\": \"u0d22fbd840\",\n      \"kind\": \"low_value\",\n      \"reason\": \"关于“抢包”战术的解释，信息度一般（0.70）且无趣味性。\"\n    },\n    {\n      \"id\": \"u4b207c1303\",\n      \"kind\": \"low_value\",\n      \"reason\": \"游戏内物资分配的质问（“你是跟我降嘴吗”），冲突感（0.70）有但完整度/信息度（0.62）不如前段现场冲突清晰。\"\n    },\n    {\n      \"id\": \"u27aeedb876\",\n      \"kind\": \"filler\",\n      \"reason\": \"游戏战术指令（“组一队走了”），碎片化且无情绪。\"\n    },\n    {\n      \"id\": \"u3de7b16822\",\n      \"kind\": \"filler\",\n      \"reason\": \"外部互动打断（“可以回答了吗”），无叙事推进。\"\n    },\n    {\n      \"id\": \"u160520adba\",\n      \"kind\": \"low_value\",\n      \"reason\": \"互相示意移动位置的对话，缺乏核心信息。\"\n    },\n    {\n      \"id\": \"u37b952c352\",\n      \"kind\": \"context_only\",\n      \"reason\": \"整理物资（“帮你理一下”）的动作描述。\"\n    },\n    {\n      \"id\": \"uc834c45f12\",\n      \"kind\": \"low_value\",\n      \"reason\": \"询问“乱开枪片段”的疑惑，属于寻找素材的过程，无冲突高潮。\"\n    },\n    {\n      \"id\": \"u381bfc55ed\",\n      \"kind\": \"low_value\",\n      \"reason\": \"推测队友被制止说话的逻辑，信息较绕且无趣味。\"\n    },\n    {\n      \"id\": \"u1efa36ac1f\",\n      \"kind\": \"filler\",\n      \"reason\": \"“稍等再找一找”的安抚性废话。\"\n    },\n    {\n      \"id\": \"u9f998652b1\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“吃完走”等轻快互动，节奏虽快但信息度（0.61）和冲突度（0）偏低。\"\n    },\n    {\n      \"id\": \"ufc8756db03\",\n      \"kind\": \"low_value\",\n      \"reason\": \"解释“第一时间开包”的战术逻辑，纯信息输出。\"\n    },\n    {\n      \"id\": \"uf6ea74f82b\",\n      \"kind\": \"low_value\",\n      \"reason\": \"关于是否有枪的互怼（“你是跟我争嘴吗”），与前文现场口角相比，游戏语境下张力稍弱。\"\n    },\n    {\n      \"id\": \"u138c6b9b2b\",\n      \"kind\": \"low_value\",\n      \"reason\": \"反复追问装备状态的质疑，属于过程性对话，无决定性信息。\"\n    },\n    {\n      \"id\": \"ubd35ec46c7\",\n      \"kind\": \"low_value\",\n      \"reason\": \"嘲讽“你菜吧”的指责，冲突度（0.50）和完整度尚可，但相比保留的反转和核心冲突，优先级较低，且时长较长（60s）。\"\n    },\n    {\n      \"id\": \"u83e0ea14d7\",\n      \"kind\": \"low_value\",\n      \"reason\": \"就“解释”态度进行质问，缺乏新信息或爆点。\"\n    },\n    {\n      \"id\": \"u9872613056\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“灯泡”的荒诞笑话，信息度（0.70）有趣味但稍显突兀。\"\n    },\n    {\n      \"id\": \"u6d36447cd8\",\n      \"kind\": \"low_value\",\n      \"reason\": \"“杯子没用”的无厘头对话，趣味度中等。\"\n    },\n    {\n      \"id\": \"u620764ad5a\",\n      \"kind\": \"low_value\",\n      \"reason\": \"调侃“老板来骗他”，信息度极低（0.09），属于瞬间口头反应。\"\n    },\n    {\n      \"id\": \"u763e7ad4b2\",\n      \"kind\": \"repeat\",\n      \"replaceWith\": \"uuaac31b4f4d\",\n      \"reason\": \"同take组（t4/representative）与后续两个alternative重复，且内容平淡（确认音“嗯”），删去以压缩时长。\"\n    },\n    {\n      \"id\": \"u8bce03936a\",\n      \"kind\": \"repeat\",\n      \"replaceWith\": \"uuaac31b4f4d\",\n      \"reason\": \"同take组（t4/alternative）的重复片段。\"\n    },\n    {\n      \"id\": \"u0f1e23fa65\",\n      \"kind\": \"repeat\",\n      \"replaceWith\": \"uuaac31b4f4d\",\n      \"reason\": \"同take组（t4/alternative）的重复片段。\"\n    },\n    {\n      \"id\": \"u50049df86a\",\n      \"kind\": \"low_value\",\n      \"reason\": \"邀请观众吃东西与讨论装备，轻松但信息度（0.24）一般。\"\n    },\n    {\n      \"id\": \"uac4e54a659\",\n      \"kind\": \"low_value\",\n      \"reason\": \"藏背甲的玩笑，趣味性尚可但非核心看点。\"\n    },\n    {\n      \"id\": \"u1781264cec\",\n      \"kind\": \"low_value\",\n      \"reason\": \"游戏突发战斗（“人来了”），紧张但碎片化且无结果，作为中段切片显得杂乱。\"\n    },\n    {\n      \"id\": \"uf06a2af03c\",\n      \"kind\": \"low_value\",\n      \"reason\": \"战术执行后的受击画面，缺乏对话信息量。\"\n    },\n    {\n      \"id\": \"ub38018804b\",\n      \"kind\": \"context_only\",\n      \"reason\": \"整理物资确认武器位置，属于游戏常规操作。\"\n    },\n    {\n      \"id\": \"uad769761b1\",\n      \"kind\": \"low_value\",\n      \"reason\": \"对开包顺序的抱怨（43秒长段），虽为冲突但相比前文核心口角显得拖沓，且本段已超预算。\"\n    }\n  ],\n  \"hook\": \"uuaac31b4f4d\",\n  \"ending\": \"ucd51f08e83\",\n  \"notes\": \"保留时长：uac87d9e2b5(14.3) + ubce98119bd(59.9) + u3152f95572(35.8) + u26d8ed48cc(45.9) + uuaac31b4f4d(27.1) + ucd51f08e83(31.6) = 214.6s。目标100s，当前超预算，需要删减。重新调整策略：目标总时长需≥85s且≤114s。上述组合远超114s。需要大幅删减。 重新评估时长：uac87d9e2b5(14.3), ubce98119bd(59.9), u3152f95572(35.8), u26d8ed48cc(45.9), uuaac31b4f4d(27.1), ucd51f08e83(31.6) -> 214.6s. 远超",
+    "rawSha1": "2825ae419a6f3f62",
+    "parsed": true,
+    "repair": {
+     "status": "repaired",
+     "errors": [],
+     "attempts": 1
+    },
+    "contractErrors": [
+     "replacement_not_kept:uuaac31b4f4d",
+     "replacement_not_kept:uuaac31b4f4d",
+     "bad_kind:missing",
+     "uncovered:12:uaac31b4f4d,u7605706aa4,u620764ad5a,u763e7ad4b2,u8bce03936a,u0f1e23fa65,u50049df86a,uac4e54a659"
+    ],
+    "normalized": {
+     "keep": [
+      {
+       "id": "uac87d9e2b5",
+       "role": "铺垫",
+       "reason": "转述“嘴上说没开一手包，记录显示开了”的矛盾，是后续现场口角的逻辑起点，为冲突保留前因。"
+      },
+      {
+       "id": "ubce98119bd",
+       "role": "冲突",
+       "reason": "现场即时口角，老板指责打手插嘴、打手道歉解释，节奏紧凑且信息量大，适合做variety切片的冲突中段。"
+      },
+      {
+       "id": "u3152f95572",
+       "role": "冲突",
+       "reason": "提出核心诉求“飞升打手、出澄清视频”，是整段纠纷的结论性冲突点，必须保留。"
+      },
+      {
+       "id": "u26d8ed48cc",
+       "role": "笑点",
+       "reason": "“剧本”比喻和轻松调侃，提供高趣味度（0.92）和转折感，是variety风格的亮点。"
+      },
+      {
+       "id": "ucd51f08e83",
+       "role": "收尾",
+       "reason": "就“带节奏”进行交锋，呼应之前的诉求和赔偿，提供冲突性收尾，避免结尾平淡。"
+      }
+     ],
+     "cut": [
+      {
+       "id": "udeeaaf8198",
+       "kind": "low_value",
+       "reason": "“店长带红包不给老板”的质疑是前段口角后的延伸讨论，信息量一般（0.45），删除以保持节奏。"
+      },
+      {
+       "id": "u66ed802eec",
+       "kind": "context_only",
+       "reason": "主播致歉与解释售后环节，属于流程性对话，趣味度为0，保留核心诉求（u3152f95572）即可。"
+      },
+      {
+       "id": "u916b801ca0",
+       "kind": "low_value",
+       "reason": "对“退一赔三/赔200”规则认知的解释，信息虽完整但缺乏冲突与趣味，属于纯口述背景。"
+      },
+      {
+       "id": "u2f7327ab17",
+       "kind": "low_value",
+       "reason": "继续讨论赔付规则，与上一条（u916b801ca0）同属规则梳理，删去以避免信息过载。"
+      },
+      {
+       "id": "ufa6ae65ff6",
+       "kind": "low_value",
+       "reason": "确认赔偿金额计算规则，属于纯规则说明，对variety切片吸引力低。"
+      },
+      {
+       "id": "udaf3ddefd9",
+       "kind": "context_only",
+       "reason": "解释客服后台权限，属于技术细节，无冲突或笑点。"
+      },
+      {
+       "id": "u3d581951f2",
+       "kind": "low_value",
+       "reason": "“解释太多显得狡辩”的自嘲，虽有轻微幽默（0.60）但整体节奏偏平，不如其他笑点亮眼。"
+      },
+      {
+       "id": "u3871fdb3b6",
+       "kind": "low_value",
+       "reason": "强调权限回收必要性，属于逻辑闭环的口头禅式总结，缺乏戏剧张力。"
+      },
+      {
+       "id": "ufd0820f206",
+       "kind": "low_value",
+       "reason": "对上报流程变慢的解释，纯事务性对话。"
+      },
+      {
+       "id": "u45679a205e",
+       "kind": "low_value",
+       "reason": "强调“全是公单”的辩解，与“剧本”反转段（uuaac31b4f4d）相比显得平淡且无趣。"
+      },
+      {
+       "id": "uc36cbfcc44",
+       "kind": "context_only",
+       "reason": "展示后台排班表的操作过程，无实质信息增量。"
+      },
+      {
+       "id": "u9df762f689",
+       "kind": "other",
+       "reason": "同take组（t3/alternative）的重复片段，保留代表版本uuaac31b4f4d即可。"
+      },
+      {
+       "id": "u30bd868de6",
+       "kind": "other",
+       "reason": "同take组（t3/alternative）的重复片段，保留代表版本uuaac31b4f4d即可。"
+      },
+      {
+       "id": "ufaa771996e",
+       "kind": "low_value",
+       "reason": "确认寻找“水虎片段”进度的流水账，无情绪起伏。"
+      },
+      {
+       "id": "u7770b1f780",
+       "kind": "filler",
+       "reason": "“摸扫把柄”的玩笑过于简短且上下文脱节，缺乏独立看点。"
+      },
+      {
+       "id": "u27fd81a7e0",
+       "kind": "context_only",
+       "reason": "指导拿汤/手包的动作描述，属碎片化现场互动。"
+      },
+      {
+       "id": "uba4cb268ba",
+       "kind": "context_only",
+       "reason": "模拟现场抽奖的铺垫性对话，无实质结果。"
+      },
+      {
+       "id": "ubf282717c9",
+       "kind": "filler",
+       "reason": "礼貌性致歉/等待（“稍等一下哥”），无信息量。"
+      },
+      {
+       "id": "u7b55f9ab09",
+       "kind": "low_value",
+       "reason": "关于“淮南起诉”和“管辖权”的法律操作建议，偏离variety主线。"
+      },
+      {
+       "id": "u145f5f83d0",
+       "kind": "low_value",
+       "reason": "“东哥发情”玩梗简短且生硬，不如其他笑点自然。"
+      },
+      {
+       "id": "uc68816b46d",
+       "kind": "filler",
+       "reason": "“啊多少啊”等短促无意义回应。"
+      },
+      {
+       "id": "ucb37bf0ecb",
+       "kind": "low_value",
+       "reason": "对“带节奏”的初步反驳，被更激烈的ucd51f08e83替代，避免重复。"
+      },
+      {
+       "id": "u19279296c6",
+       "kind": "context_only",
+       "reason": "指导观众查看特定视频片段的说明，属于功能性对话。"
+      },
+      {
+       "id": "u4527115298",
+       "kind": "low_value",
+       "reason": "“大家不用带节奏”的解释，情绪张力弱于保留的互怼片段。"
+      },
+      {
+       "id": "u115342f5e0",
+       "kind": "filler",
+       "reason": "单纯的“嗯”声回应，无内容。"
+      },
+      {
+       "id": "uec73242ed3",
+       "kind": "low_value",
+       "reason": "“菠萝头套”特效调侃时间太短（1.6秒），视觉价值存疑且信息度极低（0.06）。"
+      },
+      {
+       "id": "u0d22fbd840",
+       "kind": "low_value",
+       "reason": "关于“抢包”战术的解释，信息度一般（0.70）且无趣味性。"
+      },
+      {
+       "id": "u4b207c1303",
+       "kind": "low_value",
+       "reason": "游戏内物资分配的质问（“你是跟我降嘴吗”），冲突感（0.70）有但完整度/信息度（0.62）不如前段现场冲突清晰。"
+      },
+      {
+       "id": "u27aeedb876",
+       "kind": "filler",
+       "reason": "游戏战术指令（“组一队走了”），碎片化且无情绪。"
+      },
+      {
+       "id": "u3de7b16822",
+       "kind": "filler",
+       "reason": "外部互动打断（“可以回答了吗”），无叙事推进。"
+      },
+      {
+       "id": "u160520adba",
+       "kind": "low_value",
+       "reason": "互相示意移动位置的对话，缺乏核心信息。"
+      },
+      {
+       "id": "u37b952c352",
+       "kind": "context_only",
+       "reason": "整理物资（“帮你理一下”）的动作描述。"
+      },
+      {
+       "id": "uc834c45f12",
+       "kind": "low_value",
+       "reason": "询问“乱开枪片段”的疑惑，属于寻找素材的过程，无冲突高潮。"
+      },
+      {
+       "id": "u381bfc55ed",
+       "kind": "low_value",
+       "reason": "推测队友被制止说话的逻辑，信息较绕且无趣味。"
+      },
+      {
+       "id": "u1efa36ac1f",
+       "kind": "filler",
+       "reason": "“稍等再找一找”的安抚性废话。"
+      },
+      {
+       "id": "u9f998652b1",
+       "kind": "low_value",
+       "reason": "“吃完走”等轻快互动，节奏虽快但信息度（0.61）和冲突度（0）偏低。"
+      },
+      {
+       "id": "ufc8756db03",
+       "kind": "low_value",
+       "reason": "解释“第一时间开包”的战术逻辑，纯信息输出。"
+      },
+      {
+       "id": "uf6ea74f82b",
+       "kind": "low_value",
+       "reason": "关于是否有枪的互怼（“你是跟我争嘴吗”），与前文现场口角相比，游戏语境下张力稍弱。"
+      },
+      {
+       "id": "u138c6b9b2b",
+       "kind": "low_value",
+       "reason": "反复追问装备状态的质疑，属于过程性对话，无决定性信息。"
+      },
+      {
+       "id": "ubd35ec46c7",
+       "kind": "low_value",
+       "reason": "嘲讽“你菜吧”的指责，冲突度（0.50）和完整度尚可，但相比保留的反转和核心冲突，优先级较低，且时长较长（60s）。"
+      },
+      {
+       "id": "u83e0ea14d7",
+       "kind": "low_value",
+       "reason": "就“解释”态度进行质问，缺乏新信息或爆点。"
+      },
+      {
+       "id": "u9872613056",
+       "kind": "low_value",
+       "reason": "“灯泡”的荒诞笑话，信息度（0.70）有趣味但稍显突兀。"
+      },
+      {
+       "id": "u6d36447cd8",
+       "kind": "low_value",
+       "reason": "“杯子没用”的无厘头对话，趣味度中等。"
+      },
+      {
+       "id": "u620764ad5a",
+       "kind": "other",
+       "reason": "None"
+      }
+     ],
+     "hook": "uac87d9e2b5",
+     "ending": "ucd51f08e83",
+     "notes": "整体节奏说明",
+     "contract": {
+      "version": "refcut.cut-contract.v1",
+      "strict": true,
+      "candidates": 60,
+      "decided": 49,
+      "explicitKept": 5,
+      "explicitCut": 44,
+      "keepSeconds": 187.52,
+      "uncovered": [
+       "uaac31b4f4d",
+       "u7605706aa4",
+       "u763e7ad4b2",
+       "u8bce03936a",
+       "u0f1e23fa65",
+       "u50049df86a",
+       "uac4e54a659",
+       "u1781264cec",
+       "uf06a2af03c",
+       "ub38018804b",
+       "uad769761b1"
+      ],
+      "uncoveredCount": 11,
+      "duplicateCount": 0,
+      "cutKinds": {
+       "low_value": 27,
+       "context_only": 7,
+       "other": 3,
+       "filler": 7
+      },
+      "replacementCuts": 0,
+      "sourceOrder": [
+       "uac87d9e2b5",
+       "ubce98119bd",
+       "u3152f95572",
+       "u26d8ed48cc",
+       "ucd51f08e83"
+      ],
+      "errors": [
+       "replacement_not_kept:uuaac31b4f4d",
+       "replacement_not_kept:uuaac31b4f4d",
+       "bad_kind:missing",
+       "uncovered:12:uaac31b4f4d,u7605706aa4,u620764ad5a,u763e7ad4b2,u8bce03936a,u0f1e23fa65,u50049df86a,uac4e54a659"
+      ],
+      "violations": 4
+     },
+     "idMapping": "exact"
+    }
+   },
+   "chunk003": {
+    "key": "chunk003",
+    "label": "第 3/3 段，50:04–59:54",
+    "candidates": 33,
+    "target": 100,
+    "promptSha1": "acf20c3fc3b2e344",
+    "promptChars": 7661,
+    "replayed": false,
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 1501,
+     "prompt_tokens": 5456,
+     "total_tokens": 6957,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "params": {
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "seed": 102,
+     "max_tokens": 4000,
+     "model": "ag/agnes-3.0-flash"
+    },
+    "seconds": 13.09,
+    "error": "",
+    "raw": "```json\n{\n  \"keep\": [\n    {\n      \"id\": \"u50e2e68888\",\n      \"role\": \"铺垫\",\n      \"reason\": \"作为讨论的起点，交代背景信息\"\n    },\n    {\n      \"id\": \"u36c2584549\",\n      \"role\": \"冲突\",\n      \"reason\": \"引出核心争执点\"\n    },\n    {\n      \"id\": \"ud23ae0b6dd\",\n      \"role\": \"笑点\",\n      \"reason\": \"现场冲突的有趣转折\"\n    },\n    {\n      \"id\": \"ud9ce953879\",\n      \"role\": \"铺垫\",\n      \"reason\": \"提供必要的背景说明\"\n    },\n    {\n      \"id\": \"u307701950c\",\n      \"role\": \"笑点\",\n      \"reason\": \"具有强烈喜剧效果的反差\"\n    },\n    {\n      \"id\": \"ua86d3aa80f\",\n      \"role\": \"铺垫\",\n      \"reason\": \"为后续冲突提供信息支撑\"\n    },\n    {\n      \"id\": \"u8c3a372b70\",\n      \"role\": \"笑点\",\n      \"reason\": \"重要的喜剧高潮\"\n    },\n    {\n      \"id\": \"uc23734352d\",\n      \"role\": \"铺垫\",\n      \"reason\": \"提供关键的视频内容说明\"\n    },\n    {\n      \"id\": \"u74b9f97b8b\",\n      \"role\": \"冲突\",\n      \"reason\": \"引发新的争论点\"\n    },\n    {\n      \"id\": \"ube068395e8\",\n      \"role\": \"笑点\",\n      \"reason\": \"自嘲带来的轻松氛围\"\n    },\n    {\n      \"id\": \"ub5e85e32ef\",\n      \"role\": \"笑点\",\n      \"reason\": \"呆萌的误会效果\"\n    },\n    {\n      \"id\": \"u469d9d7fdc\",\n      \"role\": \"铺垫\",\n      \"reason\": \"为后续讨论提供背景\"\n    },\n    {\n      \"id\": \"ude1fea48c4\",\n      \"role\": \"铺垫\",\n      \"reason\": \"重要的信息澄清\"\n    },\n    {\n      \"id\": \"u74307490da\",\n      \"role\": \"冲突\",\n      \"reason\": \"观点交锋的高潮\"\n    },\n    {\n      \"id\": \"u38a6744792\",\n      \"role\": \"冲突\",\n      \"reason\": \"引发新的质疑点\"\n    },\n    {\n      \"id\": \"ud6f628d25c\",\n      \"role\": \"笑点\",\n      \"reason\": \"荒诞的突发笑点\"\n    },\n    {\n      \"id\": \"ub1b2302c72\",\n      \"role\": \"铺垫\",\n      \"reason\": \"提供关键的情节说明\"\n    },\n    {\n      \"id\": \"u2ef9e0baff\",\n      \"role\": \"笑点\",\n      \"reason\": \"轻松的调侃氛围\"\n    },\n    {\n      \"id\": \"ub384beedce\",\n      \"role\": \"笑点\",\n      \"reason\": \"有趣的互动效果\"\n    },\n    {\n      \"id\": \"u2aa5b13060\",\n      \"role\": \"笑点\",\n      \"reason\": \"强烈的情绪表达\"\n    },\n    {\n      \"id\": \"u166792875e\",\n      \"role\": \"铺垫\",\n      \"reason\": \"为后续内容做铺垫\"\n    },\n    {\n      \"id\": \"u6a242f19d5\",\n      \"role\": \"笑点\",\n      \"reason\": \"轻松的调侃结尾\"\n    },\n    {\n      \"id\": \"u59a6f07301\",\n      \"role\": \"冲突\",\n      \"reason\": \"重要的嘲讽内容\"\n    },\n    {\n      \"id\": \"u3f49c4ebcc\",\n      \"role\": \"冲突\",\n      \"reason\": \"核心冲突的延续\"\n    },\n    {\n      \"id\": \"u570f344e7c\",\n      \"role\": \"收尾\",\n      \"reason\": \"以轻松的结尾收束\"\n    }\n  ],\n  \"cut\": [\n    {\n      \"id\": \"ud334485\",\n      \"reason\": \"内容重复且信息量低\",\n      \"kind\": \"duplicate\",\n      \"replaceWith\": \"u8c3a372b70\"\n    },\n    {\n      \"id\": \"u1b6b04430c\",\n      \"reason\": \"与已保留的内容重复\",\n      \"kind\": \"duplicate\",\n      \"replaceWith\": \"u8c3a372b70\"\n    },\n    {\n      \"id\": \"u539347bb33\",\n      \"reason\": \"信息性对话，趣味性低\",\n      \"kind\": \"low_value\"\n    },\n    {\n      \"id\": \"u79a40182cf\",\n      \"reason\": \"简单询问，信息量不足\",\n      \"kind\": \"low_value\"\n    },\n    {\n      \"id\": \"ub1af85c1f3\",\n      \"reason\": \"重复的询问，缺乏新意\",\n      \"kind\": \"duplicate\"\n    },\n    {\n      \"id\": \"u0b0cc9c0e9\",\n      \"reason\": \"背景信息，非核心内容\",\n      \"kind\": \"context_only\"\n    },\n    {\n      \"id\": \"ua9bcccff34\",\n      \"reason\": \"技术操作展示，无叙事价值\",\n      \"kind\": \"filler\"\n    }\n  ],\n  \"hook\": \"u50e2e68888\",\n  \"ending\": \"u570f344e7c\",\n  \"notes\": \"整体以冲突和笑点为主线，保留了重要的喜剧高潮和观点交锋，确保节奏紧凑且内容丰富。\"\n}\n```",
+    "rawSha1": "96ce30a7a68a9d17",
+    "parsed": true,
+    "repair": {
+     "status": "ok",
+     "errors": [],
+     "attempts": 0
+    },
+    "contractErrors": [
+     "replacement_unexpected:u1b6b04430c",
+     "uncovered:2:u30f88e83af,u154bdca679"
+    ],
+    "normalized": {
+     "keep": [
+      {
+       "id": "u50e2e68888",
+       "role": "铺垫",
+       "reason": "作为讨论的起点，交代背景信息"
+      },
+      {
+       "id": "u36c2584549",
+       "role": "冲突",
+       "reason": "引出核心争执点"
+      },
+      {
+       "id": "ud23ae0b6dd",
+       "role": "笑点",
+       "reason": "现场冲突的有趣转折"
+      },
+      {
+       "id": "ud9ce953879",
+       "role": "铺垫",
+       "reason": "提供必要的背景说明"
+      },
+      {
+       "id": "u307701950c",
+       "role": "笑点",
+       "reason": "具有强烈喜剧效果的反差"
+      },
+      {
+       "id": "ua86d3aa80f",
+       "role": "铺垫",
+       "reason": "为后续冲突提供信息支撑"
+      },
+      {
+       "id": "u8c3a372b70",
+       "role": "笑点",
+       "reason": "重要的喜剧高潮"
+      },
+      {
+       "id": "uc23734352d",
+       "role": "铺垫",
+       "reason": "提供关键的视频内容说明"
+      },
+      {
+       "id": "u74b9f97b8b",
+       "role": "冲突",
+       "reason": "引发新的争论点"
+      },
+      {
+       "id": "ube068395e8",
+       "role": "笑点",
+       "reason": "自嘲带来的轻松氛围"
+      },
+      {
+       "id": "ub5e85e32ef",
+       "role": "笑点",
+       "reason": "呆萌的误会效果"
+      },
+      {
+       "id": "u469d9d7fdc",
+       "role": "铺垫",
+       "reason": "为后续讨论提供背景"
+      },
+      {
+       "id": "ude1fea48c4",
+       "role": "铺垫",
+       "reason": "重要的信息澄清"
+      },
+      {
+       "id": "u74307490da",
+       "role": "冲突",
+       "reason": "观点交锋的高潮"
+      },
+      {
+       "id": "u38a6744792",
+       "role": "冲突",
+       "reason": "引发新的质疑点"
+      },
+      {
+       "id": "ud6f628d25c",
+       "role": "笑点",
+       "reason": "荒诞的突发笑点"
+      },
+      {
+       "id": "ub1b2302c72",
+       "role": "铺垫",
+       "reason": "提供关键的情节说明"
+      },
+      {
+       "id": "u2ef9e0baff",
+       "role": "笑点",
+       "reason": "轻松的调侃氛围"
+      },
+      {
+       "id": "ub384beedce",
+       "role": "笑点",
+       "reason": "有趣的互动效果"
+      },
+      {
+       "id": "u2aa5b13060",
+       "role": "笑点",
+       "reason": "强烈的情绪表达"
+      },
+      {
+       "id": "u166792875e",
+       "role": "铺垫",
+       "reason": "为后续内容做铺垫"
+      },
+      {
+       "id": "u6a242f19d5",
+       "role": "笑点",
+       "reason": "轻松的调侃结尾"
+      },
+      {
+       "id": "u59a6f07301",
+       "role": "冲突",
+       "reason": "重要的嘲讽内容"
+      },
+      {
+       "id": "u3f49c4ebcc",
+       "role": "冲突",
+       "reason": "核心冲突的延续"
+      },
+      {
+       "id": "u570f344e7c",
+       "role": "收尾",
+       "reason": "以轻松的结尾收束"
+      }
+     ],
+     "cut": [
+      {
+       "id": "u1b6b04430c",
+       "kind": "duplicate",
+       "reason": "与已保留的内容重复",
+       "replacementUnits": [
+        "u8c3a372b70"
+       ]
+      },
+      {
+       "id": "u539347bb33",
+       "kind": "low_value",
+       "reason": "信息性对话，趣味性低"
+      },
+      {
+       "id": "u79a40182cf",
+       "kind": "low_value",
+       "reason": "简单询问，信息量不足"
+      },
+      {
+       "id": "ub1af85c1f3",
+       "kind": "duplicate",
+       "reason": "重复的询问，缺乏新意"
+      },
+      {
+       "id": "u0b0cc9c0e9",
+       "kind": "context_only",
+       "reason": "背景信息，非核心内容"
+      },
+      {
+       "id": "ua9bcccff34",
+       "kind": "filler",
+       "reason": "技术操作展示，无叙事价值"
+      }
+     ],
+     "hook": "u50e2e68888",
+     "ending": "u570f344e7c",
+     "notes": "整体以冲突和笑点为主线，保留了重要的喜剧高潮和观点交锋，确保节奏紧凑且内容丰富。",
+     "contract": {
+      "version": "refcut.cut-contract.v1",
+      "strict": true,
+      "candidates": 33,
+      "decided": 31,
+      "explicitKept": 25,
+      "explicitCut": 6,
+      "keepSeconds": 388.0,
+      "uncovered": [
+       "u30f88e83af",
+       "u154bdca679"
+      ],
+      "uncoveredCount": 2,
+      "duplicateCount": 0,
+      "cutKinds": {
+       "duplicate": 2,
+       "low_value": 2,
+       "context_only": 1,
+       "filler": 1
+      },
+      "replacementCuts": 0,
+      "sourceOrder": [
+       "u50e2e68888",
+       "u36c2584549",
+       "ud23ae0b6dd",
+       "ud9ce953879",
+       "u307701950c",
+       "ua86d3aa80f",
+       "u8c3a372b70",
+       "uc23734352d",
+       "u74b9f97b8b",
+       "ube068395e8",
+       "ub5e85e32ef",
+       "u469d9d7fdc",
+       "ude1fea48c4",
+       "u74307490da",
+       "u38a6744792",
+       "ud6f628d25c",
+       "ub1b2302c72",
+       "u2ef9e0baff",
+       "ub384beedce",
+       "u2aa5b13060",
+       "u166792875e",
+       "u6a242f19d5",
+       "u59a6f07301",
+       "u3f49c4ebcc",
+       "u570f344e7c"
+      ],
+      "errors": [
+       "replacement_unexpected:u1b6b04430c",
+       "uncovered:2:u30f88e83af,u154bdca679"
+      ],
+      "violations": 2
+     },
+     "idMapping": "exact"
+    }
+   }
+  }
+ },
+ "selection": {
+  "chosen": [
+   "u5acd407720",
+   "u70a1b0ed97",
+   "ubce98119bd",
+   "u3152f95572",
+   "u26d8ed48cc",
+   "ucd51f08e83",
+   "uc23734352d",
+   "ub5e85e32ef",
+   "u3f49c4ebcc",
+   "u570f344e7c"
+  ],
+  "keepRoles": {
+   "u5acd407720": "",
+   "u70a1b0ed97": "",
+   "ubce98119bd": "",
+   "u3152f95572": "",
+   "u26d8ed48cc": "",
+   "ucd51f08e83": "",
+   "uc23734352d": "",
+   "ub5e85e32ef": "",
+   "u3f49c4ebcc": "",
+   "u570f344e7c": ""
+  },
+  "autoFilled": [],
+  "autoFillReason": "",
+  "dropped": [
+   "u27f7d1fe86",
+   "u47c8a51fdc",
+   "u5392cc8971",
+   "uac87d9e2b5",
+   "u50e2e68888",
+   "u36c2584549",
+   "ud23ae0b6dd",
+   "ud9ce953879",
+   "u307701950c",
+   "ua86d3aa80f",
+   "u8c3a372b70",
+   "u74b9f97b8b",
+   "ube068395e8",
+   "u469d9d7fdc",
+   "ude1fea48c4",
+   "u74307490da",
+   "u38a6744792",
+   "ud6f628d25c",
+   "ub1b2302c72",
+   "u2ef9e0baff",
+   "ub384beedce",
+   "u2aa5b13060",
+   "u166792875e",
+   "u6a242f19d5",
+   "u59a6f07301"
+  ],
+  "notChosen": [
+   {
+    "unitId": "ua898133e73",
+    "eventId": "e1",
+    "start": 0.96,
+    "end": 30.92,
+    "type": "解释",
+    "importance": 0.473,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u3c1390b0bc",
+    "eventId": "e2",
+    "start": 25.52,
+    "end": 63.72,
+    "type": "解释",
+    "importance": 0.464,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u8f01fa13c5",
+    "eventId": "e3",
+    "start": 58.0,
+    "end": 95.0,
+    "type": "解释",
+    "importance": 0.4398,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ufa4506181f",
+    "eventId": "e4",
+    "start": 86.0,
+    "end": 122.84,
+    "type": "转述冲突",
+    "importance": 0.6663,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u60cb86b612",
+    "eventId": "e6",
+    "start": 122.84,
+    "end": 135.96,
+    "type": "转述冲突",
+    "importance": 0.6198,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ue989d63dfa",
+    "eventId": "e10",
+    "start": 167.92,
+    "end": 182.08,
+    "type": "解释",
+    "importance": 0.4513,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u36235700bd",
+    "eventId": "e11",
+    "start": 175.72,
+    "end": 204.16,
+    "type": "质疑",
+    "importance": 0.6078,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u27f7d1fe86",
+    "eventId": "e12",
+    "start": 205.76,
+    "end": 233.92,
+    "type": "解释",
+    "importance": 0.4812,
+    "reason": "超预算丢弃（重要度 0.481）"
+   },
+   {
+    "unitId": "u9d68793404",
+    "eventId": "e15",
+    "start": 233.92,
+    "end": 273.28,
+    "type": "质疑",
+    "importance": 0.6497,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uc12823029e",
+    "eventId": "e17",
+    "start": 280.56,
+    "end": 309.2,
+    "type": "转述冲突",
+    "importance": 0.6922,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u7c7ed2d0b4",
+    "eventId": "e17",
+    "start": 309.2,
+    "end": 341.6,
+    "type": "转述冲突",
+    "importance": 0.469,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u24b89bdcf7",
+    "eventId": "e17",
+    "start": 341.6,
+    "end": 370.24,
+    "type": "转述冲突",
+    "importance": 0.469,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ua40892a24d",
+    "eventId": "e19",
+    "start": 372.68,
+    "end": 391.68,
+    "type": "转述冲突",
+    "importance": 0.5769,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u38d170bb5a",
+    "eventId": "e20",
+    "start": 383.64,
+    "end": 398.32,
+    "type": "反转",
+    "importance": 0.386,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u47c8a51fdc",
+    "eventId": "e21",
+    "start": 402.2,
+    "end": 428.16,
+    "type": "转述冲突",
+    "importance": 0.6311,
+    "reason": "超预算丢弃（重要度 0.631）"
+   },
+   {
+    "unitId": "u5392cc8971",
+    "eventId": "e23",
+    "start": 429.92,
+    "end": 452.64,
+    "type": "调侃",
+    "importance": 0.6315,
+    "reason": "超预算丢弃（重要度 0.631）"
+   },
+   {
+    "unitId": "u2ea9dc9e0c",
+    "eventId": "e24",
+    "start": 442.12,
+    "end": 479.16,
+    "type": "质疑",
+    "importance": 0.5816,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u62bb03a351",
+    "eventId": "e25",
+    "start": 482.04,
+    "end": 521.04,
+    "type": "质疑",
+    "importance": 0.6857,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u8e0a4b2bc5",
+    "eventId": "e27",
+    "start": 511.04,
+    "end": 539.32,
+    "type": "质疑",
+    "importance": 0.6548,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u4fc6b6b981",
+    "eventId": "e30",
+    "start": 540.64,
+    "end": 573.84,
+    "type": "调侃",
+    "importance": 0.6209,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u5fe29b3276",
+    "eventId": "e31",
+    "start": 571.52,
+    "end": 601.96,
+    "type": "转述冲突",
+    "importance": 0.6175,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u1ddf0e3370",
+    "eventId": "e33",
+    "start": 597.76,
+    "end": 630.68,
+    "type": "结果",
+    "importance": 0.4605,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ua805a890e6",
+    "eventId": "e34",
+    "start": 625.52,
+    "end": 670.4,
+    "type": "转述冲突",
+    "importance": 0.6461,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u742d46482a",
+    "eventId": "e38",
+    "start": 659.52,
+    "end": 699.92,
+    "type": "互怼",
+    "importance": 0.7897,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uc3acda640d",
+    "eventId": "e39",
+    "start": 687.12,
+    "end": 711.68,
+    "type": "调侃",
+    "importance": 0.5742,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ua50092b230",
+    "eventId": "e40",
+    "start": 699.92,
+    "end": 724.76,
+    "type": "质疑",
+    "importance": 0.4492,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u2f16c5ea8d",
+    "eventId": "e41",
+    "start": 713.12,
+    "end": 724.76,
+    "type": "解释",
+    "importance": 0.4554,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ucfd2f55c9f",
+    "eventId": "e42",
+    "start": 724.76,
+    "end": 751.68,
+    "type": "互怼",
+    "importance": 0.911,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u0c6383ac18",
+    "eventId": "e42",
+    "start": 751.68,
+    "end": 780.8,
+    "type": "互怼",
+    "importance": 0.6972,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u43585ce484",
+    "eventId": "e42",
+    "start": 780.8,
+    "end": 786.4,
+    "type": "互怼",
+    "importance": 0.6972,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ud72e2b221e",
+    "eventId": "e48",
+    "start": 789.4,
+    "end": 802.56,
+    "type": "嘲讽",
+    "importance": 0.7715,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u43078cac23",
+    "eventId": "e50",
+    "start": 802.56,
+    "end": 810.8,
+    "type": "结果",
+    "importance": 0.383,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u151ca1bcdb",
+    "eventId": "e51",
+    "start": 814.16,
+    "end": 832.16,
+    "type": "调侃",
+    "importance": 0.6537,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u07e2bf060b",
+    "eventId": "e52",
+    "start": 843.96,
+    "end": 858.96,
+    "type": "调侃",
+    "importance": 0.5897,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ud40c728c01",
+    "eventId": "e54",
+    "start": 868.16,
+    "end": 901.96,
+    "type": "回应",
+    "importance": 0.4874,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u8126857687",
+    "eventId": "e55",
+    "start": 904.48,
+    "end": 922.04,
+    "type": "调侃",
+    "importance": 0.5771,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u326f46bc7d",
+    "eventId": "e56",
+    "start": 924.44,
+    "end": 941.92,
+    "type": "回应",
+    "importance": 0.4093,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u4be3489de3",
+    "eventId": "e59",
+    "start": 941.92,
+    "end": 992.0,
+    "type": "转述冲突",
+    "importance": 0.6274,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u676f5b57ce",
+    "eventId": "e60",
+    "start": 986.08,
+    "end": 1020.24,
+    "type": "解释",
+    "importance": 0.4539,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u3cb3480710",
+    "eventId": "e61",
+    "start": 1011.16,
+    "end": 1052.28,
+    "type": "解释",
+    "importance": 0.4494,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ud1334aadda",
+    "eventId": "e62",
+    "start": 1044.56,
+    "end": 1081.76,
+    "type": "转述冲突",
+    "importance": 0.6243,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u60fd1b621e",
+    "eventId": "e65",
+    "start": 1071.72,
+    "end": 1114.88,
+    "type": "回应",
+    "importance": 0.4613,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u592c3ff7b2",
+    "eventId": "e66",
+    "start": 1107.8,
+    "end": 1137.4,
+    "type": "解释",
+    "importance": 0.4076,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u3a3919cb71",
+    "eventId": "e68",
+    "start": 1138.04,
+    "end": 1171.4,
+    "type": "转述冲突",
+    "importance": 0.6334,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u24b817e908",
+    "eventId": "e69",
+    "start": 1163.44,
+    "end": 1217.16,
+    "type": "转述冲突",
+    "importance": 0.6296,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u8f34bdf2b1",
+    "eventId": "e71",
+    "start": 1222.24,
+    "end": 1231.4,
+    "type": "解释",
+    "importance": 0.3958,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ued8e9e9b43",
+    "eventId": "e72",
+    "start": 1234.6,
+    "end": 1245.2,
+    "type": "质疑",
+    "importance": 0.6389,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ue3abcbf7d1",
+    "eventId": "e73",
+    "start": 1245.92,
+    "end": 1261.32,
+    "type": "解释",
+    "importance": 0.4634,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u6fcd92422b",
+    "eventId": "e74",
+    "start": 1255.32,
+    "end": 1282.72,
+    "type": "解释",
+    "importance": 0.4395,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ud489e2098a",
+    "eventId": "e75",
+    "start": 1282.72,
+    "end": 1305.88,
+    "type": "回应",
+    "importance": 0.495,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u3d1e71cf15",
+    "eventId": "e77",
+    "start": 1305.88,
+    "end": 1356.88,
+    "type": "回应",
+    "importance": 0.4975,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ub00c370de6",
+    "eventId": "e79",
+    "start": 1349.16,
+    "end": 1379.84,
+    "type": "解释",
+    "importance": 0.4336,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ub7a5c10535",
+    "eventId": "e80",
+    "start": 1384.16,
+    "end": 1406.84,
+    "type": "解释",
+    "importance": 0.47,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u6e860bd10b",
+    "eventId": "e81",
+    "start": 1406.84,
+    "end": 1409.64,
+    "type": "质疑",
+    "importance": 0.548,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u5eec111afe",
+    "eventId": "e82",
+    "start": 1410.84,
+    "end": 1434.96,
+    "type": "解释",
+    "importance": 0.4826,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ue596278873",
+    "eventId": "e86",
+    "start": 1440.92,
+    "end": 1469.96,
+    "type": "调侃",
+    "importance": 0.6509,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u5f4953203b",
+    "eventId": "e87",
+    "start": 1469.96,
+    "end": 1502.6,
+    "type": "转述冲突",
+    "importance": 0.6177,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u654220fa00",
+    "eventId": "e88",
+    "start": 1497.2,
+    "end": 1530.64,
+    "type": "解释",
+    "importance": 0.4366,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uac87d9e2b5",
+    "eventId": "e89",
+    "start": 1522.4,
+    "end": 1536.72,
+    "type": "转述冲突",
+    "importance": 0.6176,
+    "reason": "超预算丢弃（重要度 0.618）"
+   },
+   {
+    "unitId": "udeeaaf8198",
+    "eventId": "e93",
+    "start": 1589.8,
+    "end": 1615.4,
+    "type": "质疑",
+    "importance": 0.6251,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u66ed802eec",
+    "eventId": "e94",
+    "start": 1627.36,
+    "end": 1678.56,
+    "type": "解释",
+    "importance": 0.505,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u916b801ca0",
+    "eventId": "e98",
+    "start": 1714.4,
+    "end": 1726.24,
+    "type": "解释",
+    "importance": 0.46,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u2f7327ab17",
+    "eventId": "e99",
+    "start": 1727.32,
+    "end": 1753.04,
+    "type": "解释",
+    "importance": 0.4815,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ufa6ae65ff6",
+    "eventId": "e100",
+    "start": 1754.48,
+    "end": 1770.84,
+    "type": "解释",
+    "importance": 0.4713,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "udaf3ddefd9",
+    "eventId": "e101",
+    "start": 1782.12,
+    "end": 1806.44,
+    "type": "解释",
+    "importance": 0.4436,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u3d581951f2",
+    "eventId": "e103",
+    "start": 1797.56,
+    "end": 1830.68,
+    "type": "调侃",
+    "importance": 0.6285,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u3871fdb3b6",
+    "eventId": "e105",
+    "start": 1825.04,
+    "end": 1860.04,
+    "type": "回应",
+    "importance": 0.4673,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ufd0820f206",
+    "eventId": "e106",
+    "start": 1854.04,
+    "end": 1870.2,
+    "type": "解释",
+    "importance": 0.439,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u45679a205e",
+    "eventId": "e110",
+    "start": 1920.28,
+    "end": 1930.36,
+    "type": "解释",
+    "importance": 0.4432,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uc36cbfcc44",
+    "eventId": "e111",
+    "start": 1930.36,
+    "end": 1949.76,
+    "type": "unknown",
+    "importance": 0.4267,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uaac31b4f4d",
+    "eventId": "e114",
+    "start": 1955.28,
+    "end": 1982.36,
+    "type": "反转",
+    "importance": 0.92,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u9df762f689",
+    "eventId": "e114",
+    "start": 1982.36,
+    "end": 2012.52,
+    "type": "反转",
+    "importance": 0.6988,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u30bd868de6",
+    "eventId": "e114",
+    "start": 2012.52,
+    "end": 2022.12,
+    "type": "反转",
+    "importance": 0.6988,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ufaa771996e",
+    "eventId": "e117",
+    "start": 2022.12,
+    "end": 2042.04,
+    "type": "解释",
+    "importance": 0.4631,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u7770b1f780",
+    "eventId": "e118",
+    "start": 2050.4,
+    "end": 2057.8,
+    "type": "互怼",
+    "importance": 0.566,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u27fd81a7e0",
+    "eventId": "e119",
+    "start": 2061.72,
+    "end": 2072.76,
+    "type": "回应",
+    "importance": 0.4494,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uba4cb268ba",
+    "eventId": "e120",
+    "start": 2069.8,
+    "end": 2079.96,
+    "type": "铺垫",
+    "importance": 0.4164,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ubf282717c9",
+    "eventId": "e121",
+    "start": 2079.96,
+    "end": 2089.34,
+    "type": "回应",
+    "importance": 0.4032,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u7b55f9ab09",
+    "eventId": "e123",
+    "start": 2089.34,
+    "end": 2134.04,
+    "type": "解释",
+    "importance": 0.4744,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u145f5f83d0",
+    "eventId": "e124",
+    "start": 2148.76,
+    "end": 2157.8,
+    "type": "调侃",
+    "importance": 0.4937,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uc68816b46d",
+    "eventId": "e125",
+    "start": 2159.84,
+    "end": 2166.2,
+    "type": "回应",
+    "importance": 0.3881,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ucb37bf0ecb",
+    "eventId": "e126",
+    "start": 2181.0,
+    "end": 2191.72,
+    "type": "解释",
+    "importance": 0.4422,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u19279296c6",
+    "eventId": "e129",
+    "start": 2219.52,
+    "end": 2255.96,
+    "type": "解释",
+    "importance": 0.4292,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u4527115298",
+    "eventId": "e130",
+    "start": 2265.24,
+    "end": 2275.4,
+    "type": "解释",
+    "importance": 0.4909,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u115342f5e0",
+    "eventId": "e131",
+    "start": 2277.4,
+    "end": 2281.4,
+    "type": "回应",
+    "importance": 0.3996,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uec73242ed3",
+    "eventId": "e132",
+    "start": 2301.0,
+    "end": 2302.6,
+    "type": "调侃",
+    "importance": 0.5282,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u7605706aa4",
+    "eventId": "e133",
+    "start": 2332.8,
+    "end": 2343.8,
+    "type": "调侃",
+    "importance": 0.6292,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u0d22fbd840",
+    "eventId": "e136",
+    "start": 2354.2,
+    "end": 2370.2,
+    "type": "解释",
+    "importance": 0.4113,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u4b207c1303",
+    "eventId": "e137",
+    "start": 2367.2,
+    "end": 2390.6,
+    "type": "互怼",
+    "importance": 0.6876,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u27aeedb876",
+    "eventId": "e139",
+    "start": 2396.6,
+    "end": 2419.6,
+    "type": "结果",
+    "importance": 0.424,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u3de7b16822",
+    "eventId": "e140",
+    "start": 2421.6,
+    "end": 2431.6,
+    "type": "unknown",
+    "importance": 0.3172,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u160520adba",
+    "eventId": "e143",
+    "start": 2439.6,
+    "end": 2492.6,
+    "type": "回应",
+    "importance": 0.4543,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u37b952c352",
+    "eventId": "e144",
+    "start": 2492.6,
+    "end": 2533.8,
+    "type": "解释",
+    "importance": 0.4574,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uc834c45f12",
+    "eventId": "e146",
+    "start": 2533.8,
+    "end": 2543.8,
+    "type": "质疑",
+    "importance": 0.5584,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u381bfc55ed",
+    "eventId": "e147",
+    "start": 2543.8,
+    "end": 2555.8,
+    "type": "解释",
+    "importance": 0.4469,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u1efa36ac1f",
+    "eventId": "e148",
+    "start": 2555.8,
+    "end": 2563.8,
+    "type": "回应",
+    "importance": 0.4036,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u9f998652b1",
+    "eventId": "e149",
+    "start": 2560.8,
+    "end": 2585.8,
+    "type": "调侃",
+    "importance": 0.5065,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ufc8756db03",
+    "eventId": "e151",
+    "start": 2587.8,
+    "end": 2607.8,
+    "type": "解释",
+    "importance": 0.3579,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uf6ea74f82b",
+    "eventId": "e153",
+    "start": 2610.8,
+    "end": 2639.8,
+    "type": "互怼",
+    "importance": 0.7517,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u138c6b9b2b",
+    "eventId": "e154",
+    "start": 2625.8,
+    "end": 2655.8,
+    "type": "质疑",
+    "importance": 0.4764,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ubd35ec46c7",
+    "eventId": "e156",
+    "start": 2641.8,
+    "end": 2701.8,
+    "type": "嘲讽",
+    "importance": 0.772,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u83e0ea14d7",
+    "eventId": "e158",
+    "start": 2696.8,
+    "end": 2718.8,
+    "type": "质疑",
+    "importance": 0.6656,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u9872613056",
+    "eventId": "e160",
+    "start": 2721.8,
+    "end": 2762.8,
+    "type": "笑点",
+    "importance": 0.6594,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u6d36447cd8",
+    "eventId": "e161",
+    "start": 2764.8,
+    "end": 2769.8,
+    "type": "调侃",
+    "importance": 0.4368,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u620764ad5a",
+    "eventId": "e162",
+    "start": 2772.8,
+    "end": 2778.8,
+    "type": "调侃",
+    "importance": 0.5619,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u763e7ad4b2",
+    "eventId": "e164",
+    "start": 2780.8,
+    "end": 2816.8,
+    "type": "结果",
+    "importance": 0.4511,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u8bce03936a",
+    "eventId": "e164",
+    "start": 2816.8,
+    "end": 2841.8,
+    "type": "结果",
+    "importance": 0.223,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u0f1e23fa65",
+    "eventId": "e164",
+    "start": 2841.8,
+    "end": 2855.8,
+    "type": "结果",
+    "importance": 0.223,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u50049df86a",
+    "eventId": "e166",
+    "start": 2855.8,
+    "end": 2880.8,
+    "type": "调侃",
+    "importance": 0.6938,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uac4e54a659",
+    "eventId": "e168",
+    "start": 2896.8,
+    "end": 2903.8,
+    "type": "调侃",
+    "importance": 0.5125,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u1781264cec",
+    "eventId": "e169",
+    "start": 2909.8,
+    "end": 2920.8,
+    "type": "现场冲突",
+    "importance": 0.6735,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uf06a2af03c",
+    "eventId": "e171",
+    "start": 2923.8,
+    "end": 2945.8,
+    "type": "现场冲突",
+    "importance": 0.5414,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ub38018804b",
+    "eventId": "e172",
+    "start": 2950.8,
+    "end": 2960.8,
+    "type": "解释",
+    "importance": 0.4069,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "uad769761b1",
+    "eventId": "e173",
+    "start": 2960.8,
+    "end": 3003.8,
+    "type": "现场冲突",
+    "importance": 0.6113,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u50e2e68888",
+    "eventId": "e176",
+    "start": 3004.8,
+    "end": 3013.8,
+    "type": "解释",
+    "importance": 0.4036,
+    "reason": "超预算丢弃（重要度 0.404）"
+   },
+   {
+    "unitId": "u36c2584549",
+    "eventId": "e177",
+    "start": 3013.8,
+    "end": 3025.8,
+    "type": "互怼",
+    "importance": 0.5658,
+    "reason": "超预算丢弃（重要度 0.566）"
+   },
+   {
+    "unitId": "ud23ae0b6dd",
+    "eventId": "e178",
+    "start": 3025.8,
+    "end": 3043.8,
+    "type": "现场冲突",
+    "importance": 0.7091,
+    "reason": "超预算丢弃（重要度 0.709）"
+   },
+   {
+    "unitId": "u30f88e83af",
+    "eventId": "e180",
+    "start": 3043.8,
+    "end": 3045.8,
+    "type": "转述冲突",
+    "importance": 0.5018,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ud9ce953879",
+    "eventId": "e181",
+    "start": 3050.8,
+    "end": 3059.8,
+    "type": "解释",
+    "importance": 0.3774,
+    "reason": "超预算丢弃（重要度 0.377）"
+   },
+   {
+    "unitId": "u307701950c",
+    "eventId": "e183",
+    "start": 3087.8,
+    "end": 3097.8,
+    "type": "调侃",
+    "importance": 0.7401,
+    "reason": "超预算丢弃（重要度 0.740）"
+   },
+   {
+    "unitId": "ua86d3aa80f",
+    "eventId": "e185",
+    "start": 3097.8,
+    "end": 3104.8,
+    "type": "解释",
+    "importance": 0.4238,
+    "reason": "超预算丢弃（重要度 0.424）"
+   },
+   {
+    "unitId": "u8c3a372b70",
+    "eventId": "e188",
+    "start": 3105.8,
+    "end": 3130.8,
+    "type": "笑点",
+    "importance": 0.8528,
+    "reason": "超预算丢弃（重要度 0.853）"
+   },
+   {
+    "unitId": "u1b6b04430c",
+    "eventId": "e188",
+    "start": 3130.8,
+    "end": 3173.8,
+    "type": "笑点",
+    "importance": 0.6314,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u74b9f97b8b",
+    "eventId": "e193",
+    "start": 3209.8,
+    "end": 3224.8,
+    "type": "质疑",
+    "importance": 0.6238,
+    "reason": "超预算丢弃（重要度 0.624）"
+   },
+   {
+    "unitId": "ua9bcccff34",
+    "eventId": "e195",
+    "start": 3226.8,
+    "end": 3242.8,
+    "type": "unknown",
+    "importance": 0.3614,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u154bdca679",
+    "eventId": "e196",
+    "start": 3244.8,
+    "end": 3256.8,
+    "type": "调侃",
+    "importance": 0.4969,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u539347bb33",
+    "eventId": "e197",
+    "start": 3270.8,
+    "end": 3277.8,
+    "type": "解释",
+    "importance": 0.4067,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ube068395e8",
+    "eventId": "e198",
+    "start": 3281.8,
+    "end": 3293.8,
+    "type": "调侃",
+    "importance": 0.549,
+    "reason": "超预算丢弃（重要度 0.549）"
+   },
+   {
+    "unitId": "u79a40182cf",
+    "eventId": "e199",
+    "start": 3314.8,
+    "end": 3320.8,
+    "type": "unknown",
+    "importance": 0.3178,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ub1af85c1f3",
+    "eventId": "e200",
+    "start": 3327.8,
+    "end": 3332.8,
+    "type": "unknown",
+    "importance": 0.3681,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u469d9d7fdc",
+    "eventId": "e203",
+    "start": 3361.8,
+    "end": 3378.8,
+    "type": "调侃",
+    "importance": 0.5503,
+    "reason": "超预算丢弃（重要度 0.550）"
+   },
+   {
+    "unitId": "ude1fea48c4",
+    "eventId": "e204",
+    "start": 3378.8,
+    "end": 3388.8,
+    "type": "解释",
+    "importance": 0.4151,
+    "reason": "超预算丢弃（重要度 0.415）"
+   },
+   {
+    "unitId": "u74307490da",
+    "eventId": "e205",
+    "start": 3390.8,
+    "end": 3408.8,
+    "type": "质疑",
+    "importance": 0.6997,
+    "reason": "超预算丢弃（重要度 0.700）"
+   },
+   {
+    "unitId": "u0b0cc9c0e9",
+    "eventId": "e207",
+    "start": 3408.8,
+    "end": 3418.8,
+    "type": "回应",
+    "importance": 0.3068,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "u38a6744792",
+    "eventId": "e208",
+    "start": 3420.8,
+    "end": 3433.8,
+    "type": "质疑",
+    "importance": 0.5716,
+    "reason": "超预算丢弃（重要度 0.572）"
+   },
+   {
+    "unitId": "ud6f628d25c",
+    "eventId": "e209",
+    "start": 3433.8,
+    "end": 3447.8,
+    "type": "笑点",
+    "importance": 0.4863,
+    "reason": "超预算丢弃（重要度 0.486）"
+   },
+   {
+    "unitId": "ub1b2302c72",
+    "eventId": "e210",
+    "start": 3448.8,
+    "end": 3456.8,
+    "type": "转述冲突",
+    "importance": 0.6274,
+    "reason": "超预算丢弃（重要度 0.627）"
+   },
+   {
+    "unitId": "u2ef9e0baff",
+    "eventId": "e213",
+    "start": 3458.8,
+    "end": 3476.8,
+    "type": "调侃",
+    "importance": 0.5684,
+    "reason": "超预算丢弃（重要度 0.568）"
+   },
+   {
+    "unitId": "ub384beedce",
+    "eventId": "e214",
+    "start": 3479.8,
+    "end": 3490.8,
+    "type": "调侃",
+    "importance": 0.6184,
+    "reason": "超预算丢弃（重要度 0.618）"
+   },
+   {
+    "unitId": "u2aa5b13060",
+    "eventId": "e216",
+    "start": 3490.8,
+    "end": 3496.8,
+    "type": "调侃",
+    "importance": 0.4382,
+    "reason": "超预算丢弃（重要度 0.438）"
+   },
+   {
+    "unitId": "u166792875e",
+    "eventId": "e217",
+    "start": 3499.8,
+    "end": 3518.8,
+    "type": "解释",
+    "importance": 0.4188,
+    "reason": "超预算丢弃（重要度 0.419）"
+   },
+   {
+    "unitId": "u6a242f19d5",
+    "eventId": "e218",
+    "start": 3518.8,
+    "end": 3524.8,
+    "type": "调侃",
+    "importance": 0.5191,
+    "reason": "超预算丢弃（重要度 0.519）"
+   },
+   {
+    "unitId": "u59a6f07301",
+    "eventId": "e219",
+    "start": 3526.8,
+    "end": 3541.8,
+    "type": "嘲讽",
+    "importance": 0.6453,
+    "reason": "超预算丢弃（重要度 0.645）"
+   }
+  ]
+ },
+ "timeline": [
+  {
+   "segmentId": "s1",
+   "eventId": "e8",
+   "sourceStart": 136.76,
+   "sourceEnd": 166.0,
+   "timelineStart": 0.0,
+   "timelineEnd": 29.24,
+   "role": "铺垫"
+  },
+  {
+   "segmentId": "s2",
+   "eventId": "e83",
+   "sourceStart": 1434.96,
+   "sourceEnd": 1439.8,
+   "timelineStart": 29.24,
+   "timelineEnd": 34.08,
+   "role": "铺垫"
+  },
+  {
+   "segmentId": "s3",
+   "eventId": "e91",
+   "sourceStart": 1536.72,
+   "sourceEnd": 1596.6,
+   "timelineStart": 34.08,
+   "timelineEnd": 93.96,
+   "role": "冲突"
+  },
+  {
+   "segmentId": "s4",
+   "eventId": "e97",
+   "sourceStart": 1678.56,
+   "sourceEnd": 1714.4,
+   "timelineStart": 93.96,
+   "timelineEnd": 129.8,
+   "role": "冲突"
+  },
+  {
+   "segmentId": "s5",
+   "eventId": "e108",
+   "sourceStart": 1874.4,
+   "sourceEnd": 1920.28,
+   "timelineStart": 129.8,
+   "timelineEnd": 175.68,
+   "role": "笑点"
+  },
+  {
+   "segmentId": "s6",
+   "eventId": "e127",
+   "sourceStart": 2187.92,
+   "sourceEnd": 2219.52,
+   "timelineStart": 175.68,
+   "timelineEnd": 207.28,
+   "role": "收尾"
+  },
+  {
+   "segmentId": "s7",
+   "eventId": "e191",
+   "sourceStart": 3176.8,
+   "sourceEnd": 3212.8,
+   "timelineStart": 207.28,
+   "timelineEnd": 243.28,
+   "role": "铺垫"
+  },
+  {
+   "segmentId": "s8",
+   "eventId": "e201",
+   "sourceStart": 3327.8,
+   "sourceEnd": 3360.8,
+   "timelineStart": 243.28,
+   "timelineEnd": 276.28,
+   "role": "笑点"
+  },
+  {
+   "segmentId": "s9",
+   "eventId": "e222",
+   "sourceStart": 3539.8,
+   "sourceEnd": 3575.8,
+   "timelineStart": 276.28,
+   "timelineEnd": 312.28,
+   "role": "冲突"
+  },
+  {
+   "segmentId": "s10",
+   "eventId": "e224",
+   "sourceStart": 3583.8,
+   "sourceEnd": 3594.8,
+   "timelineStart": 312.28,
+   "timelineEnd": 323.28,
+   "role": "收尾"
+  }
+ ],
+ "result": {
+  "fingerprint": "6d3ff395794dd5f6d046580274a06d614b3bcd32",
+  "segments": 10,
+  "duration": 323.28
+ },
+ "elapsedSeconds": 113.59,
+ "replay": {
+  "how": "replay(record) 用 llm.calls 里的原始响应重算，不请求模型；指纹一致才算可复现。",
+  "llmKeys": [
+   "chunk001",
+   "chunk002",
+   "chunk003"
+  ]
+ }
+}

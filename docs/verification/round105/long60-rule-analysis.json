@@ -1,0 +1,139 @@
+{
+ "schema": "refcut.round105.long60-rule-analysis/1",
+ "material": "v60.mp4",
+ "duration": 3600.022,
+ "windows": 120,
+ "events": 224,
+ "units": 153,
+ "candidates": 153,
+ "invalid": 0,
+ "takeGroups": 5,
+ "takeGroupSizes": [
+  3,
+  3,
+  3,
+  3,
+  2
+ ],
+ "unitsWithRequires": 6,
+ "unitsWithPrev": 35,
+ "narrativeThreads": 5,
+ "takeGroupSamples": [
+  {
+   "takeGroupId": "t1",
+   "unitIds": [
+    "uc12823029e",
+    "u7c7ed2d0b4",
+    "u24b89bdcf7"
+   ],
+   "representativeId": "uc12823029e",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 280.56
+  },
+  {
+   "takeGroupId": "t2",
+   "unitIds": [
+    "ucfd2f55c9f",
+    "u0c6383ac18",
+    "u43585ce484"
+   ],
+   "representativeId": "ucfd2f55c9f",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 724.76
+  },
+  {
+   "takeGroupId": "t3",
+   "unitIds": [
+    "uaac31b4f4d",
+    "u9df762f689",
+    "u30bd868de6"
+   ],
+   "representativeId": "uaac31b4f4d",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 1955.28
+  },
+  {
+   "takeGroupId": "t4",
+   "unitIds": [
+    "u763e7ad4b2",
+    "u8bce03936a",
+    "u0f1e23fa65"
+   ],
+   "representativeId": "u763e7ad4b2",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 2780.8
+  },
+  {
+   "takeGroupId": "t5",
+   "unitIds": [
+    "u8c3a372b70",
+    "u1b6b04430c"
+   ],
+   "representativeId": "u8c3a372b70",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 3105.8
+  }
+ ],
+ "requiresSamples": [
+  {
+   "unitId": "u742d46482a",
+   "requires": [
+    "u8e0a4b2bc5"
+   ],
+   "type": "互怼"
+  },
+  {
+   "unitId": "ucfd2f55c9f",
+   "requires": [
+    "ua50092b230"
+   ],
+   "type": "互怼"
+  },
+  {
+   "unitId": "u43078cac23",
+   "requires": [
+    "ua50092b230"
+   ],
+   "type": "结果"
+  },
+  {
+   "unitId": "u5f4953203b",
+   "requires": [
+    "u70a1b0ed97"
+   ],
+   "type": "转述冲突"
+  },
+  {
+   "unitId": "uac87d9e2b5",
+   "requires": [
+    "u70a1b0ed97"
+   ],
+   "type": "转述冲突"
+  },
+  {
+   "unitId": "ubce98119bd",
+   "requires": [
+    "u70a1b0ed97"
+   ],
+   "type": "现场冲突"
+  }
+ ],
+ "threadSamples": [
+  "具体游戏内冲突：‘降嘴’与物资分配",
+  "售后投诉与逐条核实",
+  "最终诉求确定与赔偿规则澄清",
+  "服务纠纷升级与‘剧本’质疑",
+  "账号租赁争议与打手拒绝服务"
+ ],
+ "note": "只读规则层：未请求模型、未生成剪辑方案、未改工程。用于验证第105轮 take 组与叙事前置在 60 分钟真实快照上的实际触发情况。"
+}

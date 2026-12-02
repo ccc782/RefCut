@@ -218,7 +218,8 @@ def main():
     # 第103轮又加了 log_path（坏 JSON 留档）；这里同步补上，断言本身不动。
     def fake_once(units, target, style, extra, on_event, label="",
                   key="single", sink=None, replay=None, log_path="",
-                  strict=False):
+                  strict=False, ctx_before="", ctx_after="",
+                  global_brief=""):
         calls.append((len(units), label))
         return {"keep": [{"id": units[0]["unitId"], "role": "冲突",
                           "reason": "t"}], "cut": [], "hook": "",
