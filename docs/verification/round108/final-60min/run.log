@@ -1,0 +1,12 @@
+PASS 方案落地  | {'ok': True, 'planId': 'p_3adad8f403a4', 'applied': 16, 'punchIns': 7, 'captions': 14, 'tracks': ['T1', 'V1', 'V2'], 'duration': 323.133, 'warnings': ['10 段带音效提示，但本轮没有音效素材，未写入 A2']
+PASS V1 片段数=方案段数  | (16, 16)
+PASS 多轨结构保留  | ['V1', 'V2', 'A1', 'T1']
+PASS 时间线时长=方案时长  | (323.133, 323.133)
+PASS 保存重开片段数一致  | 16
+PASS 重开 planId/eventId 仍在
+PASS 重开时长一致  | (323.133, 323.133)
+PASS 导出成片  | 358.7 MB
+PASS 成片时长=时间线  | (323.14, 323.133)
+PASS 成片保持 1080p  | (1920, 1080)
+PASS 成片画面非黑屏  | 187993
+{"total": 11, "passed": 11, "failed": 0, "seconds": 61.8}

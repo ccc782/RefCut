@@ -1,0 +1,221 @@
+{
+ "total": 43,
+ "pass": 43,
+ "results": [
+  {
+   "name": "V1 每段一条独立输入",
+   "ok": true,
+   "detail": "['c2', 'c3', 'c4']"
+  },
+  {
+   "name": "每条输入都带 -ss/-t",
+   "ok": true,
+   "detail": "(6, 6, 3, 3)"
+  },
+  {
+   "name": "V1 连续铺满时不再铺黑底",
+   "ok": true,
+   "detail": "[0:v]trim=start=0.000:end=2.000,setpts=(PTS-STARTPTS)/1,fps=30,scale=320:180:force_original_aspect_ratio=decrease,setsar"
+  },
+  {
+   "name": "不再用 setpts=PTS+ 推时间",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "输入按源区间 seek",
+   "ok": true,
+   "detail": "['-ss', '0.000', '-t', '2.000', '-i', 'C:\\\\Users\\\\xinwang\\\\AppData\\\\Local\\\\Temp\\\\refcut108-ci911pbe\\\\a.mp4']"
+  },
+  {
+   "name": "输出视频标签存在",
+   "ok": true,
+   "detail": "cc0_2"
+  },
+  {
+   "name": "音频标签存在",
+   "ok": true,
+   "detail": "aoutl"
+  },
+  {
+   "name": "音频归零时间基准",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "两段推拉各一条输入",
+   "ok": true,
+   "detail": "['c2', 'c3', 'c4']"
+  },
+  {
+   "name": "推拉用 tpad 补前置透明帧",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "overlay 窗口按时间线起点",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "推拉层不再推 PTS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "推拉居中裁切（负偏移）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V1 不从 0 开始时铺黑底",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "空隙段用 tpad 放到 1.0s",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "黑底只生成一次",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "奇尺寸先 setsar=1 再 pad",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pad 目标比输入大 2px",
+   "ok": true,
+   "detail": "[0:v]trim=start=0.000:end=1.000,setpts=(PTS-STARTPTS)/1,fps=30,scale=715:401:force_original_aspect_ratio=decrease,setsar=1,pad=717:403:(ow-iw)/2:(oh-ih)/2:0x00000000,crop=715:401:(iw-715)/2:(ih-401)/2"
+  },
+  {
+   "name": "奇尺寸滤镜图被 ffmpeg 接受",
+   "ok": true,
+   "detail": "{'exit': 0, 'err': ''}"
+  },
+  {
+   "name": "花字写入 ASS 起点 3s",
+   "ok": true,
+   "detail": "['Dialogue: 0,0:00:03.00,0:00:05.00,subtitle,,0,0,0,,测试花字']"
+  },
+  {
+   "name": "ASS 文字内容保留",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "字幕轨进入滤镜图",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "20 段各一条输入",
+   "ok": true,
+   "detail": "20"
+  },
+  {
+   "name": "长图不推 PTS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "长图仍从 0 铺满，不铺黑底",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "20 段长图被 ffmpeg 接受",
+   "ok": true,
+   "detail": "{'exit': 0, 'err': ''}"
+  },
+  {
+   "name": "构建滤镜图不改时间线时长",
+   "ok": true,
+   "detail": "(4.0, 4.0)"
+  },
+  {
+   "name": "真实工程 V1/V2 数量 round105-r108-4min-final.refcut",
+   "ok": true,
+   "detail": "(4, 1)"
+  },
+  {
+   "name": "真实工程 T1 数量 round105-r108-4min-final.refcut",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "真实工程时长不变 round105-r108-4min-final.refcut",
+   "ok": true,
+   "detail": "(109.499, 109.499)"
+  },
+  {
+   "name": "真实工程帧率不变 round105-r108-4min-final.refcut",
+   "ok": true,
+   "detail": "(30.0, 30)"
+  },
+  {
+   "name": "真实工程逐段输入数 round105-r108-4min-final.refcut",
+   "ok": true,
+   "detail": "(5, 5)"
+  },
+  {
+   "name": "真实工程无 setpts=PTS+ round105-r108-4min-final.refcut",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "真实工程 V2 全用 tpad round105-r108-4min-final.refcut",
+   "ok": true,
+   "detail": "(1, 1, 1)"
+  },
+  {
+   "name": "真实工程 V1 铺满不铺黑底 round105-r108-4min-final.refcut",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "真实工程 V1/V2 数量 round105-r108-60min-final2.refcut",
+   "ok": true,
+   "detail": "(16, 7)"
+  },
+  {
+   "name": "真实工程 T1 数量 round105-r108-60min-final2.refcut",
+   "ok": true,
+   "detail": "14"
+  },
+  {
+   "name": "真实工程时长不变 round105-r108-60min-final2.refcut",
+   "ok": true,
+   "detail": "(323.133, 323.133)"
+  },
+  {
+   "name": "真实工程帧率不变 round105-r108-60min-final2.refcut",
+   "ok": true,
+   "detail": "(50.0, 50)"
+  },
+  {
+   "name": "真实工程逐段输入数 round105-r108-60min-final2.refcut",
+   "ok": true,
+   "detail": "(23, 23)"
+  },
+  {
+   "name": "真实工程无 setpts=PTS+ round105-r108-60min-final2.refcut",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "真实工程 V2 全用 tpad round105-r108-60min-final2.refcut",
+   "ok": true,
+   "detail": "(4, 4, 7)"
+  },
+  {
+   "name": "真实工程 V1 铺满不铺黑底 round105-r108-60min-final2.refcut",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

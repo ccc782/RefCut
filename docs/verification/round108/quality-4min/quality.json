@@ -1,0 +1,129 @@
+{
+ "label": "4min-perclip",
+ "video": "C:\\RefCutTest\\refcut108-4min-perclip\\round105-r108-4min-perclip.mp4",
+ "project": "C:\\RefCutTest\\refcut108-4min-perclip\\round105-r108-4min-perclip.refcut",
+ "sizeBytes": 90221797,
+ "duration": 109.461156,
+ "timelineDuration": 109.499,
+ "width": 1920,
+ "height": 1080,
+ "fps": 30.0,
+ "videoDuration": 109.333333,
+ "audioDuration": 109.461156,
+ "decodeSeconds": 1.85,
+ "captions": [
+  {
+   "id": "c7",
+   "text": "对不对两块也没刷对不对对对对",
+   "during": 25.68,
+   "control": 29.68,
+   "whiteDuring": 0.18299,
+   "whiteControl": 0.1375,
+   "ok": true
+  },
+  {
+   "id": "c8",
+   "text": "我订单了所以这才是导致我来售",
+   "during": 31.44,
+   "control": 35.44,
+   "whiteDuring": 0.18335,
+   "whiteControl": 0.1925,
+   "ok": false
+  },
+  {
+   "id": "c9",
+   "text": "以前有不好的体验给你道个歉",
+   "during": 77.6,
+   "control": 81.6,
+   "whiteDuring": 0.18,
+   "whiteControl": 0.18898,
+   "ok": false
+  }
+ ],
+ "punchIns": [
+  {
+   "id": "c6",
+   "t": 31.84,
+   "scale": 1.12,
+   "maePlain": 67.25,
+   "maeZoomFit": 71.69,
+   "ok": false
+  }
+ ],
+ "total": 14,
+ "passed": 11,
+ "failed": 3,
+ "checks": [
+  {
+   "name": "成片存在且非0字节",
+   "ok": true,
+   "detail": "90221797"
+  },
+  {
+   "name": "视频流存在",
+   "ok": true,
+   "detail": "h264"
+  },
+  {
+   "name": "音频流存在",
+   "ok": true,
+   "detail": "aac"
+  },
+  {
+   "name": "分辨率=工程设置",
+   "ok": true,
+   "detail": "(1920, 1080, 1920, 1080)"
+  },
+  {
+   "name": "帧率=工程设置",
+   "ok": true,
+   "detail": "(30.0, 30.0)"
+  },
+  {
+   "name": "成片时长=时间线",
+   "ok": true,
+   "detail": "(109.461156, 109.499)"
+  },
+  {
+   "name": "音画时长一致",
+   "ok": true,
+   "detail": "(109.461156, 109.333333)"
+  },
+  {
+   "name": "FFmpeg 完整解码",
+   "ok": true,
+   "detail": "{'exit': 0, 'stderrBytes': 0}"
+  },
+  {
+   "name": "首帧非黑屏",
+   "ok": true,
+   "detail": "{'mean': 105.85, 'std': 89.69}"
+  },
+  {
+   "name": "末帧非黑屏/未截断",
+   "ok": true,
+   "detail": "{'mean': 109.07, 'std': 88.92}"
+  },
+  {
+   "name": "花字显示 c7",
+   "ok": true,
+   "detail": "{'during': 0.18299, 'control': 0.1375}"
+  },
+  {
+   "name": "花字显示 c8",
+   "ok": false,
+   "detail": "{'during': 0.18335, 'control': 0.1925}"
+  },
+  {
+   "name": "花字显示 c9",
+   "ok": false,
+   "detail": "{'during': 0.18, 'control': 0.18898}"
+  },
+  {
+   "name": "推拉生效 c6",
+   "ok": false,
+   "detail": "{'maePlain': 67.25, 'maeZoomFit': 71.69}"
+  }
+ ],
+ "elapsedSeconds": 3.7
+}

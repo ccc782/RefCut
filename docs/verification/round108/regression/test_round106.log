@@ -1,0 +1,78 @@
+PASS 提问→回应 建立 question_answer  | ('question_answer', ['uA'])
+PASS 前置记录 setupFor  | ['uB']
+PASS 冲突→冲突 建立 escalation  | escalation
+PASS 超过 120 秒不硬连
+PASS 已有 requires 不被叙事关系覆盖  | ['keep']
+PASS hook 强制 core  | core
+PASS 冲突 core
+PASS 被 requires 的前置 = setup  | setup
+PASS 同话题 = context
+PASS 独立候选 = optional
+PASS narrativeCore 只覆盖 core/setup
+PASS 压缩边界贴到句尾  | (0.0, 30.0)
+PASS 压缩边界贴到句首  | (30.0, 40.0)
+PASS 贴不到句界就放弃压缩
+PASS 上下文被压缩到句界  | [('uCtx', 0.0, 30.0), ('uCore', 40, 70)]
+PASS 压缩保留 unitId 与 originalStart/End
+PASS 核心段不被压缩
+PASS 压缩后降到硬上限内  | 60.0
+PASS 预算不足先丢 optional  | ['uCore', 'uCtx', 'uSetup']
+PASS 核心/前置/上下文都保留  | ['uCore', 'uCtx', 'uSetup']
+PASS 只丢刚好够的段  | 1
+PASS optional/context 不够时先丢 setup  | ['uCore2', 'uSetup2']
+PASS 核心段不删台词（非 pause 一律跳过）  | {'appliedCuts': 0, 'removedSeconds': 0.0, 'skippedCoreSpeech': 1, 'skippedUnsafe': 0, 'shrunkPauses': 0, 'pieces': 1}
+PASS 核心段停顿缩短一半（切成两片）  | ([('uCore~c1', 0.0, 5.5), ('uCore~c2', 6.5, 20.0)], {'byReason': {'pause': 1}, 'appliedCuts': 1, 'removedSeconds': 1.0, 'skippedCoreSpeech': 0, 'skippedUnsafe':
+PASS 上下文段被切两片且 baseUnitId 保留  | [('uCtx~c1', 0.0, 8.0), ('uCtx~c2', 10.0, 20.0)]
+PASS 切片写入 cleanup 审计  | {'byReason': {'filler': 1}, 'appliedCuts': 1, 'removedSeconds': 2.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 0, 'shrunkPauses': 0, 'pieces': 2}
+PASS 会剪成碎片/过短的清理被拒绝  | {'appliedCuts': 0, 'removedSeconds': 0.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 1, 'shrunkPauses': 0, 'pieces': 1}
+PASS 同输入快照指纹一致  | ('fe3a13943fd0db23fb886e1644ae3683b1760037127ac0c23ab21fe61eabbd32', 'fe3a13943fd0db23fb886e1644ae3683b1760037127ac0c23ab21fe61eabbd32')
+PASS 重要度变化 → 指纹变化
+PASS 理解快照变化 → 指纹变化
+PASS ≤90 单块
+PASS >90 分块固定命名  | ['chunk001', 'chunk002']
+PASS 缓存 history 落盘  | C:\Users\xinwang\AppData\Local\Temp\refcut-r106-cache-5dbi8fub\decisions\history\aaaaaaaaaaaa-g001-5573e39b66.json
+PASS 缓存可按输入指纹读回
+PASS generation 递增  | 2
+PASS 参数变化拒绝复用
+PASS 分块键不匹配拒绝复用
+PASS 旧 schema 缓存被拒
+PASS 格式修复返回 repaired  | {'obj': {'keep': [{'id': 'u1'}], 'pad': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+PASS 修复文本不截断（>6000 字符）  | 9035
+PASS 修复文本可直接解析
+PASS 同原始响应 → rawSame/planSame  | {'inputSame': True, 'promptSame': True, 'rawSame': True, 'planSame': True, 'promptDiffChunks': [], 'rawDiffChunks': [], 'chunks': [{'key': 'single', 'promptSame
+PASS 不同响应定位到具体 chunk  | {'inputSame': True, 'promptSame': True, 'rawSame': False, 'planSame': True, 'promptDiffChunks': [], 'rawDiffChunks': ['single'], 'chunks': [{'key': 'single', 'p
+PASS 差异列出 keep/cut 变化  | {'key': 'single', 'promptSame': True, 'rawSame': False, 'promptSha1': ['p1', 'p1'], 'rawSha1': ['r1', 'r2'], 'keepOnlyA': ['uB'], 'keepOnlyB': [], 'cutOnlyA': [
+PASS 清理删除有原因  | {'u2': 'llm_cut:filler', 'u3': 'take_group_duplicate', 'u4': 'low_value', 'u5': 'budget_drop'}
+PASS take 重复有原因  | {'u2': 'llm_cut:filler', 'u3': 'take_group_duplicate', 'u4': 'low_value', 'u5': 'budget_drop'}
+PASS 低价值有原因  | {'u2': 'llm_cut:filler', 'u3': 'take_group_duplicate', 'u4': 'low_value', 'u5': 'budget_drop'}
+PASS 预算丢弃有原因  | {'u2': 'llm_cut:filler', 'u3': 'take_group_duplicate', 'u4': 'low_value', 'u5': 'budget_drop'}
+PASS 覆盖统计不丢分母  | 20.0
+PASS 合法方案校验通过  | {'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'p
+PASS 非法段时长被抓  | ['segment_non_positive_duration']
+PASS 时间线断裂被抓  | ['timeline_gap:s2']
+PASS 前置缺失被抓  | ['precedence_missing:1']
+PASS 已删除 id 仍被选中被抓  | ['cut_id_still_selected']
+PASS hook 丢失被抓  | ['hook_missing']
+PASS 补足优先同话题叙事段  | ['u2', 'u3']
+PASS 补足标记 narrative  | narrative
+PASS 补足重排不产生重复片段  | ['u1', 'u2', 'u3']
+PASS 按模型顺序从尾部裁到块预算  | (['uA', 'uB'], 2, 80.0)
+PASS 裁剪不改模型给的优先顺序
+PASS 被后文 requires 的前置不裁  | ['uA', 'uC']
+PASS hook/ending 不裁  | ['uC', 'uD']
+PASS 未超本块预算不裁
+PASS 单块解析失败自动重试一次  | 3
+PASS 重试后保留两块的候选  | (60, '')
+PASS 重试沿用同一提示词 label  | ['第 1/2 段，0:00–2:59', '第 1/2 段，0:00–2:59']
+PASS 后文在 → 前置保留
+PASS 后文不在 → 前置被撤  | ['uP']
+PASS 清理切片仍能匹配前置  | ([{'unitId': 'uP', 'eventId': 'e-uP', 'eventIds': ['e-uP'], 'groupId': 'g-uP', 'types': ['铺垫'], 'type': '铺垫', 'start': 0, 'end': 5, 'summary': 'suP', 'quotes': 
+PASS 方案带决策输入指纹  | 81a0f2d51fcfdc952426b992f70c3d48c046fa623d029f44da4a3340b23e23d4
+PASS 方案带决策快照版本
+PASS 方案带覆盖审计
+PASS 方案带最终校验  | {'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'p
+PASS contract 同步清理与覆盖字段  | {'version': 'refcut.cut-contract.v1', 'strict': True, 'candidates': 7, 'decided': 7, 'explicitKept': 7, 'explicitCut': 0, 'keepSeconds': 193.499, 'uncovered': [
+PASS 清理无候选时明确记录 0
+PASS 校验无硬错误或已记录
+
+76/76 PASS

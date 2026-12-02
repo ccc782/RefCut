@@ -316,6 +316,83 @@ def _inputs_for(doc, baked=None):
     return index, args
 
 
+def _inputs_per_clip(doc, baked=None):
+    """每个片段独立输入，按源区间 -ss/-t 精确 seek。
+
+    旧实现每个素材只开一条输入，再用 split 把同一路流分给几十条
+    trim 分支。split 的慢分支会把解码帧缓存在 link 队列里，60 分钟
+    素材只选 16 段也要把整条 6.8GB 视频解码一遍，内存随素材总时长
+    增长。逐片段 seek 后每个分支只解码自己那一段，ffmpeg 的背压
+    能正常作用，内存不再跟素材总时长挂钩。
+
+    返回 (vmap, amap, args):
+      vmap[clipId] = {idx, ss, head, baked/image/speed, dur}
+      amap[audioIndex] = idx
+    """
+    args, vmap, amap = [], {}, {}
+    count = 0
+
+    def add(extra):
+        nonlocal count
+        args.extend(extra)
+        idx = count
+        count += 1
+        return idx
+
+    for t in doc.tracks:
+        if t.get("kind") != "video" or t.get("hidden"):
+            continue
+        clips = doc.clips_on(t["id"])
+        for pos, c in enumerate(clips):
+            path = _src_path(doc, c, baked)
+            if not path or not Path(path).exists():
+                continue
+            is_baked = bool((baked or {}).get(c["id"]))
+            asset = doc.assets.get(c.get("assetId") or "") or {}
+            if is_baked:
+                idx = add(["-i", path])
+                vmap[c["id"]] = {"idx": idx, "ss": 0.0, "head": 0.0,
+                                 "baked": True, "dur": clip_duration(c)}
+                continue
+            if asset.get("kind") == "image" or (
+                    asset.get("duration") in (0, None) and asset.get("width")):
+                dur = clip_duration(c)
+                idx = add(["-loop", "1", "-t", f"{dur:.3f}", "-i", path])
+                vmap[c["id"]] = {"idx": idx, "ss": 0.0, "head": 0.0,
+                                 "image": True, "dur": dur}
+                continue
+            speed = max(0.05, float(c.get("speed") or 1.0))
+            src_start = float(c["srcStart"])
+            src_end = float(c["srcEnd"])
+            head = 0.0
+            if pos > 0:
+                prev = clips[pos - 1]
+                joins = abs(float(c["start"]) -
+                            (float(prev["start"]) + clip_duration(prev))) <= 0.02
+                trans = compose.transition_meta(doc, c)
+                tsec = float(trans.get("duration") or 0.0)
+                if (joins and trans.get("active") and tsec > 0.05
+                        and not c.get("page")):
+                    head = min(src_start, tsec * speed)
+            ss = max(0.0, src_start - head)
+            idx = add(["-ss", f"{ss:.3f}", "-t",
+                       f"{max(0.001, src_end - ss):.3f}", "-i", path])
+            vmap[c["id"]] = {"idx": idx, "ss": ss, "head": head,
+                             "speed": speed}
+
+    for k, item in enumerate(compose.audio_plan(doc)):
+        path = item.get("path")
+        if not path or not Path(path).exists():
+            continue
+        ss = float(item.get("srcStart") or 0.0)
+        ee = float(item.get("srcEnd") or 0.0)
+        if ee <= ss + 0.001:
+            continue
+        idx = add(["-ss", f"{ss:.3f}", "-t", f"{ee - ss:.3f}", "-i", path])
+        amap[k] = idx
+    return vmap, amap, args
+
+
 def _src_path(doc, clip, baked=None):
     """这条片段该读哪个输入：优先用烘好的层，其次回到素材本身。"""
     p = (baked or {}).get(clip.get("id"))
@@ -404,17 +481,27 @@ def _xfade_name(tid):
     return _lib.transition_of(tid)
 
 
-def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
-                 baked=None):
+def build_filter(doc, vmap, amap, width=None, height=None, fps=None,
+                 ass_path="", baked=None):
     """拼 filter_complex。返回 (graph, video_label, audio_label)。"""
     W = int(width or doc.width or 1920) // 2 * 2
     H = int(height or doc.height or 1080) // 2 * 2
     fps = float(fps or doc.fps or 30)
     dur = max(0.1, doc.duration())
-    parts = [f"color=c=black:s={W}x{H}:r={fps:g}:d={dur:.3f},setsar=1,format=yuva420p[bg]"]
-    split_parts, vpool, apool = _split_inputs(doc, index, baked)
-    parts += split_parts
-    vlabel = "bg"
+    bg_part = (f"color=c=black:s={W}x{H}:r={fps:g}:d={dur:.3f},"
+               f"setsar=1,format=yuva420p[bg]")
+    parts = []
+    vlabel = None
+
+    def _ensure_bg():
+        """只在真的需要黑底时才铺。V1 从 0 铺满全片时直接用 V1 当底：
+        黑底是瞬时源，V1 拼接链要等远端素材解码，overlay 的 framesync
+        会把黑底从 0 缓存到 V1 卡住的位置（60 分钟工程 17GB 的根因）。
+        """
+        nonlocal vlabel
+        if vlabel is None:
+            parts.insert(0, bg_part)
+            vlabel = "bg"
 
     from core import library as _lib
 
@@ -425,14 +512,19 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
         # 同一轨道上首尾相接的片段拼成一段：切口处用 xfade 真转场，
         # 没有转场就用 concat。有空隙就断成两段，各自带 enable 窗口叠上去。
         seg = None          # 当前段：{label, start, dur, idx}
-        for i, c in enumerate(doc.clips_on(t["id"])):
+        track_single = True  # 本轨是否从 0 开始、无空隙、无跳过片段
+        clips = doc.clips_on(t["id"])
+        for i, c in enumerate(clips):
             src = doc.assets.get(c.get("assetId") or "") or {}
-            path = _src_path(doc, c, baked)
-            if path not in index or not vpool.get(path):
+            info = vmap.get(c.get("id"))
+            if not info:
+                track_single = False
                 continue
-            src_lab = vpool[path].pop(0)
-            is_baked = bool((baked or {}).get(c["id"]))
-            speed = 1.0 if is_baked else max(0.05, float(c.get("speed") or 1.0))
+            src_lab = f"{info['idx']}:v"
+            is_baked = bool(info.get("baked"))
+            is_image = bool(info.get("image"))
+            speed = (1.0 if (is_baked or is_image)
+                     else max(0.05, float(c.get("speed") or 1.0)))
             # 导出这一路只吃静态几何：视频轨在 ffmpeg 里不做逐帧变换，
             # 预览也必须按同一套常量摆（见 compose.layer_rect 的说明）。
             rect = compose.layer_rect(doc, c, 0.0, allow_kf=False)
@@ -448,8 +540,12 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
                     if not is_baked else (W, H))
             a = c["start"]
             clip_dur = clip_duration(c)
-            x = 0 if is_baked else max(0, int(round(rect["x"] * kx)))
-            y = 0 if is_baked else max(0, int(round(rect["y"] * ky)))
+            # scale>1 的推拉层 rect.x/y 是负数（居中放大后溢出画布）。
+            # 这里不能夹到 0：预览按 layer_rect 居中摆，导出若从左上角裁，
+            # 推拉会整体偏到左上，和预览对不上。_place_canvas 会按负数
+            # 偏移裁掉溢出的部分。
+            x = 0 if is_baked else int(round(rect["x"] * kx))
+            y = 0 if is_baked else int(round(rect["y"] * ky))
             # 烘过的层已经逐帧乘过透明度，不能再乘一次
             op = 1.0 if is_baked else rect["opacity"]
             lab = f"cv{ti}_{i}"
@@ -471,32 +567,36 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
 
             # 有转场时 B 要先垫 tsec 秒：优先用 srcStart 之前的真实素材，
             # 不够就冻结首帧补，这样交叉发生在切口之前，时间线长度不变。
-            trim_from = 0.0 if is_baked else float(c["srcStart"])
+            head = 0.0 if (is_baked or is_image) else float(info.get("head") or 0.0)
             pad_head = 0.0
             if use_x:
-                need_src = tsec * speed
-                head = min(trim_from, need_src)
-                trim_from -= head
                 pad_head = max(0.0, tsec - head / speed)
             if is_baked:
                 chain = (f"[{src_lab}]trim=start=0:end={clip_dur:.3f},"
                          f"setpts=PTS-STARTPTS,fps={fps:g},"
                          f"scale={W}:{H},setsar=1,format=yuva420p")
             else:
-                chain = (f"[{src_lab}]trim=start={trim_from:.3f}:end={c['srcEnd']:.3f},"
-                         f"setpts=(PTS-STARTPTS)/{speed:g},fps={fps:g}")
+                if is_image:
+                    chain = (f"[{src_lab}]trim=start=0:end={clip_dur:.3f},"
+                             f"setpts=PTS-STARTPTS,fps={fps:g}")
+                else:
+                    src_len = float(c["srcEnd"]) - float(c["srcStart"])
+                    chain = (f"[{src_lab}]trim=start={head:.3f}:"
+                             f"end={head + src_len:.3f},"
+                             f"setpts=(PTS-STARTPTS)/{speed:g},fps={fps:g}")
                 if pad_head > 0.01:
                     chain += f",tpad=start_duration={pad_head:.3f}:start_mode=clone"
                 # contain 之后素材比框小的话，要在框里居中——预览用
                 # object-fit: contain 就是居中，两边必须同一个摆法。
-                aw = float(src.get("width") or 0) or float(w)
-                ah = float(src.get("height") or 0) or float(h)
-                fit = min(w / aw, h / ah)
-                iw = max(2, int(round(aw * fit)))
-                ih = max(2, int(round(ah * fit)))
+                # 先 setsar=1 再 pad：force_original_aspect_ratio 会按像素
+                # 取整（例如 717×403 的目标实际输出 716×403），如果先 pad
+                # 会把 SAR 算进宽高，pad 目标反而小于输入而报
+                # "Padded dimensions cannot be smaller than input dimensions"。
+                # 用 (ow-iw)/2 让 pad 自己按真实帧尺寸居中，预览降分辨率
+                # 和正式导出走同一条链。
                 chain += (f",scale={w}:{h}:force_original_aspect_ratio=decrease,"
-                          f"pad={w}:{h}:{max(0, (w - iw) // 2)}:"
-                          f"{max(0, (h - ih) // 2)}:{PAD_ALPHA},"
+                          f"setsar=1,pad={w + 2}:{h + 2}:(ow-iw)/2:(oh-ih)/2:{PAD_ALPHA},"
+                          f"crop={w}:{h}:(iw-{w})/2:(ih-{h})/2,"
                           + _place_canvas(w, h, x, y, W, H) + ","
                           f"setsar=1,format=yuva420p")
             parts.append(chain + f"[{lab}in]")
@@ -522,12 +622,17 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
             if seg is None:
                 seg = {"label": cur, "start": a, "dur": clip_dur, "idx": i,
                        "n": 1}
+                if a > 0.02:
+                    track_single = False
                 continue
 
             if joins and not use_x and seg.get("n", 1) >= 24:
                 # 纯 cut 链太长会让 ffmpeg 单链过重：先落地，这一段另起
+                _ensure_bg()
                 parts.append(
-                    f"[{seg['label']}]setpts=PTS+{seg['start']:.3f}/TB[sg{ti}_{seg['idx']}]")
+                    f"[{seg['label']}]format=yuva420p,"
+                    f"tpad=start_duration={seg['start']:.3f}:start_mode=add:"
+                    f"color=black@0[sg{ti}_{seg['idx']}]")
                 parts.append(
                     f"[{vlabel}][sg{ti}_{seg['idx']}]overlay=x=0:y=0:"
                     f"enable='between(t,{seg['start']:.3f},"
@@ -536,12 +641,16 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
                 vlabel = f"ov{ti}_{seg['idx']}"
                 seg = {"label": cur, "start": a, "dur": clip_dur, "idx": i,
                        "n": 1}
+                track_single = False
                 continue
 
             if not joins:
                 # 有空隙：先把上一段叠上去，这一段另起
+                _ensure_bg()
                 parts.append(
-                    f"[{seg['label']}]setpts=PTS+{seg['start']:.3f}/TB[sg{ti}_{seg['idx']}]")
+                    f"[{seg['label']}]format=yuva420p,"
+                    f"tpad=start_duration={seg['start']:.3f}:start_mode=add:"
+                    f"color=black@0[sg{ti}_{seg['idx']}]")
                 parts.append(
                     f"[{vlabel}][sg{ti}_{seg['idx']}]overlay=x=0:y=0:"
                     f"enable='between(t,{seg['start']:.3f},"
@@ -550,6 +659,7 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
                 vlabel = f"ov{ti}_{seg['idx']}"
                 seg = {"label": cur, "start": a, "dur": clip_dur, "idx": i,
                        "n": 1}
+                track_single = False
                 continue
 
             if use_x:
@@ -566,8 +676,24 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
             seg["n"] = seg.get("n", 1) + 1
 
         if seg is not None:
+            # V1 从 0 连续铺满全片：直接拿拼接链当底，省掉一次
+            # “快速黑底 × 慢速拼接链”的 framesync 缓存。
+            if (ti == 0 and track_single
+                    and abs(seg["start"]) <= 0.02
+                    and abs(seg["start"] + seg["dur"] - dur) <= 0.06):
+                vlabel = seg["label"]
+                continue
+            _ensure_bg()
+            # 不要用 setpts=PTS+start/TB 把整条叠层推到时间线位置：
+            # overlay 的 framesync 会为了等待这条流的首帧，把基础画面从
+            # t=0 一直缓存到 start，偏移越大内存越大（60 分钟工程在
+            # 139s/181s/272s 的推拉层上会吃满十几 GB，输出 0 字节）。
+            # tpad 在叠层前面补 start 秒透明帧，输出仍从 PTS=0 开始，
+            # 真正画面自然落在 start；framesync 不再需要等待远端的首帧。
             parts.append(
-                f"[{seg['label']}]setpts=PTS+{seg['start']:.3f}/TB[sg{ti}_{seg['idx']}]")
+                f"[{seg['label']}]format=yuva420p,"
+                f"tpad=start_duration={seg['start']:.3f}:start_mode=add:"
+                f"color=black@0[sg{ti}_{seg['idx']}]")
             parts.append(
                 f"[{vlabel}][sg{ti}_{seg['idx']}]overlay=x=0:y=0:"
                 f"enable='between(t,{seg['start']:.3f},"
@@ -575,6 +701,8 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
                 f"format=auto,format=yuva420p[ov{ti}_{seg['idx']}]")
             vlabel = f"ov{ti}_{seg['idx']}"
 
+    if vlabel is None:
+        _ensure_bg()
 
     # 文本轨
     if ass_path:
@@ -586,17 +714,17 @@ def build_filter(doc, index, width=None, height=None, fps=None, ass_path="",
     # 每条声音从哪来、多大声，全由 compose.audio_plan 给：
     # 视频自带的声音和独立音频轨走同一张表，预览按同一份数调音量。
     for k, item in enumerate(compose.audio_plan(doc)):
-        path = item.get("path")
-        if path not in index or not apool.get(path):
+        idx = amap.get(k)
+        if idx is None:
             continue
-        src_lab = apool[path].pop(0)
+        src_lab = f"{idx}:a"
         speed = float(item.get("speed") or 1.0)
         vol = float(item.get("gain") or 1.0)
         dur_c = float(item.get("duration") or 0.0)
         lab = f"a{k}"
         delay = int(round(float(item.get("start") or 0.0) * 1000))
-        chain = (f"[{src_lab}]atrim=start={item['srcStart']:.3f}:"
-                 f"end={item['srcEnd']:.3f},asetpts=PTS-STARTPTS")
+        # 输入已经在 -ss/-t 里按源区间裁好，这里只把时间基准归零。
+        chain = f"[{src_lab}]asetpts=PTS-STARTPTS"
         if abs(speed - 1.0) > 1e-3:
             chain += f",{_atempo(speed)}"
 
@@ -743,14 +871,14 @@ def render(doc, out_path, crf=None, preset=None, width=None, height=None,
             progress("准备动效层……")
         baked = compose.bake_layers(doc, fps=int(fps or doc.fps or 30),
                                     progress=progress)
-    index, inputs = _inputs_for(doc, baked)
-    if not index:
+    vmap, amap, inputs = _inputs_per_clip(doc, baked)
+    if not vmap and not amap:
         raise RuntimeError("素材文件都找不到了")
     tmp = Path(tempfile.gettempdir()) / "refcut-frames"
     tmp.mkdir(parents=True, exist_ok=True)
     ass = build_ass(doc, tmp / "texts.ass") if any(c.get("text") for c in doc.clips) else ""
-    graph, vlabel, alabel = build_filter(doc, index, width, height, fps, ass,
-                                         baked)
+    graph, vlabel, alabel = build_filter(doc, vmap, amap, width, height, fps,
+                                         ass, baked)
     out_path = str(out_path)
     # 长工程（几百上千段）的 filter_complex 会超过 Windows 的 32k 命令行上限，
     # 直接 FileNotFoundError: [WinError 206]。超过 24k 就落成脚本文件走

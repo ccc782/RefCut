@@ -1,0 +1,473 @@
+{
+ "label": "60min-final",
+ "video": "C:\\RefCutTest\\refcut108-60min-final2\\round105-r108-60min-final2.mp4",
+ "project": "C:\\RefCutTest\\refcut108-60min-final2\\round105-r108-60min-final2.refcut",
+ "sizeBytes": 376129926,
+ "duration": 323.14,
+ "timelineDuration": 323.133,
+ "width": 1920,
+ "height": 1080,
+ "fps": 50.0,
+ "videoDuration": 323.14,
+ "audioDuration": 323.132993,
+ "decodeSeconds": 8.15,
+ "captions": [
+  {
+   "id": "c25",
+   "text": "共打了32局之后还剩15滴血",
+   "during": 0.6,
+   "control": 4.6,
+   "duringScore": {
+    "small": 40,
+    "whitePx": 12616,
+    "ratio": 0.03866
+   },
+   "controlScore": {
+    "small": 6,
+    "whitePx": 4944,
+    "ratio": 0.02068
+   },
+   "ok": true
+  },
+  {
+   "id": "c26",
+   "text": "我就觉得这个借口比较扯",
+   "during": 50.56,
+   "control": 54.56,
+   "duringScore": {
+    "small": 53,
+    "whitePx": 10574,
+    "ratio": 0.05904
+   },
+   "controlScore": {
+    "small": 11,
+    "whitePx": 2240,
+    "ratio": 0.04854
+   },
+   "ok": true
+  },
+  {
+   "id": "c27",
+   "text": "去别的剧局不下单那我觉得的话",
+   "during": 79.0,
+   "control": 83.0,
+   "duringScore": {
+    "small": 60,
+    "whitePx": 16766,
+    "ratio": 0.07618
+   },
+   "controlScore": {
+    "small": 9,
+    "whitePx": 3400,
+    "ratio": 0.06579
+   },
+   "ok": true
+  },
+  {
+   "id": "c28",
+   "text": "他这个私底下给我塞钱了等一下",
+   "during": 107.28,
+   "control": 111.28,
+   "duringScore": {
+    "small": 39,
+    "whitePx": 15202,
+    "ratio": 0.04381
+   },
+   "controlScore": {
+    "small": 5,
+    "whitePx": 2397,
+    "ratio": 0.00806
+   },
+   "ok": true
+  },
+  {
+   "id": "c29",
+   "text": "这大将军等着我暴露呢",
+   "during": 140.36,
+   "control": 144.36,
+   "duringScore": {
+    "small": 32,
+    "whitePx": 9091,
+    "ratio": 0.1007
+   },
+   "controlScore": {
+    "small": 3,
+    "whitePx": 1087,
+    "ratio": 0.07675
+   },
+   "ok": true
+  },
+  {
+   "id": "c30",
+   "text": "把扫机把放这儿了咋了你摸了",
+   "during": 174.933,
+   "control": 178.933,
+   "duringScore": {
+    "small": 37,
+    "whitePx": 10688,
+    "ratio": 0.06405
+   },
+   "controlScore": {
+    "small": 10,
+    "whitePx": 505,
+    "ratio": 0.08855
+   },
+   "ok": true
+  },
+  {
+   "id": "c31",
+   "text": "我说前面的包子我就没怪你",
+   "during": 182.333,
+   "control": 186.333,
+   "duringScore": {
+    "small": 55,
+    "whitePx": 16077,
+    "ratio": 0.22307
+   },
+   "controlScore": {
+    "small": 21,
+    "whitePx": 5362,
+    "ratio": 0.20463
+   },
+   "ok": true
+  },
+  {
+   "id": "c32",
+   "text": "解释不是降嘴吗",
+   "during": 205.733,
+   "control": 209.733,
+   "duringScore": {
+    "small": 40,
+    "whitePx": 10202,
+    "ratio": 0.23901
+   },
+   "controlScore": {
+    "small": 20,
+    "whitePx": 4367,
+    "ratio": 0.2275
+   },
+   "ok": true
+  },
+  {
+   "id": "c33",
+   "text": "对呀我掏了个背甲呀哥你让我没",
+   "during": 227.733,
+   "control": 231.733,
+   "duringScore": {
+    "small": 43,
+    "whitePx": 9597,
+    "ratio": 0.24378
+   },
+   "controlScore": {
+    "small": 6,
+    "whitePx": 716,
+    "ratio": 0.22239
+   },
+   "ok": true
+  },
+  {
+   "id": "c34",
+   "text": "后面的就看了老板说喂为啥不说",
+   "during": 239.733,
+   "control": 243.733,
+   "duringScore": {
+    "small": 57,
+    "whitePx": 14746,
+    "ratio": 0.42671
+   },
+   "controlScore": {
+    "small": 30,
+    "whitePx": 5272,
+    "ratio": 0.40344
+   },
+   "ok": true
+  },
+  {
+   "id": "c35",
+   "text": "刚刚我们看这个视角好像咱们同",
+   "during": 249.733,
+   "control": 253.733,
+   "duringScore": {
+    "small": 49,
+    "whitePx": 11896,
+    "ratio": 0.09994
+   },
+   "controlScore": {
+    "small": 6,
+    "whitePx": 2372,
+    "ratio": 0.04455
+   },
+   "ok": true
+  },
+  {
+   "id": "c36",
+   "text": "是这个片段前面还有十分钟左右",
+   "during": 264.733,
+   "control": 268.733,
+   "duringScore": {
+    "small": 52,
+    "whitePx": 11594,
+    "ratio": 0.15047
+   },
+   "controlScore": {
+    "small": 24,
+    "whitePx": 3619,
+    "ratio": 0.12942
+   },
+   "ok": true
+  },
+  {
+   "id": "c37",
+   "text": "粒米电竞是吧",
+   "during": 272.733,
+   "control": 276.733,
+   "duringScore": {
+    "small": 36,
+    "whitePx": 7650,
+    "ratio": 0.06298
+   },
+   "controlScore": {
+    "small": 21,
+    "whitePx": 3594,
+    "ratio": 0.05309
+   },
+   "ok": true
+  },
+  {
+   "id": "c38",
+   "text": "好多人都在说不是已经飞升了吗",
+   "during": 308.733,
+   "control": 312.733,
+   "duringScore": {
+    "small": 44,
+    "whitePx": 10889,
+    "ratio": 0.14437
+   },
+   "controlScore": {
+    "small": 20,
+    "whitePx": 2577,
+    "ratio": 0.12287
+   },
+   "ok": true
+  }
+ ],
+ "punchIns": [
+  {
+   "id": "c18",
+   "t": 50.96,
+   "scale": 1.12,
+   "maePlain": 38.56,
+   "maeZoomFit": 6.42,
+   "ok": true
+  },
+  {
+   "id": "c19",
+   "t": 79.4,
+   "scale": 1.12,
+   "maePlain": 38.67,
+   "maeZoomFit": 6.71,
+   "ok": true
+  },
+  {
+   "id": "c20",
+   "t": 140.76,
+   "scale": 1.12,
+   "maePlain": 38.39,
+   "maeZoomFit": 6.74,
+   "ok": true
+  },
+  {
+   "id": "c21",
+   "t": 182.733,
+   "scale": 1.12,
+   "maePlain": 50.94,
+   "maeZoomFit": 5.19,
+   "ok": true
+  },
+  {
+   "id": "c22",
+   "t": 206.133,
+   "scale": 1.12,
+   "maePlain": 53.56,
+   "maeZoomFit": 5.3,
+   "ok": true
+  },
+  {
+   "id": "c23",
+   "t": 228.133,
+   "scale": 1.12,
+   "maePlain": 40.26,
+   "maeZoomFit": 4.77,
+   "ok": true
+  },
+  {
+   "id": "c24",
+   "t": 273.133,
+   "scale": 1.12,
+   "maePlain": 51.09,
+   "maeZoomFit": 6.91,
+   "ok": true
+  }
+ ],
+ "total": 31,
+ "passed": 31,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "成片存在且非0字节",
+   "ok": true,
+   "detail": "376129926"
+  },
+  {
+   "name": "视频流存在",
+   "ok": true,
+   "detail": "h264"
+  },
+  {
+   "name": "音频流存在",
+   "ok": true,
+   "detail": "aac"
+  },
+  {
+   "name": "分辨率=工程设置",
+   "ok": true,
+   "detail": "(1920, 1080, 1920, 1080)"
+  },
+  {
+   "name": "帧率=工程设置",
+   "ok": true,
+   "detail": "(50.0, 50.0)"
+  },
+  {
+   "name": "成片时长=时间线",
+   "ok": true,
+   "detail": "(323.14, 323.133)"
+  },
+  {
+   "name": "音画时长一致",
+   "ok": true,
+   "detail": "(323.132993, 323.14)"
+  },
+  {
+   "name": "FFmpeg 完整解码",
+   "ok": true,
+   "detail": "{'exit': 0, 'stderrBytes': 0}"
+  },
+  {
+   "name": "首帧非黑屏",
+   "ok": true,
+   "detail": "{'mean': 114.39, 'std': 77.76}"
+  },
+  {
+   "name": "末帧非黑屏/未截断",
+   "ok": true,
+   "detail": "{'mean': 77.58, 'std': 69.36}"
+  },
+  {
+   "name": "花字显示 c25",
+   "ok": true,
+   "detail": "{'during': {'small': 40, 'whitePx': 12616, 'ratio': 0.03866}, 'control': {'small': 6, 'whitePx': 4944, 'ratio': 0.02068}}"
+  },
+  {
+   "name": "花字显示 c26",
+   "ok": true,
+   "detail": "{'during': {'small': 53, 'whitePx': 10574, 'ratio': 0.05904}, 'control': {'small': 11, 'whitePx': 2240, 'ratio': 0.04854}}"
+  },
+  {
+   "name": "花字显示 c27",
+   "ok": true,
+   "detail": "{'during': {'small': 60, 'whitePx': 16766, 'ratio': 0.07618}, 'control': {'small': 9, 'whitePx': 3400, 'ratio': 0.06579}}"
+  },
+  {
+   "name": "花字显示 c28",
+   "ok": true,
+   "detail": "{'during': {'small': 39, 'whitePx': 15202, 'ratio': 0.04381}, 'control': {'small': 5, 'whitePx': 2397, 'ratio': 0.00806}}"
+  },
+  {
+   "name": "花字显示 c29",
+   "ok": true,
+   "detail": "{'during': {'small': 32, 'whitePx': 9091, 'ratio': 0.1007}, 'control': {'small': 3, 'whitePx': 1087, 'ratio': 0.07675}}"
+  },
+  {
+   "name": "花字显示 c30",
+   "ok": true,
+   "detail": "{'during': {'small': 37, 'whitePx': 10688, 'ratio': 0.06405}, 'control': {'small': 10, 'whitePx': 505, 'ratio': 0.08855}}"
+  },
+  {
+   "name": "花字显示 c31",
+   "ok": true,
+   "detail": "{'during': {'small': 55, 'whitePx': 16077, 'ratio': 0.22307}, 'control': {'small': 21, 'whitePx': 5362, 'ratio': 0.20463}}"
+  },
+  {
+   "name": "花字显示 c32",
+   "ok": true,
+   "detail": "{'during': {'small': 40, 'whitePx': 10202, 'ratio': 0.23901}, 'control': {'small': 20, 'whitePx': 4367, 'ratio': 0.2275}}"
+  },
+  {
+   "name": "花字显示 c33",
+   "ok": true,
+   "detail": "{'during': {'small': 43, 'whitePx': 9597, 'ratio': 0.24378}, 'control': {'small': 6, 'whitePx': 716, 'ratio': 0.22239}}"
+  },
+  {
+   "name": "花字显示 c34",
+   "ok": true,
+   "detail": "{'during': {'small': 57, 'whitePx': 14746, 'ratio': 0.42671}, 'control': {'small': 30, 'whitePx': 5272, 'ratio': 0.40344}}"
+  },
+  {
+   "name": "花字显示 c35",
+   "ok": true,
+   "detail": "{'during': {'small': 49, 'whitePx': 11896, 'ratio': 0.09994}, 'control': {'small': 6, 'whitePx': 2372, 'ratio': 0.04455}}"
+  },
+  {
+   "name": "花字显示 c36",
+   "ok": true,
+   "detail": "{'during': {'small': 52, 'whitePx': 11594, 'ratio': 0.15047}, 'control': {'small': 24, 'whitePx': 3619, 'ratio': 0.12942}}"
+  },
+  {
+   "name": "花字显示 c37",
+   "ok": true,
+   "detail": "{'during': {'small': 36, 'whitePx': 7650, 'ratio': 0.06298}, 'control': {'small': 21, 'whitePx': 3594, 'ratio': 0.05309}}"
+  },
+  {
+   "name": "花字显示 c38",
+   "ok": true,
+   "detail": "{'during': {'small': 44, 'whitePx': 10889, 'ratio': 0.14437}, 'control': {'small': 20, 'whitePx': 2577, 'ratio': 0.12287}}"
+  },
+  {
+   "name": "推拉生效 c18",
+   "ok": true,
+   "detail": "{'maePlain': 38.56, 'maeZoomFit': 6.42}"
+  },
+  {
+   "name": "推拉生效 c19",
+   "ok": true,
+   "detail": "{'maePlain': 38.67, 'maeZoomFit': 6.71}"
+  },
+  {
+   "name": "推拉生效 c20",
+   "ok": true,
+   "detail": "{'maePlain': 38.39, 'maeZoomFit': 6.74}"
+  },
+  {
+   "name": "推拉生效 c21",
+   "ok": true,
+   "detail": "{'maePlain': 50.94, 'maeZoomFit': 5.19}"
+  },
+  {
+   "name": "推拉生效 c22",
+   "ok": true,
+   "detail": "{'maePlain': 53.56, 'maeZoomFit': 5.3}"
+  },
+  {
+   "name": "推拉生效 c23",
+   "ok": true,
+   "detail": "{'maePlain': 40.26, 'maeZoomFit': 4.77}"
+  },
+  {
+   "name": "推拉生效 c24",
+   "ok": true,
+   "detail": "{'maePlain': 51.09, 'maeZoomFit': 6.91}"
+  }
+ ],
+ "elapsedSeconds": 16.2
+}
