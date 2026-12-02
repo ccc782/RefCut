@@ -1,0 +1,345 @@
+{
+ "total": 63,
+ "pass": 63,
+ "fail": 0,
+ "stats": {
+  "calls": 9,
+  "parseFail": 7,
+  "repaired": 2,
+  "failed": 5,
+  "byKind": {
+   "unit": {
+    "calls": 0,
+    "parseFail": 6,
+    "repaired": 2,
+    "failed": 4,
+    "call": 7
+   },
+   "understand.recall": {
+    "calls": 0,
+    "parseFail": 1,
+    "repaired": 0,
+    "failed": 1,
+    "call": 2
+   }
+  },
+  "call": 9
+ },
+ "cases": [
+  {
+   "name": "parse 空回复 → empty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "parse 纯文本 → not_json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "parse 正常对象",
+   "ok": true,
+   "detail": "({'a': 1}, '')"
+  },
+  {
+   "name": "parse 剥 markdown 围栏",
+   "ok": true,
+   "detail": "{'a': 2}"
+  },
+  {
+   "name": "parse 容忍尾逗号",
+   "ok": true,
+   "detail": "{'a': [1, 2], 'b': 3}"
+  },
+  {
+   "name": "parse 缺右括号 → bad_json",
+   "ok": true,
+   "detail": "bad_json"
+  },
+  {
+   "name": "pick 合法 → 无错",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "pick 非对象",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pick keep 非列表",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pick keep 为空",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pick 数量超候选",
+   "ok": true,
+   "detail": "['keep_too_many', 'dup_id:u1', 'dup_id:u1', 'dup_id:u1', 'dup_id:u1']"
+  },
+  {
+   "name": "pick 非法 id 只报错不替换",
+   "ok": true,
+   "detail": "['invalid_id:u9']"
+  },
+  {
+   "name": "pick 重复 id 报错",
+   "ok": true,
+   "detail": "['dup_id:u1']"
+  },
+  {
+   "name": "pick 角色白名单",
+   "ok": true,
+   "detail": "['bad_role:主角']"
+  },
+  {
+   "name": "pick hook 越界",
+   "ok": true,
+   "detail": "['hook_invalid']"
+  },
+  {
+   "name": "pick ending 越界",
+   "ok": true,
+   "detail": "['ending_invalid']"
+  },
+  {
+   "name": "window 合法",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "window 缺 events",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "window events 非列表",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "window 事件数上限",
+   "ok": true,
+   "detail": "['events_too_many']"
+  },
+  {
+   "name": "window 事件不是对象",
+   "ok": true,
+   "detail": "['event_not_object#1']"
+  },
+  {
+   "name": "window 摘要大面积为空",
+   "ok": true,
+   "detail": "['summary_empty_ratio']"
+  },
+  {
+   "name": "warning 时间不可解析",
+   "ok": true,
+   "detail": "['bad_t#0']"
+  },
+  {
+   "name": "warning 时间倒序",
+   "ok": true,
+   "detail": "['t_order#0']"
+  },
+  {
+   "name": "warning 时间越界",
+   "ok": true,
+   "detail": "['t_out#0']"
+  },
+  {
+   "name": "warning 置信度越界",
+   "ok": true,
+   "detail": "['conf_out#0']"
+  },
+  {
+   "name": "warning 置信度非数值",
+   "ok": true,
+   "detail": "['conf_bad#0']"
+  },
+  {
+   "name": "warning 事件类型不在白名单",
+   "ok": true,
+   "detail": "['type_unknown#0']"
+  },
+  {
+   "name": "warning 不影响结构校验",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recall 合法",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recall 缺 moments",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recall moments 非列表",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recall 块外引用不判错（由调用方过滤）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recall 数量上限",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ensure 一次成功 → ok",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "ensure 坏 JSON → 修复成功",
+   "ok": true,
+   "detail": "{'obj': {'keep': [{'id': 'u1'}], 'hook': 'u1'}, 'status': 'repaired', 'errors': [], 'repairAttempts': 1, 'repairedText': '{\"keep\":[{\"id\":\"u1\"}],\"hook\":\"u1\"}', 'seconds': 0.0}"
+  },
+  {
+   "name": "ensure 修复只请求一次",
+   "ok": true,
+   "detail": "{'n': 1}"
+  },
+  {
+   "name": "ensure 修复仍失败 → failed",
+   "ok": true,
+   "detail": "failed"
+  },
+  {
+   "name": "ensure 不无限重试",
+   "ok": true,
+   "detail": "{'n': 1}"
+  },
+  {
+   "name": "ensure 异常留档含 sha256",
+   "ok": true,
+   "detail": "259482f2dd53c63ceb9d5d30665709c33b0d8e201fc44dc966de6b45698e9462"
+  },
+  {
+   "name": "ensure 异常留档含 raw/status/finalUsed",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "name": "ensure 空回复 → empty 且不修复",
+   "ok": true,
+   "detail": "empty"
+  },
+  {
+   "name": "ensure allow_repair=False 不调模型",
+   "ok": true,
+   "detail": "{'n': 0}"
+  },
+  {
+   "name": "ensure 修复请求异常被吞",
+   "ok": true,
+   "detail": "['bad_json', 'repair_call_failed']"
+  },
+  {
+   "name": "ensure 结构非法触发修复",
+   "ok": true,
+   "detail": "repaired"
+  },
+  {
+   "name": "fit_budget 1.08 边界内不动",
+   "ok": true,
+   "detail": "(3, [])"
+  },
+  {
+   "name": "fit_budget 超 1.08 丢弃",
+   "ok": true,
+   "detail": "(700, [{'unitId': 'uX', 'eventId': 'e-uX', 'eventIds': ['e-uX'], 'groupId': 'g-uX', 'types': ['调侃'], 'type': '调侃', 'start': 300, 'end': 600, 'summary': 'suX', 'quotes': ['q'], 'importance': 0.6, 'value': {}}])"
+  },
+  {
+   "name": "fit_budget hook/ending 不动",
+   "ok": true,
+   "detail": "['uH', 'uE']"
+  },
+  {
+   "name": "fit_budget 只剩受保护段时不硬删",
+   "ok": true,
+   "detail": "['uH', 'uE']"
+  },
+  {
+   "name": "fit_budget 1.08 计算口径",
+   "ok": true,
+   "detail": "972.0000000000001"
+  },
+  {
+   "name": "build 返回 ok",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "budget 报告字段齐全",
+   "ok": true,
+   "detail": "['compressibleSeconds', 'deviationPct', 'dropped', 'final', 'hardLimit', 'mustKeepSeconds', 'overrunReason', 'predicted', 'target']"
+  },
+  {
+   "name": "budget hardLimit 用 1.08",
+   "ok": true,
+   "detail": "129.6"
+  },
+  {
+   "name": "budget final = 片段总时长",
+   "ok": true,
+   "detail": "(120.819, 3)"
+  },
+  {
+   "name": "单飞锁：同素材两次提交被串行化（不并发重复跑）",
+   "ok": true,
+   "detail": "[(1796198989.118629, 1796198990.3190675), (1796198990.3190675, 1796198991.5195727)]"
+  },
+  {
+   "name": "单飞锁：第二条标记 deduped",
+   "ok": true,
+   "detail": "[True, False]"
+  },
+  {
+   "name": "单飞锁：第二条等了第一条一整轮",
+   "ok": true,
+   "detail": "[2.47, 1.26]"
+  },
+  {
+   "name": "单飞锁：排队时长写进 performance",
+   "ok": true,
+   "detail": "[1.2, 0.0]"
+  },
+  {
+   "name": "_merge_people 忽略字符串项",
+   "ok": true,
+   "detail": "[{'desc': 'a', 'seat': '', 'count': 1, 'confidence': 0.5}]"
+  },
+  {
+   "name": "recall 接入 llmjson（正常）",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "recall 坏 JSON 不崩、记错误",
+   "ok": true,
+   "detail": "[{'block': 1, 'start': 0.0, 'end': 6.0, 'error': '解析失败（failed）', 'repairAttempts': 1}]"
+  },
+  {
+   "name": "recall 坏 JSON 落 llm_incidents.jsonl",
+   "ok": true,
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r103-k0rgyz5r\\r-bad\\llm_incidents.jsonl"
+  },
+  {
+   "name": "recall 留档含 kind=understand.recall",
+   "ok": true,
+   "detail": "failed"
+  }
+ ]
+}

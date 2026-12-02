@@ -1,0 +1,482 @@
+{
+ "schema": "refcut.edit-decision/1",
+ "planId": "p_e56ed1e4d35b",
+ "sourceId": "b78cbdde15fa",
+ "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "sourceName": "clip_talk_4min.mp4",
+ "sourceDuration": 245.659,
+ "targetDuration": 120.0,
+ "style": "variety",
+ "engine": "rules+llm",
+ "createdAt": "2026-12-02 15:29:59",
+ "summary": {
+  "segments": 5,
+  "duration": 129.139,
+  "target": 120.0,
+  "eventCount": 15,
+  "candidateCount": 7,
+  "unitsTotal": 7,
+  "lowConfidence": 0,
+  "recallCandidates": 0,
+  "poolSeconds": 193.5,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitKept": 7,
+  "explicitCut": 0,
+  "uncovered": 0,
+  "llmNote": "整体节奏从事实澄清开始，引入幽默缓解，进入高强度的互怼冲突，最后以调侃和收尾总结结束，逻辑连贯，时长充足。"
+ },
+ "coverage": {
+  "analyzedWindows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "pendingWindows": [],
+  "failedWindows": [],
+  "windowsTotal": 9,
+  "windowsAnalyzed": 9,
+  "allWindows": 9,
+  "skippedSilentWindows": [],
+  "coverageRatio": 1.0,
+  "coveredSeconds": 245.66,
+  "totalSeconds": 245.66,
+  "analyzedRanges": [
+   {
+    "start": 0.0,
+    "end": 245.66,
+    "seconds": 245.66
+   }
+  ],
+  "unprocessedRanges": [],
+  "partial": false,
+  "complete": true,
+  "reason": "",
+  "budgetLimited": false,
+  "note": "所有含语音的窗口都已分析",
+  "silentWindows": []
+ },
+ "analysisComplete": true,
+ "coverageLimited": false,
+ "candidatePool": {
+  "events": 15,
+  "units": 7,
+  "scored": 7,
+  "sentToLlm": 7,
+  "mode": "single",
+  "truncated": false
+ },
+ "segments": [
+  {
+   "segmentId": "s1",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e1",
+   "eventIds": [
+    "e1"
+   ],
+   "linkedEvents": [],
+   "groupId": "g1",
+   "sourceStart": 0.0,
+   "sourceEnd": 25.08,
+   "timelineStart": 0.0,
+   "timelineEnd": 25.08,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "开场",
+   "reason": "提供核心信息背景，解释售后流程，奠定事实基础",
+   "importance": 0.5,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本",
+     "然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱",
+     "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以"
+    ],
+    "visual": [
+     "画面00:01-00:08，右侧男子边说边做手势"
+    ],
+    "persons": [],
+    "who": [
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "arcRole": "提出问题",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.0,
+     "info": 0.9,
+     "narrative": 0.8,
+     "person": 0.5,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {}
+  },
+  {
+   "segmentId": "s2",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e3",
+   "eventIds": [
+    "e3"
+   ],
+   "linkedEvents": [],
+   "groupId": "g2",
+   "sourceStart": 25.36,
+   "sourceEnd": 31.12,
+   "timelineStart": 25.08,
+   "timelineEnd": 30.84,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "笑点",
+   "reason": "承接前文，通过‘两块钱’的梗制造轻松氛围，增加趣味性",
+   "importance": 0.64,
+   "confidence": 0.8,
+   "evidence": {
+    "quotes": [
+     "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对"
+    ],
+    "visual": [
+     "画面00:26，左侧男子明显张嘴大笑，表情愉悦"
+    ],
+    "persons": [
+     "P1"
+    ],
+    "who": [
+     "右侧戴眼镜男子",
+     "左侧黑衣短发男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.92,
+     "info": 0.25,
+     "narrative": 0.7,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "对不对两块也没刷对不对对对对",
+    "zoom": 1.0,
+    "sfx": "laugh"
+   }
+  },
+  {
+   "segmentId": "s3",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e9",
+   "eventIds": [
+    "e6",
+    "e8",
+    "e9",
+    "e10"
+   ],
+   "linkedEvents": [
+    "e6",
+    "e8",
+    "e10"
+   ],
+   "groupId": "g2",
+   "sourceStart": 119.68,
+   "sourceEnd": 161.84,
+   "timelineStart": 30.84,
+   "timelineEnd": 73.0,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "延续冲突主题，进一步质疑剧本论，维持张力",
+   "importance": 0.764,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "你问你到底是不是剧本",
+     "没有啊 我从此之中就只有他们售后",
+     "不那为啥是应该是呢"
+    ],
+    "visual": [
+     "01:38.75 左侧男子皱眉/眯眼表示质疑"
+    ],
+    "persons": [
+     "P1",
+     "P3"
+    ],
+    "who": [
+     "左侧黑衣短发男子",
+     "右侧黑衣戴眼镜男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.88,
+     "humor": 0.0,
+     "info": 0.658,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "deep",
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "你问你到底是不是剧本",
+    "zoom": 1.12,
+    "sfx": "hit"
+   }
+  },
+  {
+   "segmentId": "s4",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e13",
+   "eventIds": [
+    "e12",
+    "e13"
+   ],
+   "linkedEvents": [
+    "e12"
+   ],
+   "groupId": "g4",
+   "sourceStart": 189.52,
+   "sourceEnd": 213.16,
+   "timelineStart": 73.0,
+   "timelineEnd": 96.64,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "铺垫",
+   "reason": "承接改名话题，引入赔偿信息，为收尾做铺垫",
+   "importance": 0.669,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "你写的要求是针对对",
+     "第一退一赔三",
+     "再加停业整顿30天"
+    ],
+    "visual": [
+     "右侧男子（西装）表情严肃，依次口述各项要求，左手或右手有轻微手势辅助表达"
+    ],
+    "persons": [
+     "P3",
+     "P1"
+    ],
+    "who": [
+     "左侧短发男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.6,
+     "info": 0.867,
+     "narrative": 0.7,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "你写的要求是针对对",
+    "zoom": 1.0,
+    "sfx": ""
+   }
+  },
+  {
+   "segmentId": "s5",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e15",
+   "eventIds": [
+    "e14",
+    "e15"
+   ],
+   "linkedEvents": [
+    "e14"
+   ],
+   "groupId": "g5",
+   "sourceStart": 213.16,
+   "sourceEnd": 245.659,
+   "timelineStart": 96.64,
+   "timelineEnd": 129.139,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "收尾",
+   "reason": "总结过往冲突并道歉，给出身份定位，适合作为结尾",
+   "importance": 0.698,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "以前有不好的体验给你道个歉",
+     "我是店长",
+     "第一时间对接到我下来的时候"
+    ],
+    "visual": [
+     "右侧男子身体前倾"
+    ],
+    "persons": [
+     "P3",
+     "P1"
+    ],
+    "who": [
+     "右侧戴眼镜黑发男子"
+    ],
+    "emotionType": "紧张",
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.62,
+     "humor": 0.0,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "deep",
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "以前有不好的体验给你道个歉",
+    "zoom": 1.0,
+    "sfx": ""
+   }
+  }
+ ],
+ "budget": {
+  "target": 120.0,
+  "hardLimit": 129.6,
+  "predicted": 193.499,
+  "final": 129.139,
+  "deviationPct": 7.6,
+  "mustKeepSeconds": 57.579,
+  "compressibleSeconds": 135.92,
+  "dropped": [
+   {
+    "unitId": "u528931bc8f",
+    "type": "互怼",
+    "start": 50.0,
+    "end": 96.16,
+    "seconds": 46.16,
+    "importance": 0.932,
+    "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+   },
+   {
+    "unitId": "ub1683a89d3",
+    "type": "调侃",
+    "start": 170.56,
+    "end": 188.76,
+    "seconds": 18.2,
+    "importance": 0.681,
+    "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+   }
+  ],
+  "overrunReason": ""
+ },
+ "contract": {
+  "version": "refcut.cut-contract.v1",
+  "strict": true,
+  "candidates": 7,
+  "decided": 7,
+  "explicitKept": 7,
+  "explicitCut": 0,
+  "uncovered": [],
+  "uncoveredCount": 0,
+  "duplicateCount": 0,
+  "cutKinds": {},
+  "replacementCuts": 0,
+  "sourceOrder": [
+   "u492ddfa26c",
+   "uc7969f2e8c",
+   "u528931bc8f",
+   "u4f423341d7",
+   "ub1683a89d3",
+   "ue903e0f501",
+   "u7f6a97c78a"
+  ],
+  "llmUsed": true,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitlyCut": 0,
+  "cutRespected": true,
+  "finalSegments": 5,
+  "finalSeconds": 129.139
+ },
+ "cut": [],
+ "invalidEvents": [],
+ "warnings": [
+  "超预算丢弃 2 段"
+ ]
+}

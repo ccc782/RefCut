@@ -85,6 +85,19 @@ EVENT_TYPES = ["铺垫", "质疑", "互怼", "争论", "现场冲突", "转述�
                "情绪爆发", "回应", "结果", "其他"]
 # 旧缓存里可能还有泛化的「冲突」，读入时保留，输出前会被细化成现场/转述。
 LEGACY_EVENT_TYPES = ["冲突"]
+WINDOW_SCHEMA_HINT = (
+    '{"people":[{"seat":"left|center|right","look":"","clothes":"","do":"",'
+    '"emotion":"","confidence":0.0}],'
+    '"utterances":[{"u":0,"speaker":"","emotion":"","evidence":"","basis":"",'
+    '"confidence":0.0}],'
+    '"events":[{"type":"上面事件类型里的一个","t":["mm:ss","mm:ss"],"u":[0],'
+    '"who":[],"summary":"","context":"","quotes":[],"visual":[],'
+    '"confidence":0.0,"needs_context":false}],'
+    '"shots":[{"t":"mm:ss","what":""}],"uncertain":[]}')
+RECALL_SCHEMA_HINT = (
+    '{"moments":[{"u":[0,1],"type":"笑点|冲突|反转|情绪|观点|信息|其他",'
+    '"why":"为什么值得看","confidence":0.0,"context_dependency":false}],'
+    '"uncertain":[]}')
 
 EVENT_FORMS = ["现场", "转述", "引用", "玩笑", "单方"]
 EMOTION_TYPES = ["愤怒", "不满", "嘲讽", "调侃", "开心", "尴尬", "惊讶",
@@ -172,6 +185,27 @@ def _parse_obj(text):
         except Exception:  # noqa: BLE001
             continue
     return None
+
+
+def _llmjson():
+    try:
+        from core import llmjson as L
+    except Exception:  # noqa: BLE001
+        import llmjson as L
+    return L
+
+
+def _text_post(prompt, timeout=90):
+    """格式修复用的纯文本调用（不带图），失败返回 ok=False，不抛。"""
+    try:
+        r = _post(MODEL, prompt, timeout=timeout, max_tokens=2500,
+                  temperature=0)
+        return {"ok": bool((r.get("text") or "").strip()),
+                "text": r.get("text") or "", "model": r.get("model"),
+                "usage": r.get("usage") or {}, "seconds": r.get("seconds")}
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "text": "",
+                "error": "%s: %s" % (type(exc).__name__, str(exc)[:160])}
 
 
 # ---------------------------------------------------------------- 基础
@@ -798,6 +832,8 @@ def _merge_people(people):
     """同一窗里同一描述合并。"""
     out = []
     for p in people or []:
+        if not isinstance(p, dict):
+            continue
         desc = str(p.get("desc") or "").strip()
         if not desc or desc == "unknown":
             continue
@@ -1702,7 +1738,14 @@ def group_events(events):
             e["_group"] = gi
             e["_primary"] = primary is e
 
-    events.sort(key=lambda e: (e["start"], -e["end"], not e.get("_primary")))
+    # 起始/结束完全相同的两条事件，不能靠输入顺序决定谁先：加类型/摘要/
+    # 窗口号做稳定 tiebreaker，保证 workers=1/2/4 得到同样的 id 序列。
+    events.sort(key=lambda e: (round(float(e["start"]), 3),
+                               -round(float(e["end"]), 3),
+                               not e.get("_primary"),
+                               str(e.get("type") or ""),
+                               str(e.get("summary") or "")[:60],
+                               int(e.get("window") if e.get("window") is not None else -1)))
     for i, e in enumerate(events, 1):
         e["id"] = "e%d" % i
     for e in events:
@@ -1887,17 +1930,34 @@ def analyze_window(material, segs, w, out_dir, force=False, on_event=None):
     prompt = WINDOW_PROMPT.format(
         n=len(sheet["times"]), types=" / ".join(EVENT_TYPES), lines=ptext)
     r = _post_with_fallback(prompt, b64, on_event=on_event, timeout=300)
-    obj = _parse_obj(r.get("text")) if r.get("ok") else None
+    # 第103轮：解析失败不再直接作废这一窗 —— 先做一次「只修格式」的请求，
+    # 仍然不行才失败，并把原始响应按 sha256 写进 llm_incidents.jsonl。
+    L = _llmjson()
+    info = L.ensure(
+        r.get("text") or "", _text_post, kind="understand.window",
+        schema=WINDOW_SCHEMA_HINT,
+        validator=lambda o: L.validate_window(
+            o, w["start"], w["end"], EVENT_TYPES),
+        log_path=Path(out_dir) / "llm_incidents.jsonl",
+        label="w%04d" % w["index"],
+        allow_repair=bool(r.get("ok")))
+    obj = info.get("obj") if r.get("ok") else None
     if not obj:
-        return {"ok": False, "error": "解析失败",
+        return {"ok": False,
+                "error": "解析失败（%s）" % (info.get("status") or "parse_failed"),
                 "meta": {"index": w["index"], "start": w["start"],
                          "end": w["end"], "prompt": PROMPT_VERSION,
                          "model": MODEL, "transcript": fp,
+                         "repair": {"status": info.get("status"),
+                                    "attempts": info.get("repairAttempts")},
                          "errors": r.get("errors")}}
+    win_warn = L.window_warnings(obj, w["start"], w["end"], EVENT_TYPES)
 
     valid_u = {i for i, _ in lines}
     utt = []
     for row in obj.get("utterances") or []:
+        if not isinstance(row, dict):
+            continue
         try:
             ui = int(row.get("u"))
         except Exception:  # noqa: BLE001
@@ -1915,8 +1975,13 @@ def analyze_window(material, segs, w, out_dir, force=False, on_event=None):
 
     events = []
     for row in obj.get("events") or []:
+        if not isinstance(row, dict):
+            continue
         ids = []
-        for ui in row.get("u") or []:
+        u_refs = row.get("u")
+        if not isinstance(u_refs, list):
+            u_refs = [u_refs] if u_refs is not None else []
+        for ui in u_refs:
             try:
                 n = int(ui)
             except Exception:  # noqa: BLE001
@@ -1964,10 +2029,13 @@ def analyze_window(material, segs, w, out_dir, force=False, on_event=None):
             "transcript": fp,
             "sheet": sheet["path"],
             "analyzedAt": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "repair": {"status": info.get("status"),
+                       "attempts": info.get("repairAttempts"),
+                       "warnings": win_warn},
         },
         "people": _merge_people(obj.get("people")),
         "shots": [{"t": str(s.get("t") or ""), "what": str(s.get("what") or "")[:200]}
-                  for s in (obj.get("shots") or [])][:20],
+                  for s in (obj.get("shots") or []) if isinstance(s, dict)][:20],
         "utterances": utt,
         "events": events,
         "uncertain": [str(x)[:200] for x in (obj.get("uncertain") or [])][:10],
@@ -2543,10 +2611,20 @@ def recall_moments(material, segs, out_dir, force=False, on_event=None):
                 % (bi, len(blocks), _mmss(a), _mmss(b))})
             r = _post_with_fallback(prompt, None, timeout=240,
                                     max_tokens=3000, on_event=ev)
-            obj = _parse_obj(r.get("text")) if r.get("ok") else None
+            L = _llmjson()
+            info = L.ensure(
+                r.get("text") or "", _text_post, kind="understand.recall",
+                schema=RECALL_SCHEMA_HINT,
+                validator=lambda o: L.validate_recall(o, ids),
+                log_path=out_dir / "llm_incidents.jsonl",
+                label="b%03d" % bi, allow_repair=bool(r.get("ok")))
+            obj = info.get("obj") if r.get("ok") else None
             if not obj:
                 errors.append({"block": bi, "start": a, "end": b,
-                               "error": "; ".join(r.get("errors") or [])[:300]})
+                               "error": ("解析失败（%s）" % info.get("status"))
+                                        if r.get("ok") else
+                                        "; ".join(r.get("errors") or [])[:300],
+                               "repairAttempts": info.get("repairAttempts")})
                 continue
             old = {
                 "ok": True,
@@ -2556,6 +2634,8 @@ def recall_moments(material, segs, out_dir, force=False, on_event=None):
                          "usage": r.get("usage") or {},
                          "seconds": r.get("seconds"),
                          "start": a, "end": b, "block": bi,
+                         "repair": {"status": info.get("status"),
+                                    "attempts": info.get("repairAttempts")},
                          "at": time.strftime("%Y-%m-%d %H:%M:%S")},
                 "moments": [{
                     "u": [int(x) for x in (m.get("u") or [])
@@ -2874,9 +2954,58 @@ def _merge_events(events):
     return out
 
 
+_ANALYZE_LOCKS = {}
+_ANALYZE_GUARD = threading.Lock()
+
+
 def analyze(path, transcript=None, out_root=None, tier="auto",
             max_windows=None, deep=True, link=True, recall=True, force=False,
             on_event=None, progress=None, job_id=None):
+    """同一份素材同一时间只跑一条分析。
+
+    第103轮修的是「重复提交同一个任务」：界面上连点两次 AI 剪辑，会起两条
+    线程、把同一批窗口各花一次模型钱，两个结果互相覆盖。这里按 out_dir 加
+    单飞锁：第二条线程等第一条跑完，然后直接命中磁盘缓存（不再请求模型）。
+    """
+    if cancelling(job_id):
+        raise RuntimeError("任务已取消")
+    key = ""
+    try:
+        key = str(store_dir(material_info(
+            path, normalize_transcript(transcript)), out_root).resolve())
+    except Exception:  # noqa: BLE001
+        key = ""
+    if not key:
+        return _analyze_impl(path, transcript=transcript, out_root=out_root,
+                             tier=tier, max_windows=max_windows, deep=deep,
+                             link=link, recall=recall, force=force,
+                             on_event=on_event, progress=progress, job_id=job_id)
+    with _ANALYZE_GUARD:
+        ent = _ANALYZE_LOCKS.setdefault(
+            key, {"lock": threading.Lock(), "waiting": 0})
+    t0 = time.time()
+    with ent["lock"]:
+        waited = time.time() - t0
+        if cancelling(job_id):
+            raise RuntimeError("任务已取消")
+        if waited > 0.5 and progress:
+            try:
+                progress("另一个同素材任务正在跑，等它完成（不重复消耗模型）…")
+            except Exception:  # noqa: BLE001
+                pass
+        res = _analyze_impl(path, transcript=transcript, out_root=out_root,
+                            tier=tier, max_windows=max_windows, deep=deep,
+                            link=link, recall=recall, force=force,
+                            on_event=on_event, progress=progress, job_id=job_id)
+        perf = res.setdefault("performance", {})
+        perf["queueWaitSeconds"] = round(waited, 2)
+        perf["deduped"] = bool(waited > 0.5)
+        return res
+
+
+def _analyze_impl(path, transcript=None, out_root=None, tier="auto",
+                  max_windows=None, deep=True, link=True, recall=True,
+                  force=False, on_event=None, progress=None, job_id=None):
     """完整跑一遍，返回 understanding dict（同时落盘）。"""
     ev = on_event or (lambda e: None)
     pgr = progress or (lambda s: None)
@@ -3027,6 +3156,9 @@ def analyze(path, transcript=None, out_root=None, tier="auto",
                 for f in futs:
                     f.cancel()
                 raise
+    # 并发窗口的完成顺序不能影响最终事件 ID / 排序（第103轮）。
+    # as_completed 是按完成先后回调的，这里恢复成窗口序号顺序再合并。
+    win_results.sort(key=lambda wr: wr[0]["index"])
     win_seconds = round(time.perf_counter() - _t_win, 2)
 
     # 合并事件

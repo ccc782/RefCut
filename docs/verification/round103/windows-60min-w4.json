@@ -1,0 +1,1010 @@
+{
+ "files": 120,
+ "ok": 120,
+ "bad": [],
+ "repaired": [
+  {
+   "i": 81,
+   "ok": true,
+   "events": 1,
+   "repair": "repaired",
+   "err": ""
+  },
+  {
+   "i": 108,
+   "ok": true,
+   "events": 2,
+   "repair": "repaired",
+   "err": ""
+  }
+ ],
+ "coverage": {
+  "analyzedWindows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119
+  ],
+  "pendingWindows": [],
+  "failedWindows": [],
+  "windowsTotal": 120,
+  "windowsAnalyzed": 120,
+  "allWindows": 120,
+  "skippedSilentWindows": [],
+  "coverageRatio": 1.0,
+  "coveredSeconds": 3600.0,
+  "totalSeconds": 3600.0,
+  "analyzedRanges": [
+   {
+    "start": 0.0,
+    "end": 3600.0,
+    "seconds": 3600.0
+   }
+  ],
+  "unprocessedRanges": [],
+  "partial": false,
+  "complete": true,
+  "reason": "",
+  "budgetLimited": false,
+  "note": "所有含语音的窗口都已分析",
+  "silentWindows": []
+ },
+ "windows": [
+  {
+   "i": 0,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 1,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 2,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 3,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 4,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 5,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 6,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 7,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 8,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 9,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 10,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 11,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 12,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 13,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 14,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 15,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 16,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 17,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 18,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 19,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 20,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 21,
+   "ok": true,
+   "events": 3,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 22,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 23,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 24,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 25,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 26,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 27,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 28,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 29,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 30,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 31,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 32,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 33,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 34,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 35,
+   "ok": true,
+   "events": 3,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 36,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 37,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 38,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 39,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 40,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 41,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 42,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 43,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 44,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 45,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 46,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 47,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 48,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 49,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 50,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 51,
+   "ok": true,
+   "events": 3,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 52,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 53,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 54,
+   "ok": true,
+   "events": 3,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 55,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 56,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 57,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 58,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 59,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 60,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 61,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 62,
+   "ok": true,
+   "events": 3,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 63,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 64,
+   "ok": true,
+   "events": 4,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 65,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 66,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 67,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 68,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 69,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 70,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 71,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 72,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 73,
+   "ok": true,
+   "events": 3,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 74,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 75,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 76,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 77,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 78,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 79,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 80,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 81,
+   "ok": true,
+   "events": 1,
+   "repair": "repaired",
+   "err": ""
+  },
+  {
+   "i": 82,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 83,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 84,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 85,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 86,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 87,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 88,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 89,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 90,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 91,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 92,
+   "ok": true,
+   "events": 3,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 93,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 94,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 95,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 96,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 97,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 98,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 99,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 100,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 101,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 102,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 103,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 104,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 105,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 106,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 107,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 108,
+   "ok": true,
+   "events": 2,
+   "repair": "repaired",
+   "err": ""
+  },
+  {
+   "i": 109,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 110,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 111,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 112,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 113,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 114,
+   "ok": true,
+   "events": 3,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 115,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 116,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 117,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 118,
+   "ok": true,
+   "events": 1,
+   "repair": "ok",
+   "err": ""
+  },
+  {
+   "i": 119,
+   "ok": true,
+   "events": 2,
+   "repair": "ok",
+   "err": ""
+  }
+ ]
+}

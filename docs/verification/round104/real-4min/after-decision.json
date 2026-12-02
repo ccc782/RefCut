@@ -1,0 +1,319 @@
+{
+ "schema": "refcut.decision-record/1",
+ "planId": "p_abd7dad938fe",
+ "createdAt": "2026-12-02 15:37:06",
+ "source": {
+  "id": "b78cbdde15fa",
+  "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+  "name": "clip_talk_4min.mp4",
+  "duration": 245.659,
+  "size": 58219005,
+  "mtime": 1796097350.982
+ },
+ "understanding": {
+  "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\understanding.json",
+  "sha256": "7ba21e5772cd7df048ad3ca3b5425c2544832646442f32a5a278e7bcdd06c58e",
+  "events": 15,
+  "windows": 9,
+  "analysisComplete": true,
+  "coverageRatio": 1.0
+ },
+ "params": {
+  "target": 120.0,
+  "style": "variety",
+  "extra": "",
+  "use_llm": true,
+  "model": "ag/agnes-3.0-flash",
+  "seed": 102,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "orderPolicy": "chronological; variety/punchy: hook-first+ending-last"
+ },
+ "candidates": [
+  {
+   "order": 1,
+   "unitId": "u492ddfa26c",
+   "eventId": "e1",
+   "start": 0.0,
+   "end": 25.08,
+   "type": "解释",
+   "importance": 0.5,
+   "stage": "window"
+  },
+  {
+   "order": 2,
+   "unitId": "uc7969f2e8c",
+   "eventId": "e3",
+   "start": 25.36,
+   "end": 31.12,
+   "type": "调侃",
+   "importance": 0.6399,
+   "stage": "window"
+  },
+  {
+   "order": 3,
+   "unitId": "u528931bc8f",
+   "eventId": "e5",
+   "start": 50.0,
+   "end": 96.16,
+   "type": "互怼",
+   "importance": 0.9317,
+   "stage": "window"
+  },
+  {
+   "order": 4,
+   "unitId": "u4f423341d7",
+   "eventId": "e9",
+   "start": 119.68,
+   "end": 161.84,
+   "type": "互怼",
+   "importance": 0.7641,
+   "stage": "window"
+  },
+  {
+   "order": 5,
+   "unitId": "ub1683a89d3",
+   "eventId": "e11",
+   "start": 170.56,
+   "end": 188.76,
+   "type": "调侃",
+   "importance": 0.6808,
+   "stage": "window"
+  },
+  {
+   "order": 6,
+   "unitId": "ue903e0f501",
+   "eventId": "e13",
+   "start": 189.52,
+   "end": 213.16,
+   "type": "调侃",
+   "importance": 0.6693,
+   "stage": "window"
+  },
+  {
+   "order": 7,
+   "unitId": "u7f6a97c78a",
+   "eventId": "e15",
+   "start": 213.16,
+   "end": 245.659,
+   "type": "转述冲突",
+   "importance": 0.6979,
+   "stage": "window"
+  }
+ ],
+ "llm": {
+  "used": true,
+  "model": "ag/agnes-3.0-flash",
+  "params": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "seed": 102
+  },
+  "calls": {
+   "single": {
+    "key": "single",
+    "label": "",
+    "candidates": 7,
+    "target": 120,
+    "promptSha1": "92ccaf4e0a88792a",
+    "promptChars": 2029,
+    "replayed": false,
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 525,
+     "prompt_tokens": 1393,
+     "total_tokens": 1918,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "params": {
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "seed": 102,
+     "max_tokens": 4000,
+     "model": "ag/agnes-3.0-flash"
+    },
+    "seconds": 2.63,
+    "error": "",
+    "raw": "{\n  \"keep\": [\n    {\n      \"id\": \"u492ddfa26c\",\n      \"role\": \"开场\",\n      \"reason\": \"核心信息点，澄清“剧本”误解，确立售后事实，作为钩子\"\n    },\n    {\n      \"id\": \"uc7969f2e8c\",\n      \"role\": \"笑点\",\n      \"reason\": \"紧接开场，用“两块钱”强化笑点，轻松过渡\"\n    },\n    {\n      \"id\": \"u528931bc8f\",\n      \"role\": \"冲突\",\n      \"reason\": \"主要冲突段落，连珠炮式质疑，高重要度，提供节奏变化\"\n    },\n    {\n      \"id\": \"ub1683a89d3\",\n      \"role\": \"反转\",\n      \"reason\": \"进一步互怼，巩固“非剧本”的主题，保持互动张力\"\n    },\n    {\n      \"id\": \"u7f6a97c78a\",\n      \"role\": \"收尾\",\n      \"reason\": \"以道歉和身份亮明结尾，提供情感落点和信息闭环\"\n    }\n  ],\n  \"cut\": [\n    {\n      \"id\": \"u4f423341d7\",\n      \"reason\": \"与u528931bc8f和ub1683a89d3的主题重叠（质疑剧本），且重要度较低，节奏上显得拖沓\",\n      \"kind\": \"duplicate\"\n    },\n    {\n      \"id\": \"ue903e0f501\",\n      \"reason\": \"与ub1683a89d3内容相似，都是关于名字的调侃，避免重复，保持紧凑\",\n      \"kind\": \"duplicate\"\n    }\n  ],\n  \"hook\": \"u492ddfa26c\",\n  \"ending\": \"u7f6a97c78a\",\n  \"notes\": \"总时长约127.1秒，符合120秒目标及±15%范围。节奏从信息澄清->笑点->高冲突->再次互怼->情感收尾，紧凑且连贯。删除了低价值的重复内容。\"\n}",
+    "rawSha1": "d93e7ef26d2cd1c7",
+    "parsed": true,
+    "repair": {
+     "status": "ok",
+     "errors": [],
+     "attempts": 0
+    },
+    "contractErrors": [],
+    "normalized": {
+     "keep": [
+      {
+       "id": "u492ddfa26c",
+       "role": "开场",
+       "reason": "核心信息点，澄清“剧本”误解，确立售后事实，作为钩子"
+      },
+      {
+       "id": "uc7969f2e8c",
+       "role": "笑点",
+       "reason": "紧接开场，用“两块钱”强化笑点，轻松过渡"
+      },
+      {
+       "id": "u528931bc8f",
+       "role": "冲突",
+       "reason": "主要冲突段落，连珠炮式质疑，高重要度，提供节奏变化"
+      },
+      {
+       "id": "ub1683a89d3",
+       "role": "反转",
+       "reason": "进一步互怼，巩固“非剧本”的主题，保持互动张力"
+      },
+      {
+       "id": "u7f6a97c78a",
+       "role": "收尾",
+       "reason": "以道歉和身份亮明结尾，提供情感落点和信息闭环"
+      }
+     ],
+     "cut": [
+      {
+       "id": "u4f423341d7",
+       "kind": "duplicate",
+       "reason": "与u528931bc8f和ub1683a89d3的主题重叠（质疑剧本），且重要度较低，节奏上显得拖沓"
+      },
+      {
+       "id": "ue903e0f501",
+       "kind": "duplicate",
+       "reason": "与ub1683a89d3内容相似，都是关于名字的调侃，避免重复，保持紧凑"
+      }
+     ],
+     "hook": "u492ddfa26c",
+     "ending": "u7f6a97c78a",
+     "notes": "总时长约127.1秒，符合120秒目标及±15%范围。节奏从信息澄清->笑点->高冲突->再次互怼->情感收尾，紧凑且连贯。删除了低价值的重复内容。",
+     "contract": {
+      "version": "refcut.cut-contract.v1",
+      "strict": true,
+      "candidates": 7,
+      "decided": 7,
+      "explicitKept": 5,
+      "explicitCut": 2,
+      "keepSeconds": 127.699,
+      "uncovered": [],
+      "uncoveredCount": 0,
+      "duplicateCount": 0,
+      "cutKinds": {
+       "duplicate": 2
+      },
+      "replacementCuts": 0,
+      "sourceOrder": [
+       "u492ddfa26c",
+       "uc7969f2e8c",
+       "u528931bc8f",
+       "ub1683a89d3",
+       "u7f6a97c78a"
+      ],
+      "errors": [],
+      "violations": 0
+     },
+     "idMapping": "exact"
+    }
+   }
+  }
+ },
+ "selection": {
+  "chosen": [
+   "u492ddfa26c",
+   "uc7969f2e8c",
+   "u528931bc8f",
+   "ub1683a89d3",
+   "u7f6a97c78a"
+  ],
+  "keepRoles": {
+   "u492ddfa26c": "",
+   "uc7969f2e8c": "",
+   "u528931bc8f": "",
+   "ub1683a89d3": "",
+   "u7f6a97c78a": ""
+  },
+  "autoFilled": [],
+  "autoFillReason": "",
+  "dropped": [],
+  "notChosen": [
+   {
+    "unitId": "u4f423341d7",
+    "eventId": "e9",
+    "start": 119.68,
+    "end": 161.84,
+    "type": "互怼",
+    "importance": 0.7641,
+    "reason": "模型未选"
+   },
+   {
+    "unitId": "ue903e0f501",
+    "eventId": "e13",
+    "start": 189.52,
+    "end": 213.16,
+    "type": "调侃",
+    "importance": 0.6693,
+    "reason": "模型未选"
+   }
+  ]
+ },
+ "timeline": [
+  {
+   "segmentId": "s1",
+   "eventId": "e1",
+   "sourceStart": 0.0,
+   "sourceEnd": 25.08,
+   "timelineStart": 0.0,
+   "timelineEnd": 25.08,
+   "role": "开场"
+  },
+  {
+   "segmentId": "s2",
+   "eventId": "e3",
+   "sourceStart": 25.36,
+   "sourceEnd": 31.12,
+   "timelineStart": 25.08,
+   "timelineEnd": 30.84,
+   "role": "笑点"
+  },
+  {
+   "segmentId": "s3",
+   "eventId": "e5",
+   "sourceStart": 50.0,
+   "sourceEnd": 96.16,
+   "timelineStart": 30.84,
+   "timelineEnd": 77.0,
+   "role": "冲突"
+  },
+  {
+   "segmentId": "s4",
+   "eventId": "e11",
+   "sourceStart": 170.56,
+   "sourceEnd": 188.76,
+   "timelineStart": 77.0,
+   "timelineEnd": 95.2,
+   "role": "反转"
+  },
+  {
+   "segmentId": "s5",
+   "eventId": "e15",
+   "sourceStart": 213.16,
+   "sourceEnd": 245.659,
+   "timelineStart": 95.2,
+   "timelineEnd": 127.699,
+   "role": "收尾"
+  }
+ ],
+ "result": {
+  "fingerprint": "bc79e90ac039fbfd82e8e5c9073f61287631ae05",
+  "segments": 5,
+  "duration": 127.699
+ },
+ "elapsedSeconds": 2.89,
+ "replay": {
+  "how": "replay(record) 用 llm.calls 里的原始响应重算，不请求模型；指纹一致才算可复现。",
+  "llmKeys": [
+   "single"
+  ]
+ }
+}

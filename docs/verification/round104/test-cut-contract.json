@@ -1,0 +1,147 @@
+{
+ "total": 28,
+ "passed": 28,
+ "failed": 0,
+ "rows": [
+  {
+   "name": "合法全量决定 → 0 错误",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "漏一个候选 → uncovered",
+   "ok": true,
+   "detail": "['uncovered:1:u4']"
+  },
+  {
+   "name": "同一 id 同时 keep/cut → dup",
+   "ok": true,
+   "detail": "['dup_id:u3']"
+  },
+  {
+   "name": "非法 id → keep_invalid_id",
+   "ok": true,
+   "detail": "['keep_invalid_id:u99']"
+  },
+  {
+   "name": "未知 kind → bad_kind",
+   "ok": true,
+   "detail": "['bad_kind:不重要', 'uncovered:1:u2']"
+  },
+  {
+   "name": "repeat 缺替代 → replacement_missing",
+   "ok": true,
+   "detail": "['replacement_missing:u4']"
+  },
+  {
+   "name": "替代指向被删 id → replacement_not_kept",
+   "ok": true,
+   "detail": "['replacement_not_kept:u4']"
+  },
+  {
+   "name": "非 repeat 带替代 → replacement_unexpected",
+   "ok": true,
+   "detail": "['replacement_unexpected:u2']"
+  },
+  {
+   "name": "ending 被删 → ending_not_kept",
+   "ok": true,
+   "detail": "['ending_not_kept']"
+  },
+  {
+   "name": "keep 为空 → keep_empty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "宽松模式允许漏项（旧记录重放）",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "normalize 统计 keep/cut",
+   "ok": true,
+   "detail": "{'version': 'refcut.cut-contract.v1', 'strict': True, 'candidates': 5, 'decided': 5, 'explicitKept': 3, 'explicitCut': 2, 'keepSeconds': 24.0, 'uncovered': [], 'uncoveredCount': 0, 'duplicateCount': 0, 'cutKinds': {'low_value': 1, 'repeat': 1}, 'replacementCuts': 1, 'sourceOrder': ['u1', 'u3', 'u5']"
+  },
+  {
+   "name": "normalize 统计 cutKinds",
+   "ok": true,
+   "detail": "{'low_value': 1, 'repeat': 1}"
+  },
+  {
+   "name": "normalize 保留替代关系",
+   "ok": true,
+   "detail": "{'id': 'u4', 'kind': 'repeat', 'reason': 'repeat of u3', 'replacementUnits': ['u3']}"
+  },
+  {
+   "name": "未验证的 repeat 降为 other（不伪造重复）",
+   "ok": true,
+   "detail": "{'id': 'u4', 'kind': 'other', 'reason': 'repeat of u3'}"
+  },
+  {
+   "name": "index id 解析 + 全量契约",
+   "ok": true,
+   "detail": "{'version': 'refcut.cut-contract.v1', 'strict': True, 'candidates': 5, 'decided': 5, 'explicitKept': 3, 'explicitCut': 2, 'keepSeconds': 24.0, 'uncovered': [], 'uncoveredCount': 0, 'duplicateCount': 0, 'cutKinds': {'low_value': 1, 'duplicate': 1}, 'replacementCuts': 0, 'sourceOrder': ['u1', 'u3', 'u"
+  },
+  {
+   "name": "index 映射留档",
+   "ok": true,
+   "detail": "index0"
+  },
+  {
+   "name": "autoFilled 不补回显式 cut",
+   "ok": true,
+   "detail": "['u3']"
+  },
+  {
+   "name": "cut 归一保留 id + eventId（build 不再 KeyError）",
+   "ok": true,
+   "detail": "[{'id': 'u2', 'eventId': 'e2', 'start': 10.0, 'end': 18.0, 'kind': 'low_value', 'replaceWith': '', 'reason': 'x'}, {'id': 'u4', 'eventId': 'e4', 'start': 30.0, 'end': 38.0, 'kind': 'repeat', 'replaceWith': 'u3', 'reason': 'y'}]"
+  },
+  {
+   "name": "cut 归一保留 kind / replaceWith",
+   "ok": true,
+   "detail": "{'id': 'u4', 'eventId': 'e4', 'start': 30.0, 'end': 38.0, 'kind': 'repeat', 'replaceWith': 'u3', 'reason': 'y'}"
+  },
+  {
+   "name": "严格契约漏项：仍返回取舍结果（不整块丢弃）",
+   "ok": true,
+   "detail": "[{'id': 'u1', 'role': '开场', 'reason': ''}, {'id': 'u2', 'role': '冲突', 'reason': ''}]"
+  },
+  {
+   "name": "严格契约漏项：uncovered 如实进 contract.errors",
+   "ok": true,
+   "detail": "['uncovered:3:u3,u4,u5']"
+  },
+  {
+   "name": "严格契约漏项：未覆盖候选没有被当成 cut",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "提示词带上真实目标时长（不是 %d 占位）",
+   "ok": true,
+   "detail": "你是直播/综艺切片剪辑师。目标成片 30 秒，风格：variety。\n下面是已经理解过的事件候选（id | 类型 | 原片时间 | 重要度 | 摘要 | 原话）"
+  },
+  {
+   "name": "提示词带上风格和预算硬上限",
+   "ok": true,
+   "detail": "你是直播/综艺切片剪辑师。目标成片 30 秒，风格：variety。\n下面是已经理解过的事件候选（id | 类型 | 原片时间 | 重要度 | 摘要 | 原话）。\n请只从候选里选，输出 JSON，不要解释、不要 markdown：\n{\"ke"
+  },
+  {
+   "name": "keep/cut 冲突：keep 优先，cut 里不留同一个 id",
+   "ok": true,
+   "detail": "[{'id': 'u3', 'kind': 'other', 'reason': 'bad kind'}]"
+  },
+  {
+   "name": "keep/cut 冲突：dup_id 如实留档",
+   "ok": true,
+   "detail": "['dup_id:u2', 'bad_kind:不重要', 'uncovered:3:u3,u4,u5']"
+  },
+  {
+   "name": "未知 kind：降级 other 并留 bad_kind",
+   "ok": true,
+   "detail": "([{'id': 'u3', 'kind': 'other', 'reason': 'bad kind'}], ['dup_id:u2', 'bad_kind:不重要', 'uncovered:3:u3,u4,u5'])"
+  }
+ ]
+}

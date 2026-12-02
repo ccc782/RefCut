@@ -1,0 +1,148 @@
+{
+ "schema": "refcut.round103.preview-export/1",
+ "createdAt": "2026-12-02 15:07:16",
+ "project": "C:\\CLuda\\RefCut\\docs\\verification\\round103\\preview-export\\preview-export.refcut",
+ "duration": 106.52,
+ "previewSeconds": 7.6,
+ "exportSeconds": 7.1,
+ "preview": {
+  "size": 17257532,
+  "probe": {
+   "duration": 106.533,
+   "width": 960,
+   "height": 540,
+   "fps": 30.0,
+   "hasAudio": true
+  }
+ },
+ "export": {
+  "size": 44523398,
+  "probe": {
+   "duration": 106.533,
+   "width": 960,
+   "height": 540,
+   "fps": 30.0,
+   "hasAudio": true
+  }
+ },
+ "frames": [
+  {
+   "t": 15.98,
+   "ssim": 0.967309,
+   "mad": 1.87,
+   "prevLum": 113.3,
+   "expLum": 113.2
+  },
+  {
+   "t": 53.26,
+   "ssim": 0.957436,
+   "mad": 2.04,
+   "prevLum": 120.4,
+   "expLum": 120.3
+  },
+  {
+   "t": 105.52,
+   "ssim": 0.957108,
+   "mad": 2.04,
+   "prevLum": 104.3,
+   "expLum": 104.0
+  }
+ ],
+ "blackFrames": [],
+ "exportFrameVsPreview": [
+  {
+   "t": 15.98,
+   "ssim": 0.267429,
+   "mad": 65.1
+  },
+  {
+   "t": 53.26,
+   "ssim": 0.26648,
+   "mad": 66.17
+  },
+  {
+   "t": 105.52,
+   "ssim": 0.943157,
+   "mad": 2.34
+  }
+ ],
+ "exportFrameWorstSsim": 0.26648,
+ "note": "export_frame 只取最上层视频原始帧，不含字幕/花字/推拉/转场；它与播放器预览（整条 preview.mp4）不是同一条链路。",
+ "results": [
+  {
+   "name": "有真实理解结果",
+   "ok": true,
+   "detail": "clip_talk_4min.mp4"
+  },
+  {
+   "name": "生成方案",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "方案落地到多轨工程",
+   "ok": true,
+   "detail": "{'ok': True, 'planId': 'p_e82c14078b4e', 'applied': 3, 'punchIns': 2, 'captions': 3, 'tracks': ['T1', 'V1', 'V2'], 'duration': 106.52, 'warnings': ['2 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+  },
+  {
+   "name": "工程保存",
+   "ok": true,
+   "detail": "C:\\CLuda\\RefCut\\docs\\verification\\round103\\preview-export\\preview-export.refcut"
+  },
+  {
+   "name": "工程有 V1/V2/字幕轨",
+   "ok": true,
+   "detail": "{'V1': 3, 'V2': 2, 'T1': 3}"
+  },
+  {
+   "name": "预览生成",
+   "ok": true,
+   "detail": "7.6s 16.5MB"
+  },
+  {
+   "name": "导出生成",
+   "ok": true,
+   "detail": "7.1s 42.5MB"
+  },
+  {
+   "name": "预览/导出时长一致",
+   "ok": true,
+   "detail": "(106.533, 106.533)"
+  },
+  {
+   "name": "导出分辨率=请求值",
+   "ok": true,
+   "detail": "(960, 540)"
+  },
+  {
+   "name": "导出帧率=工程帧率",
+   "ok": true,
+   "detail": "(30.0, 30.0)"
+  },
+  {
+   "name": "三个时间点都能抽帧",
+   "ok": true,
+   "detail": "[{'t': 15.98, 'ssim': 0.967309, 'mad': 1.87, 'prevLum': 113.3, 'expLum': 113.2}, {'t': 53.26, 'ssim': 0.957436, 'mad': 2.04, 'prevLum': 120.4, 'expLum': 120.3}, {'t': 105.52, 'ssim': 0.957108, 'mad': 2.04, 'prevLum': 104.3, 'expLum': 104.0}]"
+  },
+  {
+   "name": "预览 vs 导出 SSIM ≥ 0.90（同构图，仅编码差异）",
+   "ok": true,
+   "detail": "[(15.98, 0.967309), (53.26, 0.957436), (105.52, 0.957108)]"
+  },
+  {
+   "name": "预览 vs 导出平均像素差 ≤ 12",
+   "ok": true,
+   "detail": "[(15.98, 1.87), (53.26, 2.04), (105.52, 2.04)]"
+  },
+  {
+   "name": "导出没有黑帧",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "export_frame 抽到了帧（工具可用）",
+   "ok": true,
+   "detail": "[{'t': 15.98, 'ssim': 0.267429, 'mad': 65.1}, {'t': 53.26, 'ssim': 0.26648, 'mad': 66.17}, {'t': 105.52, 'ssim': 0.943157, 'mad': 2.34}]"
+  }
+ ]
+}

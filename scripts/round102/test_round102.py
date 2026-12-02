@@ -50,19 +50,23 @@ def test_resolve_id():
 
 
 def test_normalize():
-    units = [unit("uAAA", 0, 5), unit("uBBB", 6, 9), unit("uCCC", 10, 20)]
+    units = [unit("uAAA", 0, 5), unit("uBBB", 6, 9), unit("uCCC", 10, 20),
+             unit("uDDD", 21, 25)]
     data = {"keep": [{"id": "uBBB", "role": "冲突", "reason": "r1"},
                      {"id": "uBBB", "role": "笑点", "reason": "dup"},
                      {"id": "0"},
                      {"id": "不存在", "role": "冲突"},
                      {"id": "uCCC", "role": "不存在的角色"}],
-            "cut": [{"id": "uCCC"}, "uAAA"],
+            # 第104轮契约：keep 与 cut 互斥，同一 id 同时出现时 keep 优先；
+            # 这里保留 uCCC/uAAA 的冲突样例，用 uDDD 验证 cut 的归一化。
+            "cut": [{"id": "uCCC"}, "uAAA", {"id": "uDDD"}, "uDDD"],
             "hook": "uBBB", "ending": "99", "notes": "n"}
     p = decide._normalize_pick(data, units)
     check("keep 去重保序", [r["id"] for r in p["keep"]] == ["uBBB", "uAAA", "uCCC"],
           [r["id"] for r in p["keep"]])
     check("角色白名单过滤", p["keep"][2]["role"] == "", p["keep"][2]["role"])
-    check("cut 归一", [c["id"] for c in p["cut"]] == ["uCCC", "uAAA"],
+    check("cut 归一（互斥 keep 优先，去重去非法）",
+          [c["id"] for c in p["cut"]] == ["uDDD"],
           [c["id"] for c in p["cut"]])
     check("hook 归一", p["hook"] == "uBBB", p["hook"])
     check("非法 ending 置空", p["ending"] == "", p["ending"])

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RefCut 第103轮 · 综艺剪辑质量人工评审</title>
+<style>
+:root{--bg:#101216;--panel:#171a21;--line:#262b36;--text:#e8ebf2;--dim:#98a1b3;--ok:#3ecf8e;--warn:#e0b341;--bad:#e05b5b;--acc:#5b8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:16px;margin:0;font-weight:600}
+.muted{color:var(--dim)}
+.bar{height:6px;background:#222732;border-radius:3px;width:180px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--acc);width:0}
+button{background:#222833;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+button:hover{border-color:#3a4457}
+button.primary{background:var(--acc);border-color:var(--acc);color:#08101f;font-weight:600}
+main{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 60px)}
+nav{border-right:1px solid var(--line);padding:12px;overflow:auto;max-height:calc(100vh - 61px);position:sticky;top:61px}
+.item{padding:8px 10px;border-radius:6px;cursor:pointer;border:1px solid transparent;margin-bottom:6px}
+.item:hover{background:#1b2029}
+.item.on{background:#1d2534;border-color:#31405c}
+.item .id{font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;border:1px solid var(--line);color:var(--dim);margin-left:4px}
+.tag.keep{color:var(--ok);border-color:#245c45}
+.tag.drop{color:var(--warn);border-color:#5c4a1f}
+section{padding:16px 20px}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vwrap{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
+.vwrap h3{margin:0 0 6px;font-size:12px;color:var(--dim);font-weight:500}
+video{width:100%;background:#000;border-radius:4px;max-height:320px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.card b{color:#c9d3e6;font-weight:600}
+.dim{display:grid;grid-template-columns:110px 1fr 210px;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #1d222c}
+.dim .name{font-weight:600}
+.dim .hint{font-size:11px;color:var(--dim)}
+.scores{display:flex;gap:6px}
+.scores button{width:36px;padding:4px 0;text-align:center}
+.scores button.on{background:var(--acc);color:#08101f;border-color:var(--acc);font-weight:700}
+.states{display:flex;gap:6px}
+.states button{padding:4px 8px;font-size:12px}
+.states button.on{background:#3a2b2b;border-color:var(--bad);color:#ffd9d9}
+input.note{width:100%;background:#12151b;border:1px solid var(--line);color:var(--text);border-radius:5px;padding:5px 8px;font:inherit;font-size:12px}
+textarea{width:100%;min-height:60px;background:#12151b;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:8px;font:inherit}
+.foot{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.err{background:#3a1d1d;border:1px solid #6b2b2b;padding:12px;border-radius:8px}
+</style></head>
+<body>
+<header>
+  <h1>RefCut 第103轮 · 综艺剪辑质量人工评审</h1>
+  <span class="muted" id="prog">0 / 0</span>
+  <div class="bar"><i id="bar"></i></div>
+  <span class="muted" id="saved">未保存</span>
+  <button id="export" class="primary">导出 human-review.json</button>
+  <button id="reset">清空本机进度</button>
+</header>
+<main>
+  <nav id="list"></nav>
+  <section>
+    <div id="title" style="font-size:15px;font-weight:600;margin-bottom:8px"></div>
+    <div class="videos">
+      <div class="vwrap"><h3>原片（含上下文）</h3><video id="vOrig" controls preload="metadata"></video></div>
+      <div class="vwrap"><h3 id="cutLabel">RefCut 保留范围</h3><video id="vCut" controls preload="metadata"></video></div>
+    </div>
+    <div class="meta">
+      <div class="card"><b>时间范围</b><div id="mTime"></div></div>
+      <div class="card"><b>事件类型</b><div id="mType"></div></div>
+      <div class="card"><b>涉及人物</b><div id="mPeople"></div></div>
+      <div class="card"><b>AI 认为发生了什么</b><div id="mSum"></div></div>
+      <div class="card"><b>AI 保留理由</b><div id="mReason"></div></div>
+      <div class="card"><b>相邻内容（AI 是否保留）</b><div id="mAdj"></div></div>
+      <div class="card"><b>是否依赖上下文</b><div id="mCtx"></div></div>
+      <div class="card"><b>判断</b><div id="mKept"></div></div>
+    </div>
+    <div id="dims"></div>
+    <div style="margin-top:12px">
+      <div class="muted" style="margin-bottom:4px">整段备注</div>
+      <textarea id="overall" placeholder="这一段的整体问题、具体时间点、是否愿意继续看…"></textarea>
+    </div>
+    <div class="foot">
+      <button id="prev">← 上一段</button>
+      <button id="next">下一段 →</button>
+      <span class="muted">评分会立即保存在本机浏览器；导出的 JSON 才是交付物。</span>
+    </div>
+  </section>
+</main>
+<script>
+const DATA = [{"id": "4min-01", "material": "4min", "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4", "unitId": "u528931bc8f", "eventIds": ["e4", "e2", "e5", "e7"], "start": 50.0, "end": 96.16, "seconds": 46.16, "type": "互怼", "types": ["解释", "转述冲突", "互怼", "调侃"], "category": "conflict", "summary": "戴眼镜男子针对左侧男子是否配合“水虎电竞”做剧本进行带笑式的连珠炮式质疑，左侧男子在笑中否认并反问“塞钱”的假设，双方处于轻松调侃的对峙中。", "quotes": ["我订单了 所以这才是导致我来售后的原因", "就是6500个钻石吗", "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛"], "people": ["右侧戴眼镜男子", "左侧黑衣男子"], "personIds": ["P1", "P3"], "emotion": "调侃", "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳", "arcRole": "冲突", "needsContext": false, "confidence": 0.95, "aiKept": true, "planId": "p_799ad2b7d21f", "planRole": "互动", "aiReason": "左侧男子笑着讲述自己为'东哥'澄清的过程，调侃称不用钱也能上桌，结果发现钱没到账，气氛轻松有趣。", "cutStart": 21.25, "cutEnd": 26.25, "cutSeconds": 5.0, "adjacent": {"before": [{"start": 0.0, "end": 25.08, "type": "解释", "kept": false, "summary": "右侧男子针对“水谷电竞全是剧本”的说法进行反驳，并详细澄清了售后的流程，说明不需"}], "after": []}, "files": {"orig": "media/orig-4min-01.mp4", "cut": "media/cut-4min-01.mp4"}}, {"id": "4min-02", "material": "4min", "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4", "unitId": "u492ddfa26c", "eventIds": ["e1"], "start": 0.0, "end": 25.08, "seconds": 25.08, "type": "解释", "types": ["解释"], "category": "info", "summary": "右侧男子针对“水谷电竞全是剧本”的说法进行反驳，并详细澄清了售后的流程，说明不需要刷礼物就能上卖，并举例称自己只花了2块钱", "quotes": ["那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本", "然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱", "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以"], "people": ["右侧戴眼镜男子"], "personIds": [], "emotion": "unknown", "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳", "arcRole": "提出问题", "needsContext": true, "confidence": 0.9, "aiKept": false, "planId": "p_799ad2b7d21f", "planRole": "", "aiReason": "", "cutStart": null, "cutEnd": null, "cutSeconds": null, "adjacent": {"before": [], "after": [{"start": 50.0, "end": 96.16, "type": "互怼", "kept": true, "summary": "戴眼镜男子针对左侧男子是否配合“水虎电竞”做剧本进行带笑式的连珠炮式质疑，左侧男"}]}, "files": {"orig": "media/orig-4min-02.mp4", "cut": null}}, {"id": "20min-01", "material": "20min", "sourcePath": "C:\\RefCutTest\\v20.mp4", "unitId": "u4fec134e2f", "eventIds": ["e3"], "start": 15.2, "end": 34.6, "seconds": 19.4, "type": "解释", "types": ["解释"], "category": "info", "summary": "右侧男子开始详细复盘他在水浒电竞下单的具体过程和订单数据。", "quotes": ["那我先讲一下事情经过吧", "订单是一共打了32吧", "那我先讲一下事情经过吧 就是前几天我在这个水浒电竞下了一单小巨人"], "people": ["右侧戴眼镜男子"], "personIds": ["P1"], "emotion": "unknown", "thread": "", "arcRole": "回应", "needsContext": false, "confidence": 0.9, "aiKept": true, "planId": "p_b96dd568d477", "planRole": "信息", "aiReason": "右侧男子开始详细复盘他在水浒电竞下单的具体过程和订单数据。", "cutStart": 15.2, "cutEnd": 34.6, "cutSeconds": 19.4, "adjacent": {"before": [], "after": []}, "files": {"orig": "media/orig-20min-01.mp4", "cut": "media/cut-20min-01.mp4"}}, {"id": "20min-02", "material": "20min", "sourcePath": "C:\\RefCutTest\\v20.mp4", "unitId": "u21057ac51b", "eventIds": ["e43", "e42"], "start": 626.1, "end": 664.78, "seconds": 38.68, "type": "质疑", "types": ["质疑", "转述冲突"], "category": "conflict", "summary": "寸头男子打断对方列举，指出不应先否定老板的陈述，应先确认老板是否有这些投诉。", "quotes": ["你不要说是老板那边瞎胡说八道了", "就是你 就是我 我的意思就是第一 就是这个是不是有这几个问题 老板是不是投诉了 对 是的 你先 你先咱们先对 你不要说是老板那边瞎胡说八道了 对吧 有的说明老板说的这些确实有 那咱们就看怎么解决 对吧 有有一个是那个 呃 没有 就是说多次不带包", "你先咱们先对 你不要说是老板那边瞎胡说八道了"], "people": ["左侧穿黑衣寸头男子"], "personIds": ["P2", "P1"], "emotion": "unknown", "thread": "", "arcRole": "冲突", "needsContext": false, "confidence": 0.9, "aiKept": false, "planId": "p_b96dd568d477", "planRole": "", "aiReason": "", "cutStart": null, "cutEnd": null, "cutSeconds": null, "adjacent": {"before": [], "after": []}, "files": {"orig": "media/orig-20min-02.mp4", "cut": null}}, {"id": "30min-01", "material": "30min", "sourcePath": "C:\\RefCutTest\\v30.mp4", "unitId": "uc6c32955c8", "eventIds": ["e4"], "start": 29.48, "end": 60.8, "seconds": 31.32, "type": "转述冲突", "types": ["转述冲突"], "category": "conflict", "summary": "该男子详细转述了一场游戏陪玩/代练订单的服务细节及遇到的纠纷", "quotes": ["订单是一共打了32吧", "认为他态度不太好", "打手跟我说他要换一组打手"], "people": ["右侧戴眼镜男子"], "personIds": ["P2", "P1"], "emotion": "unknown", "thread": "", "arcRole": "冲突", "needsContext": false, "confidence": 0.9, "aiKept": true, "planId": "p_27bdeadcc0ef", "planRole": "铺垫", "aiReason": "转述冲突细节，提供事件背景信息，使观众理解纠纷的具体内容", "cutStart": 29.48, "cutEnd": 60.8, "cutSeconds": 31.32, "adjacent": {"before": [], "after": []}, "files": {"orig": "media/orig-30min-01.mp4", "cut": "media/cut-30min-01.mp4"}}, {"id": "30min-02", "material": "30min", "sourcePath": "C:\\RefCutTest\\v30.mp4", "unitId": "u9073aa16a4", "eventIds": ["e52"], "start": 891.3, "end": 901.22, "seconds": 9.92, "type": "回应", "types": ["回应"], "category": "info", "summary": "讨论收尾阶段，确认是否存有录屏证据，并表示正在查找具体片段。", "quotes": ["那个录屏有了吧", "呃 我还在找那个具体的片段", "加飞升两个打手双金给到老板啊 那个录屏有了吧 呃 我还还在找那个具体的片段 不好意思 因为因为确实好几个小时裸在一块了 我才快进找找等一会"], "people": ["右侧戴眼镜男子"], "personIds": ["P2", "P1"], "emotion": "unknown", "thread": "", "arcRole": "回应", "needsContext": false, "confidence": 0.9, "aiKept": true, "planId": "p_27bdeadcc0ef", "planRole": "收尾", "aiReason": "确认证据存在，表示正在查找片段，收尾环节", "cutStart": 891.3, "cutEnd": 901.22, "cutSeconds": 9.92, "adjacent": {"before": [], "after": []}, "files": {"orig": "media/orig-30min-02.mp4", "cut": "media/cut-30min-02.mp4"}}, {"id": "30min-03", "material": "30min", "sourcePath": "C:\\RefCutTest\\v30.mp4", "unitId": "uc6d810b553", "eventIds": ["e103", "e104"], "start": 1587.22, "end": 1623.18, "seconds": 35.96, "type": "调侃", "types": ["解释", "调侃"], "category": "humor", "summary": "客服用'硬着头皮打了几十把'等口语化表达，轻微调侃老板忍辱负重的行为，同时暗示投诉时机的尴尬。", "quotes": ["那个客服去联系打手", "中间出现了这个降嘴", "硬着头皮打了几十把"], "people": [], "personIds": ["P2", "P1"], "emotion": "unknown", "thread": "", "arcRole": "回应", "needsContext": false, "confidence": 0.8, "aiKept": false, "planId": "p_27bdeadcc0ef", "planRole": "", "aiReason": "", "cutStart": null, "cutEnd": null, "cutSeconds": null, "adjacent": {"before": [], "after": []}, "files": {"orig": "media/orig-30min-03.mp4", "cut": null}}, {"id": "60min-01", "material": "60min", "sourcePath": "C:\\RefCutTest\\v60.mp4", "unitId": "ua898133e73", "eventIds": ["e1"], "start": 0.96, "end": 30.92, "seconds": 29.96, "type": "解释", "types": ["解释"], "category": "info", "summary": "右侧男子向左侧听众详细解释他在一家电竞店（水湖电竞）下的趣味单游戏规则，包括“小巨人趣味单”的血量机制和撤离金额。", "quotes": ["我先讲一下事情经过吧", "我在这个水湖电竞下了一单趣味单", "趣味单叫小巨人趣味单"], "people": ["右侧戴眼镜男子"], "personIds": ["P2", "P1"], "emotion": "unknown", "thread": "", "arcRole": "回应", "needsContext": true, "confidence": 0.85, "aiKept": true, "planId": "p_d0282b9bcf20", "planRole": "开场", "aiReason": "建立背景，交代游戏与订单基本设定", "cutStart": 0.96, "cutEnd": 30.92, "cutSeconds": 29.96, "adjacent": {"before": [], "after": []}, "files": {"orig": "media/orig-60min-01.mp4", "cut": "media/cut-60min-01.mp4"}}, {"id": "60min-02", "material": "60min", "sourcePath": "C:\\RefCutTest\\v60.mp4", "unitId": "ua805a890e6", "eventIds": ["e34", "e35", "e36"], "start": 625.52, "end": 670.4, "seconds": 44.88, "type": "转述冲突", "types": ["转述冲突", "铺垫", "解释"], "category": "conflict", "summary": "右侧男子向同伴转述一起消费纠纷，强调核心诉求是让涉事人员（打手）离开平台，而非仅仅赔偿金钱。", "quotes": ["赔偿我500块钱", "重点是要飞升这个打手", "为什么这种毒瘤还要留在"], "people": ["右侧眼镜男子"], "personIds": ["P2", "P1"], "emotion": "unknown", "thread": "账号租赁争议与打手拒绝服务", "arcRole": "冲突", "needsContext": true, "confidence": 0.9, "aiKept": true, "planId": "p_d0282b9bcf20", "planRole": "冲突", "aiReason": "强调诉求不仅是赔偿，而是要让打手离开", "cutStart": 625.52, "cutEnd": 670.4, "cutSeconds": 44.88, "adjacent": {"before": [], "after": []}, "files": {"orig": "media/orig-60min-02.mp4", "cut": "media/cut-60min-02.mp4"}}, {"id": "60min-03", "material": "60min", "sourcePath": "C:\\RefCutTest\\v60.mp4", "unitId": "ue596278873", "eventIds": ["e86", "e85"], "start": 1440.92, "end": 1469.96, "seconds": 29.04, "type": "调侃", "types": ["调侃", "解释"], "category": "humor", "summary": "直播互动中反复询问老板具体投诉片段，带有引导和调侃意味", "quotes": ["呃 录屏有点长 哥 你直接就让老板说 问老板啊 或者老板怎么地方觉得降嘴了", "对 或者板板您这边说是哪一个片段的板板那个打手给您降嘴了", "呃 录屏有点长 哥 你直接就让老板说 问老板啊"], "people": [], "personIds": ["P1", "P2"], "emotion": "unknown", "thread": "具体游戏内冲突：‘降嘴’与物资分配", "arcRole": "回应", "needsContext": true, "confidence": 0.8, "aiKept": false, "planId": "p_d0282b9bcf20", "planRole": "", "aiReason": "", "cutStart": null, "cutEnd": null, "cutSeconds": null, "adjacent": {"before": [], "after": []}, "files": {"orig": "media/orig-60min-03.mp4", "cut": null}}];
+const DIMS = [["understand", "内容理解", "AI 是否理解了人物在说什么"], ["relations", "人物关系", "是否识别正确的人物与互动关系"], ["value", "事件价值", "这一段是否真的值得剪"], ["conflict", "冲突识别", "是否抓住矛盾与争议"], ["humor", "笑点识别", "是否识别到真正有趣的内容"], ["turn", "反转识别", "是否保留关键转折"], ["context", "上下文", "剪切后是否还能看懂"], ["inpoint", "入点", "是否切得太早或太晚"], ["outpoint", "出点", "是否破坏笑点或事件完整性"], ["pace", "节奏", "是否拖沓或过快"], ["packaging", "包装", "字幕/花字/音效/贴纸是否恰当"], ["watchable", "成片价值", "是否愿意继续看"]];
+const KEY = "refcut" + ".round103.review.v1";
+let cur = 0, state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+function blank(){ const o={scores:{},notes:{},overall:"",at:""};
+  DIMS.forEach(d=>{o.scores[d[0]]={v:null,state:null};o.notes[d[0]]=""}); return o; }
+function get(id){ if(!state[id]) state[id]=blank(); return state[id]; }
+function filled(id){ const s=get(id); let n=0;
+  DIMS.forEach(d=>{const x=s.scores[d[0]]; if((x&&x.v)||(x&&x.state)) n++;}); return n; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state));
+  document.getElementById("saved").textContent="已保存 "+new Date().toLocaleTimeString(); }
+  catch(e){ document.getElementById("saved").textContent="保存失败："+e.message; } prog(); }
+function prog(){ const n=DATA.length; let done=0;
+  DATA.forEach(s=>{ if(filled(s.id)===DIMS.length) done++; });
+  document.getElementById("prog").textContent=done+" / "+n+" 段已完成";
+  document.getElementById("bar").style.width=(n?100*done/n:0)+"%"; }
+function el(t,c,txt){const e=document.createElement(t); if(c)e.className=c;
+  if(txt!=null)e.textContent=txt; return e;}
+function render(){
+  const s=DATA[cur]; const st=get(s.id);
+  document.getElementById("title").textContent=s.id+" · "+(s.type||"")+" · "+
+    (s.aiKept?"AI 已保留":"AI 未保留（召回检查）");
+  document.getElementById("mTime").textContent=
+    s.start.toFixed(1)+"s – "+s.end.toFixed(1)+"s（"+s.seconds.toFixed(1)+" 秒）";
+  document.getElementById("mType").textContent=(s.type||"")+" / "+(s.category||"");
+  document.getElementById("mPeople").textContent=(s.people&&s.people.length?s.people.join("、"):"未标注")+
+    (s.personIds&&s.personIds.length?"（"+s.personIds.join(",")+"）":"");
+  document.getElementById("mSum").textContent=s.summary||"";
+  document.getElementById("mReason").textContent=s.aiReason||"（AI 未选这段）";
+  const adj=[];
+  ((s.adjacent&&s.adjacent.before)||[]).forEach(x=>adj.push("前 "+x.start.toFixed(0)+"–"+x.end.toFixed(0)+"s "+(x.kept?"保留":"丢弃")+" "+x.type));
+  ((s.adjacent&&s.adjacent.after)||[]).forEach(x=>adj.push("后 "+x.start.toFixed(0)+"–"+x.end.toFixed(0)+"s "+(x.kept?"保留":"丢弃")+" "+x.type));
+  document.getElementById("mAdj").textContent=adj.join("；")||"—";
+  document.getElementById("mCtx").textContent=s.needsContext?"是":"否";
+  document.getElementById("mKept").textContent=s.aiKept?
+    ("保留 "+s.cutStart+"–"+s.cutEnd+"s（"+s.cutSeconds+" 秒）"):"未保留";
+  const vo=document.getElementById("vOrig"), vc=document.getElementById("vCut");
+  vo.src=(s.files&&s.files.orig)?s.files.orig:""; vo.load();
+  document.getElementById("cutLabel").textContent=s.aiKept?"RefCut 保留范围":"（AI 未保留，无裁剪结果）";
+  vc.src=(s.files&&s.files.cut)?s.files.cut:""; vc.load();
+  const box=document.getElementById("dims"); box.innerHTML="";
+  DIMS.forEach(d=>{
+    const row=el("div","dim");
+    const nm=el("div"); nm.appendChild(el("div","name",d[1]));
+    nm.appendChild(el("div","hint",d[2])); row.appendChild(nm);
+    const sc=el("div","scores");
+    for(let i=1;i<=5;i++){
+      const b=el("button",null,String(i));
+      const sv=(st.scores[d[0]]||{}).v;
+      if(sv===i)b.classList.add("on");
+      b.onclick=()=>{ const o=st.scores[d[0]]||{}; o.v=(o.v===i?null:i); o.state=null;
+        st.scores[d[0]]=o; save(); render(); };
+      sc.appendChild(b);
+    }
+    row.appendChild(sc);
+    const stt=el("div","states");
+    [["na","不适用"],["unknown","无法判断"],["disputed","存在争议"]].forEach(([k,t])=>{
+      const b=el("button",null,t); const o=st.scores[d[0]]||{};
+      if(o.state===k)b.classList.add("on");
+      b.onclick=()=>{ const x=st.scores[d[0]]||{}; x.state=(x.state===k?null:k);
+        if(x.state)x.v=null; st.scores[d[0]]=x; save(); render(); };
+      stt.appendChild(b);
+    });
+    row.appendChild(stt); box.appendChild(row);
+    const nr=el("div"); nr.style.gridColumn="1 / -1";
+    const inp=el("input","note"); inp.placeholder="这一项的备注（可选）";
+    inp.value=st.notes[d[0]]||"";
+    inp.oninput=()=>{ st.notes[d[0]]=inp.value; save(); };
+    nr.appendChild(inp); box.appendChild(nr);
+  });
+  document.getElementById("overall").value=st.overall||"";
+  document.querySelectorAll("#list .item").forEach((n,i)=>n.classList.toggle("on", i===cur));
+}
+function buildList(){
+  const nav=document.getElementById("list"); nav.innerHTML="";
+  DATA.forEach((s,i)=>{
+    const it=el("div","item");
+    it.appendChild(el("div","id",s.id+" "+s.type));
+    it.appendChild(el("span","tag "+(s.aiKept?"keep":"drop"),s.aiKept?"已保留":"未保留"));
+    it.appendChild(el("div","muted",Math.floor(s.start/60)+":"+String(Math.floor(s.start%60)).padStart(2,"0")+" · "+s.seconds.toFixed(0)+"s"));
+    it.onclick=()=>{cur=i;render()};
+    nav.appendChild(it);
+  });
+}
+document.getElementById("prev").onclick=()=>{cur=(cur+DATA.length-1)%DATA.length;render()};
+document.getElementById("next").onclick=()=>{cur=(cur+1)%DATA.length;render()};
+document.getElementById("overall").oninput=(e)=>{ get(DATA[cur].id).overall=e.target.value; save(); };
+document.getElementById("reset").onclick=()=>{
+  if(confirm("确定清空本机评审进度？已导出的 JSON 不受影响。")){
+    state={}; localStorage.removeItem(KEY); save(); render(); } };
+document.getElementById("export").onclick=()=>{
+  const items=DATA.map(s=>{ const st=get(s.id);
+    return {id:s.id,material:s.material,type:s.type,aiKept:s.aiKept,start:s.start,end:s.end,
+      scores:st.scores,notes:st.notes,overall:st.overall}; });
+  const all=DATA.every(s=>filled(s.id)===DIMS.length);
+  const out={schema:"refcut.round103.human-review/1",exportedAt:new Date().toISOString(),
+    complete:all,dimensions:DIMS.map(d=>({key:d[0],name:d[1],hint:d[2]})),items:items};
+  const blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="human-review.json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+try { buildList(); render(); prog(); }
+catch(e){ document.body.innerHTML='<div class="err">评审台初始化失败：'+e.message+'</div>'; }
+</script></body></html>

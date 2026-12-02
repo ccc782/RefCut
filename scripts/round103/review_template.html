@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RefCut 第103轮 · 综艺剪辑质量人工评审</title>
+<style>
+:root{--bg:#101216;--panel:#171a21;--line:#262b36;--text:#e8ebf2;--dim:#98a1b3;--ok:#3ecf8e;--warn:#e0b341;--bad:#e05b5b;--acc:#5b8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:16px;margin:0;font-weight:600}
+.muted{color:var(--dim)}
+.bar{height:6px;background:#222732;border-radius:3px;width:180px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--acc);width:0}
+button{background:#222833;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}
+button:hover{border-color:#3a4457}
+button.primary{background:var(--acc);border-color:var(--acc);color:#08101f;font-weight:600}
+main{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 60px)}
+nav{border-right:1px solid var(--line);padding:12px;overflow:auto;max-height:calc(100vh - 61px);position:sticky;top:61px}
+.item{padding:8px 10px;border-radius:6px;cursor:pointer;border:1px solid transparent;margin-bottom:6px}
+.item:hover{background:#1b2029}
+.item.on{background:#1d2534;border-color:#31405c}
+.item .id{font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;border:1px solid var(--line);color:var(--dim);margin-left:4px}
+.tag.keep{color:var(--ok);border-color:#245c45}
+.tag.drop{color:var(--warn);border-color:#5c4a1f}
+section{padding:16px 20px}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vwrap{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
+.vwrap h3{margin:0 0 6px;font-size:12px;color:var(--dim);font-weight:500}
+video{width:100%;background:#000;border-radius:4px;max-height:320px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.card b{color:#c9d3e6;font-weight:600}
+.dim{display:grid;grid-template-columns:110px 1fr 210px;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #1d222c}
+.dim .name{font-weight:600}
+.dim .hint{font-size:11px;color:var(--dim)}
+.scores{display:flex;gap:6px}
+.scores button{width:36px;padding:4px 0;text-align:center}
+.scores button.on{background:var(--acc);color:#08101f;border-color:var(--acc);font-weight:700}
+.states{display:flex;gap:6px}
+.states button{padding:4px 8px;font-size:12px}
+.states button.on{background:#3a2b2b;border-color:var(--bad);color:#ffd9d9}
+input.note{width:100%;background:#12151b;border:1px solid var(--line);color:var(--text);border-radius:5px;padding:5px 8px;font:inherit;font-size:12px}
+textarea{width:100%;min-height:60px;background:#12151b;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:8px;font:inherit}
+.foot{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.err{background:#3a1d1d;border:1px solid #6b2b2b;padding:12px;border-radius:8px}
+</style></head>
+<body>
+<header>
+  <h1>RefCut 第103轮 · 综艺剪辑质量人工评审</h1>
+  <span class="muted" id="prog">0 / 0</span>
+  <div class="bar"><i id="bar"></i></div>
+  <span class="muted" id="saved">未保存</span>
+  <button id="export" class="primary">导出 human-review.json</button>
+  <button id="reset">清空本机进度</button>
+</header>
+<main>
+  <nav id="list"></nav>
+  <section>
+    <div id="title" style="font-size:15px;font-weight:600;margin-bottom:8px"></div>
+    <div class="videos">
+      <div class="vwrap"><h3>原片（含上下文）</h3><video id="vOrig" controls preload="metadata"></video></div>
+      <div class="vwrap"><h3 id="cutLabel">RefCut 保留范围</h3><video id="vCut" controls preload="metadata"></video></div>
+    </div>
+    <div class="meta">
+      <div class="card"><b>时间范围</b><div id="mTime"></div></div>
+      <div class="card"><b>事件类型</b><div id="mType"></div></div>
+      <div class="card"><b>涉及人物</b><div id="mPeople"></div></div>
+      <div class="card"><b>AI 认为发生了什么</b><div id="mSum"></div></div>
+      <div class="card"><b>AI 保留理由</b><div id="mReason"></div></div>
+      <div class="card"><b>相邻内容（AI 是否保留）</b><div id="mAdj"></div></div>
+      <div class="card"><b>是否依赖上下文</b><div id="mCtx"></div></div>
+      <div class="card"><b>判断</b><div id="mKept"></div></div>
+    </div>
+    <div id="dims"></div>
+    <div style="margin-top:12px">
+      <div class="muted" style="margin-bottom:4px">整段备注</div>
+      <textarea id="overall" placeholder="这一段的整体问题、具体时间点、是否愿意继续看…"></textarea>
+    </div>
+    <div class="foot">
+      <button id="prev">← 上一段</button>
+      <button id="next">下一段 →</button>
+      <span class="muted">评分会立即保存在本机浏览器；导出的 JSON 才是交付物。</span>
+    </div>
+  </section>
+</main>
+<script>
+const DATA = __DATA__;
+const DIMS = __DIMS__;
+const KEY = "refcut" + ".round103.review.v1";
+let cur = 0, state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+function blank(){ const o={scores:{},notes:{},overall:"",at:""};
+  DIMS.forEach(d=>{o.scores[d[0]]={v:null,state:null};o.notes[d[0]]=""}); return o; }
+function get(id){ if(!state[id]) state[id]=blank(); return state[id]; }
+function filled(id){ const s=get(id); let n=0;
+  DIMS.forEach(d=>{const x=s.scores[d[0]]; if((x&&x.v)||(x&&x.state)) n++;}); return n; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state));
+  document.getElementById("saved").textContent="已保存 "+new Date().toLocaleTimeString(); }
+  catch(e){ document.getElementById("saved").textContent="保存失败："+e.message; } prog(); }
+function prog(){ const n=DATA.length; let done=0;
+  DATA.forEach(s=>{ if(filled(s.id)===DIMS.length) done++; });
+  document.getElementById("prog").textContent=done+" / "+n+" 段已完成";
+  document.getElementById("bar").style.width=(n?100*done/n:0)+"%"; }
+function el(t,c,txt){const e=document.createElement(t); if(c)e.className=c;
+  if(txt!=null)e.textContent=txt; return e;}
+function render(){
+  const s=DATA[cur]; const st=get(s.id);
+  document.getElementById("title").textContent=s.id+" · "+(s.type||"")+" · "+
+    (s.aiKept?"AI 已保留":"AI 未保留（召回检查）");
+  document.getElementById("mTime").textContent=
+    s.start.toFixed(1)+"s – "+s.end.toFixed(1)+"s（"+s.seconds.toFixed(1)+" 秒）";
+  document.getElementById("mType").textContent=(s.type||"")+" / "+(s.category||"");
+  document.getElementById("mPeople").textContent=(s.people&&s.people.length?s.people.join("、"):"未标注")+
+    (s.personIds&&s.personIds.length?"（"+s.personIds.join(",")+"）":"");
+  document.getElementById("mSum").textContent=s.summary||"";
+  document.getElementById("mReason").textContent=s.aiReason||"（AI 未选这段）";
+  const adj=[];
+  ((s.adjacent&&s.adjacent.before)||[]).forEach(x=>adj.push("前 "+x.start.toFixed(0)+"–"+x.end.toFixed(0)+"s "+(x.kept?"保留":"丢弃")+" "+x.type));
+  ((s.adjacent&&s.adjacent.after)||[]).forEach(x=>adj.push("后 "+x.start.toFixed(0)+"–"+x.end.toFixed(0)+"s "+(x.kept?"保留":"丢弃")+" "+x.type));
+  document.getElementById("mAdj").textContent=adj.join("；")||"—";
+  document.getElementById("mCtx").textContent=s.needsContext?"是":"否";
+  document.getElementById("mKept").textContent=s.aiKept?
+    ("保留 "+s.cutStart+"–"+s.cutEnd+"s（"+s.cutSeconds+" 秒）"):"未保留";
+  const vo=document.getElementById("vOrig"), vc=document.getElementById("vCut");
+  vo.src=(s.files&&s.files.orig)?s.files.orig:""; vo.load();
+  document.getElementById("cutLabel").textContent=s.aiKept?"RefCut 保留范围":"（AI 未保留，无裁剪结果）";
+  vc.src=(s.files&&s.files.cut)?s.files.cut:""; vc.load();
+  const box=document.getElementById("dims"); box.innerHTML="";
+  DIMS.forEach(d=>{
+    const row=el("div","dim");
+    const nm=el("div"); nm.appendChild(el("div","name",d[1]));
+    nm.appendChild(el("div","hint",d[2])); row.appendChild(nm);
+    const sc=el("div","scores");
+    for(let i=1;i<=5;i++){
+      const b=el("button",null,String(i));
+      const sv=(st.scores[d[0]]||{}).v;
+      if(sv===i)b.classList.add("on");
+      b.onclick=()=>{ const o=st.scores[d[0]]||{}; o.v=(o.v===i?null:i); o.state=null;
+        st.scores[d[0]]=o; save(); render(); };
+      sc.appendChild(b);
+    }
+    row.appendChild(sc);
+    const stt=el("div","states");
+    [["na","不适用"],["unknown","无法判断"],["disputed","存在争议"]].forEach(([k,t])=>{
+      const b=el("button",null,t); const o=st.scores[d[0]]||{};
+      if(o.state===k)b.classList.add("on");
+      b.onclick=()=>{ const x=st.scores[d[0]]||{}; x.state=(x.state===k?null:k);
+        if(x.state)x.v=null; st.scores[d[0]]=x; save(); render(); };
+      stt.appendChild(b);
+    });
+    row.appendChild(stt); box.appendChild(row);
+    const nr=el("div"); nr.style.gridColumn="1 / -1";
+    const inp=el("input","note"); inp.placeholder="这一项的备注（可选）";
+    inp.value=st.notes[d[0]]||"";
+    inp.oninput=()=>{ st.notes[d[0]]=inp.value; save(); };
+    nr.appendChild(inp); box.appendChild(nr);
+  });
+  document.getElementById("overall").value=st.overall||"";
+  document.querySelectorAll("#list .item").forEach((n,i)=>n.classList.toggle("on", i===cur));
+}
+function buildList(){
+  const nav=document.getElementById("list"); nav.innerHTML="";
+  DATA.forEach((s,i)=>{
+    const it=el("div","item");
+    it.appendChild(el("div","id",s.id+" "+s.type));
+    it.appendChild(el("span","tag "+(s.aiKept?"keep":"drop"),s.aiKept?"已保留":"未保留"));
+    it.appendChild(el("div","muted",Math.floor(s.start/60)+":"+String(Math.floor(s.start%60)).padStart(2,"0")+" · "+s.seconds.toFixed(0)+"s"));
+    it.onclick=()=>{cur=i;render()};
+    nav.appendChild(it);
+  });
+}
+document.getElementById("prev").onclick=()=>{cur=(cur+DATA.length-1)%DATA.length;render()};
+document.getElementById("next").onclick=()=>{cur=(cur+1)%DATA.length;render()};
+document.getElementById("overall").oninput=(e)=>{ get(DATA[cur].id).overall=e.target.value; save(); };
+document.getElementById("reset").onclick=()=>{
+  if(confirm("确定清空本机评审进度？已导出的 JSON 不受影响。")){
+    state={}; localStorage.removeItem(KEY); save(); render(); } };
+document.getElementById("export").onclick=()=>{
+  const items=DATA.map(s=>{ const st=get(s.id);
+    return {id:s.id,material:s.material,type:s.type,aiKept:s.aiKept,start:s.start,end:s.end,
+      scores:st.scores,notes:st.notes,overall:st.overall}; });
+  const all=DATA.every(s=>filled(s.id)===DIMS.length);
+  const out={schema:"refcut.round103.human-review/1",exportedAt:new Date().toISOString(),
+    complete:all,dimensions:DIMS.map(d=>({key:d[0],name:d[1],hint:d[2]})),items:items};
+  const blob=new Blob([JSON.stringify(out,null,1)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="human-review.json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+try { buildList(); render(); prog(); }
+catch(e){ document.body.innerHTML='<div class="err">评审台初始化失败：'+e.message+'</div>'; }
+</script></body></html>

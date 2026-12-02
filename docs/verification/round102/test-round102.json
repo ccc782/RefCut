@@ -63,9 +63,9 @@
    "detail": ""
   },
   {
-   "name": "cut 归一",
+   "name": "cut 归一（互斥 keep 优先，去重去非法）",
    "ok": true,
-   "detail": "['uCCC', 'uAAA']"
+   "detail": "['uDDD']"
   },
   {
    "name": "hook 归一",
@@ -115,22 +115,22 @@
   {
    "name": "裁剪后不低于目标 85%",
    "ok": true,
-   "detail": "109.5"
+   "detail": "103.74"
   },
   {
    "name": "裁剪不超过硬上限",
    "ok": true,
-   "detail": "109.5"
+   "detail": "103.74"
   },
   {
    "name": "hook/ending 不被丢",
    "ok": true,
-   "detail": "['uA', 'uB', 'uC', 'uG']"
+   "detail": "['uA', 'uC', 'uG']"
   },
   {
    "name": "丢掉的段不是空集",
    "ok": true,
-   "detail": "3"
+   "detail": "4"
   },
   {
    "name": "裁剪对输入顺序不敏感",
@@ -165,7 +165,7 @@
   {
    "name": "同一模型响应 → 3 次方案指纹一致",
    "ok": true,
-   "detail": "['b91351414d4fc39103bc8b104de8f627d7ea2e86', 'b91351414d4fc39103bc8b104de8f627d7ea2e86', 'b91351414d4fc39103bc8b104de8f627d7ea2e86']"
+   "detail": "['ca9bb53b655a633b3ee9a6f9c24c08416841700a', 'ca9bb53b655a633b3ee9a6f9c24c08416841700a', 'ca9bb53b655a633b3ee9a6f9c24c08416841700a']"
   },
   {
    "name": "同一模型响应 → 3 次时间线逐段一致",
@@ -175,7 +175,7 @@
   {
    "name": "成片时长不低于目标 85%",
    "ok": true,
-   "detail": "109.499"
+   "detail": "105.499"
   },
   {
    "name": "决策记录字段齐全",
