@@ -1,0 +1,11 @@
+{
+ "tag": "real-4min",
+ "time": "2026-12-02 18:59:40",
+ "ok": true,
+ "error": "",
+ "identical": true,
+ "modelCalls": 0,
+ "elapsedSeconds": 0.13,
+ "diffs": [],
+ "inputSame": true
+}

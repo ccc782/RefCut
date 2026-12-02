@@ -284,7 +284,7 @@
   {
    "name": "budget 报告字段齐全",
    "ok": true,
-   "detail": "['compressibleSeconds', 'deviationPct', 'dropped', 'final', 'hardLimit', 'mustKeepSeconds', 'overrunReason', 'predicted', 'target']"
+   "detail": "['afterCleanup', 'beforeCleanup', 'cleanupRemovedSeconds', 'compressed', 'compressibleSeconds', 'deviationPct', 'dropped', 'final', 'hardLimit', 'mustKeepSeconds', 'overrunReason', 'predicted', 'target']"
   },
   {
    "name": "budget hardLimit 用 1.08",
@@ -299,7 +299,7 @@
   {
    "name": "单飞锁：同素材两次提交被串行化（不并发重复跑）",
    "ok": true,
-   "detail": "[(1796202918.1923785, 1796202919.3929067), (1796202919.3929067, 1796202920.5932086)]"
+   "detail": "[(1796210212.7307465, 1796210213.9312465), (1796210213.9312465, 1796210215.1316755)]"
   },
   {
    "name": "单飞锁：第二条标记 deduped",
@@ -334,7 +334,7 @@
   {
    "name": "recall 坏 JSON 落 llm_incidents.jsonl",
    "ok": true,
-   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r103-qeh3mr23\\r-bad\\llm_incidents.jsonl"
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r103-64mguk03\\r-bad\\llm_incidents.jsonl"
   },
   {
    "name": "recall 留档含 kind=understand.recall",

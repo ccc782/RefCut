@@ -1,0 +1,437 @@
+{
+ "run1-vs-run2": {
+  "inputSame": true,
+  "promptSame": true,
+  "rawSame": false,
+  "planSame": false,
+  "promptDiffChunks": [],
+  "rawDiffChunks": [
+   "single"
+  ],
+  "chunks": [
+   {
+    "key": "single",
+    "promptSame": true,
+    "rawSame": false,
+    "promptSha1": [
+     "cf4eba1e5b44e7a0",
+     "cf4eba1e5b44e7a0"
+    ],
+    "rawSha1": [
+     "82615eb849d2e7b6",
+     "d1f7c220b49526c5"
+    ],
+    "keepOnlyA": [
+     "uc7969f2e8c"
+    ],
+    "keepOnlyB": [],
+    "cutOnlyA": [],
+    "cutOnlyB": [
+     "uc7969f2e8c"
+    ],
+    "aReplayed": false,
+    "bReplayed": false,
+    "aRejected": "",
+    "bRejected": ""
+   }
+  ],
+  "planDiff": {
+   "identical": false,
+   "diffs": [
+    {
+     "field": "segmentCount",
+     "old": 4,
+     "new": 3
+    },
+    {
+     "field": "s2[1].eventId",
+     "old": "e3",
+     "new": "e5"
+    },
+    {
+     "field": "s2[1].sourceStart",
+     "old": 25.36,
+     "new": 50.0
+    },
+    {
+     "field": "s2[1].sourceEnd",
+     "old": 31.12,
+     "new": 96.16
+    },
+    {
+     "field": "s2[1].timelineEnd",
+     "old": 30.84,
+     "new": 71.24
+    },
+    {
+     "field": "s3[2].eventId",
+     "old": "e5",
+     "new": "e15"
+    },
+    {
+     "field": "s3[2].sourceStart",
+     "old": 50.0,
+     "new": 213.16
+    },
+    {
+     "field": "s3[2].sourceEnd",
+     "old": 96.16,
+     "new": 245.659
+    },
+    {
+     "field": "s3[2].timelineStart",
+     "old": 30.84,
+     "new": 71.24
+    },
+    {
+     "field": "s3[2].timelineEnd",
+     "old": 77.0,
+     "new": 103.739
+    },
+    {
+     "field": "fingerprint",
+     "old": "421a1dd23072ac2c7bbb9d3a29c64e5f06c2f1d2",
+     "new": "efb9e2b720e97df17d10dc143a48fe56b2e22183"
+    }
+   ],
+   "oldFingerprint": "421a1dd23072ac2c7bbb9d3a29c64e5f06c2f1d2",
+   "newFingerprint": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+   "oldDuration": 109.499,
+   "newDuration": 103.739,
+   "oldInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+   "newInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+   "oldValidation": {
+    "ok": true,
+    "errors": [],
+    "checks": {
+     "segmentsPositive": true,
+     "timelineContinuous": true,
+     "cutRespected": true,
+     "hookPresent": true,
+     "endingPresent": true,
+     "precedenceComplete": true,
+     "overHardLimit": false,
+     "underTarget85": false,
+     "protectedIntact": true,
+     "candidateIdsValid": true
+    },
+    "precedenceMissing": [],
+    "hardLimit": 129.6,
+    "total": 109.499
+   },
+   "newValidation": null
+  },
+  "oldPlanId": "p_25f5275c6795",
+  "newPlanId": "p_345a81afc745"
+ },
+ "run2-vs-run3": {
+  "inputSame": true,
+  "promptSame": true,
+  "rawSame": false,
+  "planSame": false,
+  "promptDiffChunks": [],
+  "rawDiffChunks": [
+   "single"
+  ],
+  "chunks": [
+   {
+    "key": "single",
+    "promptSame": true,
+    "rawSame": false,
+    "promptSha1": [
+     "cf4eba1e5b44e7a0",
+     "cf4eba1e5b44e7a0"
+    ],
+    "rawSha1": [
+     "d1f7c220b49526c5",
+     "45f1583fe32368ba"
+    ],
+    "keepOnlyA": [],
+    "keepOnlyB": [
+     "ue903e0f501"
+    ],
+    "cutOnlyA": [
+     "ue903e0f501"
+    ],
+    "cutOnlyB": [],
+    "aReplayed": false,
+    "bReplayed": false,
+    "aRejected": "",
+    "bRejected": ""
+   }
+  ],
+  "planDiff": {
+   "identical": false,
+   "diffs": [
+    {
+     "field": "segmentCount",
+     "old": 3,
+     "new": 4
+    },
+    {
+     "field": "s3[2].eventId",
+     "old": "e15",
+     "new": "e13"
+    },
+    {
+     "field": "s3[2].sourceStart",
+     "old": 213.16,
+     "new": 189.52
+    },
+    {
+     "field": "s3[2].sourceEnd",
+     "old": 245.659,
+     "new": 213.16
+    },
+    {
+     "field": "s3[2].timelineEnd",
+     "old": 103.739,
+     "new": 94.88
+    },
+    {
+     "field": "fingerprint",
+     "old": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+     "new": "fad8ea519f5afb343af1e209529e7a97fd58f4a8"
+    }
+   ],
+   "oldFingerprint": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+   "newFingerprint": "fad8ea519f5afb343af1e209529e7a97fd58f4a8",
+   "oldDuration": 103.739,
+   "newDuration": 127.379,
+   "oldInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+   "newInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+   "oldValidation": {
+    "ok": true,
+    "errors": [],
+    "checks": {
+     "segmentsPositive": true,
+     "timelineContinuous": true,
+     "cutRespected": true,
+     "hookPresent": true,
+     "endingPresent": true,
+     "precedenceComplete": true,
+     "overHardLimit": false,
+     "underTarget85": false,
+     "protectedIntact": true,
+     "candidateIdsValid": true
+    },
+    "precedenceMissing": [],
+    "hardLimit": 129.6,
+    "total": 103.739
+   },
+   "newValidation": null
+  },
+  "oldPlanId": "p_345a81afc745",
+  "newPlanId": "p_ff6e453320f9"
+ },
+ "run3-vs-run4": {
+  "inputSame": true,
+  "promptSame": true,
+  "rawSame": false,
+  "planSame": false,
+  "promptDiffChunks": [],
+  "rawDiffChunks": [
+   "single"
+  ],
+  "chunks": [
+   {
+    "key": "single",
+    "promptSame": true,
+    "rawSame": false,
+    "promptSha1": [
+     "cf4eba1e5b44e7a0",
+     "cf4eba1e5b44e7a0"
+    ],
+    "rawSha1": [
+     "45f1583fe32368ba",
+     "d173f038ebbaf613"
+    ],
+    "keepOnlyA": [
+     "ue903e0f501"
+    ],
+    "keepOnlyB": [
+     "u4f423341d7"
+    ],
+    "cutOnlyA": [
+     "u4f423341d7"
+    ],
+    "cutOnlyB": [
+     "ue903e0f501"
+    ],
+    "aReplayed": false,
+    "bReplayed": false,
+    "aRejected": "",
+    "bRejected": ""
+   }
+  ],
+  "planDiff": {
+   "identical": false,
+   "diffs": [
+    {
+     "field": "segmentCount",
+     "old": 4,
+     "new": 3
+    },
+    {
+     "field": "s3[2].eventId",
+     "old": "e13",
+     "new": "e15"
+    },
+    {
+     "field": "s3[2].sourceStart",
+     "old": 189.52,
+     "new": 213.16
+    },
+    {
+     "field": "s3[2].sourceEnd",
+     "old": 213.16,
+     "new": 245.659
+    },
+    {
+     "field": "s3[2].timelineEnd",
+     "old": 94.88,
+     "new": 103.739
+    },
+    {
+     "field": "fingerprint",
+     "old": "fad8ea519f5afb343af1e209529e7a97fd58f4a8",
+     "new": "efb9e2b720e97df17d10dc143a48fe56b2e22183"
+    }
+   ],
+   "oldFingerprint": "fad8ea519f5afb343af1e209529e7a97fd58f4a8",
+   "newFingerprint": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+   "oldDuration": 127.379,
+   "newDuration": 103.739,
+   "oldInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+   "newInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+   "oldValidation": {
+    "ok": true,
+    "errors": [],
+    "checks": {
+     "segmentsPositive": true,
+     "timelineContinuous": true,
+     "cutRespected": true,
+     "hookPresent": true,
+     "endingPresent": true,
+     "precedenceComplete": true,
+     "overHardLimit": false,
+     "underTarget85": false,
+     "protectedIntact": true,
+     "candidateIdsValid": true
+    },
+    "precedenceMissing": [],
+    "hardLimit": 129.6,
+    "total": 127.379
+   },
+   "newValidation": null
+  },
+  "oldPlanId": "p_ff6e453320f9",
+  "newPlanId": "p_345a81afc745"
+ },
+ "run4-vs-run5": {
+  "inputSame": true,
+  "promptSame": true,
+  "rawSame": false,
+  "planSame": false,
+  "promptDiffChunks": [],
+  "rawDiffChunks": [
+   "single"
+  ],
+  "chunks": [
+   {
+    "key": "single",
+    "promptSame": true,
+    "rawSame": false,
+    "promptSha1": [
+     "cf4eba1e5b44e7a0",
+     "cf4eba1e5b44e7a0"
+    ],
+    "rawSha1": [
+     "d173f038ebbaf613",
+     "d2959a6e14397e84"
+    ],
+    "keepOnlyA": [
+     "u4f423341d7"
+    ],
+    "keepOnlyB": [
+     "uc7969f2e8c",
+     "ue903e0f501"
+    ],
+    "cutOnlyA": [
+     "uc7969f2e8c",
+     "ue903e0f501"
+    ],
+    "cutOnlyB": [
+     "u4f423341d7"
+    ],
+    "aReplayed": false,
+    "bReplayed": false,
+    "aRejected": "",
+    "bRejected": ""
+   }
+  ],
+  "planDiff": {
+   "identical": false,
+   "diffs": [
+    {
+     "field": "segmentCount",
+     "old": 3,
+     "new": 4
+    },
+    {
+     "field": "s3[2].eventId",
+     "old": "e15",
+     "new": "e13"
+    },
+    {
+     "field": "s3[2].sourceStart",
+     "old": 213.16,
+     "new": 189.52
+    },
+    {
+     "field": "s3[2].sourceEnd",
+     "old": 245.659,
+     "new": 213.16
+    },
+    {
+     "field": "s3[2].timelineEnd",
+     "old": 103.739,
+     "new": 94.88
+    },
+    {
+     "field": "fingerprint",
+     "old": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+     "new": "fad8ea519f5afb343af1e209529e7a97fd58f4a8"
+    }
+   ],
+   "oldFingerprint": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+   "newFingerprint": "fad8ea519f5afb343af1e209529e7a97fd58f4a8",
+   "oldDuration": 103.739,
+   "newDuration": 127.379,
+   "oldInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+   "newInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+   "oldValidation": {
+    "ok": true,
+    "errors": [],
+    "checks": {
+     "segmentsPositive": true,
+     "timelineContinuous": true,
+     "cutRespected": true,
+     "hookPresent": true,
+     "endingPresent": true,
+     "precedenceComplete": true,
+     "overHardLimit": false,
+     "underTarget85": false,
+     "protectedIntact": true,
+     "candidateIdsValid": true
+    },
+    "precedenceMissing": [],
+    "hardLimit": 129.6,
+    "total": 103.739
+   },
+   "newValidation": null
+  },
+  "oldPlanId": "p_345a81afc745",
+  "newPlanId": "p_ff6e453320f9"
+ }
+}

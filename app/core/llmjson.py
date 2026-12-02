@@ -291,7 +291,9 @@ def ensure(raw, call_fn, kind, schema, validator, log_path="", label="",
         _log(log_path, kind, label, raw, base, "none")
         return dict(base, obj=None)
 
-    prompt = REPAIR_TEMPLATE.format(schema=schema, raw=raw[:6000])
+    # 修复请求要看到足够长的原始响应；第106轮实测 6000 字符会在
+    # 60 候选的分块响应中间截断，修出来的 JSON 仍不合法。
+    prompt = REPAIR_TEMPLATE.format(schema=schema, raw=raw[:16000])
     try:
         r = call_fn(prompt, timeout=timeout)
     except Exception as exc:  # noqa: BLE001
@@ -309,7 +311,9 @@ def ensure(raw, call_fn, kind, schema, validator, log_path="", label="",
     if obj2 is not None and not errors2:
         _bump(kind, "repaired")
         out = {"obj": obj2, "status": "repaired", "errors": [],
-               "repairAttempts": 1, "repairedText": fixed[:6000],
+               # 这里必须保留完整文本：调用方要把它写进决策缓存并离线重放，
+               # 截断会让重放解析失败，同一响应重放出不同方案。
+               "repairAttempts": 1, "repairedText": fixed,
                "seconds": round(time.time() - t0, 2)}
         _log(log_path, kind, label, raw, out, "repaired")
         return out

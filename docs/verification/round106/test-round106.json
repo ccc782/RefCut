@@ -1,0 +1,386 @@
+{
+ "total": 76,
+ "pass": 76,
+ "results": [
+  {
+   "name": "提问→回应 建立 question_answer",
+   "ok": true,
+   "detail": "('question_answer', ['uA'])"
+  },
+  {
+   "name": "前置记录 setupFor",
+   "ok": true,
+   "detail": "['uB']"
+  },
+  {
+   "name": "冲突→冲突 建立 escalation",
+   "ok": true,
+   "detail": "escalation"
+  },
+  {
+   "name": "超过 120 秒不硬连",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "已有 requires 不被叙事关系覆盖",
+   "ok": true,
+   "detail": "['keep']"
+  },
+  {
+   "name": "hook 强制 core",
+   "ok": true,
+   "detail": "core"
+  },
+  {
+   "name": "冲突 core",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "被 requires 的前置 = setup",
+   "ok": true,
+   "detail": "setup"
+  },
+  {
+   "name": "同话题 = context",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "独立候选 = optional",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "narrativeCore 只覆盖 core/setup",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "压缩边界贴到句尾",
+   "ok": true,
+   "detail": "(0.0, 30.0)"
+  },
+  {
+   "name": "压缩边界贴到句首",
+   "ok": true,
+   "detail": "(30.0, 40.0)"
+  },
+  {
+   "name": "贴不到句界就放弃压缩",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "上下文被压缩到句界",
+   "ok": true,
+   "detail": "[('uCtx', 0.0, 30.0), ('uCore', 40, 70)]"
+  },
+  {
+   "name": "压缩保留 unitId 与 originalStart/End",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "核心段不被压缩",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "压缩后降到硬上限内",
+   "ok": true,
+   "detail": "60.0"
+  },
+  {
+   "name": "预算不足先丢 optional",
+   "ok": true,
+   "detail": "['uCore', 'uCtx', 'uSetup']"
+  },
+  {
+   "name": "核心/前置/上下文都保留",
+   "ok": true,
+   "detail": "['uCore', 'uCtx', 'uSetup']"
+  },
+  {
+   "name": "只丢刚好够的段",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "optional/context 不够时先丢 setup",
+   "ok": true,
+   "detail": "['uCore2', 'uSetup2']"
+  },
+  {
+   "name": "核心段不删台词（非 pause 一律跳过）",
+   "ok": true,
+   "detail": "{'appliedCuts': 0, 'removedSeconds': 0.0, 'skippedCoreSpeech': 1, 'skippedUnsafe': 0, 'pieces': 1}"
+  },
+  {
+   "name": "核心段允许删停顿（切成两片）",
+   "ok": true,
+   "detail": "([('uCore~c1', 0.0, 5.0), ('uCore~c2', 7.0, 20.0)], {'byReason': {'pause': 1}, 'appliedCuts': 1, 'removedSeconds': 2.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 0, 'pieces': 2})"
+  },
+  {
+   "name": "上下文段被切两片且 baseUnitId 保留",
+   "ok": true,
+   "detail": "[('uCtx~c1', 0.0, 8.0), ('uCtx~c2', 10.0, 20.0)]"
+  },
+  {
+   "name": "切片写入 cleanup 审计",
+   "ok": true,
+   "detail": "{'byReason': {'filler': 1}, 'appliedCuts': 1, 'removedSeconds': 2.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 0, 'pieces': 2}"
+  },
+  {
+   "name": "会剪成碎片/过短的清理被拒绝",
+   "ok": true,
+   "detail": "{'appliedCuts': 0, 'removedSeconds': 0.0, 'skippedCoreSpeech': 0, 'skippedUnsafe': 1, 'pieces': 1}"
+  },
+  {
+   "name": "同输入快照指纹一致",
+   "ok": true,
+   "detail": "('c1ce8dac67329cc7b692ec74efaeea0c0cc205cd4e5e205baeb9e6fa4f06e80e', 'c1ce8dac67329cc7b692ec74efaeea0c0cc205cd4e5e205baeb9e6fa4f06e80e')"
+  },
+  {
+   "name": "重要度变化 → 指纹变化",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "理解快照变化 → 指纹变化",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "≤90 单块",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": ">90 分块固定命名",
+   "ok": true,
+   "detail": "['chunk001', 'chunk002']"
+  },
+  {
+   "name": "缓存 history 落盘",
+   "ok": true,
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut-r106-cache-z3_t1cao\\decisions\\history\\aaaaaaaaaaaa-g001-5573e39b66.json"
+  },
+  {
+   "name": "缓存可按输入指纹读回",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "generation 递增",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "参数变化拒绝复用",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "分块键不匹配拒绝复用",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "旧 schema 缓存被拒",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "格式修复返回 repaired",
+   "ok": true,
+   "detail": "{'obj': {'keep': [{'id': 'u1'}], 'pad': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "name": "修复文本不截断（>6000 字符）",
+   "ok": true,
+   "detail": "9035"
+  },
+  {
+   "name": "修复文本可直接解析",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "同原始响应 → rawSame/planSame",
+   "ok": true,
+   "detail": "{'inputSame': True, 'promptSame': True, 'rawSame': True, 'planSame': True, 'promptDiffChunks': [], 'rawDiffChunks': [], 'chunks': [{'key': 'single', 'promptSame': True, 'rawSame': True, 'promptSha1': ['p1', 'p1'], 'rawSha1': ['r1', 'r1'], 'keepOnlyA': [], 'keepOnlyB': [], 'cutOnlyA': [], 'cutOnlyB': [], 'aReplayed': False, 'bReplayed': False, 'aRejected': '', 'bRejected': ''}], 'planDiff': {'ident"
+  },
+  {
+   "name": "不同响应定位到具体 chunk",
+   "ok": true,
+   "detail": "{'inputSame': True, 'promptSame': True, 'rawSame': False, 'planSame': True, 'promptDiffChunks': [], 'rawDiffChunks': ['single'], 'chunks': [{'key': 'single', 'promptSame': True, 'rawSame': False, 'promptSha1': ['p1', 'p1'], 'rawSha1': ['r1', 'r2'], 'keepOnlyA': ['uB'], 'keepOnlyB': [], 'cutOnlyA': ['uC'], 'cutOnlyB': ['uB'], 'aReplayed': False, 'bReplayed': False, 'aRejected': '', 'bRejected': ''}"
+  },
+  {
+   "name": "差异列出 keep/cut 变化",
+   "ok": true,
+   "detail": "{'key': 'single', 'promptSame': True, 'rawSame': False, 'promptSha1': ['p1', 'p1'], 'rawSha1': ['r1', 'r2'], 'keepOnlyA': ['uB'], 'keepOnlyB': [], 'cutOnlyA': ['uC'], 'cutOnlyB': ['uB'], 'aReplayed': False, 'bReplayed': False, 'aRejected': '', 'bRejected': ''}"
+  },
+  {
+   "name": "清理删除有原因",
+   "ok": true,
+   "detail": "{'u2': 'llm_cut:filler', 'u3': 'take_group_duplicate', 'u4': 'low_value', 'u5': 'budget_drop'}"
+  },
+  {
+   "name": "take 重复有原因",
+   "ok": true,
+   "detail": "{'u2': 'llm_cut:filler', 'u3': 'take_group_duplicate', 'u4': 'low_value', 'u5': 'budget_drop'}"
+  },
+  {
+   "name": "低价值有原因",
+   "ok": true,
+   "detail": "{'u2': 'llm_cut:filler', 'u3': 'take_group_duplicate', 'u4': 'low_value', 'u5': 'budget_drop'}"
+  },
+  {
+   "name": "预算丢弃有原因",
+   "ok": true,
+   "detail": "{'u2': 'llm_cut:filler', 'u3': 'take_group_duplicate', 'u4': 'low_value', 'u5': 'budget_drop'}"
+  },
+  {
+   "name": "覆盖统计不丢分母",
+   "ok": true,
+   "detail": "20.0"
+  },
+  {
+   "name": "合法方案校验通过",
+   "ok": true,
+   "detail": "{'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'precedenceComplete': True, 'overHardLimit': False, 'underTarget85': False, 'protectedIntact': True, 'candidateIdsValid': True}, 'precedenceMissing': [], 'hardLimit': 14, 'total': 10}"
+  },
+  {
+   "name": "非法段时长被抓",
+   "ok": true,
+   "detail": "['segment_non_positive_duration']"
+  },
+  {
+   "name": "时间线断裂被抓",
+   "ok": true,
+   "detail": "['timeline_gap:s2']"
+  },
+  {
+   "name": "前置缺失被抓",
+   "ok": true,
+   "detail": "['precedence_missing:1']"
+  },
+  {
+   "name": "已删除 id 仍被选中被抓",
+   "ok": true,
+   "detail": "['cut_id_still_selected']"
+  },
+  {
+   "name": "hook 丢失被抓",
+   "ok": true,
+   "detail": "['hook_missing']"
+  },
+  {
+   "name": "补足优先同话题叙事段",
+   "ok": true,
+   "detail": "['u2', 'u3']"
+  },
+  {
+   "name": "补足标记 narrative",
+   "ok": true,
+   "detail": "narrative"
+  },
+  {
+   "name": "补足重排不产生重复片段",
+   "ok": true,
+   "detail": "['u1', 'u2', 'u3']"
+  },
+  {
+   "name": "按模型顺序从尾部裁到块预算",
+   "ok": true,
+   "detail": "(['uA', 'uB'], 2, 80.0)"
+  },
+  {
+   "name": "裁剪不改模型给的优先顺序",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "被后文 requires 的前置不裁",
+   "ok": true,
+   "detail": "['uA', 'uC']"
+  },
+  {
+   "name": "hook/ending 不裁",
+   "ok": true,
+   "detail": "['uC', 'uD']"
+  },
+  {
+   "name": "未超本块预算不裁",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "单块解析失败自动重试一次",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "重试后保留两块的候选",
+   "ok": true,
+   "detail": "(2, '')"
+  },
+  {
+   "name": "重试沿用同一提示词 label",
+   "ok": true,
+   "detail": "['第 1/2 段，0:00–2:59', '第 1/2 段，0:00–2:59']"
+  },
+  {
+   "name": "后文在 → 前置保留",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "后文不在 → 前置被撤",
+   "ok": true,
+   "detail": "['uP']"
+  },
+  {
+   "name": "清理切片仍能匹配前置",
+   "ok": true,
+   "detail": "([{'unitId': 'uP', 'eventId': 'e-uP', 'eventIds': ['e-uP'], 'groupId': 'g-uP', 'types': ['铺垫'], 'type': '铺垫', 'start': 0, 'end': 5, 'summary': 'suP', 'quotes': ['q'], 'importance': 0.6, 'value': {}, 'antecedent': True}, {'unitId': 'uC~c1', 'eventId': 'e-uC~c1', 'eventIds': ['e-uC~c1'], 'groupId': 'g-uC~c1', 'types': ['冲突'], 'type': '冲突', 'start': 5, 'end': 8, 'summary': 'suC~c1', 'quotes': ['q'], "
+  },
+  {
+   "name": "方案带决策输入指纹",
+   "ok": true,
+   "detail": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d"
+  },
+  {
+   "name": "方案带决策快照版本",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "方案带覆盖审计",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "方案带最终校验",
+   "ok": true,
+   "detail": "{'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'precedenceComplete': True, 'overHardLimit': False, 'underTarget85': False, 'protectedIntact': True, 'candidateIdsValid': True}, 'precedenceMissing': [], 'hardLimit': 129.6, 'total': 129.139}"
+  },
+  {
+   "name": "contract 同步清理与覆盖字段",
+   "ok": true,
+   "detail": "{'version': 'refcut.cut-contract.v1', 'strict': True, 'candidates': 7, 'decided': 7, 'explicitKept': 7, 'explicitCut': 0, 'keepSeconds': 193.499, 'uncovered': [], 'uncoveredCount': 0, 'duplicateCount': 0, 'cutKinds': {}, 'replacementCuts': 0, 'sourceOrder': ['u492ddfa26c', 'uc7969f2e8c', 'u528931bc8f', 'u4f423341d7', 'ub1683a89d3', 'ue903e0f501', 'u7f6a97c78a'], 'errors': [], 'violations': 0, 'llm"
+  },
+  {
+   "name": "清理无候选时明确记录 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "校验无硬错误或已记录",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

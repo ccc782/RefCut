@@ -5,7 +5,10 @@
 """
 import itertools
 import json
+import os
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -149,6 +152,42 @@ def test_build_without_network():
         check("真实素材存在（跳过 build 测试）", False, str(VIDEO))
         return
     from core import understanding as U
+    real_root = U.store_root()
+    mid = U.material_info(str(VIDEO))["id"]
+    src_u = real_root / mid / "understanding.json"
+    if not src_u.exists():
+        hit = None
+        for cand in real_root.glob("*/understanding.json"):
+            try:
+                obj = json.loads(cand.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            mm = obj.get("material") or {}
+            if mm.get("name") == VIDEO.name:
+                hit = cand
+                break
+        src_u = hit
+    if not src_u or not src_u.exists():
+        check("理解缓存存在（跳过 build 测试）", False, "no understanding")
+        return
+    # 隔离决策缓存：绝不读写真实 RefCut 存储目录，避免历史缓存污染断言。
+    tmp = Path(tempfile.mkdtemp(prefix="refcut-r102-"))
+    dst = tmp / "RefCut" / "understanding" / mid
+    dst.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src_u, dst / "understanding.json")
+    old_local = os.environ.get("LOCALAPPDATA")
+    os.environ["LOCALAPPDATA"] = str(tmp)
+    try:
+        _build_without_network_body(U)
+    finally:
+        if old_local is None:
+            os.environ.pop("LOCALAPPDATA", None)
+        else:
+            os.environ["LOCALAPPDATA"] = old_local
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _build_without_network_body(U):
     u = U.load(str(VIDEO))
     if not u:
         check("理解缓存存在（跳过 build 测试）", False, "no understanding")
@@ -189,6 +228,11 @@ def test_build_without_network():
                   == [(s["eventId"], s["sourceStart"], s["timelineStart"])
                       for s in plans[0]["segments"]]
                   for p in plans))
+        check("同输入默认复用决策缓存（只请求一次模型）",
+              calls["n"] == 1, calls["n"])
+        check("复用命中写进方案 decision.cacheHit",
+              plans[-1].get("decision", {}).get("cacheHit") is True,
+              plans[-1].get("decision"))
         check("成片时长不低于目标 85%",
               plans[0]["summary"]["duration"] >= 85,
               plans[0]["summary"]["duration"])
@@ -212,7 +256,17 @@ def test_build_without_network():
         check("重放与记录完全一致",
               bool(rep.get("ok")) and rep["compare"]["identical"],
               (rep.get("compare") or {}).get("diffs"))
-        check("重放未请求模型", calls["n"] == 4, calls["n"])
+        check("记录构建也复用缓存，未重复请求模型",
+              calls["n"] == 1, calls["n"])
+        r_new = decide.build(str(VIDEO), target=100, style="variety",
+                             use_llm=True, record=False, reuse=False)
+        check("reuse=False 显式重新生成", r_new.get("ok")
+              and calls["n"] == 2, calls["n"])
+        check("重新生成不覆盖输入指纹",
+              r_new["plan"].get("decisionInputSha256")
+              == plans[0].get("decisionInputSha256"),
+              (r_new["plan"].get("decisionInputSha256"),
+               plans[0].get("decisionInputSha256")))
         bad = dict(rec)
         bad["timeline"] = [dict(t, sourceStart=round(t["sourceStart"] + 1, 3))
                            for t in bad["timeline"]]

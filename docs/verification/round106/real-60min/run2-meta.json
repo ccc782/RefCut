@@ -1,0 +1,129 @@
+{
+ "tag": "real-60min",
+ "run": 2,
+ "time": "2026-12-02 19:02:26",
+ "planId": "p_d8b3d5dc823f",
+ "target": 300.0,
+ "duration": 322.456,
+ "deviation": 22.456,
+ "segments": 27,
+ "keptEventIds": [
+  "e42",
+  "e39",
+  "e40",
+  "e48",
+  "e50",
+  "e83",
+  "e89",
+  "e91",
+  "e118",
+  "e121",
+  "e137",
+  "e177",
+  "e178",
+  "e180",
+  "e188",
+  "e208",
+  "e210",
+  "e218",
+  "e224",
+  "e219"
+ ],
+ "cacheHit": false,
+ "cacheGeneration": 2,
+ "decisionInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+ "promptVersion": "r106.2",
+ "callKeys": [
+  "chunk001",
+  "chunk002",
+  "chunk003"
+ ],
+ "cleanup": {
+  "ok": true,
+  "error": "",
+  "stats": {
+   "pages": 21,
+   "semanticUnits": 640,
+   "candidates": 602,
+   "accepted": 439,
+   "rejected": 157,
+   "cuts": 282,
+   "cutSeconds": 496.783,
+   "byReason": {
+    "filler": 214,
+    "pause": 52,
+    "stutter": 136,
+    "retake": 36,
+    "discourse_marker": 1
+   }
+  },
+  "protectedRanges": 0,
+  "candidateCuts": 282,
+  "appliedCuts": 9,
+  "removedSeconds": 4.484,
+  "skippedCoreSpeech": 23,
+  "skippedUnsafe": 1,
+  "byReason": {
+   "filler": 3,
+   "pause": 2,
+   "stutter": 1
+  },
+  "pieces": 27
+ },
+ "coverage": {
+  "coveragePct": 13.1,
+  "counts": {
+   "llm_cut:context_only": 52,
+   "llm_cut:low_value": 16,
+   "llm_cut:other": 36,
+   "llm_cut:duplicate": 3,
+   "model_omitted": 6,
+   "llm_cut:repeat": 3,
+   "llm_cut:filler": 17
+  },
+  "chosenTiers": {
+   "core": 16,
+   "context": 5,
+   "setup": 2,
+   "optional": 4
+  }
+ },
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "checks": {
+   "segmentsPositive": true,
+   "timelineContinuous": true,
+   "cutRespected": true,
+   "hookPresent": true,
+   "endingPresent": true,
+   "precedenceComplete": true,
+   "overHardLimit": false,
+   "underTarget85": false,
+   "protectedIntact": true,
+   "candidateIdsValid": true
+  },
+  "precedenceMissing": [],
+  "hardLimit": 324.0,
+  "total": 322.456
+ },
+ "budget": {
+  "target": 300.0,
+  "hardLimit": 324.0,
+  "predicted": 322.456,
+  "beforeCleanup": 326.94,
+  "afterCleanup": 322.456,
+  "cleanupRemovedSeconds": 4.484,
+  "final": 322.456,
+  "deviationPct": 7.5,
+  "mustKeepSeconds": 41.92,
+  "compressibleSeconds": 280.536,
+  "dropped": [],
+  "compressed": [],
+  "overrunReason": ""
+ },
+ "modelCalls": 3,
+ "elapsedSeconds": 44.01,
+ "recordPath": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\plans\\p_d8b3d5dc823f.decision.json",
+ "recordCopy": "C:\\CLuda\\RefCut\\docs\\verification\\round106\\real-60min\\run2-decision.json"
+}

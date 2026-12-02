@@ -1,0 +1,3922 @@
+{
+ "schema": "refcut.edit-decision/1",
+ "planId": "p_76823a8fe7ca",
+ "sourceId": "69f95224cf47",
+ "sourcePath": "C:\\RefCutTest\\v60.mp4",
+ "sourceName": "v60.mp4",
+ "sourceDuration": 3600.022,
+ "targetDuration": 300.0,
+ "style": "variety",
+ "engine": "rules+llm",
+ "createdAt": "2026-12-02 19:03:13",
+ "summary": {
+  "segments": 12,
+  "duration": 301.16,
+  "target": 300.0,
+  "eventCount": 224,
+  "candidateCount": 153,
+  "unitsTotal": 153,
+  "lowConfidence": 1,
+  "recallCandidates": 8,
+  "poolSeconds": 3469.6,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitKept": 39,
+  "explicitCut": 113,
+  "uncovered": 1,
+  "antecedentsAdded": 0,
+  "orphanAntecedentsPruned": 0,
+  "takeGroups": 5,
+  "takeCollapsed": 1,
+  "cacheHit": false,
+  "cleanupRemovedSeconds": 0.0,
+  "coveragePct": 7.8,
+  "validationOk": true,
+  "llmNote": "第 1/3 段，0:00–25:30按模型优先级裁掉 16 段 / 479 秒；全片围绕“剧本质疑”与“账号纠纷”展开。选择策略：1. 核心冲突：保留ucfd2f55c9f（最高张力）及其前置ua50092b230，以及收尾u43078cac23。2. 综艺笑点：保留ud72e2b221e、u151ca1bcdb、u5392cc8971等趣味片段，调节节奏。3. 叙事完整性：保留u62bb03a351、u8e0a4b2bc5、u742d46482a构成的“互怼”链条；保留uc12823029e、ufa4506181f等核心转述以支撑背景。4. 删除策略：大量删除低价值解释、财务细节、重复版本（repeat）及纯上下文铺垫，确保时长控制在目标附近，突出冲突与笑点。；第 2/3 段，25:22–50:03按模型优先级裁掉 6 段 / 127 秒；以最强反转‘大将军找证据’为Hook，快速切入核"
+ },
+ "coverage": {
+  "analyzedWindows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119
+  ],
+  "pendingWindows": [],
+  "failedWindows": [],
+  "windowsTotal": 120,
+  "windowsAnalyzed": 120,
+  "allWindows": 120,
+  "skippedSilentWindows": [],
+  "coverageRatio": 1.0,
+  "coveredSeconds": 3600.0,
+  "totalSeconds": 3600.0,
+  "analyzedRanges": [
+   {
+    "start": 0.0,
+    "end": 3600.0,
+    "seconds": 3600.0
+   }
+  ],
+  "unprocessedRanges": [],
+  "partial": false,
+  "complete": true,
+  "reason": "",
+  "budgetLimited": false,
+  "note": "所有含语音的窗口都已分析",
+  "silentWindows": []
+ },
+ "analysisComplete": true,
+ "coverageLimited": false,
+ "candidatePool": {
+  "events": 224,
+  "units": 153,
+  "scored": 153,
+  "sentToLlm": 153,
+  "mode": "chunked",
+  "truncated": false
+ },
+ "segments": [
+  {
+   "segmentId": "s1",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e42",
+   "eventIds": [
+    "e42",
+    "e43",
+    "e44",
+    "e45",
+    "e46",
+    "e47"
+   ],
+   "linkedEvents": [
+    "e43",
+    "e44",
+    "e45",
+    "e46",
+    "e47"
+   ],
+   "groupId": "g27",
+   "sourceStart": 724.76,
+   "sourceEnd": 751.68,
+   "timelineStart": 0.0,
+   "timelineEnd": 26.92,
+   "trackId": "V1",
+   "decision": "split",
+   "role": "冲突",
+   "reason": "全片情绪最高点（重要度0.91），右侧男子质疑左侧是否为“剧本”，左侧支吾否认，张力最强，是varity风格的核心看点。",
+   "importance": 0.911,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "那你到那你是我找的剧本吗",
+     "应该不是 我不是不是咋是应该不是",
+     "所有录屏也在啊"
+    ],
+    "visual": [
+     "右侧男子在12:08-12:16期间一直面带笑容，甚至前倾身体，呈现出轻松调侃的姿态。"
+    ],
+    "persons": [
+     "P2",
+     "P1"
+    ],
+    "who": [
+     "右侧眼镜男子",
+     "左侧黑衣男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "服务纠纷升级与‘剧本’质疑",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.895,
+     "humor": 0.6,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "你到那你是我找的剧本吗",
+    "zoom": 1.12,
+    "sfx": "hit"
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s2",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e27",
+   "eventIds": [
+    "e27",
+    "e28"
+   ],
+   "linkedEvents": [
+    "e28"
+   ],
+   "groupId": "g18",
+   "sourceStart": 511.04,
+   "sourceEnd": 539.32,
+   "timelineStart": 26.92,
+   "timelineEnd": 55.2,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "铺垫",
+   "reason": "通过类比推理指出逻辑漏洞，是u742d46482a互怼的前置，保留以维持叙事完整性。",
+   "importance": 0.655,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "他就算私底下说您是个是剧本 还有说粒米电竞是剧本的好了 他为什么为什么要我让我避雷 就是去别的剧局不下单 那我觉得的话",
+     "那我觉得的话 就是那其他电竞是不是也可以说你们水湖电竞全是剧本 让我不要去下单",
+     "他就算私底下说您是个是剧本 还有说粒米电竞是剧本的好了"
+    ],
+    "visual": [
+     "右侧男子全程保持坐姿，眼神平视前方，通过手势配合说话"
+    ],
+    "persons": [
+     "P2",
+     "P3"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "服务纠纷升级与‘剧本’质疑",
+    "arcRole": "提出问题",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.0,
+     "info": 0.7,
+     "narrative": 0.8,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "去别的剧局不下单那我觉得的话",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s3",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e40",
+   "eventIds": [
+    "e40"
+   ],
+   "linkedEvents": [],
+   "groupId": "g25",
+   "sourceStart": 699.92,
+   "sourceEnd": 724.76,
+   "timelineStart": 55.2,
+   "timelineEnd": 80.04,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "铺垫",
+   "reason": "ucfd2f55c9f的前置setup，左侧假设“万一被塞钱”，右侧反击逻辑漏洞，为高潮冲突做必要铺垫，保留前因。",
+   "importance": 0.449,
+   "confidence": 0.85,
+   "evidence": {
+    "quotes": [
+     "万一水浒电竞他这个私底下给我塞钱了 等一下",
+     "水浒电竞给你塞钱了 我说万一嘛"
+    ],
+    "visual": [],
+    "persons": [],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "服务纠纷升级与‘剧本’质疑",
+    "arcRole": "提出问题",
+    "stage": "recall",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 0.9,
+     "conflict": 0.5,
+     "humor": 0.0,
+     "info": 0.45,
+     "narrative": 0.8,
+     "person": 0.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "recall",
+      "text"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "他这个私底下给我塞钱了等一下",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s4",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e62",
+   "eventIds": [
+    "e62",
+    "e63",
+    "e64"
+   ],
+   "linkedEvents": [
+    "e63",
+    "e64"
+   ],
+   "groupId": "g38",
+   "sourceStart": 1044.56,
+   "sourceEnd": 1081.76,
+   "timelineStart": 80.04,
+   "timelineEnd": 117.24,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "信息",
+   "reason": "转述投诉处理过程及最终处罚结果，重要度0.62，提供结果信息。",
+   "importance": 0.624,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "把那个打手他自己用的那个商行就是个12到24小时12点到24点营业的商行",
+     "他也给我们有有那个截图证据",
+     "然后这一点 可能打手跟板板这边解释的只是说耗没钱了 没有给他解清楚解释清楚前因后果"
+    ],
+    "visual": [
+     "左侧男子全程占据主要话语权，有口型变化和手势动作（如17:48.75托腮，17:53.75手部动作）"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [
+     "左侧男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 0.9,
+     "conflict": 0.5,
+     "humor": 0.0,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "小时12点到24点营业的商行",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s5",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e83",
+   "eventIds": [
+    "e83",
+    "e84"
+   ],
+   "linkedEvents": [
+    "e84"
+   ],
+   "groupId": "g53",
+   "sourceStart": 1434.96,
+   "sourceEnd": 1439.8,
+   "timelineStart": 117.24,
+   "timelineEnd": 122.08,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "铺垫",
+   "reason": "指令直接核实老板投诉时间，是ue596278873的前置逻辑，保留以通顺。",
+   "importance": 0.768,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "不要你觉得你直接问老板大概降嘴是什么时候 你去看不就得了 把录屏发过来"
+    ],
+    "visual": [
+     "23:53.75 右侧男子张嘴说话，表情较为严肃"
+    ],
+    "persons": [
+     "P2",
+     "P1"
+    ],
+    "who": [
+     "右侧眼镜男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "具体游戏内冲突：‘降嘴’与物资分配",
+    "arcRole": "提出问题",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.6,
+     "info": 0.45,
+     "narrative": 0.8,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "候你去看不就得了把录屏发过来",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s6",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e114",
+   "eventIds": [
+    "e112",
+    "e113",
+    "e114",
+    "e115",
+    "e116"
+   ],
+   "linkedEvents": [
+    "e112",
+    "e113",
+    "e115",
+    "e116"
+   ],
+   "groupId": "g72",
+   "sourceStart": 1955.28,
+   "sourceEnd": 1982.36,
+   "timelineStart": 122.08,
+   "timelineEnd": 149.16,
+   "trackId": "V1",
+   "decision": "split",
+   "role": "反转",
+   "reason": "核心反转点，揭示大将军找证据而非搞剧本，信息量高且有趣，需保留",
+   "importance": 0.92,
+   "confidence": 0.85,
+   "evidence": {
+    "quotes": [
+     "这大将军等着我暴露呢",
+     "大将军从下了车之后就一直嚷嚷着跟我说 刘旭东你啥时候开庭啊",
+     "他就找证据来了 结果一看刘旭东真是不搞剧本"
+    ],
+    "visual": [
+     "右侧男子全程主导讲述，情绪从平静叙述逐渐转为带有调侃和惊讶的表达"
+    ],
+    "persons": [
+     "P2",
+     "P3",
+     "P1"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "反转",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.92,
+     "info": 0.7,
+     "narrative": 0.95,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "这大将军等着我暴露呢",
+    "zoom": 1.12,
+    "sfx": "hit"
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s7",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e173",
+   "eventIds": [
+    "e174",
+    "e173",
+    "e175"
+   ],
+   "linkedEvents": [
+    "e174",
+    "e175"
+   ],
+   "groupId": "g112",
+   "sourceStart": 2960.8,
+   "sourceEnd": 3003.8,
+   "timelineStart": 149.16,
+   "timelineEnd": 192.16,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "具体的游戏内矛盾（开包与背甲），体现冲突实质",
+   "importance": 0.611,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "我刚刚不是说了包让我开吗",
+     "我要拿背甲",
+     "拿背甲你不能等我开了再拿吗"
+    ],
+    "visual": [
+     "49:21.25 - 49:30.00 画面持续停留在装备界面，玩家处于等待或检查状态。"
+    ],
+    "persons": [],
+    "who": [
+     "戴眼镜男性"
+    ],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.0,
+     "info": 0.25,
+     "narrative": 0.85,
+     "person": 0.5,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "我刚刚不是说了包让我开吗",
+    "zoom": 1.12,
+    "sfx": "hit"
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s8",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e188",
+   "eventIds": [
+    "e187",
+    "e186",
+    "e188",
+    "e189",
+    "e190"
+   ],
+   "linkedEvents": [
+    "e187",
+    "e186",
+    "e189",
+    "e190"
+   ],
+   "groupId": "g120",
+   "sourceStart": 3105.8,
+   "sourceEnd": 3130.8,
+   "timelineStart": 192.16,
+   "timelineEnd": 217.16,
+   "trackId": "V1",
+   "decision": "split",
+   "role": "笑点",
+   "reason": "视频发成照片的喜剧误解，调节紧张气氛，体现variety风格",
+   "importance": 0.853,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "哥你看这边你方便把你那边那个视频发过来吧",
+     "我上面已经发了",
+     "这好像是个照片而不是视频"
+    ],
+    "visual": [
+     "左侧男子做出手势指向屏幕"
+    ],
+    "persons": [
+     "P3",
+     "P2",
+     "P1"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.7,
+     "humor": 0.6,
+     "info": 0.617,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "方便把你那边那个视频发过来吧",
+    "zoom": 1.0,
+    "sfx": "laugh"
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s9",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e193",
+   "eventIds": [
+    "e192",
+    "e193",
+    "e194"
+   ],
+   "linkedEvents": [
+    "e192",
+    "e194"
+   ],
+   "groupId": "g122",
+   "sourceStart": 3209.8,
+   "sourceEnd": 3224.8,
+   "timelineStart": 217.16,
+   "timelineEnd": 232.16,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "铺垫",
+   "reason": "对视频细节的质疑与核实，承接前文对剧本的怀疑，推动冲突升级",
+   "importance": 0.624,
+   "confidence": 0.85,
+   "evidence": {
+    "quotes": [
+     "刚刚我们看这个视角好像咱们同意了",
+     "不是不是是另一个打手问的",
+     "就是这个视角的这个态度不好的人问了一嘴"
+    ],
+    "visual": [
+     "两人面对面讨论"
+    ],
+    "persons": [
+     "P2",
+     "P3"
+    ],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.0,
+     "info": 0.683,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "刚刚我们看这个视角好像咱们同",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s10",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e219",
+   "eventIds": [
+    "e219"
+   ],
+   "linkedEvents": [],
+   "groupId": "g142",
+   "sourceStart": 3526.8,
+   "sourceEnd": 3541.8,
+   "timelineStart": 232.16,
+   "timelineEnd": 247.16,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "开场",
+   "reason": "核心冲突点，引出'打手飞升后仍接单'的争议话题，信息密度高，作为钩子有效",
+   "importance": 0.645,
+   "confidence": 0.45,
+   "evidence": {
+    "quotes": [
+     "之前有说过之前有我记得之前刘其彤开庭的时候他那个评论区对对好多人都在说不是已经飞升了吗",
+     "有些打手不是已经飞升了吗他依然接单",
+     "就是粒米电竞是吧"
+    ],
+    "visual": [
+     "画面在 58:43.75 处切到了一段文字说明界面，随后切回游戏界面"
+    ],
+    "persons": [],
+    "who": [
+     "unknown"
+    ],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 0.9,
+     "conflict": 0.5,
+     "humor": 0.6,
+     "info": 0.25,
+     "narrative": 0.85,
+     "person": 0.5,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "好多人都在说不是已经飞升了吗",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s11",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e222",
+   "eventIds": [
+    "e220",
+    "e221",
+    "e222"
+   ],
+   "linkedEvents": [
+    "e220",
+    "e221"
+   ],
+   "groupId": "g143",
+   "sourceStart": 3539.8,
+   "sourceEnd": 3575.8,
+   "timelineStart": 247.16,
+   "timelineEnd": 283.16,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "具体化'粒米电竞'未飞升的事实，互怼节奏强，确立反派/争议对象",
+   "importance": 0.598,
+   "confidence": 0.7,
+   "evidence": {
+    "quotes": [
+     "就是粒米电竞是吧",
+     "他之前他之前被连续开庭了三四次",
+     "人家现在叫8人然后现在一周转70万转的好好的"
+    ],
+    "visual": [
+     "玩家在角色大厅界面待命，游戏内容未发生明显变动，表明此时主要焦点在于口播。"
+    ],
+    "persons": [],
+    "who": [
+     "右下角绿框内主播"
+    ],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 0.9,
+     "conflict": 0.5,
+     "humor": 0.0,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 0.5,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "粒米电竞是吧",
+    "zoom": 1.12,
+    "sfx": "hit"
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s12",
+   "sourceId": "69f95224cf47",
+   "sourcePath": "C:\\RefCutTest\\v60.mp4",
+   "eventId": "e178",
+   "eventIds": [
+    "e179",
+    "e178"
+   ],
+   "linkedEvents": [
+    "e179"
+   ],
+   "groupId": "g115",
+   "sourceStart": 3025.8,
+   "sourceEnd": 3043.8,
+   "timelineStart": 283.16,
+   "timelineEnd": 301.16,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "收尾",
+   "reason": "紧张战术沟通，场景转换，结束片段",
+   "importance": 0.709,
+   "confidence": 0.7,
+   "evidence": {
+    "quotes": [
+     "外面一个无名 休假的",
+     "左边 左边"
+    ],
+    "visual": [
+     "切回背包界面"
+    ],
+    "persons": [],
+    "who": [],
+    "emotionType": "unknown",
+    "thread": "",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.5,
+     "humor": 0.6,
+     "info": 0.125,
+     "narrative": 0.85,
+     "person": 0.5,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "外面一个无名休假的",
+    "zoom": 1.12,
+    "sfx": "hit"
+   },
+   "cleanup": {}
+  }
+ ],
+ "budget": {
+  "target": 300.0,
+  "hardLimit": 324.0,
+  "predicted": 301.16,
+  "beforeCleanup": 301.16,
+  "afterCleanup": 301.16,
+  "cleanupRemovedSeconds": 0.0,
+  "final": 301.16,
+  "deviationPct": 0.4,
+  "mustKeepSeconds": 44.92,
+  "compressibleSeconds": 256.24,
+  "dropped": [],
+  "compressed": [],
+  "overrunReason": ""
+ },
+ "contract": {
+  "version": "refcut.cut-contract.v1",
+  "strict": true,
+  "candidates": 153,
+  "decided": 152,
+  "explicitKept": 39,
+  "explicitCut": 113,
+  "keepSeconds": 990.0,
+  "uncoveredCount": 1,
+  "duplicateCount": 6,
+  "cutKinds": {
+   "context_only": 18,
+   "low_value": 48,
+   "duplicate": 15,
+   "repeat": 4,
+   "filler": 28
+  },
+  "replacementCuts": 4,
+  "chunks": 3,
+  "violations": 15,
+  "errors": [
+   "chunk002:dup_id:u9df762f689",
+   "chunk002:replacement_unexpected:u30bd868de6",
+   "chunk002:replacement_unexpected:u138c6b9b2b",
+   "chunk002:replacement_unexpected:ubd35ec46c7",
+   "chunk002:dup_id:u6d36447cd8",
+   "chunk002:replacement_unexpected:u763e7ad4b2",
+   "chunk002:replacement_unexpected:u8bce03936a",
+   "chunk002:replacement_unexpected:u0f1e23fa65",
+   "chunk002:dup_id:u3d581951f2",
+   "chunk002:dup_id:u1781264cec",
+   "chunk002:dup_id:ufc8756db03",
+   "chunk002:dup_id:uad769761b1",
+   "chunk003:replacement_unexpected:u1b6b04430c",
+   "chunk003:replacement_unexpected:ub1af85c1f3",
+   "chunk003:uncovered:1:u50e2e68888"
+  ],
+  "uncoveredIds": [
+   "u50e2e68888"
+  ],
+  "llmUsed": true,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitlyCut": 114,
+  "antecedentsAdded": 0,
+  "orphanAntecedentsPruned": 0,
+  "antecedentCutOverrides": 0,
+  "takeGroups": 5,
+  "takeCollapsed": 1,
+  "takeGroupDetails": [
+   {
+    "takeGroupId": "t1",
+    "unitIds": [
+     "uc12823029e",
+     "u7c7ed2d0b4",
+     "u24b89bdcf7"
+    ],
+    "representativeId": "uc12823029e",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 280.56
+   },
+   {
+    "takeGroupId": "t2",
+    "unitIds": [
+     "ucfd2f55c9f",
+     "u0c6383ac18",
+     "u43585ce484"
+    ],
+    "representativeId": "ucfd2f55c9f",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 724.76
+   },
+   {
+    "takeGroupId": "t3",
+    "unitIds": [
+     "uaac31b4f4d",
+     "u9df762f689",
+     "u30bd868de6"
+    ],
+    "representativeId": "uaac31b4f4d",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 1955.28
+   },
+   {
+    "takeGroupId": "t4",
+    "unitIds": [
+     "u763e7ad4b2",
+     "u8bce03936a",
+     "u0f1e23fa65"
+    ],
+    "representativeId": "u763e7ad4b2",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 2780.8
+   },
+   {
+    "takeGroupId": "t5",
+    "unitIds": [
+     "u8c3a372b70",
+     "u1b6b04430c"
+    ],
+    "representativeId": "u8c3a372b70",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 3105.8
+   }
+  ],
+  "cutRespected": true,
+  "finalSegments": 12,
+  "finalSeconds": 301.16,
+  "cacheHit": false,
+  "cleanupAppliedCuts": 0,
+  "cleanupRemovedSeconds": 0.0,
+  "coveragePct": 7.8,
+  "validationOk": true
+ },
+ "decisionInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+ "decision": {
+  "snapshotVersion": "r106.1",
+  "promptVersion": "r106.2",
+  "inputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+  "reuseEnabled": false,
+  "cacheHit": false,
+  "cacheGeneration": 3,
+  "cacheSaved": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\decisions\\history\\a3fe0aa13c3c-g003-1b003b6293.json",
+  "callKeys": [
+   "chunk001",
+   "chunk002",
+   "chunk003"
+  ],
+  "promptSha1": {
+   "chunk001": "7b7a1860f88e4852",
+   "chunk002": "565cb8f4c088820c",
+   "chunk003": "d6a6f621786eb17e"
+  },
+  "rawSha1": {
+   "chunk001": "b666980051ca6f2c",
+   "chunk002": "1920d6c056d1ae2f",
+   "chunk003": "f7ced052bc539d0e"
+  }
+ },
+ "cleanup": {
+  "ok": true,
+  "error": "",
+  "stats": {
+   "pages": 21,
+   "semanticUnits": 640,
+   "candidates": 602,
+   "accepted": 439,
+   "rejected": 157,
+   "cuts": 282,
+   "cutSeconds": 496.783,
+   "byReason": {
+    "filler": 214,
+    "pause": 52,
+    "stutter": 136,
+    "retake": 36,
+    "discourse_marker": 1
+   }
+  },
+  "protectedRanges": 0,
+  "candidateCuts": 282,
+  "appliedCuts": 0,
+  "removedSeconds": 0.0,
+  "skippedCoreSpeech": 19,
+  "skippedUnsafe": 0,
+  "byReason": {},
+  "pieces": 12
+ },
+ "coverageAudit": {
+  "candidates": 153,
+  "selected": 12,
+  "coveragePct": 7.8,
+  "uncoveredCount": 1,
+  "counts": {
+   "llm_cut:context_only": 18,
+   "llm_cut:low_value": 48,
+   "not_selected": 26,
+   "llm_cut:duplicate": 15,
+   "llm_cut:repeat": 4,
+   "llm_cut:filler": 28,
+   "take_group_duplicate": 1,
+   "model_omitted": 1
+  },
+  "chosenTiers": {
+   "core": 11,
+   "setup": 1
+  },
+  "rows": [
+   {
+    "unitId": "ua898133e73",
+    "eventId": "e1",
+    "start": 0.96,
+    "end": 30.92,
+    "type": "解释",
+    "importance": 0.473,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "游戏规则基础介绍，信息密度低，对理解冲突非必须，属于背景铺垫但可删。"
+   },
+   {
+    "unitId": "u3c1390b0bc",
+    "eventId": "e2",
+    "start": 25.52,
+    "end": 63.72,
+    "type": "解释",
+    "importance": 0.464,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "具体金额规则确认，细节过多，不影响主线叙事，删除以节省时长。"
+   },
+   {
+    "unitId": "u8f01fa13c5",
+    "eventId": "e3",
+    "start": 58.0,
+    "end": 95.0,
+    "type": "解释",
+    "importance": 0.44,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "详细数据复盘（32把胜负等），枯燥且重要度低，非综艺看点。"
+   },
+   {
+    "unitId": "ufa4506181f",
+    "eventId": "e4",
+    "start": 86.0,
+    "end": 122.84,
+    "type": "转述冲突",
+    "importance": 0.666,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u60cb86b612",
+    "eventId": "e6",
+    "start": 122.84,
+    "end": 135.96,
+    "type": "转述冲突",
+    "importance": 0.62,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "与ufa4506181f话题重叠，且ufa已包含核心转述，此段仅为后续动作，删除。"
+   },
+   {
+    "unitId": "u5acd407720",
+    "eventId": "e8",
+    "start": 136.76,
+    "end": 166.0,
+    "type": "质疑",
+    "importance": 0.635,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "ue989d63dfa",
+    "eventId": "e10",
+    "start": 167.92,
+    "end": 182.08,
+    "type": "解释",
+    "importance": 0.451,
+    "contextTier": "optional",
+    "reason": "llm_cut:context_only",
+    "detail": "解释凌晨网吧通宵背景，次要信息，不影响核心冲突理解。"
+   },
+   {
+    "unitId": "u36235700bd",
+    "eventId": "e11",
+    "start": 175.72,
+    "end": 204.16,
+    "type": "质疑",
+    "importance": 0.608,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "右侧男子质疑借口，与后续u27f7d1fe86解释连贯，但u5acd407720已涵盖左侧质疑，此段侧重右侧反应，可删。"
+   },
+   {
+    "unitId": "u27f7d1fe86",
+    "eventId": "e12",
+    "start": 205.76,
+    "end": 233.92,
+    "type": "解释",
+    "importance": 0.481,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "陈述账号无币及连炸经历，属结果细节，相比冲突点重要性较低。"
+   },
+   {
+    "unitId": "u9d68793404",
+    "eventId": "e15",
+    "start": 233.92,
+    "end": 273.28,
+    "type": "质疑",
+    "importance": 0.65,
+    "contextTier": "core",
+    "reason": "llm_cut:context_only",
+    "detail": "描述打手拒绝换位形成的僵局，过程描述，非爆点，可省略。"
+   },
+   {
+    "unitId": "uc12823029e",
+    "eventId": "e17",
+    "start": 280.56,
+    "end": 309.2,
+    "type": "转述冲突",
+    "importance": 0.692,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u7c7ed2d0b4",
+    "eventId": "e17",
+    "start": 309.2,
+    "end": 341.6,
+    "type": "转述冲突",
+    "importance": 0.469,
+    "contextTier": "core",
+    "reason": "llm_cut:repeat",
+    "detail": "同组代表版本，内容与uc12823029e基本一致（野牛/房卡背景），保留前者即可。"
+   },
+   {
+    "unitId": "u24b89bdcf7",
+    "eventId": "e17",
+    "start": 341.6,
+    "end": 370.24,
+    "type": "转述冲突",
+    "importance": 0.469,
+    "contextTier": "core",
+    "reason": "llm_cut:repeat",
+    "detail": "同组替代版本，内容与uc12823029e重叠，避免重复。"
+   },
+   {
+    "unitId": "ua40892a24d",
+    "eventId": "e19",
+    "start": 372.68,
+    "end": 391.68,
+    "type": "转述冲突",
+    "importance": 0.577,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "强调询问是否带全卡，与反转点u38d170bb5a高度关联但更冗长，保留反转核心即可。"
+   },
+   {
+    "unitId": "u38d170bb5a",
+    "eventId": "e20",
+    "start": 383.64,
+    "end": 398.32,
+    "type": "反转",
+    "importance": 0.386,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u47c8a51fdc",
+    "eventId": "e21",
+    "start": 402.2,
+    "end": 428.16,
+    "type": "转述冲突",
+    "importance": 0.631,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u5392cc8971",
+    "eventId": "e23",
+    "start": 429.92,
+    "end": 452.64,
+    "type": "调侃",
+    "importance": 0.631,
+    "contextTier": "optional",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u2ea9dc9e0c",
+    "eventId": "e24",
+    "start": 442.12,
+    "end": 479.16,
+    "type": "质疑",
+    "importance": 0.582,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u62bb03a351",
+    "eventId": "e25",
+    "start": 482.04,
+    "end": 521.04,
+    "type": "质疑",
+    "importance": 0.686,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u4fc6b6b981",
+    "eventId": "e30",
+    "start": 540.64,
+    "end": 573.84,
+    "type": "调侃",
+    "importance": 0.621,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "关于刷礼物“两块钱”的轻松互动，趣味度一般，非核心剧情。"
+   },
+   {
+    "unitId": "u5fe29b3276",
+    "eventId": "e31",
+    "start": 571.52,
+    "end": 601.96,
+    "type": "转述冲突",
+    "importance": 0.618,
+    "contextTier": "core",
+    "reason": "llm_cut:context_only",
+    "detail": "讲述售后拉黑及取消订单经历，结果已在u1ddf0e3370体现，此段为过程。"
+   },
+   {
+    "unitId": "u1ddf0e3370",
+    "eventId": "e33",
+    "start": 597.76,
+    "end": 630.68,
+    "type": "结果",
+    "importance": 0.461,
+    "contextTier": "core",
+    "reason": "llm_cut:context_only",
+    "detail": "叙述客服解释及赔偿500元结果，属于常规售后流程，缺乏戏剧张力。"
+   },
+   {
+    "unitId": "ua805a890e6",
+    "eventId": "e34",
+    "start": 625.52,
+    "end": 670.4,
+    "type": "转述冲突",
+    "importance": 0.646,
+    "contextTier": "core",
+    "reason": "llm_cut:low_value",
+    "detail": "强调诉求是让打手离开而非赔偿，观点陈述，非高潮。"
+   },
+   {
+    "unitId": "u742d46482a",
+    "eventId": "e38",
+    "start": 659.52,
+    "end": 699.92,
+    "type": "互怼",
+    "importance": 0.79,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "uc3acda640d",
+    "eventId": "e39",
+    "start": 687.12,
+    "end": 711.68,
+    "type": "调侃",
+    "importance": 0.574,
+    "contextTier": "context",
+    "reason": "llm_cut:duplicate",
+    "detail": "幽默质疑是否塞钱，与ua50092b230及ucfd2f55c9f话题重叠，保留核心互怼即可。"
+   },
+   {
+    "unitId": "u2f16c5ea8d",
+    "eventId": "e41",
+    "start": 713.12,
+    "end": 724.76,
+    "type": "解释",
+    "importance": 0.455,
+    "contextTier": "optional",
+    "reason": "llm_cut:context_only",
+    "detail": "左侧半开玩笑追问剧本，右侧否认，属于中间过渡，非关键节点。"
+   },
+   {
+    "unitId": "u0c6383ac18",
+    "eventId": "e42",
+    "start": 751.68,
+    "end": 780.8,
+    "type": "互怼",
+    "importance": 0.697,
+    "contextTier": "core",
+    "reason": "llm_cut:repeat",
+    "detail": "同组替代版本，内容与ucfd2f55c9f（representative）一致，保留代表版本。"
+   },
+   {
+    "unitId": "u43585ce484",
+    "eventId": "e42",
+    "start": 780.8,
+    "end": 786.4,
+    "type": "互怼",
+    "importance": 0.697,
+    "contextTier": "core",
+    "reason": "llm_cut:repeat",
+    "detail": "同组替代版本，内容与ucfd2f55c9f（representative）一致，保留代表版本。"
+   },
+   {
+    "unitId": "ud72e2b221e",
+    "eventId": "e48",
+    "start": 789.4,
+    "end": 802.56,
+    "type": "嘲讽",
+    "importance": 0.771,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u43078cac23",
+    "eventId": "e50",
+    "start": 802.56,
+    "end": 810.8,
+    "type": "结果",
+    "importance": 0.383,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u151ca1bcdb",
+    "eventId": "e51",
+    "start": 814.16,
+    "end": 832.16,
+    "type": "调侃",
+    "importance": 0.654,
+    "contextTier": "optional",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u07e2bf060b",
+    "eventId": "e52",
+    "start": 843.96,
+    "end": 858.96,
+    "type": "调侃",
+    "importance": 0.59,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "“狗都不去”的短调侃，信息量小，相比u151ca1bcdb较弱。"
+   },
+   {
+    "unitId": "ud40c728c01",
+    "eventId": "e54",
+    "start": 868.16,
+    "end": 901.96,
+    "type": "回应",
+    "importance": 0.487,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "确认停业30天诉求，纯信息核对，无冲突或趣味。"
+   },
+   {
+    "unitId": "u8126857687",
+    "eventId": "e55",
+    "start": 904.48,
+    "end": 922.04,
+    "type": "调侃",
+    "importance": 0.577,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "再次调侃ID并假装道歉，重复之前的笑点结构，必要性低。"
+   },
+   {
+    "unitId": "u326f46bc7d",
+    "eventId": "e56",
+    "start": 924.44,
+    "end": 941.92,
+    "type": "回应",
+    "importance": 0.409,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "确认未处理好事情及询问进度，过渡语句，无实质内容。"
+   },
+   {
+    "unitId": "u4be3489de3",
+    "eventId": "e59",
+    "start": 941.92,
+    "end": 992.0,
+    "type": "转述冲突",
+    "importance": 0.627,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u676f5b57ce",
+    "eventId": "e60",
+    "start": 986.08,
+    "end": 1020.24,
+    "type": "解释",
+    "importance": 0.454,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "解释账号租赁背景及资金往来，细节繁琐，非核心矛盾。"
+   },
+   {
+    "unitId": "u3cb3480710",
+    "eventId": "e61",
+    "start": 1011.16,
+    "end": 1052.28,
+    "type": "解释",
+    "importance": 0.449,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "解释游戏机制及萌生退役念头，背景补充，可删。"
+   },
+   {
+    "unitId": "u60fd1b621e",
+    "eventId": "e65",
+    "start": 1071.72,
+    "end": 1114.88,
+    "type": "回应",
+    "importance": 0.461,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "针对投诉的回应，承认部分问题，语气平淡，缺乏张力。"
+   },
+   {
+    "unitId": "u592c3ff7b2",
+    "eventId": "e66",
+    "start": 1107.8,
+    "end": 1137.4,
+    "type": "解释",
+    "importance": 0.408,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "解释炸鱼后心态及配件被拆过程，防御性陈述，非冲突点。"
+   },
+   {
+    "unitId": "u3a3919cb71",
+    "eventId": "e68",
+    "start": 1138.04,
+    "end": 1171.4,
+    "type": "转述冲突",
+    "importance": 0.633,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "逐条转述投诉，与u24b817e908重叠，保留列举更具体的u24b817e908。"
+   },
+   {
+    "unitId": "u24b817e908",
+    "eventId": "e69",
+    "start": 1163.44,
+    "end": 1217.16,
+    "type": "转述冲突",
+    "importance": 0.63,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u8f34bdf2b1",
+    "eventId": "e71",
+    "start": 1222.24,
+    "end": 1231.4,
+    "type": "解释",
+    "importance": 0.396,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "表示已解释过，试图逐一回应，程序性对话，无看点。"
+   },
+   {
+    "unitId": "ued8e9e9b43",
+    "eventId": "e72",
+    "start": 1234.6,
+    "end": 1245.2,
+    "type": "质疑",
+    "importance": 0.639,
+    "contextTier": "core",
+    "reason": "llm_cut:low_value",
+    "detail": "单方面反驳要求核实事实，态度强硬但无具体新信息，后续解释已涵盖。"
+   },
+   {
+    "unitId": "ue3abcbf7d1",
+    "eventId": "e73",
+    "start": 1245.92,
+    "end": 1261.32,
+    "type": "解释",
+    "importance": 0.463,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "解释不带包差价及罚款方案，财务细节，枯燥。"
+   },
+   {
+    "unitId": "u6fcd92422b",
+    "eventId": "e74",
+    "start": 1255.32,
+    "end": 1282.72,
+    "type": "解释",
+    "importance": 0.44,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "详细解释计费标准及核实过程，技术细节，非综艺重点。"
+   },
+   {
+    "unitId": "ud489e2098a",
+    "eventId": "e75",
+    "start": 1282.72,
+    "end": 1305.88,
+    "type": "回应",
+    "importance": 0.495,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "道歉并表态承担责任，常规售后态度，缺乏冲突或趣味。"
+   },
+   {
+    "unitId": "u3d1e71cf15",
+    "eventId": "e77",
+    "start": 1305.88,
+    "end": 1356.88,
+    "type": "回应",
+    "importance": 0.497,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "解释游戏结算及退款细节，纯数据核对，无叙事价值。"
+   },
+   {
+    "unitId": "ub00c370de6",
+    "eventId": "e79",
+    "start": 1349.16,
+    "end": 1379.84,
+    "type": "解释",
+    "importance": 0.434,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "解释账号资产来源及聊天记录证据，细节补充，非核心。"
+   },
+   {
+    "unitId": "ub7a5c10535",
+    "eventId": "e80",
+    "start": 1384.16,
+    "end": 1406.84,
+    "type": "解释",
+    "importance": 0.47,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "解释“态度不好”实为战术分歧，过渡性解释，非爆点。"
+   },
+   {
+    "unitId": "u6e860bd10b",
+    "eventId": "e81",
+    "start": 1406.84,
+    "end": 1409.64,
+    "type": "质疑",
+    "importance": 0.548,
+    "contextTier": "core",
+    "reason": "llm_cut:low_value",
+    "detail": "询问原话内容，简短过渡，无需保留。"
+   },
+   {
+    "unitId": "u5eec111afe",
+    "eventId": "e82",
+    "start": 1410.84,
+    "end": 1434.96,
+    "type": "解释",
+    "importance": 0.483,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "复述打手降嘴情节以确认视频，过程描述，非结论。"
+   },
+   {
+    "unitId": "ue596278873",
+    "eventId": "e86",
+    "start": 1440.92,
+    "end": 1469.96,
+    "type": "调侃",
+    "importance": 0.651,
+    "contextTier": "context",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u5f4953203b",
+    "eventId": "e87",
+    "start": 1469.96,
+    "end": 1502.6,
+    "type": "转述冲突",
+    "importance": 0.618,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u654220fa00",
+    "eventId": "e88",
+    "start": 1497.2,
+    "end": 1530.64,
+    "type": "解释",
+    "importance": 0.437,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "详细解释能否开枪的逻辑，细节繁琐，相比u5f4953203b的叙事较弱。"
+   },
+   {
+    "unitId": "uac87d9e2b5",
+    "eventId": "e89",
+    "start": 1522.4,
+    "end": 1536.72,
+    "type": "转述冲突",
+    "importance": 0.618,
+    "contextTier": "core",
+    "reason": "llm_cut:context_only",
+    "detail": "转述冲突细节，主要为了引出后续反转和笑点，篇幅较长，在100秒预算下让位于更核心的反转和笑点"
+   },
+   {
+    "unitId": "ubce98119bd",
+    "eventId": "e91",
+    "start": 1536.72,
+    "end": 1596.6,
+    "type": "现场冲突",
+    "importance": 0.718,
+    "contextTier": "core",
+    "reason": "llm_cut:context_only",
+    "detail": "现场口角，虽有冲突但属于背景噪音，不如反转和核心笑点紧凑"
+   },
+   {
+    "unitId": "udeeaaf8198",
+    "eventId": "e93",
+    "start": 1589.8,
+    "end": 1615.4,
+    "type": "质疑",
+    "importance": 0.625,
+    "contextTier": "core",
+    "reason": "llm_cut:low_value",
+    "detail": "游戏机制质疑，专业术语多，对普通综艺观众门槛高，且非核心戏剧冲突"
+   },
+   {
+    "unitId": "u66ed802eec",
+    "eventId": "e94",
+    "start": 1627.36,
+    "end": 1678.56,
+    "type": "解释",
+    "importance": 0.505,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "道歉环节，情绪平淡，缺乏戏剧张力"
+   },
+   {
+    "unitId": "u3152f95572",
+    "eventId": "e97",
+    "start": 1678.56,
+    "end": 1714.4,
+    "type": "质疑",
+    "importance": 0.661,
+    "contextTier": "core",
+    "reason": "llm_cut:low_value",
+    "detail": "诉求确认，属于行政流程，缺乏趣味性"
+   },
+   {
+    "unitId": "u916b801ca0",
+    "eventId": "e98",
+    "start": 1714.4,
+    "end": 1726.24,
+    "type": "解释",
+    "importance": 0.46,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "规则解释，枯燥"
+   },
+   {
+    "unitId": "u2f7327ab17",
+    "eventId": "e99",
+    "start": 1727.32,
+    "end": 1753.04,
+    "type": "解释",
+    "importance": 0.481,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "规则讨论，枯燥"
+   },
+   {
+    "unitId": "ufa6ae65ff6",
+    "eventId": "e100",
+    "start": 1754.48,
+    "end": 1770.84,
+    "type": "解释",
+    "importance": 0.471,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "赔偿计算，枯燥"
+   },
+   {
+    "unitId": "udaf3ddefd9",
+    "eventId": "e101",
+    "start": 1782.12,
+    "end": 1806.44,
+    "type": "解释",
+    "importance": 0.444,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "客服权限解释，与主线冲突无关"
+   },
+   {
+    "unitId": "u3d581951f2",
+    "eventId": "e103",
+    "start": 1797.56,
+    "end": 1830.68,
+    "type": "调侃",
+    "importance": 0.628,
+    "contextTier": "optional",
+    "reason": "llm_cut:filler",
+    "detail": "自我调侃但非核心笑点，篇幅较长"
+   },
+   {
+    "unitId": "u3871fdb3b6",
+    "eventId": "e105",
+    "start": 1825.04,
+    "end": 1860.04,
+    "type": "回应",
+    "importance": 0.467,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "逻辑闭环确认，无趣"
+   },
+   {
+    "unitId": "ufd0820f206",
+    "eventId": "e106",
+    "start": 1854.04,
+    "end": 1870.2,
+    "type": "解释",
+    "importance": 0.439,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "流程解释，无趣"
+   },
+   {
+    "unitId": "u26d8ed48cc",
+    "eventId": "e108",
+    "start": 1874.4,
+    "end": 1920.28,
+    "type": "笑点",
+    "importance": 0.889,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u45679a205e",
+    "eventId": "e110",
+    "start": 1920.28,
+    "end": 1930.36,
+    "type": "解释",
+    "importance": 0.443,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "强调公单，虽重要但已被反转覆盖，篇幅短可保留也可删，预算紧张删"
+   },
+   {
+    "unitId": "uc36cbfcc44",
+    "eventId": "e111",
+    "start": 1930.36,
+    "end": 1949.76,
+    "type": "unknown",
+    "importance": 0.427,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "展示后台，画面枯燥"
+   },
+   {
+    "unitId": "u9df762f689",
+    "eventId": "e114",
+    "start": 1982.36,
+    "end": 2012.52,
+    "type": "反转",
+    "importance": 0.699,
+    "contextTier": "core",
+    "reason": "take_group_duplicate",
+    "detail": "t3"
+   },
+   {
+    "unitId": "u30bd868de6",
+    "eventId": "e114",
+    "start": 2012.52,
+    "end": 2022.12,
+    "type": "反转",
+    "importance": 0.699,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "与uaac31b4f4d同组替代版本，内容重复"
+   },
+   {
+    "unitId": "ufaa771996e",
+    "eventId": "e117",
+    "start": 2022.12,
+    "end": 2042.04,
+    "type": "解释",
+    "importance": 0.463,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "寻找片段过程，无价值"
+   },
+   {
+    "unitId": "u7770b1f780",
+    "eventId": "e118",
+    "start": 2050.4,
+    "end": 2057.8,
+    "type": "互怼",
+    "importance": 0.566,
+    "contextTier": "core",
+    "reason": "llm_cut:filler",
+    "detail": "扫把柄玩笑，太短且非主线"
+   },
+   {
+    "unitId": "u27fd81a7e0",
+    "eventId": "e119",
+    "start": 2061.72,
+    "end": 2072.76,
+    "type": "回应",
+    "importance": 0.449,
+    "contextTier": "optional",
+    "reason": "llm_cut:filler",
+    "detail": "拿汤动作，无价值"
+   },
+   {
+    "unitId": "uba4cb268ba",
+    "eventId": "e120",
+    "start": 2069.8,
+    "end": 2079.96,
+    "type": "铺垫",
+    "importance": 0.416,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "抽奖模拟，无价值"
+   },
+   {
+    "unitId": "ubf282717c9",
+    "eventId": "e121",
+    "start": 2079.96,
+    "end": 2089.34,
+    "type": "回应",
+    "importance": 0.403,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "礼貌致歉，水词"
+   },
+   {
+    "unitId": "u7b55f9ab09",
+    "eventId": "e123",
+    "start": 2089.34,
+    "end": 2134.04,
+    "type": "解释",
+    "importance": 0.474,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "法律管辖权建议，专业且枯燥"
+   },
+   {
+    "unitId": "u145f5f83d0",
+    "eventId": "e124",
+    "start": 2148.76,
+    "end": 2157.8,
+    "type": "调侃",
+    "importance": 0.494,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "“发情”玩梗，过于短暂且非主线"
+   },
+   {
+    "unitId": "uc68816b46d",
+    "eventId": "e125",
+    "start": 2159.84,
+    "end": 2166.2,
+    "type": "回应",
+    "importance": 0.388,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "简短回应，水词"
+   },
+   {
+    "unitId": "ucb37bf0ecb",
+    "eventId": "e126",
+    "start": 2181.0,
+    "end": 2191.72,
+    "type": "解释",
+    "importance": 0.442,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "反驳带节奏，非核心冲突"
+   },
+   {
+    "unitId": "ucd51f08e83",
+    "eventId": "e127",
+    "start": 2187.92,
+    "end": 2219.52,
+    "type": "互怼",
+    "importance": 0.681,
+    "contextTier": "core",
+    "reason": "llm_cut:low_value",
+    "detail": "互怼带节奏，情绪一般"
+   },
+   {
+    "unitId": "u19279296c6",
+    "eventId": "e129",
+    "start": 2219.52,
+    "end": 2255.96,
+    "type": "解释",
+    "importance": 0.429,
+    "contextTier": "optional",
+    "reason": "llm_cut:filler",
+    "detail": "指导看视频，无价值"
+   },
+   {
+    "unitId": "u4527115298",
+    "eventId": "e130",
+    "start": 2265.24,
+    "end": 2275.4,
+    "type": "解释",
+    "importance": 0.491,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "再次道歉，重复"
+   },
+   {
+    "unitId": "u115342f5e0",
+    "eventId": "e131",
+    "start": 2277.4,
+    "end": 2281.4,
+    "type": "回应",
+    "importance": 0.4,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "嗯声，水词"
+   },
+   {
+    "unitId": "uec73242ed3",
+    "eventId": "e132",
+    "start": 2301.0,
+    "end": 2302.6,
+    "type": "调侃",
+    "importance": 0.528,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "菠萝特效，太短且非主线"
+   },
+   {
+    "unitId": "u7605706aa4",
+    "eventId": "e133",
+    "start": 2332.8,
+    "end": 2343.8,
+    "type": "调侃",
+    "importance": 0.629,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "展示降嘴，重复"
+   },
+   {
+    "unitId": "u0d22fbd840",
+    "eventId": "e136",
+    "start": 2354.2,
+    "end": 2370.2,
+    "type": "解释",
+    "importance": 0.411,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "战术安排，枯燥"
+   },
+   {
+    "unitId": "u4b207c1303",
+    "eventId": "e137",
+    "start": 2367.2,
+    "end": 2390.6,
+    "type": "互怼",
+    "importance": 0.688,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u27aeedb876",
+    "eventId": "e139",
+    "start": 2396.6,
+    "end": 2419.6,
+    "type": "结果",
+    "importance": 0.424,
+    "contextTier": "core",
+    "reason": "llm_cut:low_value",
+    "detail": "撤退结果，无趣"
+   },
+   {
+    "unitId": "u3de7b16822",
+    "eventId": "e140",
+    "start": 2421.6,
+    "end": 2431.6,
+    "type": "unknown",
+    "importance": 0.317,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "打断互动，水词"
+   },
+   {
+    "unitId": "u160520adba",
+    "eventId": "e143",
+    "start": 2439.6,
+    "end": 2492.6,
+    "type": "回应",
+    "importance": 0.454,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "移动位置，水词"
+   },
+   {
+    "unitId": "u37b952c352",
+    "eventId": "e144",
+    "start": 2492.6,
+    "end": 2533.8,
+    "type": "解释",
+    "importance": 0.457,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "理包子，无趣"
+   },
+   {
+    "unitId": "uc834c45f12",
+    "eventId": "e146",
+    "start": 2533.8,
+    "end": 2543.8,
+    "type": "质疑",
+    "importance": 0.558,
+    "contextTier": "core",
+    "reason": "llm_cut:low_value",
+    "detail": "追问片段，重复"
+   },
+   {
+    "unitId": "u381bfc55ed",
+    "eventId": "e147",
+    "start": 2543.8,
+    "end": 2555.8,
+    "type": "解释",
+    "importance": 0.447,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "推测老板被制止，间接信息"
+   },
+   {
+    "unitId": "u1efa36ac1f",
+    "eventId": "e148",
+    "start": 2555.8,
+    "end": 2563.8,
+    "type": "回应",
+    "importance": 0.404,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "稍等，水词"
+   },
+   {
+    "unitId": "u9f998652b1",
+    "eventId": "e149",
+    "start": 2560.8,
+    "end": 2585.8,
+    "type": "调侃",
+    "importance": 0.506,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "轻松对话，非主线"
+   },
+   {
+    "unitId": "ufc8756db03",
+    "eventId": "e151",
+    "start": 2587.8,
+    "end": 2607.8,
+    "type": "解释",
+    "importance": 0.358,
+    "contextTier": "context",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "uf6ea74f82b",
+    "eventId": "e153",
+    "start": 2610.8,
+    "end": 2639.8,
+    "type": "互怼",
+    "importance": 0.752,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "与ufc8756db03内容高度重合的战术解释，选后者"
+   },
+   {
+    "unitId": "u138c6b9b2b",
+    "eventId": "e154",
+    "start": 2625.8,
+    "end": 2655.8,
+    "type": "质疑",
+    "importance": 0.476,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "追问枪的重复行为，合并到核心互怼中"
+   },
+   {
+    "unitId": "ubd35ec46c7",
+    "eventId": "e156",
+    "start": 2641.8,
+    "end": 2701.8,
+    "type": "嘲讽",
+    "importance": 0.772,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "嘲讽菜鸡，与核心互怼重叠，保留更具体的冲突段落"
+   },
+   {
+    "unitId": "u83e0ea14d7",
+    "eventId": "e158",
+    "start": 2696.8,
+    "end": 2718.8,
+    "type": "质疑",
+    "importance": 0.666,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u9872613056",
+    "eventId": "e160",
+    "start": 2721.8,
+    "end": 2762.8,
+    "type": "笑点",
+    "importance": 0.659,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "灯泡梗已保留在keep中？不，u987是灯泡，u6d是灯泡？检查ID。u6d36447cd8是灯泡。u9872613056也是灯泡？摘要说“帮忙扔包...灯泡”。u6d摘要“OKOK...吃完了没”。可能两个都是。保留u6d，删u987。"
+   },
+   {
+    "unitId": "u6d36447cd8",
+    "eventId": "e161",
+    "start": 2764.8,
+    "end": 2769.8,
+    "type": "调侃",
+    "importance": 0.437,
+    "contextTier": "optional",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u620764ad5a",
+    "eventId": "e162",
+    "start": 2772.8,
+    "end": 2778.8,
+    "type": "调侃",
+    "importance": 0.562,
+    "contextTier": "optional",
+    "reason": "llm_cut:filler",
+    "detail": "看到老板，太短"
+   },
+   {
+    "unitId": "u763e7ad4b2",
+    "eventId": "e164",
+    "start": 2780.8,
+    "end": 2816.8,
+    "type": "结果",
+    "importance": 0.451,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "同组代表，保留u76...还是u8b...？u763e7ad4b2是representative。u8bce03936a是alternative。保留u76..."
+   },
+   {
+    "unitId": "u8bce03936a",
+    "eventId": "e164",
+    "start": 2816.8,
+    "end": 2841.8,
+    "type": "结果",
+    "importance": 0.223,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "替代版本"
+   },
+   {
+    "unitId": "u0f1e23fa65",
+    "eventId": "e164",
+    "start": 2841.8,
+    "end": 2855.8,
+    "type": "结果",
+    "importance": 0.223,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "替代版本"
+   },
+   {
+    "unitId": "u50049df86a",
+    "eventId": "e166",
+    "start": 2855.8,
+    "end": 2880.8,
+    "type": "调侃",
+    "importance": 0.694,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "背甲互动，非主线"
+   },
+   {
+    "unitId": "uac4e54a659",
+    "eventId": "e168",
+    "start": 2896.8,
+    "end": 2903.8,
+    "type": "调侃",
+    "importance": 0.512,
+    "contextTier": "optional",
+    "reason": "llm_cut:filler",
+    "detail": "藏背甲玩笑，非主线"
+   },
+   {
+    "unitId": "u1781264cec",
+    "eventId": "e169",
+    "start": 2909.8,
+    "end": 2920.8,
+    "type": "现场冲突",
+    "importance": 0.673,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "uf06a2af03c",
+    "eventId": "e171",
+    "start": 2923.8,
+    "end": 2945.8,
+    "type": "现场冲突",
+    "importance": 0.541,
+    "contextTier": "core",
+    "reason": "llm_cut:low_value",
+    "detail": "剧烈晃动，无叙事信息"
+   },
+   {
+    "unitId": "ub38018804b",
+    "eventId": "e172",
+    "start": 2950.8,
+    "end": 2960.8,
+    "type": "解释",
+    "importance": 0.407,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "整理物资，无趣"
+   },
+   {
+    "unitId": "u50e2e68888",
+    "eventId": "e176",
+    "start": 3004.8,
+    "end": 3013.8,
+    "type": "解释",
+    "importance": 0.404,
+    "contextTier": "optional",
+    "reason": "model_omitted",
+    "detail": "模型没有给出 keep/cut 决定"
+   },
+   {
+    "unitId": "u36c2584549",
+    "eventId": "e177",
+    "start": 3013.8,
+    "end": 3025.8,
+    "type": "互怼",
+    "importance": 0.566,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u30f88e83af",
+    "eventId": "e180",
+    "start": 3043.8,
+    "end": 3045.8,
+    "type": "转述冲突",
+    "importance": 0.502,
+    "contextTier": "core",
+    "reason": "llm_cut:filler",
+    "detail": "简短状态确认，无信息增量，节奏拖沓"
+   },
+   {
+    "unitId": "ud9ce953879",
+    "eventId": "e181",
+    "start": 3050.8,
+    "end": 3059.8,
+    "type": "解释",
+    "importance": 0.377,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "重复口述'电刺'状态，画面切换，无叙事功能"
+   },
+   {
+    "unitId": "u307701950c",
+    "eventId": "e183",
+    "start": 3087.8,
+    "end": 3097.8,
+    "type": "调侃",
+    "importance": 0.74,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "虽有趣味，但作为老板回复的铺垫，不如直接保留笑点u8c3a372b70更紧凑，且此处非核心笑点"
+   },
+   {
+    "unitId": "ua86d3aa80f",
+    "eventId": "e185",
+    "start": 3097.8,
+    "end": 3104.8,
+    "type": "解释",
+    "importance": 0.424,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "层级optional，关于'一手包'的术语解释，观众可自悟"
+   },
+   {
+    "unitId": "u1b6b04430c",
+    "eventId": "e188",
+    "start": 3130.8,
+    "end": 3173.8,
+    "type": "笑点",
+    "importance": 0.631,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "与u8c3a372b70为同一事件的不同take，u8c3a372b70为representative，保留后者"
+   },
+   {
+    "unitId": "uc23734352d",
+    "eventId": "e191",
+    "start": 3176.8,
+    "end": 3212.8,
+    "type": "解释",
+    "importance": 0.462,
+    "contextTier": "context",
+    "reason": "llm_cut:context_only",
+    "detail": "解释视频内容细节，层级context，核心冲突已由u74b9f97b8b覆盖"
+   },
+   {
+    "unitId": "ua9bcccff34",
+    "eventId": "e195",
+    "start": 3226.8,
+    "end": 3242.8,
+    "type": "unknown",
+    "importance": 0.361,
+    "contextTier": "optional",
+    "reason": "llm_cut:filler",
+    "detail": "软件操作界面展示，无语言信息，纯画面过场"
+   },
+   {
+    "unitId": "u154bdca679",
+    "eventId": "e196",
+    "start": 3244.8,
+    "end": 3256.8,
+    "type": "调侃",
+    "importance": 0.497,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "游戏内调侃'吃包'，脱离主线争议，重要性低"
+   },
+   {
+    "unitId": "u539347bb33",
+    "eventId": "e197",
+    "start": 3270.8,
+    "end": 3277.8,
+    "type": "解释",
+    "importance": 0.407,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "指认角色归属的技术性解释，对剧情无推动作用"
+   },
+   {
+    "unitId": "ube068395e8",
+    "eventId": "e198",
+    "start": 3281.8,
+    "end": 3293.8,
+    "type": "调侃",
+    "importance": 0.549,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "自我失误调侃，重要性低，非核心笑点"
+   },
+   {
+    "unitId": "u79a40182cf",
+    "eventId": "e199",
+    "start": 3314.8,
+    "end": 3320.8,
+    "type": "unknown",
+    "importance": 0.318,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "询问枪的位置，纯游戏操作对话，无叙事价值"
+   },
+   {
+    "unitId": "ub1af85c1f3",
+    "eventId": "e200",
+    "start": 3327.8,
+    "end": 3332.8,
+    "type": "unknown",
+    "importance": 0.368,
+    "contextTier": "context",
+    "reason": "llm_cut:duplicate",
+    "detail": "ub5e85e32ef包含更完整的'一直没说话'调侃语境，此条为局部"
+   },
+   {
+    "unitId": "ub5e85e32ef",
+    "eventId": "e201",
+    "start": 3327.8,
+    "end": 3360.8,
+    "type": "调侃",
+    "importance": 0.499,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "呆萌喜剧效果较弱，且时长较长(33秒)，挤占核心叙事空间"
+   },
+   {
+    "unitId": "u469d9d7fdc",
+    "eventId": "e203",
+    "start": 3361.8,
+    "end": 3378.8,
+    "type": "调侃",
+    "importance": 0.55,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "讨论是否点陪玩，与主线'账号租赁/剧本'争议关联度低"
+   },
+   {
+    "unitId": "ude1fea48c4",
+    "eventId": "e204",
+    "start": 3378.8,
+    "end": 3388.8,
+    "type": "解释",
+    "importance": 0.415,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "解释ID'黎米'，纯背景信息，观众可推测"
+   },
+   {
+    "unitId": "u74307490da",
+    "eventId": "e205",
+    "start": 3390.8,
+    "end": 3408.8,
+    "type": "质疑",
+    "importance": 0.7,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u0b0cc9c0e9",
+    "eventId": "e207",
+    "start": 3408.8,
+    "end": 3418.8,
+    "type": "回应",
+    "importance": 0.307,
+    "contextTier": "context",
+    "reason": "llm_cut:filler",
+    "detail": "询问是否看直播，轻互动，无冲突升级作用"
+   },
+   {
+    "unitId": "u38a6744792",
+    "eventId": "e208",
+    "start": 3420.8,
+    "end": 3433.8,
+    "type": "质疑",
+    "importance": 0.572,
+    "contextTier": "core",
+    "reason": "llm_cut:context_only",
+    "detail": "吐槽内容假，但ub1b2302c72已包含开录屏的完整动机，此条为前置但略显冗余"
+   },
+   {
+    "unitId": "ud6f628d25c",
+    "eventId": "e209",
+    "start": 3433.8,
+    "end": 3447.8,
+    "type": "笑点",
+    "importance": 0.486,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "ub1b2302c72",
+    "eventId": "e210",
+    "start": 3448.8,
+    "end": 3456.8,
+    "type": "转述冲突",
+    "importance": 0.627,
+    "contextTier": "core",
+    "reason": "not_selected",
+    "detail": "模型未选，且不是预算/重复原因"
+   },
+   {
+    "unitId": "u2ef9e0baff",
+    "eventId": "e213",
+    "start": 3458.8,
+    "end": 3476.8,
+    "type": "调侃",
+    "importance": 0.568,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "调侃局势，层级optional，非核心内容"
+   },
+   {
+    "unitId": "ub384beedce",
+    "eventId": "e214",
+    "start": 3479.8,
+    "end": 3490.8,
+    "type": "调侃",
+    "importance": 0.618,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "关于玩什么游戏的调侃，与主线无关"
+   },
+   {
+    "unitId": "u2aa5b13060",
+    "eventId": "e216",
+    "start": 3490.8,
+    "end": 3496.8,
+    "type": "调侃",
+    "importance": 0.438,
+    "contextTier": "optional",
+    "reason": "llm_cut:filler",
+    "detail": "粗口吐槽，情绪化但无信息量，易引起不适"
+   },
+   {
+    "unitId": "u166792875e",
+    "eventId": "e217",
+    "start": 3499.8,
+    "end": 3518.8,
+    "type": "解释",
+    "importance": 0.419,
+    "contextTier": "optional",
+    "reason": "llm_cut:filler",
+    "detail": "要求快进，纯操作指令，无叙事意义"
+   },
+   {
+    "unitId": "u6a242f19d5",
+    "eventId": "e218",
+    "start": 3518.8,
+    "end": 3524.8,
+    "type": "调侃",
+    "importance": 0.519,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "调侃不捶刘继东，层级context，重要性低"
+   },
+   {
+    "unitId": "u570f344e7c",
+    "eventId": "e224",
+    "start": 3583.8,
+    "end": 3594.8,
+    "type": "调侃",
+    "importance": 0.596,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "展示榜单，语气轻松，非冲突核心"
+   }
+  ]
+ },
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "checks": {
+   "segmentsPositive": true,
+   "timelineContinuous": true,
+   "cutRespected": true,
+   "hookPresent": true,
+   "endingPresent": true,
+   "precedenceComplete": true,
+   "overHardLimit": false,
+   "underTarget85": false,
+   "protectedIntact": true,
+   "candidateIdsValid": true
+  },
+  "precedenceMissing": [],
+  "hardLimit": 324.0,
+  "total": 301.16
+ },
+ "takeGroups": [
+  {
+   "takeGroupId": "t1",
+   "unitIds": [
+    "uc12823029e",
+    "u7c7ed2d0b4",
+    "u24b89bdcf7"
+   ],
+   "representativeId": "uc12823029e",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 280.56
+  },
+  {
+   "takeGroupId": "t2",
+   "unitIds": [
+    "ucfd2f55c9f",
+    "u0c6383ac18",
+    "u43585ce484"
+   ],
+   "representativeId": "ucfd2f55c9f",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 724.76
+  },
+  {
+   "takeGroupId": "t3",
+   "unitIds": [
+    "uaac31b4f4d",
+    "u9df762f689",
+    "u30bd868de6"
+   ],
+   "representativeId": "uaac31b4f4d",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 1955.28
+  },
+  {
+   "takeGroupId": "t4",
+   "unitIds": [
+    "u763e7ad4b2",
+    "u8bce03936a",
+    "u0f1e23fa65"
+   ],
+   "representativeId": "u763e7ad4b2",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 2780.8
+  },
+  {
+   "takeGroupId": "t5",
+   "unitIds": [
+    "u8c3a372b70",
+    "u1b6b04430c"
+   ],
+   "representativeId": "u8c3a372b70",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 3105.8
+  }
+ ],
+ "cut": [
+  {
+   "id": "ua898133e73",
+   "eventId": "e1",
+   "start": 0.96,
+   "end": 30.92,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "游戏规则基础介绍，信息密度低，对理解冲突非必须，属于背景铺垫但可删。"
+  },
+  {
+   "id": "u3c1390b0bc",
+   "eventId": "e2",
+   "start": 25.52,
+   "end": 63.72,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "具体金额规则确认，细节过多，不影响主线叙事，删除以节省时长。"
+  },
+  {
+   "id": "u8f01fa13c5",
+   "eventId": "e3",
+   "start": 58.0,
+   "end": 95.0,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "详细数据复盘（32把胜负等），枯燥且重要度低，非综艺看点。"
+  },
+  {
+   "id": "u60cb86b612",
+   "eventId": "e6",
+   "start": 122.84,
+   "end": 135.96,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "与ufa4506181f话题重叠，且ufa已包含核心转述，此段仅为后续动作，删除。"
+  },
+  {
+   "id": "ue989d63dfa",
+   "eventId": "e10",
+   "start": 167.92,
+   "end": 182.08,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "解释凌晨网吧通宵背景，次要信息，不影响核心冲突理解。"
+  },
+  {
+   "id": "u36235700bd",
+   "eventId": "e11",
+   "start": 175.72,
+   "end": 204.16,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "右侧男子质疑借口，与后续u27f7d1fe86解释连贯，但u5acd407720已涵盖左侧质疑，此段侧重右侧反应，可删。"
+  },
+  {
+   "id": "u27f7d1fe86",
+   "eventId": "e12",
+   "start": 205.76,
+   "end": 233.92,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "陈述账号无币及连炸经历，属结果细节，相比冲突点重要性较低。"
+  },
+  {
+   "id": "u9d68793404",
+   "eventId": "e13",
+   "start": 233.92,
+   "end": 273.28,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "描述打手拒绝换位形成的僵局，过程描述，非爆点，可省略。"
+  },
+  {
+   "id": "u7c7ed2d0b4",
+   "eventId": "e16",
+   "start": 309.2,
+   "end": 341.6,
+   "kind": "repeat",
+   "replaceWith": "uc12823029e",
+   "reason": "同组代表版本，内容与uc12823029e基本一致（野牛/房卡背景），保留前者即可。"
+  },
+  {
+   "id": "u24b89bdcf7",
+   "eventId": "e16",
+   "start": 341.6,
+   "end": 370.24,
+   "kind": "repeat",
+   "replaceWith": "uc12823029e",
+   "reason": "同组替代版本，内容与uc12823029e重叠，避免重复。"
+  },
+  {
+   "id": "ua40892a24d",
+   "eventId": "e19",
+   "start": 372.68,
+   "end": 391.68,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "强调询问是否带全卡，与反转点u38d170bb5a高度关联但更冗长，保留反转核心即可。"
+  },
+  {
+   "id": "u4fc6b6b981",
+   "eventId": "e29",
+   "start": 540.64,
+   "end": 573.84,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "关于刷礼物“两块钱”的轻松互动，趣味度一般，非核心剧情。"
+  },
+  {
+   "id": "u5fe29b3276",
+   "eventId": "e31",
+   "start": 571.52,
+   "end": 601.96,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "讲述售后拉黑及取消订单经历，结果已在u1ddf0e3370体现，此段为过程。"
+  },
+  {
+   "id": "u1ddf0e3370",
+   "eventId": "e33",
+   "start": 597.76,
+   "end": 630.68,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "叙述客服解释及赔偿500元结果，属于常规售后流程，缺乏戏剧张力。"
+  },
+  {
+   "id": "ua805a890e6",
+   "eventId": "e34",
+   "start": 625.52,
+   "end": 670.4,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "强调诉求是让打手离开而非赔偿，观点陈述，非高潮。"
+  },
+  {
+   "id": "uc3acda640d",
+   "eventId": "e39",
+   "start": 687.12,
+   "end": 711.68,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "幽默质疑是否塞钱，与ua50092b230及ucfd2f55c9f话题重叠，保留核心互怼即可。"
+  },
+  {
+   "id": "u2f16c5ea8d",
+   "eventId": "e41",
+   "start": 713.12,
+   "end": 724.76,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "左侧半开玩笑追问剧本，右侧否认，属于中间过渡，非关键节点。"
+  },
+  {
+   "id": "u0c6383ac18",
+   "eventId": "e42",
+   "start": 751.68,
+   "end": 780.8,
+   "kind": "repeat",
+   "replaceWith": "ucfd2f55c9f",
+   "reason": "同组替代版本，内容与ucfd2f55c9f（representative）一致，保留代表版本。"
+  },
+  {
+   "id": "u43585ce484",
+   "eventId": "e42",
+   "start": 780.8,
+   "end": 786.4,
+   "kind": "repeat",
+   "replaceWith": "ucfd2f55c9f",
+   "reason": "同组替代版本，内容与ucfd2f55c9f（representative）一致，保留代表版本。"
+  },
+  {
+   "id": "u07e2bf060b",
+   "eventId": "e52",
+   "start": 843.96,
+   "end": 858.96,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "“狗都不去”的短调侃，信息量小，相比u151ca1bcdb较弱。"
+  },
+  {
+   "id": "ud40c728c01",
+   "eventId": "e53",
+   "start": 868.16,
+   "end": 901.96,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "确认停业30天诉求，纯信息核对，无冲突或趣味。"
+  },
+  {
+   "id": "u8126857687",
+   "eventId": "e55",
+   "start": 904.48,
+   "end": 922.04,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "再次调侃ID并假装道歉，重复之前的笑点结构，必要性低。"
+  },
+  {
+   "id": "u326f46bc7d",
+   "eventId": "e56",
+   "start": 924.44,
+   "end": 941.92,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "确认未处理好事情及询问进度，过渡语句，无实质内容。"
+  },
+  {
+   "id": "u676f5b57ce",
+   "eventId": "e60",
+   "start": 986.08,
+   "end": 1020.24,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "解释账号租赁背景及资金往来，细节繁琐，非核心矛盾。"
+  },
+  {
+   "id": "u3cb3480710",
+   "eventId": "e61",
+   "start": 1011.16,
+   "end": 1052.28,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "解释游戏机制及萌生退役念头，背景补充，可删。"
+  },
+  {
+   "id": "u60fd1b621e",
+   "eventId": "e65",
+   "start": 1071.72,
+   "end": 1114.88,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "针对投诉的回应，承认部分问题，语气平淡，缺乏张力。"
+  },
+  {
+   "id": "u592c3ff7b2",
+   "eventId": "e66",
+   "start": 1107.8,
+   "end": 1137.4,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "解释炸鱼后心态及配件被拆过程，防御性陈述，非冲突点。"
+  },
+  {
+   "id": "u3a3919cb71",
+   "eventId": "e67",
+   "start": 1138.04,
+   "end": 1171.4,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "逐条转述投诉，与u24b817e908重叠，保留列举更具体的u24b817e908。"
+  },
+  {
+   "id": "u8f34bdf2b1",
+   "eventId": "e71",
+   "start": 1222.24,
+   "end": 1231.4,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "表示已解释过，试图逐一回应，程序性对话，无看点。"
+  },
+  {
+   "id": "ued8e9e9b43",
+   "eventId": "e72",
+   "start": 1234.6,
+   "end": 1245.2,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "单方面反驳要求核实事实，态度强硬但无具体新信息，后续解释已涵盖。"
+  },
+  {
+   "id": "ue3abcbf7d1",
+   "eventId": "e73",
+   "start": 1245.92,
+   "end": 1261.32,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "解释不带包差价及罚款方案，财务细节，枯燥。"
+  },
+  {
+   "id": "u6fcd92422b",
+   "eventId": "e74",
+   "start": 1255.32,
+   "end": 1282.72,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "详细解释计费标准及核实过程，技术细节，非综艺重点。"
+  },
+  {
+   "id": "ud489e2098a",
+   "eventId": "e75",
+   "start": 1282.72,
+   "end": 1305.88,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "道歉并表态承担责任，常规售后态度，缺乏冲突或趣味。"
+  },
+  {
+   "id": "u3d1e71cf15",
+   "eventId": "e77",
+   "start": 1305.88,
+   "end": 1356.88,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "解释游戏结算及退款细节，纯数据核对，无叙事价值。"
+  },
+  {
+   "id": "ub00c370de6",
+   "eventId": "e79",
+   "start": 1349.16,
+   "end": 1379.84,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "解释账号资产来源及聊天记录证据，细节补充，非核心。"
+  },
+  {
+   "id": "ub7a5c10535",
+   "eventId": "e80",
+   "start": 1384.16,
+   "end": 1406.84,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "解释“态度不好”实为战术分歧，过渡性解释，非爆点。"
+  },
+  {
+   "id": "u6e860bd10b",
+   "eventId": "e81",
+   "start": 1406.84,
+   "end": 1409.64,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "询问原话内容，简短过渡，无需保留。"
+  },
+  {
+   "id": "u5eec111afe",
+   "eventId": "e82",
+   "start": 1410.84,
+   "end": 1434.96,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "复述打手降嘴情节以确认视频，过程描述，非结论。"
+  },
+  {
+   "id": "u654220fa00",
+   "eventId": "e88",
+   "start": 1497.2,
+   "end": 1530.64,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "详细解释能否开枪的逻辑，细节繁琐，相比u5f4953203b的叙事较弱。"
+  },
+  {
+   "id": "u30bd868de6",
+   "eventId": "e112",
+   "start": 2012.52,
+   "end": 2022.12,
+   "kind": "duplicate",
+   "replaceWith": "uaac31b4f4d",
+   "reason": "与uaac31b4f4d同组替代版本，内容重复"
+  },
+  {
+   "id": "uac87d9e2b5",
+   "eventId": "e89",
+   "start": 1522.4,
+   "end": 1536.72,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "转述冲突细节，主要为了引出后续反转和笑点，篇幅较长，在100秒预算下让位于更核心的反转和笑点"
+  },
+  {
+   "id": "ubce98119bd",
+   "eventId": "e90",
+   "start": 1536.72,
+   "end": 1596.6,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "现场口角，虽有冲突但属于背景噪音，不如反转和核心笑点紧凑"
+  },
+  {
+   "id": "udeeaaf8198",
+   "eventId": "e93",
+   "start": 1589.8,
+   "end": 1615.4,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "游戏机制质疑，专业术语多，对普通综艺观众门槛高，且非核心戏剧冲突"
+  },
+  {
+   "id": "u66ed802eec",
+   "eventId": "e94",
+   "start": 1627.36,
+   "end": 1678.56,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "道歉环节，情绪平淡，缺乏戏剧张力"
+  },
+  {
+   "id": "u3152f95572",
+   "eventId": "e96",
+   "start": 1678.56,
+   "end": 1714.4,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "诉求确认，属于行政流程，缺乏趣味性"
+  },
+  {
+   "id": "u916b801ca0",
+   "eventId": "e98",
+   "start": 1714.4,
+   "end": 1726.24,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "规则解释，枯燥"
+  },
+  {
+   "id": "u2f7327ab17",
+   "eventId": "e99",
+   "start": 1727.32,
+   "end": 1753.04,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "规则讨论，枯燥"
+  },
+  {
+   "id": "ufa6ae65ff6",
+   "eventId": "e100",
+   "start": 1754.48,
+   "end": 1770.84,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "赔偿计算，枯燥"
+  },
+  {
+   "id": "udaf3ddefd9",
+   "eventId": "e101",
+   "start": 1782.12,
+   "end": 1806.44,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "客服权限解释，与主线冲突无关"
+  },
+  {
+   "id": "u3d581951f2",
+   "eventId": "e102",
+   "start": 1797.56,
+   "end": 1830.68,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "自我调侃但非核心笑点，篇幅较长"
+  },
+  {
+   "id": "u3871fdb3b6",
+   "eventId": "e104",
+   "start": 1825.04,
+   "end": 1860.04,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "逻辑闭环确认，无趣"
+  },
+  {
+   "id": "ufd0820f206",
+   "eventId": "e106",
+   "start": 1854.04,
+   "end": 1870.2,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "流程解释，无趣"
+  },
+  {
+   "id": "u45679a205e",
+   "eventId": "e110",
+   "start": 1920.28,
+   "end": 1930.36,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "强调公单，虽重要但已被反转覆盖，篇幅短可保留也可删，预算紧张删"
+  },
+  {
+   "id": "uc36cbfcc44",
+   "eventId": "e111",
+   "start": 1930.36,
+   "end": 1949.76,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "展示后台，画面枯燥"
+  },
+  {
+   "id": "ufaa771996e",
+   "eventId": "e117",
+   "start": 2022.12,
+   "end": 2042.04,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "寻找片段过程，无价值"
+  },
+  {
+   "id": "u7770b1f780",
+   "eventId": "e118",
+   "start": 2050.4,
+   "end": 2057.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "扫把柄玩笑，太短且非主线"
+  },
+  {
+   "id": "u27fd81a7e0",
+   "eventId": "e119",
+   "start": 2061.72,
+   "end": 2072.76,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "拿汤动作，无价值"
+  },
+  {
+   "id": "uba4cb268ba",
+   "eventId": "e120",
+   "start": 2069.8,
+   "end": 2079.96,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "抽奖模拟，无价值"
+  },
+  {
+   "id": "ubf282717c9",
+   "eventId": "e121",
+   "start": 2079.96,
+   "end": 2089.34,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "礼貌致歉，水词"
+  },
+  {
+   "id": "u7b55f9ab09",
+   "eventId": "e122",
+   "start": 2089.34,
+   "end": 2134.04,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "法律管辖权建议，专业且枯燥"
+  },
+  {
+   "id": "u145f5f83d0",
+   "eventId": "e124",
+   "start": 2148.76,
+   "end": 2157.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "“发情”玩梗，过于短暂且非主线"
+  },
+  {
+   "id": "uc68816b46d",
+   "eventId": "e125",
+   "start": 2159.84,
+   "end": 2166.2,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "简短回应，水词"
+  },
+  {
+   "id": "ucb37bf0ecb",
+   "eventId": "e126",
+   "start": 2181.0,
+   "end": 2191.72,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "反驳带节奏，非核心冲突"
+  },
+  {
+   "id": "ucd51f08e83",
+   "eventId": "e127",
+   "start": 2187.92,
+   "end": 2219.52,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "互怼带节奏，情绪一般"
+  },
+  {
+   "id": "u19279296c6",
+   "eventId": "e129",
+   "start": 2219.52,
+   "end": 2255.96,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "指导看视频，无价值"
+  },
+  {
+   "id": "u4527115298",
+   "eventId": "e130",
+   "start": 2265.24,
+   "end": 2275.4,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "再次道歉，重复"
+  },
+  {
+   "id": "u115342f5e0",
+   "eventId": "e131",
+   "start": 2277.4,
+   "end": 2281.4,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "嗯声，水词"
+  },
+  {
+   "id": "uec73242ed3",
+   "eventId": "e132",
+   "start": 2301.0,
+   "end": 2302.6,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "菠萝特效，太短且非主线"
+  },
+  {
+   "id": "u7605706aa4",
+   "eventId": "e134",
+   "start": 2332.8,
+   "end": 2343.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "展示降嘴，重复"
+  },
+  {
+   "id": "u0d22fbd840",
+   "eventId": "e136",
+   "start": 2354.2,
+   "end": 2370.2,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "战术安排，枯燥"
+  },
+  {
+   "id": "u27aeedb876",
+   "eventId": "e139",
+   "start": 2396.6,
+   "end": 2419.6,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "撤退结果，无趣"
+  },
+  {
+   "id": "u3de7b16822",
+   "eventId": "e140",
+   "start": 2421.6,
+   "end": 2431.6,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "打断互动，水词"
+  },
+  {
+   "id": "u160520adba",
+   "eventId": "e141",
+   "start": 2439.6,
+   "end": 2492.6,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "移动位置，水词"
+  },
+  {
+   "id": "u37b952c352",
+   "eventId": "e144",
+   "start": 2492.6,
+   "end": 2533.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "理包子，无趣"
+  },
+  {
+   "id": "uc834c45f12",
+   "eventId": "e146",
+   "start": 2533.8,
+   "end": 2543.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "追问片段，重复"
+  },
+  {
+   "id": "u381bfc55ed",
+   "eventId": "e147",
+   "start": 2543.8,
+   "end": 2555.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "推测老板被制止，间接信息"
+  },
+  {
+   "id": "u1efa36ac1f",
+   "eventId": "e148",
+   "start": 2555.8,
+   "end": 2563.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "稍等，水词"
+  },
+  {
+   "id": "u9f998652b1",
+   "eventId": "e149",
+   "start": 2560.8,
+   "end": 2585.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "轻松对话，非主线"
+  },
+  {
+   "id": "uf6ea74f82b",
+   "eventId": "e153",
+   "start": 2610.8,
+   "end": 2639.8,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "与ufc8756db03内容高度重合的战术解释，选后者"
+  },
+  {
+   "id": "u138c6b9b2b",
+   "eventId": "e154",
+   "start": 2625.8,
+   "end": 2655.8,
+   "kind": "duplicate",
+   "replaceWith": "ufc8756db03",
+   "reason": "追问枪的重复行为，合并到核心互怼中"
+  },
+  {
+   "id": "ubd35ec46c7",
+   "eventId": "e155",
+   "start": 2641.8,
+   "end": 2701.8,
+   "kind": "duplicate",
+   "replaceWith": "ufc8756db03",
+   "reason": "嘲讽菜鸡，与核心互怼重叠，保留更具体的冲突段落"
+  },
+  {
+   "id": "u9872613056",
+   "eventId": "e159",
+   "start": 2721.8,
+   "end": 2762.8,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "灯泡梗已保留在keep中？不，u987是灯泡，u6d是灯泡？检查ID。u6d36447cd8是灯泡。u9872613056也是灯泡？摘要说“帮忙扔包...灯泡”。u6d摘要“OKOK...吃完了没”。可能两个都是。保留u6d，删u987。"
+  },
+  {
+   "id": "u620764ad5a",
+   "eventId": "e162",
+   "start": 2772.8,
+   "end": 2778.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "看到老板，太短"
+  },
+  {
+   "id": "u763e7ad4b2",
+   "eventId": "e164",
+   "start": 2780.8,
+   "end": 2816.8,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "同组代表，保留u76...还是u8b...？u763e7ad4b2是representative。u8bce03936a是alternative。保留u76..."
+  },
+  {
+   "id": "u8bce03936a",
+   "eventId": "e164",
+   "start": 2816.8,
+   "end": 2841.8,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "替代版本"
+  },
+  {
+   "id": "u0f1e23fa65",
+   "eventId": "e164",
+   "start": 2841.8,
+   "end": 2855.8,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "替代版本"
+  },
+  {
+   "id": "u50049df86a",
+   "eventId": "e167",
+   "start": 2855.8,
+   "end": 2880.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "背甲互动，非主线"
+  },
+  {
+   "id": "uac4e54a659",
+   "eventId": "e168",
+   "start": 2896.8,
+   "end": 2903.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "藏背甲玩笑，非主线"
+  },
+  {
+   "id": "uf06a2af03c",
+   "eventId": "e171",
+   "start": 2923.8,
+   "end": 2945.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "剧烈晃动，无叙事信息"
+  },
+  {
+   "id": "ub38018804b",
+   "eventId": "e172",
+   "start": 2950.8,
+   "end": 2960.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "整理物资，无趣"
+  },
+  {
+   "id": "u30f88e83af",
+   "eventId": "e180",
+   "start": 3043.8,
+   "end": 3045.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "简短状态确认，无信息增量，节奏拖沓"
+  },
+  {
+   "id": "ud9ce953879",
+   "eventId": "e181",
+   "start": 3050.8,
+   "end": 3059.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "重复口述'电刺'状态，画面切换，无叙事功能"
+  },
+  {
+   "id": "u307701950c",
+   "eventId": "e184",
+   "start": 3087.8,
+   "end": 3097.8,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "虽有趣味，但作为老板回复的铺垫，不如直接保留笑点u8c3a372b70更紧凑，且此处非核心笑点"
+  },
+  {
+   "id": "ua86d3aa80f",
+   "eventId": "e185",
+   "start": 3097.8,
+   "end": 3104.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "层级optional，关于'一手包'的术语解释，观众可自悟"
+  },
+  {
+   "id": "u1b6b04430c",
+   "eventId": "e187",
+   "start": 3130.8,
+   "end": 3173.8,
+   "kind": "duplicate",
+   "replaceWith": "u8c3a372b70",
+   "reason": "与u8c3a372b70为同一事件的不同take，u8c3a372b70为representative，保留后者"
+  },
+  {
+   "id": "uc23734352d",
+   "eventId": "e191",
+   "start": 3176.8,
+   "end": 3212.8,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "解释视频内容细节，层级context，核心冲突已由u74b9f97b8b覆盖"
+  },
+  {
+   "id": "ua9bcccff34",
+   "eventId": "e195",
+   "start": 3226.8,
+   "end": 3242.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "软件操作界面展示，无语言信息，纯画面过场"
+  },
+  {
+   "id": "u154bdca679",
+   "eventId": "e196",
+   "start": 3244.8,
+   "end": 3256.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "游戏内调侃'吃包'，脱离主线争议，重要性低"
+  },
+  {
+   "id": "u539347bb33",
+   "eventId": "e197",
+   "start": 3270.8,
+   "end": 3277.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "指认角色归属的技术性解释，对剧情无推动作用"
+  },
+  {
+   "id": "ube068395e8",
+   "eventId": "e198",
+   "start": 3281.8,
+   "end": 3293.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "自我失误调侃，重要性低，非核心笑点"
+  },
+  {
+   "id": "u79a40182cf",
+   "eventId": "e199",
+   "start": 3314.8,
+   "end": 3320.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "询问枪的位置，纯游戏操作对话，无叙事价值"
+  },
+  {
+   "id": "ub1af85c1f3",
+   "eventId": "e200",
+   "start": 3327.8,
+   "end": 3332.8,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "ub5e85e32ef包含更完整的'一直没说话'调侃语境，此条为局部"
+  },
+  {
+   "id": "ub5e85e32ef",
+   "eventId": "e201",
+   "start": 3327.8,
+   "end": 3360.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "呆萌喜剧效果较弱，且时长较长(33秒)，挤占核心叙事空间"
+  },
+  {
+   "id": "u469d9d7fdc",
+   "eventId": "e203",
+   "start": 3361.8,
+   "end": 3378.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "讨论是否点陪玩，与主线'账号租赁/剧本'争议关联度低"
+  },
+  {
+   "id": "ude1fea48c4",
+   "eventId": "e204",
+   "start": 3378.8,
+   "end": 3388.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "解释ID'黎米'，纯背景信息，观众可推测"
+  },
+  {
+   "id": "u0b0cc9c0e9",
+   "eventId": "e207",
+   "start": 3408.8,
+   "end": 3418.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "询问是否看直播，轻互动，无冲突升级作用"
+  },
+  {
+   "id": "u38a6744792",
+   "eventId": "e208",
+   "start": 3420.8,
+   "end": 3433.8,
+   "kind": "context_only",
+   "replaceWith": "",
+   "reason": "吐槽内容假，但ub1b2302c72已包含开录屏的完整动机，此条为前置但略显冗余"
+  },
+  {
+   "id": "u2ef9e0baff",
+   "eventId": "e212",
+   "start": 3458.8,
+   "end": 3476.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "调侃局势，层级optional，非核心内容"
+  },
+  {
+   "id": "ub384beedce",
+   "eventId": "e215",
+   "start": 3479.8,
+   "end": 3490.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "关于玩什么游戏的调侃，与主线无关"
+  },
+  {
+   "id": "u2aa5b13060",
+   "eventId": "e216",
+   "start": 3490.8,
+   "end": 3496.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "粗口吐槽，情绪化但无信息量，易引起不适"
+  },
+  {
+   "id": "u166792875e",
+   "eventId": "e217",
+   "start": 3499.8,
+   "end": 3518.8,
+   "kind": "filler",
+   "replaceWith": "",
+   "reason": "要求快进，纯操作指令，无叙事意义"
+  },
+  {
+   "id": "u6a242f19d5",
+   "eventId": "e218",
+   "start": 3518.8,
+   "end": 3524.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "调侃不捶刘继东，层级context，重要性低"
+  },
+  {
+   "id": "u570f344e7c",
+   "eventId": "e224",
+   "start": 3583.8,
+   "end": 3594.8,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "展示榜单，语气轻松，非冲突核心"
+  },
+  {
+   "id": "u9df762f689",
+   "eventId": "e114",
+   "start": 1982.36,
+   "end": 2012.52,
+   "kind": "duplicate",
+   "replaceWith": "uaac31b4f4d",
+   "reason": "take 组 t3 的替代版本（exact_text，置信 1.00）",
+   "source": "take_group"
+  }
+ ],
+ "invalidEvents": [],
+ "warnings": [
+  "take 组折叠 1 段重复内容（只留代表段，见 contract.takeGroupDetails）",
+  "取舍契约未完全满足：15 项（按 keep 优先归一，未覆盖候选仍可被补足；明细见方案 contract.errors）"
+ ]
+}

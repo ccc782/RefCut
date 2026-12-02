@@ -1,0 +1,110 @@
+{
+ "tag": "real-4min",
+ "run": 4,
+ "time": "2026-12-02 19:13:43",
+ "planId": "p_345a81afc745",
+ "target": 120.0,
+ "duration": 103.739,
+ "deviation": -16.261,
+ "segments": 3,
+ "keptEventIds": [
+  "e1",
+  "e5",
+  "e15"
+ ],
+ "cacheHit": false,
+ "cacheGeneration": 4,
+ "decisionInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+ "promptVersion": "r106.2",
+ "callKeys": [
+  "single"
+ ],
+ "cleanup": {
+  "ok": true,
+  "error": "",
+  "stats": {
+   "pages": 2,
+   "semanticUnits": 26,
+   "candidates": 55,
+   "accepted": 47,
+   "rejected": 8,
+   "cuts": 21,
+   "cutSeconds": 24.914,
+   "byReason": {
+    "filler": 24,
+    "stutter": 15,
+    "retake": 7,
+    "pause": 1
+   }
+  },
+  "protectedRanges": 0,
+  "candidateCuts": 21,
+  "appliedCuts": 0,
+  "removedSeconds": 0.0,
+  "skippedCoreSpeech": 9,
+  "skippedUnsafe": 0,
+  "byReason": {},
+  "pieces": 4
+ },
+ "coverage": {
+  "coveragePct": 42.9,
+  "counts": {
+   "llm_cut:duplicate": 1,
+   "budget_drop": 1,
+   "llm_cut:low_value": 1,
+   "llm_cut:context_only": 1
+  },
+  "chosenTiers": {
+   "setup": 1,
+   "core": 2
+  }
+ },
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "checks": {
+   "segmentsPositive": true,
+   "timelineContinuous": true,
+   "cutRespected": true,
+   "hookPresent": true,
+   "endingPresent": true,
+   "precedenceComplete": true,
+   "overHardLimit": false,
+   "underTarget85": false,
+   "protectedIntact": true,
+   "candidateIdsValid": true
+  },
+  "precedenceMissing": [],
+  "hardLimit": 129.6,
+  "total": 103.739
+ },
+ "budget": {
+  "target": 120.0,
+  "hardLimit": 129.6,
+  "predicted": 145.899,
+  "beforeCleanup": 145.899,
+  "afterCleanup": 145.899,
+  "cleanupRemovedSeconds": 0.0,
+  "final": 103.739,
+  "deviationPct": -13.6,
+  "mustKeepSeconds": 57.579,
+  "compressibleSeconds": 88.32,
+  "dropped": [
+   {
+    "unitId": "u4f423341d7",
+    "type": "互怼",
+    "start": 119.68,
+    "end": 161.84,
+    "seconds": 42.16,
+    "importance": 0.764,
+    "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+   }
+  ],
+  "compressed": [],
+  "overrunReason": ""
+ },
+ "modelCalls": 1,
+ "elapsedSeconds": 4.67,
+ "recordPath": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_345a81afc745.decision.json",
+ "recordCopy": "C:\\CLuda\\RefCut\\docs\\verification\\round106\\real-4min\\run4-decision.json"
+}

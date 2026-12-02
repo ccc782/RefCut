@@ -1,0 +1,100 @@
+{
+ "tag": "real-4min",
+ "run": 1,
+ "time": "2026-12-02 18:59:32",
+ "planId": "p_25f5275c6795",
+ "target": 120.0,
+ "duration": 109.499,
+ "deviation": -10.501,
+ "segments": 4,
+ "keptEventIds": [
+  "e1",
+  "e3",
+  "e5",
+  "e15"
+ ],
+ "cacheHit": false,
+ "cacheGeneration": 1,
+ "decisionInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+ "promptVersion": "r106.2",
+ "callKeys": [
+  "single"
+ ],
+ "cleanup": {
+  "ok": true,
+  "error": "",
+  "stats": {
+   "pages": 2,
+   "semanticUnits": 26,
+   "candidates": 55,
+   "accepted": 47,
+   "rejected": 8,
+   "cuts": 21,
+   "cutSeconds": 24.914,
+   "byReason": {
+    "filler": 24,
+    "stutter": 15,
+    "retake": 7,
+    "pause": 1
+   }
+  },
+  "protectedRanges": 0,
+  "candidateCuts": 21,
+  "appliedCuts": 0,
+  "removedSeconds": 0.0,
+  "skippedCoreSpeech": 4,
+  "skippedUnsafe": 0,
+  "byReason": {},
+  "pieces": 4
+ },
+ "coverage": {
+  "coveragePct": 57.1,
+  "counts": {
+   "llm_cut:context_only": 1,
+   "llm_cut:other": 1,
+   "llm_cut:duplicate": 1
+  },
+  "chosenTiers": {
+   "setup": 1,
+   "core": 3
+  }
+ },
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "checks": {
+   "segmentsPositive": true,
+   "timelineContinuous": true,
+   "cutRespected": true,
+   "hookPresent": true,
+   "endingPresent": true,
+   "precedenceComplete": true,
+   "overHardLimit": false,
+   "underTarget85": false,
+   "protectedIntact": true,
+   "candidateIdsValid": true
+  },
+  "precedenceMissing": [],
+  "hardLimit": 129.6,
+  "total": 109.499
+ },
+ "budget": {
+  "target": 120.0,
+  "hardLimit": 129.6,
+  "predicted": 109.499,
+  "beforeCleanup": 109.499,
+  "afterCleanup": 109.499,
+  "cleanupRemovedSeconds": 0.0,
+  "final": 109.499,
+  "deviationPct": -8.8,
+  "mustKeepSeconds": 57.579,
+  "compressibleSeconds": 51.92,
+  "dropped": [],
+  "compressed": [],
+  "overrunReason": ""
+ },
+ "modelCalls": 1,
+ "elapsedSeconds": 5.47,
+ "recordPath": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\plans\\p_25f5275c6795.decision.json",
+ "recordCopy": "C:\\CLuda\\RefCut\\docs\\verification\\round106\\real-4min\\run1-decision.json"
+}

@@ -1,0 +1,121 @@
+{
+ "tag": "real-60min",
+ "run": 5,
+ "time": "2026-12-02 19:15:34",
+ "planId": "p_8c4ca0d14494",
+ "target": 300.0,
+ "duration": 293.963,
+ "deviation": -6.037,
+ "segments": 15,
+ "keptEventIds": [
+  "e21",
+  "e27",
+  "e38",
+  "e40",
+  "e50",
+  "e114",
+  "e160",
+  "e188",
+  "e201",
+  "e205",
+  "e219",
+  "e224"
+ ],
+ "cacheHit": false,
+ "cacheGeneration": 5,
+ "decisionInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+ "promptVersion": "r106.2",
+ "callKeys": [
+  "chunk001",
+  "chunk002",
+  "chunk003"
+ ],
+ "cleanup": {
+  "ok": true,
+  "error": "",
+  "stats": {
+   "pages": 21,
+   "semanticUnits": 640,
+   "candidates": 602,
+   "accepted": 439,
+   "rejected": 157,
+   "cuts": 282,
+   "cutSeconds": 496.783,
+   "byReason": {
+    "filler": 214,
+    "pause": 52,
+    "stutter": 136,
+    "retake": 36,
+    "discourse_marker": 1
+   }
+  },
+  "protectedRanges": 0,
+  "candidateCuts": 282,
+  "appliedCuts": 4,
+  "removedSeconds": 3.837,
+  "skippedCoreSpeech": 17,
+  "skippedUnsafe": 0,
+  "byReason": {
+   "pause": 2,
+   "stutter": 1,
+   "filler": 1
+  },
+  "pieces": 15
+ },
+ "coverage": {
+  "coveragePct": 7.8,
+  "counts": {
+   "llm_cut:low_value": 27,
+   "llm_cut:context_only": 16,
+   "model_omitted": 50,
+   "not_selected": 21,
+   "llm_cut:duplicate": 9,
+   "llm_cut:filler": 11,
+   "llm_cut:other": 6,
+   "llm_cut:retake": 1
+  },
+  "chosenTiers": {
+   "core": 9,
+   "setup": 2,
+   "context": 4
+  }
+ },
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "checks": {
+   "segmentsPositive": true,
+   "timelineContinuous": true,
+   "cutRespected": true,
+   "hookPresent": true,
+   "endingPresent": true,
+   "precedenceComplete": true,
+   "overHardLimit": false,
+   "underTarget85": false,
+   "protectedIntact": true,
+   "candidateIdsValid": true
+  },
+  "precedenceMissing": [],
+  "hardLimit": 324.0,
+  "total": 293.963
+ },
+ "budget": {
+  "target": 300.0,
+  "hardLimit": 324.0,
+  "predicted": 293.963,
+  "beforeCleanup": 297.8,
+  "afterCleanup": 293.963,
+  "cleanupRemovedSeconds": 3.837,
+  "final": 293.963,
+  "deviationPct": -2.0,
+  "mustKeepSeconds": 36.96,
+  "compressibleSeconds": 257.003,
+  "dropped": [],
+  "compressed": [],
+  "overrunReason": ""
+ },
+ "modelCalls": 4,
+ "elapsedSeconds": 61.2,
+ "recordPath": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\plans\\p_8c4ca0d14494.decision.json",
+ "recordCopy": "C:\\CLuda\\RefCut\\docs\\verification\\round106\\real-60min\\run5-decision.json"
+}

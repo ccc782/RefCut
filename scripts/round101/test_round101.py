@@ -219,7 +219,7 @@ def main():
     def fake_once(units, target, style, extra, on_event, label="",
                   key="single", sink=None, replay=None, log_path="",
                   strict=False, ctx_before="", ctx_after="",
-                  global_brief=""):
+                  global_brief="", verify_prompt=False):
         calls.append((len(units), label))
         return {"keep": [{"id": units[0]["unitId"], "role": "冲突",
                           "reason": "t"}], "cut": [], "hook": "",

@@ -143,7 +143,7 @@
   {
    "name": "方案每段能指回真实事件",
    "ok": true,
-   "detail": "['e1', 'e5', 'e11']"
+   "detail": "['e1', 'e5', 'e11', 'e11']"
   },
   {
    "name": "完整理解时不报 coverageLimited",

@@ -1,0 +1,518 @@
+{
+ "schema": "refcut.edit-decision/1",
+ "planId": "p_345a81afc745",
+ "sourceId": "b78cbdde15fa",
+ "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+ "sourceName": "clip_talk_4min.mp4",
+ "sourceDuration": 245.659,
+ "targetDuration": 120.0,
+ "style": "variety",
+ "engine": "rules+llm",
+ "createdAt": "2026-12-02 18:59:36",
+ "summary": {
+  "segments": 3,
+  "duration": 103.739,
+  "target": 120.0,
+  "eventCount": 15,
+  "candidateCount": 7,
+  "unitsTotal": 7,
+  "lowConfidence": 0,
+  "recallCandidates": 0,
+  "poolSeconds": 193.5,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitKept": 3,
+  "explicitCut": 4,
+  "uncovered": 0,
+  "antecedentsAdded": 0,
+  "orphanAntecedentsPruned": 0,
+  "takeGroups": 0,
+  "takeCollapsed": 0,
+  "cacheHit": false,
+  "cleanupRemovedSeconds": 0.0,
+  "coveragePct": 42.9,
+  "validationOk": true,
+  "llmNote": "总时长约125秒（25.1+46.2+32.5），接近120秒目标。保留开场信息铺垫→核心冲突爆发→收尾揭示身份的完整小叙事，删除重复互怼与偏离主题的笑点，确保节奏紧凑且信息完整。"
+ },
+ "coverage": {
+  "analyzedWindows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "pendingWindows": [],
+  "failedWindows": [],
+  "windowsTotal": 9,
+  "windowsAnalyzed": 9,
+  "allWindows": 9,
+  "skippedSilentWindows": [],
+  "coverageRatio": 1.0,
+  "coveredSeconds": 245.66,
+  "totalSeconds": 245.66,
+  "analyzedRanges": [
+   {
+    "start": 0.0,
+    "end": 245.66,
+    "seconds": 245.66
+   }
+  ],
+  "unprocessedRanges": [],
+  "partial": false,
+  "complete": true,
+  "reason": "",
+  "budgetLimited": false,
+  "note": "所有含语音的窗口都已分析",
+  "silentWindows": []
+ },
+ "analysisComplete": true,
+ "coverageLimited": false,
+ "candidatePool": {
+  "events": 15,
+  "units": 7,
+  "scored": 7,
+  "sentToLlm": 7,
+  "mode": "single",
+  "truncated": false
+ },
+ "segments": [
+  {
+   "segmentId": "s1",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e1",
+   "eventIds": [
+    "e1"
+   ],
+   "linkedEvents": [],
+   "groupId": "g1",
+   "sourceStart": 0.0,
+   "sourceEnd": 25.08,
+   "timelineStart": 0.0,
+   "timelineEnd": 25.08,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "开场",
+   "reason": "提供核心信息，解释售后纠纷背景，为后续冲突与互怼提供必要前置，信息价值最高",
+   "importance": 0.5,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本",
+     "然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱",
+     "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以"
+    ],
+    "visual": [
+     "画面00:01-00:08，右侧男子边说边做手势"
+    ],
+    "persons": [],
+    "who": [
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "arcRole": "提出问题",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.0,
+     "info": 0.9,
+     "narrative": 0.8,
+     "person": 0.5,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {},
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s2",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e5",
+   "eventIds": [
+    "e4",
+    "e2",
+    "e5",
+    "e7"
+   ],
+   "linkedEvents": [
+    "e4",
+    "e2",
+    "e7"
+   ],
+   "groupId": "g2",
+   "sourceStart": 50.0,
+   "sourceEnd": 96.16,
+   "timelineStart": 25.08,
+   "timelineEnd": 71.24,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "冲突",
+   "reason": "重要度0.93的核心互怼段落，展示双方对剧本争议的强烈冲突，保留需同时保留其前置u492ddfa26c",
+   "importance": 0.932,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "我订单了 所以这才是导致我来售后的原因",
+     "就是6500个钻石吗",
+     "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛"
+    ],
+    "visual": [
+     "左侧男子在01:01-01:13期间持续陈述，画面中表情相对平稳"
+    ],
+    "persons": [
+     "P1",
+     "P3"
+    ],
+    "who": [
+     "右侧戴眼镜男子",
+     "左侧黑衣男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.94,
+     "humor": 0.6,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "deep",
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "我订单了所以这才是导致我来售",
+    "zoom": 1.12,
+    "sfx": "hit"
+   },
+   "cleanup": {}
+  },
+  {
+   "segmentId": "s3",
+   "sourceId": "b78cbdde15fa",
+   "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "eventId": "e15",
+   "eventIds": [
+    "e14",
+    "e15"
+   ],
+   "linkedEvents": [
+    "e14"
+   ],
+   "groupId": "g5",
+   "sourceStart": 213.16,
+   "sourceEnd": 245.659,
+   "timelineStart": 71.24,
+   "timelineEnd": 103.739,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "收尾",
+   "reason": "转述冲突后的收尾段落，店长身份揭示增加信息层次，作为叙事结尾",
+   "importance": 0.698,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "以前有不好的体验给你道个歉",
+     "我是店长",
+     "第一时间对接到我下来的时候"
+    ],
+    "visual": [
+     "右侧男子身体前倾"
+    ],
+    "persons": [
+     "P3",
+     "P1"
+    ],
+    "who": [
+     "右侧戴眼镜黑发男子"
+    ],
+    "emotionType": "紧张",
+    "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.62,
+     "humor": 0.0,
+     "info": 0.7,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "deep",
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "以前有不好的体验给你道个歉",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {}
+  }
+ ],
+ "budget": {
+  "target": 120.0,
+  "hardLimit": 129.6,
+  "predicted": 103.739,
+  "beforeCleanup": 103.739,
+  "afterCleanup": 103.739,
+  "cleanupRemovedSeconds": 0.0,
+  "final": 103.739,
+  "deviationPct": -13.6,
+  "mustKeepSeconds": 57.579,
+  "compressibleSeconds": 46.16,
+  "dropped": [],
+  "compressed": [],
+  "overrunReason": ""
+ },
+ "contract": {
+  "version": "refcut.cut-contract.v1",
+  "strict": true,
+  "candidates": 7,
+  "decided": 7,
+  "explicitKept": 3,
+  "explicitCut": 4,
+  "keepSeconds": 103.739,
+  "uncovered": [],
+  "uncoveredCount": 0,
+  "duplicateCount": 0,
+  "cutKinds": {
+   "duplicate": 2,
+   "low_value": 2
+  },
+  "replacementCuts": 0,
+  "sourceOrder": [
+   "u492ddfa26c",
+   "u528931bc8f",
+   "u7f6a97c78a"
+  ],
+  "errors": [],
+  "violations": 0,
+  "llmUsed": true,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitlyCut": 4,
+  "antecedentsAdded": 0,
+  "orphanAntecedentsPruned": 0,
+  "antecedentCutOverrides": 0,
+  "takeGroups": 0,
+  "takeCollapsed": 0,
+  "takeGroupDetails": [],
+  "cutRespected": true,
+  "finalSegments": 3,
+  "finalSeconds": 103.739,
+  "cacheHit": false,
+  "cleanupAppliedCuts": 0,
+  "cleanupRemovedSeconds": 0.0,
+  "coveragePct": 42.9,
+  "validationOk": true
+ },
+ "decisionInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+ "decision": {
+  "snapshotVersion": "r106.1",
+  "promptVersion": "r106.2",
+  "inputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+  "reuseEnabled": false,
+  "cacheHit": false,
+  "cacheGeneration": 2,
+  "cacheSaved": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\decisions\\history\\52b39f2f854f-g002-fd6b3b090e.json",
+  "callKeys": [
+   "single"
+  ],
+  "promptSha1": {
+   "single": "cf4eba1e5b44e7a0"
+  },
+  "rawSha1": {
+   "single": "d1f7c220b49526c5"
+  }
+ },
+ "cleanup": {
+  "ok": true,
+  "error": "",
+  "stats": {
+   "pages": 2,
+   "semanticUnits": 26,
+   "candidates": 55,
+   "accepted": 47,
+   "rejected": 8,
+   "cuts": 21,
+   "cutSeconds": 24.914,
+   "byReason": {
+    "filler": 24,
+    "stutter": 15,
+    "retake": 7,
+    "pause": 1
+   }
+  },
+  "protectedRanges": 0,
+  "candidateCuts": 21,
+  "appliedCuts": 0,
+  "removedSeconds": 0.0,
+  "skippedCoreSpeech": 2,
+  "skippedUnsafe": 0,
+  "byReason": {},
+  "pieces": 3
+ },
+ "coverageAudit": {
+  "candidates": 7,
+  "selected": 3,
+  "coveragePct": 42.9,
+  "uncoveredCount": 0,
+  "counts": {
+   "llm_cut:duplicate": 2,
+   "llm_cut:low_value": 2
+  },
+  "chosenTiers": {
+   "setup": 1,
+   "core": 2
+  },
+  "rows": [
+   {
+    "unitId": "uc7969f2e8c",
+    "eventId": "e3",
+    "start": 25.36,
+    "end": 31.12,
+    "type": "调侃",
+    "importance": 0.64,
+    "contextTier": "optional",
+    "reason": "llm_cut:duplicate",
+    "detail": "调侃段落，'花两块钱'笑点已在u492ddfa26c中体现，属于同义重复，删除以保持节奏紧凑"
+   },
+   {
+    "unitId": "u4f423341d7",
+    "eventId": "e9",
+    "start": 119.68,
+    "end": 161.84,
+    "type": "互怼",
+    "importance": 0.764,
+    "contextTier": "core",
+    "reason": "llm_cut:duplicate",
+    "detail": "互怼内容与u528931bc8f高度重合，都是针对'是否剧本'的质疑与否认，属于重复描述，保留更核心的u528931bc8f即可"
+   },
+   {
+    "unitId": "ub1683a89d3",
+    "eventId": "e11",
+    "start": 170.56,
+    "end": 188.76,
+    "type": "调侃",
+    "importance": 0.681,
+    "contextTier": "optional",
+    "reason": "llm_cut:low_value",
+    "detail": "改名'狗都不去'的调侃与主线售后纠纷无关，属于偏离主题的笑点，删除以保持叙事聚焦"
+   },
+   {
+    "unitId": "ue903e0f501",
+    "eventId": "e13",
+    "start": 189.52,
+    "end": 213.16,
+    "type": "调侃",
+    "importance": 0.669,
+    "contextTier": "context",
+    "reason": "llm_cut:low_value",
+    "detail": "戏谑询问'狗都不去飘柔'，与ub1683a89d3同属改名调侃线，主线冲突已足够，删除此段以保持节奏"
+   }
+  ]
+ },
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "checks": {
+   "segmentsPositive": true,
+   "timelineContinuous": true,
+   "cutRespected": true,
+   "hookPresent": true,
+   "endingPresent": true,
+   "precedenceComplete": true,
+   "overHardLimit": false,
+   "underTarget85": false,
+   "protectedIntact": true,
+   "candidateIdsValid": true
+  },
+  "precedenceMissing": [],
+  "hardLimit": 129.6,
+  "total": 103.739
+ },
+ "takeGroups": [],
+ "cut": [
+  {
+   "id": "uc7969f2e8c",
+   "eventId": "e3",
+   "start": 25.36,
+   "end": 31.12,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "调侃段落，'花两块钱'笑点已在u492ddfa26c中体现，属于同义重复，删除以保持节奏紧凑"
+  },
+  {
+   "id": "u4f423341d7",
+   "eventId": "e6",
+   "start": 119.68,
+   "end": 161.84,
+   "kind": "duplicate",
+   "replaceWith": "",
+   "reason": "互怼内容与u528931bc8f高度重合，都是针对'是否剧本'的质疑与否认，属于重复描述，保留更核心的u528931bc8f即可"
+  },
+  {
+   "id": "ub1683a89d3",
+   "eventId": "e11",
+   "start": 170.56,
+   "end": 188.76,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "改名'狗都不去'的调侃与主线售后纠纷无关，属于偏离主题的笑点，删除以保持叙事聚焦"
+  },
+  {
+   "id": "ue903e0f501",
+   "eventId": "e12",
+   "start": 189.52,
+   "end": 213.16,
+   "kind": "low_value",
+   "replaceWith": "",
+   "reason": "戏谑询问'狗都不去飘柔'，与ub1683a89d3同属改名调侃线，主线冲突已足够，删除此段以保持节奏"
+  }
+ ],
+ "invalidEvents": [],
+ "warnings": []
+}

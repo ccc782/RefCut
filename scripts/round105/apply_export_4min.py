@@ -40,9 +40,12 @@ def main():
     ap.add_argument("--plan", default=str(PLAN))
     ap.add_argument("--tag", default="")
     ap.add_argument("--work", default=str(WORK))
+    ap.add_argument("--outdir", default="")
     a = ap.parse_args()
     video, plan_path = a.video, Path(a.plan)
     work = Path(a.work)
+    out = Path(a.outdir) if a.outdir else OUT
+    out.mkdir(parents=True, exist_ok=True)
     suffix = ("-" + a.tag) if a.tag else ""
     t0 = time.time()
     work.mkdir(parents=True, exist_ok=True)
@@ -90,7 +93,7 @@ def main():
         check("成片保持 1080p",
               (info.get("width"), info.get("height")) == (d2.width, d2.height),
               (info.get("width"), info.get("height")))
-        frame = OUT / ("apply-export-frame%s.jpg" % suffix)
+        frame = out / ("apply-export-frame%s.jpg" % suffix)
         subprocess.run([engine.FFMPEG, "-y", "-v", "error",
                         "-ss", "%.3f" % max(0.3, float(segs[0]["timelineStart"]) + 1.0),
                         "-i", str(mp4), "-frames:v", "1", "-q:v", "3",
@@ -101,7 +104,7 @@ def main():
                "failed": sum(1 for x in RES if not x["ok"]),
                "seconds": round(time.time() - t0, 1),
                "planId": plan.get("planId"), "checks": RES}
-    (OUT / ("apply-export%s.json" % suffix)).write_text(
+    (out / ("apply-export%s.json" % suffix)).write_text(
         json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("total", "passed", "failed",
                                              "seconds")}, ensure_ascii=False))

@@ -1,0 +1,4076 @@
+{
+ "generatedFor": "round106",
+ "cases": {
+  "real-4min": {
+   "video": "C:\\RefCutTest\\clip_talk_4min.mp4",
+   "target": 120.0,
+   "style": "variety",
+   "runs": [
+    {
+     "run": 1,
+     "planId": "p_25f5275c6795",
+     "duration": 109.499,
+     "deviation": -10.501,
+     "segments": 4,
+     "keptEventIds": [
+      "e1",
+      "e3",
+      "e5",
+      "e15"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 1,
+     "modelCalls": 1,
+     "decisionInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 2,
+       "semanticUnits": 26,
+       "candidates": 55,
+       "accepted": 47,
+       "rejected": 8,
+       "cuts": 21,
+       "cutSeconds": 24.914,
+       "byReason": {
+        "filler": 24,
+        "stutter": 15,
+        "retake": 7,
+        "pause": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 21,
+      "appliedCuts": 0,
+      "removedSeconds": 0.0,
+      "skippedCoreSpeech": 4,
+      "skippedUnsafe": 0,
+      "byReason": {},
+      "pieces": 4
+     },
+     "coveragePct": 57.1,
+     "coverageCounts": {
+      "llm_cut:context_only": 1,
+      "llm_cut:other": 1,
+      "llm_cut:duplicate": 1
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 120.0,
+      "hardLimit": 129.6,
+      "predicted": 109.499,
+      "beforeCleanup": 109.499,
+      "afterCleanup": 109.499,
+      "cleanupRemovedSeconds": 0.0,
+      "final": 109.499,
+      "deviationPct": -8.8,
+      "mustKeepSeconds": 57.579,
+      "compressibleSeconds": 51.92,
+      "dropped": [],
+      "compressed": [],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 5.47,
+     "modelCoverage": {
+      "single": {
+       "candidates": 7,
+       "decided": 7,
+       "rawChars": 1133,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    },
+    {
+     "run": 2,
+     "planId": "p_345a81afc745",
+     "duration": 103.739,
+     "deviation": -16.261,
+     "segments": 3,
+     "keptEventIds": [
+      "e1",
+      "e5",
+      "e15"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 2,
+     "modelCalls": 1,
+     "decisionInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 2,
+       "semanticUnits": 26,
+       "candidates": 55,
+       "accepted": 47,
+       "rejected": 8,
+       "cuts": 21,
+       "cutSeconds": 24.914,
+       "byReason": {
+        "filler": 24,
+        "stutter": 15,
+        "retake": 7,
+        "pause": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 21,
+      "appliedCuts": 0,
+      "removedSeconds": 0.0,
+      "skippedCoreSpeech": 2,
+      "skippedUnsafe": 0,
+      "byReason": {},
+      "pieces": 3
+     },
+     "coveragePct": 42.9,
+     "coverageCounts": {
+      "llm_cut:duplicate": 2,
+      "llm_cut:low_value": 2
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 120.0,
+      "hardLimit": 129.6,
+      "predicted": 103.739,
+      "beforeCleanup": 103.739,
+      "afterCleanup": 103.739,
+      "cleanupRemovedSeconds": 0.0,
+      "final": 103.739,
+      "deviationPct": -13.6,
+      "mustKeepSeconds": 57.579,
+      "compressibleSeconds": 46.16,
+      "dropped": [],
+      "compressed": [],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 4.42,
+     "modelCoverage": {
+      "single": {
+       "candidates": 7,
+       "decided": 7,
+       "rawChars": 1101,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    },
+    {
+     "run": 3,
+     "planId": "p_ff6e453320f9",
+     "duration": 127.379,
+     "deviation": 7.379,
+     "segments": 4,
+     "keptEventIds": [
+      "e1",
+      "e5",
+      "e13",
+      "e15"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 3,
+     "modelCalls": 1,
+     "decisionInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 2,
+       "semanticUnits": 26,
+       "candidates": 55,
+       "accepted": 47,
+       "rejected": 8,
+       "cuts": 21,
+       "cutSeconds": 24.914,
+       "byReason": {
+        "filler": 24,
+        "stutter": 15,
+        "retake": 7,
+        "pause": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 21,
+      "appliedCuts": 0,
+      "removedSeconds": 0.0,
+      "skippedCoreSpeech": 2,
+      "skippedUnsafe": 0,
+      "byReason": {},
+      "pieces": 4
+     },
+     "coveragePct": 57.1,
+     "coverageCounts": {
+      "llm_cut:context_only": 1,
+      "llm_cut:low_value": 2
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 120.0,
+      "hardLimit": 129.6,
+      "predicted": 127.379,
+      "beforeCleanup": 127.379,
+      "afterCleanup": 127.379,
+      "cleanupRemovedSeconds": 0.0,
+      "final": 127.379,
+      "deviationPct": 6.1,
+      "mustKeepSeconds": 57.579,
+      "compressibleSeconds": 69.8,
+      "dropped": [],
+      "compressed": [],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 3.33,
+     "modelCoverage": {
+      "single": {
+       "candidates": 7,
+       "decided": 7,
+       "rawChars": 1021,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    },
+    {
+     "run": 4,
+     "planId": "p_345a81afc745",
+     "duration": 103.739,
+     "deviation": -16.261,
+     "segments": 3,
+     "keptEventIds": [
+      "e1",
+      "e5",
+      "e15"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 4,
+     "modelCalls": 1,
+     "decisionInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 2,
+       "semanticUnits": 26,
+       "candidates": 55,
+       "accepted": 47,
+       "rejected": 8,
+       "cuts": 21,
+       "cutSeconds": 24.914,
+       "byReason": {
+        "filler": 24,
+        "stutter": 15,
+        "retake": 7,
+        "pause": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 21,
+      "appliedCuts": 0,
+      "removedSeconds": 0.0,
+      "skippedCoreSpeech": 9,
+      "skippedUnsafe": 0,
+      "byReason": {},
+      "pieces": 4
+     },
+     "coveragePct": 42.9,
+     "coverageCounts": {
+      "llm_cut:duplicate": 1,
+      "budget_drop": 1,
+      "llm_cut:low_value": 1,
+      "llm_cut:context_only": 1
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 120.0,
+      "hardLimit": 129.6,
+      "predicted": 145.899,
+      "beforeCleanup": 145.899,
+      "afterCleanup": 145.899,
+      "cleanupRemovedSeconds": 0.0,
+      "final": 103.739,
+      "deviationPct": -13.6,
+      "mustKeepSeconds": 57.579,
+      "compressibleSeconds": 88.32,
+      "dropped": [
+       {
+        "unitId": "u4f423341d7",
+        "type": "互怼",
+        "start": 119.68,
+        "end": 161.84,
+        "seconds": 42.16,
+        "importance": 0.764,
+        "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+       }
+      ],
+      "compressed": [],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 4.67,
+     "modelCoverage": {
+      "single": {
+       "candidates": 7,
+       "decided": 7,
+       "rawChars": 884,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    },
+    {
+     "run": 5,
+     "planId": "p_ff6e453320f9",
+     "duration": 127.379,
+     "deviation": 7.379,
+     "segments": 4,
+     "keptEventIds": [
+      "e1",
+      "e5",
+      "e13",
+      "e15"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 5,
+     "modelCalls": 1,
+     "decisionInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 2,
+       "semanticUnits": 26,
+       "candidates": 55,
+       "accepted": 47,
+       "rejected": 8,
+       "cuts": 21,
+       "cutSeconds": 24.914,
+       "byReason": {
+        "filler": 24,
+        "stutter": 15,
+        "retake": 7,
+        "pause": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 21,
+      "appliedCuts": 0,
+      "removedSeconds": 0.0,
+      "skippedCoreSpeech": 4,
+      "skippedUnsafe": 0,
+      "byReason": {},
+      "pieces": 5
+     },
+     "coveragePct": 57.1,
+     "coverageCounts": {
+      "budget_drop": 1,
+      "llm_cut:duplicate": 1,
+      "llm_cut:context_only": 1
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 120.0,
+      "hardLimit": 129.6,
+      "predicted": 133.139,
+      "beforeCleanup": 133.139,
+      "afterCleanup": 133.139,
+      "cleanupRemovedSeconds": 0.0,
+      "final": 127.379,
+      "deviationPct": 6.1,
+      "mustKeepSeconds": 57.579,
+      "compressibleSeconds": 75.56,
+      "dropped": [
+       {
+        "unitId": "uc7969f2e8c",
+        "type": "调侃",
+        "start": 25.36,
+        "end": 31.12,
+        "seconds": 5.76,
+        "importance": 0.64,
+        "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+       }
+      ],
+      "compressed": [],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 2.79,
+     "modelCoverage": {
+      "single": {
+       "candidates": 7,
+       "decided": 7,
+       "rawChars": 940,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    }
+   ],
+   "distinctInputSha": [
+    "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d"
+   ],
+   "distinctDurations": [
+    103.739,
+    109.499,
+    127.379
+   ],
+   "distinctPlanIds": [
+    "p_25f5275c6795",
+    "p_345a81afc745",
+    "p_ff6e453320f9"
+   ],
+   "distinctEventSets": 3,
+   "eventSetDiffs": {
+    "run1_vs_run2": {
+     "onlyA": [
+      "e3"
+     ],
+     "onlyB": [],
+     "shared": [
+      "e1",
+      "e15",
+      "e5"
+     ],
+     "jaccard": 0.75
+    },
+    "run1_vs_run3": {
+     "onlyA": [
+      "e3"
+     ],
+     "onlyB": [
+      "e13"
+     ],
+     "shared": [
+      "e1",
+      "e15",
+      "e5"
+     ],
+     "jaccard": 0.6
+    },
+    "run1_vs_run4": {
+     "onlyA": [
+      "e3"
+     ],
+     "onlyB": [],
+     "shared": [
+      "e1",
+      "e15",
+      "e5"
+     ],
+     "jaccard": 0.75
+    },
+    "run1_vs_run5": {
+     "onlyA": [
+      "e3"
+     ],
+     "onlyB": [
+      "e13"
+     ],
+     "shared": [
+      "e1",
+      "e15",
+      "e5"
+     ],
+     "jaccard": 0.6
+    },
+    "run2_vs_run3": {
+     "onlyA": [],
+     "onlyB": [
+      "e13"
+     ],
+     "shared": [
+      "e1",
+      "e15",
+      "e5"
+     ],
+     "jaccard": 0.75
+    },
+    "run2_vs_run5": {
+     "onlyA": [],
+     "onlyB": [
+      "e13"
+     ],
+     "shared": [
+      "e1",
+      "e15",
+      "e5"
+     ],
+     "jaccard": 0.75
+    },
+    "run3_vs_run4": {
+     "onlyA": [
+      "e13"
+     ],
+     "onlyB": [],
+     "shared": [
+      "e1",
+      "e15",
+      "e5"
+     ],
+     "jaccard": 0.75
+    },
+    "run4_vs_run5": {
+     "onlyA": [],
+     "onlyB": [
+      "e13"
+     ],
+     "shared": [
+      "e1",
+      "e15",
+      "e5"
+     ],
+     "jaccard": 0.75
+    }
+   },
+   "replay": {
+    "tag": "real-4min",
+    "time": "2026-12-02 18:59:40",
+    "ok": true,
+    "error": "",
+    "identical": true,
+    "modelCalls": 0,
+    "elapsedSeconds": 0.13,
+    "diffs": [],
+    "inputSame": true
+   },
+   "cacheHitRun": {
+    "tag": "real-4min",
+    "compareRun": "run5",
+    "cacheHit": true,
+    "cacheGeneration": 6,
+    "modelCalls": 0,
+    "planId": "p_ff6e453320f9",
+    "prevPlanId": "p_ff6e453320f9",
+    "fingerprintSame": true,
+    "segmentsSame": true,
+    "duration": 127.379,
+    "validationOk": true
+   },
+   "applyExport": {
+    "file": "apply-export-r106-4min.json",
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "seconds": 14.8,
+    "checks": [
+     {
+      "name": "方案落地",
+      "ok": true,
+      "detail": "{'ok': True, 'planId': 'p_25f5275c6795', 'applied': 4, 'punchIns': 1, 'captions': 3, 'tracks': ['T1', 'V1', 'V2'], 'duration': 109.499, 'warnings': ['2 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+     },
+     {
+      "name": "V1 片段数=方案段数",
+      "ok": true,
+      "detail": "(4, 4)"
+     },
+     {
+      "name": "多轨结构保留",
+      "ok": true,
+      "detail": "['V1', 'V2', 'A1', 'T1']"
+     },
+     {
+      "name": "时间线时长=方案时长",
+      "ok": true,
+      "detail": "(109.499, 109.499)"
+     },
+     {
+      "name": "保存重开片段数一致",
+      "ok": true,
+      "detail": "4"
+     },
+     {
+      "name": "重开 planId/eventId 仍在",
+      "ok": true,
+      "detail": ""
+     },
+     {
+      "name": "重开时长一致",
+      "ok": true,
+      "detail": "(109.499, 109.499)"
+     },
+     {
+      "name": "导出成片",
+      "ok": true,
+      "detail": "86.0 MB"
+     },
+     {
+      "name": "成片时长=时间线",
+      "ok": true,
+      "detail": "(109.5, 109.499)"
+     },
+     {
+      "name": "成片保持 1080p",
+      "ok": true,
+      "detail": "(1920, 1080)"
+     },
+     {
+      "name": "成片画面非黑屏",
+      "ok": true,
+      "detail": "222905"
+     }
+    ]
+   },
+   "generationDiff": {
+    "run1-vs-run2": {
+     "inputSame": true,
+     "promptSame": true,
+     "rawSame": false,
+     "planSame": false,
+     "promptDiffChunks": [],
+     "rawDiffChunks": [
+      "single"
+     ],
+     "chunks": [
+      {
+       "key": "single",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "cf4eba1e5b44e7a0",
+        "cf4eba1e5b44e7a0"
+       ],
+       "rawSha1": [
+        "82615eb849d2e7b6",
+        "d1f7c220b49526c5"
+       ],
+       "keepOnlyA": [
+        "uc7969f2e8c"
+       ],
+       "keepOnlyB": [],
+       "cutOnlyA": [],
+       "cutOnlyB": [
+        "uc7969f2e8c"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      }
+     ],
+     "planDiff": {
+      "identical": false,
+      "diffs": [
+       {
+        "field": "segmentCount",
+        "old": 4,
+        "new": 3
+       },
+       {
+        "field": "s2[1].eventId",
+        "old": "e3",
+        "new": "e5"
+       },
+       {
+        "field": "s2[1].sourceStart",
+        "old": 25.36,
+        "new": 50.0
+       },
+       {
+        "field": "s2[1].sourceEnd",
+        "old": 31.12,
+        "new": 96.16
+       },
+       {
+        "field": "s2[1].timelineEnd",
+        "old": 30.84,
+        "new": 71.24
+       },
+       {
+        "field": "s3[2].eventId",
+        "old": "e5",
+        "new": "e15"
+       },
+       {
+        "field": "s3[2].sourceStart",
+        "old": 50.0,
+        "new": 213.16
+       },
+       {
+        "field": "s3[2].sourceEnd",
+        "old": 96.16,
+        "new": 245.659
+       },
+       {
+        "field": "s3[2].timelineStart",
+        "old": 30.84,
+        "new": 71.24
+       },
+       {
+        "field": "s3[2].timelineEnd",
+        "old": 77.0,
+        "new": 103.739
+       },
+       {
+        "field": "fingerprint",
+        "old": "421a1dd23072ac2c7bbb9d3a29c64e5f06c2f1d2",
+        "new": "efb9e2b720e97df17d10dc143a48fe56b2e22183"
+       }
+      ],
+      "oldFingerprint": "421a1dd23072ac2c7bbb9d3a29c64e5f06c2f1d2",
+      "newFingerprint": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+      "oldDuration": 109.499,
+      "newDuration": 103.739,
+      "oldInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+      "newInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+      "oldValidation": {
+       "ok": true,
+       "errors": [],
+       "checks": {
+        "segmentsPositive": true,
+        "timelineContinuous": true,
+        "cutRespected": true,
+        "hookPresent": true,
+        "endingPresent": true,
+        "precedenceComplete": true,
+        "overHardLimit": false,
+        "underTarget85": false,
+        "protectedIntact": true,
+        "candidateIdsValid": true
+       },
+       "precedenceMissing": [],
+       "hardLimit": 129.6,
+       "total": 109.499
+      },
+      "newValidation": null
+     },
+     "oldPlanId": "p_25f5275c6795",
+     "newPlanId": "p_345a81afc745"
+    },
+    "run2-vs-run3": {
+     "inputSame": true,
+     "promptSame": true,
+     "rawSame": false,
+     "planSame": false,
+     "promptDiffChunks": [],
+     "rawDiffChunks": [
+      "single"
+     ],
+     "chunks": [
+      {
+       "key": "single",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "cf4eba1e5b44e7a0",
+        "cf4eba1e5b44e7a0"
+       ],
+       "rawSha1": [
+        "d1f7c220b49526c5",
+        "45f1583fe32368ba"
+       ],
+       "keepOnlyA": [],
+       "keepOnlyB": [
+        "ue903e0f501"
+       ],
+       "cutOnlyA": [
+        "ue903e0f501"
+       ],
+       "cutOnlyB": [],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      }
+     ],
+     "planDiff": {
+      "identical": false,
+      "diffs": [
+       {
+        "field": "segmentCount",
+        "old": 3,
+        "new": 4
+       },
+       {
+        "field": "s3[2].eventId",
+        "old": "e15",
+        "new": "e13"
+       },
+       {
+        "field": "s3[2].sourceStart",
+        "old": 213.16,
+        "new": 189.52
+       },
+       {
+        "field": "s3[2].sourceEnd",
+        "old": 245.659,
+        "new": 213.16
+       },
+       {
+        "field": "s3[2].timelineEnd",
+        "old": 103.739,
+        "new": 94.88
+       },
+       {
+        "field": "fingerprint",
+        "old": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+        "new": "fad8ea519f5afb343af1e209529e7a97fd58f4a8"
+       }
+      ],
+      "oldFingerprint": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+      "newFingerprint": "fad8ea519f5afb343af1e209529e7a97fd58f4a8",
+      "oldDuration": 103.739,
+      "newDuration": 127.379,
+      "oldInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+      "newInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+      "oldValidation": {
+       "ok": true,
+       "errors": [],
+       "checks": {
+        "segmentsPositive": true,
+        "timelineContinuous": true,
+        "cutRespected": true,
+        "hookPresent": true,
+        "endingPresent": true,
+        "precedenceComplete": true,
+        "overHardLimit": false,
+        "underTarget85": false,
+        "protectedIntact": true,
+        "candidateIdsValid": true
+       },
+       "precedenceMissing": [],
+       "hardLimit": 129.6,
+       "total": 103.739
+      },
+      "newValidation": null
+     },
+     "oldPlanId": "p_345a81afc745",
+     "newPlanId": "p_ff6e453320f9"
+    },
+    "run3-vs-run4": {
+     "inputSame": true,
+     "promptSame": true,
+     "rawSame": false,
+     "planSame": false,
+     "promptDiffChunks": [],
+     "rawDiffChunks": [
+      "single"
+     ],
+     "chunks": [
+      {
+       "key": "single",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "cf4eba1e5b44e7a0",
+        "cf4eba1e5b44e7a0"
+       ],
+       "rawSha1": [
+        "45f1583fe32368ba",
+        "d173f038ebbaf613"
+       ],
+       "keepOnlyA": [
+        "ue903e0f501"
+       ],
+       "keepOnlyB": [
+        "u4f423341d7"
+       ],
+       "cutOnlyA": [
+        "u4f423341d7"
+       ],
+       "cutOnlyB": [
+        "ue903e0f501"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      }
+     ],
+     "planDiff": {
+      "identical": false,
+      "diffs": [
+       {
+        "field": "segmentCount",
+        "old": 4,
+        "new": 3
+       },
+       {
+        "field": "s3[2].eventId",
+        "old": "e13",
+        "new": "e15"
+       },
+       {
+        "field": "s3[2].sourceStart",
+        "old": 189.52,
+        "new": 213.16
+       },
+       {
+        "field": "s3[2].sourceEnd",
+        "old": 213.16,
+        "new": 245.659
+       },
+       {
+        "field": "s3[2].timelineEnd",
+        "old": 94.88,
+        "new": 103.739
+       },
+       {
+        "field": "fingerprint",
+        "old": "fad8ea519f5afb343af1e209529e7a97fd58f4a8",
+        "new": "efb9e2b720e97df17d10dc143a48fe56b2e22183"
+       }
+      ],
+      "oldFingerprint": "fad8ea519f5afb343af1e209529e7a97fd58f4a8",
+      "newFingerprint": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+      "oldDuration": 127.379,
+      "newDuration": 103.739,
+      "oldInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+      "newInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+      "oldValidation": {
+       "ok": true,
+       "errors": [],
+       "checks": {
+        "segmentsPositive": true,
+        "timelineContinuous": true,
+        "cutRespected": true,
+        "hookPresent": true,
+        "endingPresent": true,
+        "precedenceComplete": true,
+        "overHardLimit": false,
+        "underTarget85": false,
+        "protectedIntact": true,
+        "candidateIdsValid": true
+       },
+       "precedenceMissing": [],
+       "hardLimit": 129.6,
+       "total": 127.379
+      },
+      "newValidation": null
+     },
+     "oldPlanId": "p_ff6e453320f9",
+     "newPlanId": "p_345a81afc745"
+    },
+    "run4-vs-run5": {
+     "inputSame": true,
+     "promptSame": true,
+     "rawSame": false,
+     "planSame": false,
+     "promptDiffChunks": [],
+     "rawDiffChunks": [
+      "single"
+     ],
+     "chunks": [
+      {
+       "key": "single",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "cf4eba1e5b44e7a0",
+        "cf4eba1e5b44e7a0"
+       ],
+       "rawSha1": [
+        "d173f038ebbaf613",
+        "d2959a6e14397e84"
+       ],
+       "keepOnlyA": [
+        "u4f423341d7"
+       ],
+       "keepOnlyB": [
+        "uc7969f2e8c",
+        "ue903e0f501"
+       ],
+       "cutOnlyA": [
+        "uc7969f2e8c",
+        "ue903e0f501"
+       ],
+       "cutOnlyB": [
+        "u4f423341d7"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      }
+     ],
+     "planDiff": {
+      "identical": false,
+      "diffs": [
+       {
+        "field": "segmentCount",
+        "old": 3,
+        "new": 4
+       },
+       {
+        "field": "s3[2].eventId",
+        "old": "e15",
+        "new": "e13"
+       },
+       {
+        "field": "s3[2].sourceStart",
+        "old": 213.16,
+        "new": 189.52
+       },
+       {
+        "field": "s3[2].sourceEnd",
+        "old": 245.659,
+        "new": 213.16
+       },
+       {
+        "field": "s3[2].timelineEnd",
+        "old": 103.739,
+        "new": 94.88
+       },
+       {
+        "field": "fingerprint",
+        "old": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+        "new": "fad8ea519f5afb343af1e209529e7a97fd58f4a8"
+       }
+      ],
+      "oldFingerprint": "efb9e2b720e97df17d10dc143a48fe56b2e22183",
+      "newFingerprint": "fad8ea519f5afb343af1e209529e7a97fd58f4a8",
+      "oldDuration": 103.739,
+      "newDuration": 127.379,
+      "oldInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+      "newInputSha256": "52b39f2f854f299d9ab6e133c6b3f2e1545ab5097f0ba0885ed22b1ff5c4d31d",
+      "oldValidation": {
+       "ok": true,
+       "errors": [],
+       "checks": {
+        "segmentsPositive": true,
+        "timelineContinuous": true,
+        "cutRespected": true,
+        "hookPresent": true,
+        "endingPresent": true,
+        "precedenceComplete": true,
+        "overHardLimit": false,
+        "underTarget85": false,
+        "protectedIntact": true,
+        "candidateIdsValid": true
+       },
+       "precedenceMissing": [],
+       "hardLimit": 129.6,
+       "total": 103.739
+      },
+      "newValidation": null
+     },
+     "oldPlanId": "p_345a81afc745",
+     "newPlanId": "p_ff6e453320f9"
+    }
+   }
+  },
+  "real-60min": {
+   "video": "C:\\RefCutTest\\v60.mp4",
+   "target": 300.0,
+   "style": "variety",
+   "runs": [
+    {
+     "run": 1,
+     "planId": "p_a503482613b0",
+     "duration": 321.84,
+     "deviation": 21.84,
+     "segments": 17,
+     "keptEventIds": [
+      "e6",
+      "e8",
+      "e21",
+      "e40",
+      "e42",
+      "e51",
+      "e97",
+      "e108",
+      "e173",
+      "e191",
+      "e193",
+      "e197",
+      "e205",
+      "e224"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 1,
+     "modelCalls": 7,
+     "decisionInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 21,
+       "semanticUnits": 640,
+       "candidates": 602,
+       "accepted": 439,
+       "rejected": 157,
+       "cuts": 282,
+       "cutSeconds": 496.783,
+       "byReason": {
+        "filler": 214,
+        "pause": 52,
+        "stutter": 136,
+        "retake": 36,
+        "discourse_marker": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 282,
+      "appliedCuts": 3,
+      "removedSeconds": 4.96,
+      "skippedCoreSpeech": 29,
+      "skippedUnsafe": 0,
+      "byReason": {
+       "pause": 1,
+       "filler": 1,
+       "stutter": 1
+      },
+      "pieces": 18
+     },
+     "coveragePct": 9.2,
+     "coverageCounts": {
+      "llm_cut:low_value": 24,
+      "llm_cut:duplicate": 15,
+      "llm_cut:context_only": 26,
+      "llm_cut:other": 16,
+      "llm_cut:filler": 27,
+      "model_omitted": 7,
+      "llm_cut:repeat": 1,
+      "context_only": 2,
+      "not_selected": 20,
+      "budget_drop": 1
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 300.0,
+      "hardLimit": 324.0,
+      "predicted": 369.84,
+      "beforeCleanup": 374.8,
+      "afterCleanup": 369.84,
+      "cleanupRemovedSeconds": 4.96,
+      "final": 321.84,
+      "deviationPct": 7.3,
+      "mustKeepSeconds": 24.12,
+      "compressibleSeconds": 345.72,
+      "dropped": [
+       {
+        "unitId": "u8c3a372b70",
+        "type": "笑点",
+        "start": 3105.8,
+        "end": 3130.8,
+        "seconds": 25.0,
+        "importance": 0.853,
+        "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+       }
+      ],
+      "compressed": [
+       {
+        "unitId": "uc23734352d~c1",
+        "type": "解释",
+        "originalStart": 3176.8,
+        "originalEnd": 3193.8,
+        "start": 3176.8,
+        "end": 3180.8,
+        "seconds": 13.0,
+        "importance": 0.462,
+        "reason": "先压缩上下文，保留核心事件"
+       },
+       {
+        "unitId": "uc23734352d~c2",
+        "type": "解释",
+        "originalStart": 3194.8,
+        "originalEnd": 3209.8,
+        "start": 3194.8,
+        "end": 3199.8,
+        "seconds": 10.0,
+        "importance": 0.462,
+        "reason": "先压缩上下文，保留核心事件"
+       }
+      ],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 118.53,
+     "modelCoverage": {
+      "chunk001": {
+       "candidates": 60,
+       "decided": 54,
+       "rawChars": 7984,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk002": {
+       "candidates": 60,
+       "decided": 60,
+       "rawChars": 6479,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk003": {
+       "candidates": 33,
+       "decided": 33,
+       "rawChars": 3577,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    },
+    {
+     "run": 2,
+     "planId": "p_d8b3d5dc823f",
+     "duration": 322.456,
+     "deviation": 22.456,
+     "segments": 27,
+     "keptEventIds": [
+      "e42",
+      "e39",
+      "e40",
+      "e48",
+      "e50",
+      "e83",
+      "e89",
+      "e91",
+      "e118",
+      "e121",
+      "e137",
+      "e177",
+      "e178",
+      "e180",
+      "e188",
+      "e208",
+      "e210",
+      "e218",
+      "e224",
+      "e219"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 2,
+     "modelCalls": 3,
+     "decisionInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 21,
+       "semanticUnits": 640,
+       "candidates": 602,
+       "accepted": 439,
+       "rejected": 157,
+       "cuts": 282,
+       "cutSeconds": 496.783,
+       "byReason": {
+        "filler": 214,
+        "pause": 52,
+        "stutter": 136,
+        "retake": 36,
+        "discourse_marker": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 282,
+      "appliedCuts": 9,
+      "removedSeconds": 4.484,
+      "skippedCoreSpeech": 23,
+      "skippedUnsafe": 1,
+      "byReason": {
+       "filler": 3,
+       "pause": 2,
+       "stutter": 1
+      },
+      "pieces": 27
+     },
+     "coveragePct": 13.1,
+     "coverageCounts": {
+      "llm_cut:context_only": 52,
+      "llm_cut:low_value": 16,
+      "llm_cut:other": 36,
+      "llm_cut:duplicate": 3,
+      "model_omitted": 6,
+      "llm_cut:repeat": 3,
+      "llm_cut:filler": 17
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 300.0,
+      "hardLimit": 324.0,
+      "predicted": 322.456,
+      "beforeCleanup": 326.94,
+      "afterCleanup": 322.456,
+      "cleanupRemovedSeconds": 4.484,
+      "final": 322.456,
+      "deviationPct": 7.5,
+      "mustKeepSeconds": 41.92,
+      "compressibleSeconds": 280.536,
+      "dropped": [],
+      "compressed": [],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 44.01,
+     "modelCoverage": {
+      "chunk001": {
+       "candidates": 60,
+       "decided": 59,
+       "rawChars": 5415,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk002": {
+       "candidates": 60,
+       "decided": 56,
+       "rawChars": 5613,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk003": {
+       "candidates": 33,
+       "decided": 33,
+       "rawChars": 3209,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    },
+    {
+     "run": 3,
+     "planId": "p_76823a8fe7ca",
+     "duration": 301.16,
+     "deviation": 1.16,
+     "segments": 12,
+     "keptEventIds": [
+      "e42",
+      "e27",
+      "e40",
+      "e62",
+      "e83",
+      "e114",
+      "e173",
+      "e188",
+      "e193",
+      "e219",
+      "e222",
+      "e178"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 3,
+     "modelCalls": 3,
+     "decisionInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 21,
+       "semanticUnits": 640,
+       "candidates": 602,
+       "accepted": 439,
+       "rejected": 157,
+       "cuts": 282,
+       "cutSeconds": 496.783,
+       "byReason": {
+        "filler": 214,
+        "pause": 52,
+        "stutter": 136,
+        "retake": 36,
+        "discourse_marker": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 282,
+      "appliedCuts": 0,
+      "removedSeconds": 0.0,
+      "skippedCoreSpeech": 19,
+      "skippedUnsafe": 0,
+      "byReason": {},
+      "pieces": 12
+     },
+     "coveragePct": 7.8,
+     "coverageCounts": {
+      "llm_cut:context_only": 18,
+      "llm_cut:low_value": 48,
+      "not_selected": 26,
+      "llm_cut:duplicate": 15,
+      "llm_cut:repeat": 4,
+      "llm_cut:filler": 28,
+      "take_group_duplicate": 1,
+      "model_omitted": 1
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 300.0,
+      "hardLimit": 324.0,
+      "predicted": 301.16,
+      "beforeCleanup": 301.16,
+      "afterCleanup": 301.16,
+      "cleanupRemovedSeconds": 0.0,
+      "final": 301.16,
+      "deviationPct": 0.4,
+      "mustKeepSeconds": 44.92,
+      "compressibleSeconds": 256.24,
+      "dropped": [],
+      "compressed": [],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 47.11,
+     "modelCoverage": {
+      "chunk001": {
+       "candidates": 60,
+       "decided": 60,
+       "rawChars": 7617,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk002": {
+       "candidates": 60,
+       "decided": 60,
+       "rawChars": 4912,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk003": {
+       "candidates": 33,
+       "decided": 33,
+       "rawChars": 3833,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    },
+    {
+     "run": 4,
+     "planId": "p_f0525b4a480c",
+     "duration": 323.356,
+     "deviation": 23.356,
+     "segments": 16,
+     "keptEventIds": [
+      "e4",
+      "e8",
+      "e11",
+      "e12",
+      "e40",
+      "e50",
+      "e97",
+      "e108",
+      "e114",
+      "e130",
+      "e188",
+      "e205",
+      "e210",
+      "e219",
+      "e224"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 4,
+     "modelCalls": 3,
+     "decisionInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 21,
+       "semanticUnits": 640,
+       "candidates": 602,
+       "accepted": 439,
+       "rejected": 157,
+       "cuts": 282,
+       "cutSeconds": 496.783,
+       "byReason": {
+        "filler": 214,
+        "pause": 52,
+        "stutter": 136,
+        "retake": 36,
+        "discourse_marker": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 282,
+      "appliedCuts": 3,
+      "removedSeconds": 2.414,
+      "skippedCoreSpeech": 30,
+      "skippedUnsafe": 0,
+      "byReason": {
+       "filler": 1,
+       "pause": 1
+      },
+      "pieces": 21
+     },
+     "coveragePct": 9.8,
+     "coverageCounts": {
+      "llm_cut:context_only": 32,
+      "llm_cut:low_value": 40,
+      "budget_drop": 3,
+      "llm_cut:other": 6,
+      "llm_cut:duplicate": 12,
+      "not_selected": 10,
+      "llm_cut:repeat": 4,
+      "llm_cut:filler": 29,
+      "model_omitted": 2
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 300.0,
+      "hardLimit": 324.0,
+      "predicted": 390.426,
+      "beforeCleanup": 392.84,
+      "afterCleanup": 390.426,
+      "cleanupRemovedSeconds": 2.414,
+      "final": 323.356,
+      "deviationPct": 7.8,
+      "mustKeepSeconds": 47.84,
+      "compressibleSeconds": 342.586,
+      "dropped": [
+       {
+        "unitId": "u60cb86b612",
+        "type": "转述冲突",
+        "start": 122.84,
+        "end": 135.96,
+        "seconds": 13.12,
+        "importance": 0.62,
+        "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+       },
+       {
+        "unitId": "u27f7d1fe86~c2",
+        "type": "解释",
+        "start": 207.735,
+        "end": 228.985,
+        "seconds": 21.25,
+        "importance": 0.481,
+        "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+       },
+       {
+        "unitId": "u27f7d1fe86~c3",
+        "type": "解释",
+        "start": 229.22,
+        "end": 233.92,
+        "seconds": 4.7,
+        "importance": 0.481,
+        "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+       },
+       {
+        "unitId": "u74b9f97b8b",
+        "type": "质疑",
+        "start": 3209.8,
+        "end": 3224.8,
+        "seconds": 15.0,
+        "importance": 0.624,
+        "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+       },
+       {
+        "unitId": "u38a6744792",
+        "type": "质疑",
+        "start": 3420.8,
+        "end": 3433.8,
+        "seconds": 13.0,
+        "importance": 0.572,
+        "reason": "超出目标预算，按最小超额裁剪丢弃（不切碎事件）"
+       }
+      ],
+      "compressed": [],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 44.59,
+     "modelCoverage": {
+      "chunk001": {
+       "candidates": 60,
+       "decided": 60,
+       "rawChars": 6680,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk002": {
+       "candidates": 60,
+       "decided": 58,
+       "rawChars": 6264,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk003": {
+       "candidates": 33,
+       "decided": 33,
+       "rawChars": 4522,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    },
+    {
+     "run": 5,
+     "planId": "p_8c4ca0d14494",
+     "duration": 293.963,
+     "deviation": -6.037,
+     "segments": 15,
+     "keptEventIds": [
+      "e21",
+      "e27",
+      "e38",
+      "e40",
+      "e50",
+      "e114",
+      "e160",
+      "e188",
+      "e201",
+      "e205",
+      "e219",
+      "e224"
+     ],
+     "cacheHit": false,
+     "cacheGeneration": 5,
+     "modelCalls": 4,
+     "decisionInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+     "cleanup": {
+      "ok": true,
+      "error": "",
+      "stats": {
+       "pages": 21,
+       "semanticUnits": 640,
+       "candidates": 602,
+       "accepted": 439,
+       "rejected": 157,
+       "cuts": 282,
+       "cutSeconds": 496.783,
+       "byReason": {
+        "filler": 214,
+        "pause": 52,
+        "stutter": 136,
+        "retake": 36,
+        "discourse_marker": 1
+       }
+      },
+      "protectedRanges": 0,
+      "candidateCuts": 282,
+      "appliedCuts": 4,
+      "removedSeconds": 3.837,
+      "skippedCoreSpeech": 17,
+      "skippedUnsafe": 0,
+      "byReason": {
+       "pause": 2,
+       "stutter": 1,
+       "filler": 1
+      },
+      "pieces": 15
+     },
+     "coveragePct": 7.8,
+     "coverageCounts": {
+      "llm_cut:low_value": 27,
+      "llm_cut:context_only": 16,
+      "model_omitted": 50,
+      "not_selected": 21,
+      "llm_cut:duplicate": 9,
+      "llm_cut:filler": 11,
+      "llm_cut:other": 6,
+      "llm_cut:retake": 1
+     },
+     "validationOk": true,
+     "validationErrors": [],
+     "attention": {
+      "segmentsPositive": true,
+      "timelineContinuous": true,
+      "cutRespected": true,
+      "hookPresent": true,
+      "endingPresent": true,
+      "precedenceComplete": true,
+      "overHardLimit": false,
+      "underTarget85": false,
+      "protectedIntact": true,
+      "candidateIdsValid": true
+     },
+     "budget": {
+      "target": 300.0,
+      "hardLimit": 324.0,
+      "predicted": 293.963,
+      "beforeCleanup": 297.8,
+      "afterCleanup": 293.963,
+      "cleanupRemovedSeconds": 3.837,
+      "final": 293.963,
+      "deviationPct": -2.0,
+      "mustKeepSeconds": 36.96,
+      "compressibleSeconds": 257.003,
+      "dropped": [],
+      "compressed": [],
+      "overrunReason": ""
+     },
+     "elapsedSeconds": 61.2,
+     "modelCoverage": {
+      "chunk001": {
+       "candidates": 60,
+       "decided": 12,
+       "rawChars": 848,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk002": {
+       "candidates": 60,
+       "decided": 59,
+       "rawChars": 6013,
+       "replayed": false,
+       "error": ""
+      },
+      "chunk003": {
+       "candidates": 33,
+       "decided": 32,
+       "rawChars": 2597,
+       "replayed": false,
+       "error": ""
+      }
+     }
+    }
+   ],
+   "distinctInputSha": [
+    "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f"
+   ],
+   "distinctDurations": [
+    293.963,
+    301.16,
+    321.84,
+    322.456,
+    323.356
+   ],
+   "distinctPlanIds": [
+    "p_76823a8fe7ca",
+    "p_8c4ca0d14494",
+    "p_a503482613b0",
+    "p_d8b3d5dc823f",
+    "p_f0525b4a480c"
+   ],
+   "distinctEventSets": 5,
+   "eventSetDiffs": {
+    "run1_vs_run2": {
+     "onlyA": [
+      "e108",
+      "e173",
+      "e191",
+      "e193",
+      "e197",
+      "e205",
+      "e21",
+      "e51",
+      "e6",
+      "e8",
+      "e97"
+     ],
+     "onlyB": [
+      "e118",
+      "e121",
+      "e137",
+      "e177",
+      "e178",
+      "e180",
+      "e188",
+      "e208",
+      "e210",
+      "e218",
+      "e219",
+      "e39",
+      "e48",
+      "e50",
+      "e83",
+      "e89",
+      "e91"
+     ],
+     "shared": [
+      "e224",
+      "e40",
+      "e42"
+     ],
+     "jaccard": 0.0968
+    },
+    "run1_vs_run3": {
+     "onlyA": [
+      "e108",
+      "e191",
+      "e197",
+      "e205",
+      "e21",
+      "e224",
+      "e51",
+      "e6",
+      "e8",
+      "e97"
+     ],
+     "onlyB": [
+      "e114",
+      "e178",
+      "e188",
+      "e219",
+      "e222",
+      "e27",
+      "e62",
+      "e83"
+     ],
+     "shared": [
+      "e173",
+      "e193",
+      "e40",
+      "e42"
+     ],
+     "jaccard": 0.1818
+    },
+    "run1_vs_run4": {
+     "onlyA": [
+      "e173",
+      "e191",
+      "e193",
+      "e197",
+      "e21",
+      "e42",
+      "e51",
+      "e6"
+     ],
+     "onlyB": [
+      "e11",
+      "e114",
+      "e12",
+      "e130",
+      "e188",
+      "e210",
+      "e219",
+      "e4",
+      "e50"
+     ],
+     "shared": [
+      "e108",
+      "e205",
+      "e224",
+      "e40",
+      "e8",
+      "e97"
+     ],
+     "jaccard": 0.2609
+    },
+    "run1_vs_run5": {
+     "onlyA": [
+      "e108",
+      "e173",
+      "e191",
+      "e193",
+      "e197",
+      "e42",
+      "e51",
+      "e6",
+      "e8",
+      "e97"
+     ],
+     "onlyB": [
+      "e114",
+      "e160",
+      "e188",
+      "e201",
+      "e219",
+      "e27",
+      "e38",
+      "e50"
+     ],
+     "shared": [
+      "e205",
+      "e21",
+      "e224",
+      "e40"
+     ],
+     "jaccard": 0.1818
+    },
+    "run2_vs_run3": {
+     "onlyA": [
+      "e118",
+      "e121",
+      "e137",
+      "e177",
+      "e180",
+      "e208",
+      "e210",
+      "e218",
+      "e224",
+      "e39",
+      "e48",
+      "e50",
+      "e89",
+      "e91"
+     ],
+     "onlyB": [
+      "e114",
+      "e173",
+      "e193",
+      "e222",
+      "e27",
+      "e62"
+     ],
+     "shared": [
+      "e178",
+      "e188",
+      "e219",
+      "e40",
+      "e42",
+      "e83"
+     ],
+     "jaccard": 0.2308
+    },
+    "run2_vs_run4": {
+     "onlyA": [
+      "e118",
+      "e121",
+      "e137",
+      "e177",
+      "e178",
+      "e180",
+      "e208",
+      "e218",
+      "e39",
+      "e42",
+      "e48",
+      "e83",
+      "e89",
+      "e91"
+     ],
+     "onlyB": [
+      "e108",
+      "e11",
+      "e114",
+      "e12",
+      "e130",
+      "e205",
+      "e4",
+      "e8",
+      "e97"
+     ],
+     "shared": [
+      "e188",
+      "e210",
+      "e219",
+      "e224",
+      "e40",
+      "e50"
+     ],
+     "jaccard": 0.2069
+    },
+    "run2_vs_run5": {
+     "onlyA": [
+      "e118",
+      "e121",
+      "e137",
+      "e177",
+      "e178",
+      "e180",
+      "e208",
+      "e210",
+      "e218",
+      "e39",
+      "e42",
+      "e48",
+      "e83",
+      "e89",
+      "e91"
+     ],
+     "onlyB": [
+      "e114",
+      "e160",
+      "e201",
+      "e205",
+      "e21",
+      "e27",
+      "e38"
+     ],
+     "shared": [
+      "e188",
+      "e219",
+      "e224",
+      "e40",
+      "e50"
+     ],
+     "jaccard": 0.1852
+    },
+    "run3_vs_run4": {
+     "onlyA": [
+      "e173",
+      "e178",
+      "e193",
+      "e222",
+      "e27",
+      "e42",
+      "e62",
+      "e83"
+     ],
+     "onlyB": [
+      "e108",
+      "e11",
+      "e12",
+      "e130",
+      "e205",
+      "e210",
+      "e224",
+      "e4",
+      "e50",
+      "e8",
+      "e97"
+     ],
+     "shared": [
+      "e114",
+      "e188",
+      "e219",
+      "e40"
+     ],
+     "jaccard": 0.1739
+    },
+    "run3_vs_run5": {
+     "onlyA": [
+      "e173",
+      "e178",
+      "e193",
+      "e222",
+      "e42",
+      "e62",
+      "e83"
+     ],
+     "onlyB": [
+      "e160",
+      "e201",
+      "e205",
+      "e21",
+      "e224",
+      "e38",
+      "e50"
+     ],
+     "shared": [
+      "e114",
+      "e188",
+      "e219",
+      "e27",
+      "e40"
+     ],
+     "jaccard": 0.2632
+    },
+    "run4_vs_run5": {
+     "onlyA": [
+      "e108",
+      "e11",
+      "e12",
+      "e130",
+      "e210",
+      "e4",
+      "e8",
+      "e97"
+     ],
+     "onlyB": [
+      "e160",
+      "e201",
+      "e21",
+      "e27",
+      "e38"
+     ],
+     "shared": [
+      "e114",
+      "e188",
+      "e205",
+      "e219",
+      "e224",
+      "e40",
+      "e50"
+     ],
+     "jaccard": 0.35
+    }
+   },
+   "replay": {
+    "tag": "real-60min",
+    "time": "2026-12-02 19:03:15",
+    "ok": true,
+    "error": "",
+    "identical": true,
+    "modelCalls": 0,
+    "elapsedSeconds": 1.82,
+    "diffs": [],
+    "inputSame": true
+   },
+   "cacheHitRun": {
+    "tag": "real-60min",
+    "compareRun": "run5",
+    "cacheHit": true,
+    "cacheGeneration": 6,
+    "modelCalls": 0,
+    "planId": "p_8c4ca0d14494",
+    "prevPlanId": "p_8c4ca0d14494",
+    "fingerprintSame": true,
+    "segmentsSame": true,
+    "duration": 293.963,
+    "validationOk": true
+   },
+   "applyExport": {
+    "file": "apply-export-r106-60min.json",
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "seconds": 589.3,
+    "checks": [
+     {
+      "name": "方案落地",
+      "ok": true,
+      "detail": "{'ok': True, 'planId': 'p_a503482613b0', 'applied': 17, 'punchIns': 5, 'captions': 13, 'tracks': ['T1', 'V1', 'V2'], 'duration': 321.84, 'warnings': ['7 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+     },
+     {
+      "name": "V1 片段数=方案段数",
+      "ok": true,
+      "detail": "(17, 17)"
+     },
+     {
+      "name": "多轨结构保留",
+      "ok": true,
+      "detail": "['V1', 'V2', 'A1', 'T1']"
+     },
+     {
+      "name": "时间线时长=方案时长",
+      "ok": true,
+      "detail": "(321.84, 321.84)"
+     },
+     {
+      "name": "保存重开片段数一致",
+      "ok": true,
+      "detail": "17"
+     },
+     {
+      "name": "重开 planId/eventId 仍在",
+      "ok": true,
+      "detail": ""
+     },
+     {
+      "name": "重开时长一致",
+      "ok": true,
+      "detail": "(321.84, 321.84)"
+     },
+     {
+      "name": "导出成片",
+      "ok": true,
+      "detail": "369.6 MB"
+     },
+     {
+      "name": "成片时长=时间线",
+      "ok": true,
+      "detail": "(321.84, 321.84)"
+     },
+     {
+      "name": "成片保持 1080p",
+      "ok": true,
+      "detail": "(1920, 1080)"
+     },
+     {
+      "name": "成片画面非黑屏",
+      "ok": true,
+      "detail": "190710"
+     }
+    ]
+   },
+   "generationDiff": {
+    "run1-vs-run2": {
+     "inputSame": true,
+     "promptSame": true,
+     "rawSame": false,
+     "planSame": false,
+     "promptDiffChunks": [],
+     "rawDiffChunks": [
+      "chunk001",
+      "chunk002",
+      "chunk003"
+     ],
+     "chunks": [
+      {
+       "key": "chunk001",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "7b7a1860f88e4852",
+        "7b7a1860f88e4852"
+       ],
+       "rawSha1": [
+        "42d7487955f246a0",
+        "4224340ead4355da"
+       ],
+       "keepOnlyA": [
+        "u151ca1bcdb",
+        "u47c8a51fdc",
+        "u5acd407720",
+        "u60cb86b612"
+       ],
+       "keepOnlyB": [
+        "u43078cac23",
+        "ua50092b230",
+        "uc3acda640d",
+        "ud72e2b221e"
+       ],
+       "cutOnlyA": [
+        "u43078cac23",
+        "ua50092b230",
+        "uc3acda640d",
+        "ud72e2b221e"
+       ],
+       "cutOnlyB": [
+        "u151ca1bcdb",
+        "u1ddf0e3370",
+        "u24b89bdcf7",
+        "u38d170bb5a",
+        "u47c8a51fdc",
+        "u5acd407720",
+        "u60cb86b612",
+        "u654220fa00",
+        "u7c7ed2d0b4"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      },
+      {
+       "key": "chunk002",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "565cb8f4c088820c",
+        "565cb8f4c088820c"
+       ],
+       "rawSha1": [
+        "012d0e6a24cea64b",
+        "36247da74042d0da"
+       ],
+       "keepOnlyA": [
+        "u1781264cec",
+        "u26d8ed48cc",
+        "u2f7327ab17",
+        "u3152f95572",
+        "u4527115298",
+        "u66ed802eec",
+        "u83e0ea14d7",
+        "u916b801ca0",
+        "u9872613056",
+        "uaac31b4f4d",
+        "uad769761b1",
+        "ub38018804b",
+        "ubd35ec46c7",
+        "uc834c45f12",
+        "ucd51f08e83",
+        "udeeaaf8198",
+        "uf6ea74f82b",
+        "ufa6ae65ff6"
+       ],
+       "keepOnlyB": [
+        "u7770b1f780",
+        "ubf282717c9"
+       ],
+       "cutOnlyA": [
+        "u30bd868de6",
+        "u7770b1f780",
+        "u9df762f689",
+        "ubf282717c9"
+       ],
+       "cutOnlyB": [
+        "u1781264cec",
+        "u26d8ed48cc",
+        "u2f7327ab17",
+        "u3152f95572",
+        "u4527115298",
+        "u83e0ea14d7",
+        "u916b801ca0",
+        "u9872613056",
+        "uaac31b4f4d",
+        "uad769761b1",
+        "ub38018804b",
+        "ubd35ec46c7",
+        "uc834c45f12",
+        "ucd51f08e83",
+        "udaf3ddefd9",
+        "uf6ea74f82b",
+        "ufa6ae65ff6"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      },
+      {
+       "key": "chunk003",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "d6a6f621786eb17e",
+        "d6a6f621786eb17e"
+       ],
+       "rawSha1": [
+        "94c1413e339032d0",
+        "829807823b7c7473"
+       ],
+       "keepOnlyA": [
+        "u3f49c4ebcc",
+        "u539347bb33",
+        "u74307490da",
+        "u74b9f97b8b",
+        "uc23734352d"
+       ],
+       "keepOnlyB": [
+        "u30f88e83af",
+        "u36c2584549",
+        "u6a242f19d5",
+        "ud23ae0b6dd"
+       ],
+       "cutOnlyA": [
+        "u30f88e83af",
+        "u36c2584549",
+        "u50e2e68888",
+        "u6a242f19d5",
+        "ud23ae0b6dd"
+       ],
+       "cutOnlyB": [
+        "u3f49c4ebcc",
+        "u539347bb33",
+        "u74307490da",
+        "u74b9f97b8b",
+        "uc23734352d"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      }
+     ],
+     "planDiff": {
+      "identical": false,
+      "diffs": [
+       {
+        "field": "segmentCount",
+        "old": 17,
+        "new": 27
+       },
+       {
+        "field": "s1[0].eventId",
+        "old": "e6",
+        "new": "e42"
+       },
+       {
+        "field": "s1[0].sourceStart",
+        "old": 122.84,
+        "new": 724.76
+       },
+       {
+        "field": "s1[0].sourceEnd",
+        "old": 135.96,
+        "new": 751.68
+       },
+       {
+        "field": "s1[0].timelineEnd",
+        "old": 13.12,
+        "new": 26.92
+       },
+       {
+        "field": "s2[1].eventId",
+        "old": "e8",
+        "new": "e39"
+       },
+       {
+        "field": "s2[1].sourceStart",
+        "old": 136.76,
+        "new": 687.12
+       },
+       {
+        "field": "s2[1].sourceEnd",
+        "old": 166.0,
+        "new": 691.008
+       },
+       {
+        "field": "s2[1].timelineStart",
+        "old": 13.12,
+        "new": 26.92
+       },
+       {
+        "field": "s2[1].timelineEnd",
+        "old": 42.36,
+        "new": 30.808
+       },
+       {
+        "field": "s3[2].eventId",
+        "old": "e21",
+        "new": "e39"
+       },
+       {
+        "field": "s3[2].sourceStart",
+        "old": 402.2,
+        "new": 691.224
+       },
+       {
+        "field": "s3[2].sourceEnd",
+        "old": 428.16,
+        "new": 699.587
+       },
+       {
+        "field": "s3[2].timelineStart",
+        "old": 42.36,
+        "new": 30.808
+       },
+       {
+        "field": "s3[2].timelineEnd",
+        "old": 68.32,
+        "new": 39.171
+       },
+       {
+        "field": "s4[3].eventId",
+        "old": "e40",
+        "new": "e39"
+       },
+       {
+        "field": "s4[3].sourceEnd",
+        "old": 724.76,
+        "new": 711.216
+       },
+       {
+        "field": "s4[3].timelineStart",
+        "old": 68.32,
+        "new": 39.171
+       },
+       {
+        "field": "s4[3].timelineEnd",
+        "old": 93.16,
+        "new": 50.467
+       },
+       {
+        "field": "s5[4].eventId",
+        "old": "e42",
+        "new": "e40"
+       },
+       {
+        "field": "s5[4].sourceStart",
+        "old": 724.76,
+        "new": 699.92
+       },
+       {
+        "field": "s5[4].sourceEnd",
+        "old": 751.68,
+        "new": 724.76
+       },
+       {
+        "field": "s5[4].timelineStart",
+        "old": 93.16,
+        "new": 50.467
+       },
+       {
+        "field": "s5[4].timelineEnd",
+        "old": 120.08,
+        "new": 75.307
+       },
+       {
+        "field": "s6[5].eventId",
+        "old": "e51",
+        "new": "e48"
+       },
+       {
+        "field": "s6[5].sourceStart",
+        "old": 814.16,
+        "new": 789.4
+       },
+       {
+        "field": "s6[5].sourceEnd",
+        "old": 832.16,
+        "new": 802.56
+       },
+       {
+        "field": "s6[5].timelineStart",
+        "old": 120.08,
+        "new": 75.307
+       },
+       {
+        "field": "s6[5].timelineEnd",
+        "old": 138.08,
+        "new": 88.467
+       },
+       {
+        "field": "s7[6].eventId",
+        "old": "e97",
+        "new": "e50"
+       },
+       {
+        "field": "s7[6].sourceStart",
+        "old": 1678.56,
+        "new": 802.56
+       },
+       {
+        "field": "s7[6].sourceEnd",
+        "old": 1695.56,
+        "new": 810.8
+       },
+       {
+        "field": "s7[6].timelineStart",
+        "old": 138.08,
+        "new": 88.467
+       },
+       {
+        "field": "s7[6].timelineEnd",
+        "old": 155.08,
+        "new": 96.707
+       },
+       {
+        "field": "s8[7].eventId",
+        "old": "e97",
+        "new": "e83"
+       },
+       {
+        "field": "s8[7].sourceStart",
+        "old": 1697.52,
+        "new": 1434.96
+       },
+       {
+        "field": "s8[7].sourceEnd",
+        "old": 1714.4,
+        "new": 1439.8
+       },
+       {
+        "field": "s8[7].timelineStart",
+        "old": 155.08,
+        "new": 96.707
+       },
+       {
+        "field": "s8[7].timelineEnd",
+        "old": 171.96,
+        "new": 101.547
+       },
+       {
+        "field": "s9[8].eventId",
+        "old": "e108",
+        "new": "e89"
+       },
+       {
+        "field": "s9[8].sourceStart",
+        "old": 1874.4,
+        "new": 1522.4
+       },
+       {
+        "field": "s9[8].sourceEnd",
+        "old": 1920.28,
+        "new": 1536.72
+       },
+       {
+        "field": "s9[8].timelineStart",
+        "old": 171.96,
+        "new": 101.547
+       },
+       {
+        "field": "s9[8].timelineEnd",
+        "old": 217.84,
+        "new": 115.867
+       },
+       {
+        "field": "s10[9].eventId",
+        "old": "e173",
+        "new": "e91"
+       },
+       {
+        "field": "s10[9].sourceStart",
+        "old": 2960.8,
+        "new": 1536.72
+       },
+       {
+        "field": "s10[9].sourceEnd",
+        "old": 3003.8,
+        "new": 1574.68
+       },
+       {
+        "field": "s10[9].timelineStart",
+        "old": 217.84,
+        "new": 115.867
+       },
+       {
+        "field": "s10[9].timelineEnd",
+        "old": 260.84,
+        "new": 153.827
+       },
+       {
+        "field": "s11[10].eventId",
+        "old": "e191",
+        "new": "e91"
+       }
+      ],
+      "oldFingerprint": "e0008f623c088b76c635f243305c336202969306",
+      "newFingerprint": "0ceb625b78651ecc970ba3d699122e2a2d2dc819",
+      "oldDuration": 321.84,
+      "newDuration": 322.456,
+      "oldInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+      "newInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+      "oldValidation": {
+       "ok": true,
+       "errors": [],
+       "checks": {
+        "segmentsPositive": true,
+        "timelineContinuous": true,
+        "cutRespected": true,
+        "hookPresent": true,
+        "endingPresent": true,
+        "precedenceComplete": true,
+        "overHardLimit": false,
+        "underTarget85": false,
+        "protectedIntact": true,
+        "candidateIdsValid": true
+       },
+       "precedenceMissing": [],
+       "hardLimit": 324.0,
+       "total": 321.84
+      },
+      "newValidation": null
+     },
+     "oldPlanId": "p_a503482613b0",
+     "newPlanId": "p_d8b3d5dc823f"
+    },
+    "run2-vs-run3": {
+     "inputSame": true,
+     "promptSame": true,
+     "rawSame": false,
+     "planSame": false,
+     "promptDiffChunks": [],
+     "rawDiffChunks": [
+      "chunk001",
+      "chunk002",
+      "chunk003"
+     ],
+     "chunks": [
+      {
+       "key": "chunk001",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "7b7a1860f88e4852",
+        "7b7a1860f88e4852"
+       ],
+       "rawSha1": [
+        "4224340ead4355da",
+        "b666980051ca6f2c"
+       ],
+       "keepOnlyA": [
+        "uc3acda640d"
+       ],
+       "keepOnlyB": [
+        "u151ca1bcdb",
+        "u24b817e908",
+        "u2ea9dc9e0c",
+        "u38d170bb5a",
+        "u47c8a51fdc",
+        "u4be3489de3",
+        "u5392cc8971",
+        "u5acd407720",
+        "u5f4953203b",
+        "u62bb03a351",
+        "u70a1b0ed97",
+        "u742d46482a",
+        "u8e0a4b2bc5",
+        "uc12823029e",
+        "ud1334aadda",
+        "ue596278873",
+        "ufa4506181f"
+       ],
+       "cutOnlyA": [
+        "u151ca1bcdb",
+        "u24b817e908",
+        "u2ea9dc9e0c",
+        "u38d170bb5a",
+        "u47c8a51fdc",
+        "u4be3489de3",
+        "u5392cc8971",
+        "u5acd407720",
+        "u5f4953203b",
+        "u62bb03a351",
+        "u70a1b0ed97",
+        "u742d46482a",
+        "u8e0a4b2bc5",
+        "uc12823029e",
+        "ud1334aadda",
+        "ue596278873",
+        "ufa4506181f"
+       ],
+       "cutOnlyB": [
+        "u2f16c5ea8d",
+        "uc3acda640d"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      },
+      {
+       "key": "chunk002",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "565cb8f4c088820c",
+        "565cb8f4c088820c"
+       ],
+       "rawSha1": [
+        "36247da74042d0da",
+        "1920d6c056d1ae2f"
+       ],
+       "keepOnlyA": [
+        "u7770b1f780",
+        "uac87d9e2b5",
+        "ubce98119bd",
+        "ubf282717c9"
+       ],
+       "keepOnlyB": [
+        "u1781264cec",
+        "u26d8ed48cc",
+        "u6d36447cd8",
+        "u83e0ea14d7",
+        "u9df762f689",
+        "uaac31b4f4d",
+        "uad769761b1",
+        "ufc8756db03"
+       ],
+       "cutOnlyA": [
+        "u1781264cec",
+        "u26d8ed48cc",
+        "u6d36447cd8",
+        "u83e0ea14d7",
+        "uaac31b4f4d",
+        "uad769761b1",
+        "ufc8756db03"
+       ],
+       "cutOnlyB": [
+        "u30bd868de6",
+        "u66ed802eec",
+        "u7770b1f780",
+        "uac87d9e2b5",
+        "ubce98119bd",
+        "ubf282717c9",
+        "udeeaaf8198"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      },
+      {
+       "key": "chunk003",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "d6a6f621786eb17e",
+        "d6a6f621786eb17e"
+       ],
+       "rawSha1": [
+        "829807823b7c7473",
+        "f7ced052bc539d0e"
+       ],
+       "keepOnlyA": [
+        "u30f88e83af",
+        "u38a6744792",
+        "u570f344e7c",
+        "u6a242f19d5"
+       ],
+       "keepOnlyB": [
+        "u3f49c4ebcc",
+        "u74307490da",
+        "u74b9f97b8b",
+        "ud6f628d25c"
+       ],
+       "cutOnlyA": [
+        "u3f49c4ebcc",
+        "u74307490da",
+        "u74b9f97b8b",
+        "ud6f628d25c"
+       ],
+       "cutOnlyB": [
+        "u30f88e83af",
+        "u38a6744792",
+        "u570f344e7c",
+        "u6a242f19d5"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      }
+     ],
+     "planDiff": {
+      "identical": false,
+      "diffs": [
+       {
+        "field": "segmentCount",
+        "old": 27,
+        "new": 12
+       },
+       {
+        "field": "s2[1].eventId",
+        "old": "e39",
+        "new": "e27"
+       },
+       {
+        "field": "s2[1].sourceStart",
+        "old": 687.12,
+        "new": 511.04
+       },
+       {
+        "field": "s2[1].sourceEnd",
+        "old": 691.008,
+        "new": 539.32
+       },
+       {
+        "field": "s2[1].timelineEnd",
+        "old": 30.808,
+        "new": 55.2
+       },
+       {
+        "field": "s3[2].eventId",
+        "old": "e39",
+        "new": "e40"
+       },
+       {
+        "field": "s3[2].sourceStart",
+        "old": 691.224,
+        "new": 699.92
+       },
+       {
+        "field": "s3[2].sourceEnd",
+        "old": 699.587,
+        "new": 724.76
+       },
+       {
+        "field": "s3[2].timelineStart",
+        "old": 30.808,
+        "new": 55.2
+       },
+       {
+        "field": "s3[2].timelineEnd",
+        "old": 39.171,
+        "new": 80.04
+       },
+       {
+        "field": "s4[3].eventId",
+        "old": "e39",
+        "new": "e62"
+       },
+       {
+        "field": "s4[3].sourceStart",
+        "old": 699.92,
+        "new": 1044.56
+       },
+       {
+        "field": "s4[3].sourceEnd",
+        "old": 711.216,
+        "new": 1081.76
+       },
+       {
+        "field": "s4[3].timelineStart",
+        "old": 39.171,
+        "new": 80.04
+       },
+       {
+        "field": "s4[3].timelineEnd",
+        "old": 50.467,
+        "new": 117.24
+       },
+       {
+        "field": "s5[4].eventId",
+        "old": "e40",
+        "new": "e83"
+       },
+       {
+        "field": "s5[4].sourceStart",
+        "old": 699.92,
+        "new": 1434.96
+       },
+       {
+        "field": "s5[4].sourceEnd",
+        "old": 724.76,
+        "new": 1439.8
+       },
+       {
+        "field": "s5[4].timelineStart",
+        "old": 50.467,
+        "new": 117.24
+       },
+       {
+        "field": "s5[4].timelineEnd",
+        "old": 75.307,
+        "new": 122.08
+       },
+       {
+        "field": "s6[5].eventId",
+        "old": "e48",
+        "new": "e114"
+       },
+       {
+        "field": "s6[5].sourceStart",
+        "old": 789.4,
+        "new": 1955.28
+       },
+       {
+        "field": "s6[5].sourceEnd",
+        "old": 802.56,
+        "new": 1982.36
+       },
+       {
+        "field": "s6[5].timelineStart",
+        "old": 75.307,
+        "new": 122.08
+       },
+       {
+        "field": "s6[5].timelineEnd",
+        "old": 88.467,
+        "new": 149.16
+       },
+       {
+        "field": "s7[6].eventId",
+        "old": "e50",
+        "new": "e173"
+       },
+       {
+        "field": "s7[6].sourceStart",
+        "old": 802.56,
+        "new": 2960.8
+       },
+       {
+        "field": "s7[6].sourceEnd",
+        "old": 810.8,
+        "new": 3003.8
+       },
+       {
+        "field": "s7[6].timelineStart",
+        "old": 88.467,
+        "new": 149.16
+       },
+       {
+        "field": "s7[6].timelineEnd",
+        "old": 96.707,
+        "new": 192.16
+       },
+       {
+        "field": "s8[7].eventId",
+        "old": "e83",
+        "new": "e188"
+       },
+       {
+        "field": "s8[7].sourceStart",
+        "old": 1434.96,
+        "new": 3105.8
+       },
+       {
+        "field": "s8[7].sourceEnd",
+        "old": 1439.8,
+        "new": 3130.8
+       },
+       {
+        "field": "s8[7].timelineStart",
+        "old": 96.707,
+        "new": 192.16
+       },
+       {
+        "field": "s8[7].timelineEnd",
+        "old": 101.547,
+        "new": 217.16
+       },
+       {
+        "field": "s9[8].eventId",
+        "old": "e89",
+        "new": "e193"
+       },
+       {
+        "field": "s9[8].sourceStart",
+        "old": 1522.4,
+        "new": 3209.8
+       },
+       {
+        "field": "s9[8].sourceEnd",
+        "old": 1536.72,
+        "new": 3224.8
+       },
+       {
+        "field": "s9[8].timelineStart",
+        "old": 101.547,
+        "new": 217.16
+       },
+       {
+        "field": "s9[8].timelineEnd",
+        "old": 115.867,
+        "new": 232.16
+       },
+       {
+        "field": "s10[9].eventId",
+        "old": "e91",
+        "new": "e219"
+       },
+       {
+        "field": "s10[9].sourceStart",
+        "old": 1536.72,
+        "new": 3526.8
+       },
+       {
+        "field": "s10[9].sourceEnd",
+        "old": 1574.68,
+        "new": 3541.8
+       },
+       {
+        "field": "s10[9].timelineStart",
+        "old": 115.867,
+        "new": 232.16
+       },
+       {
+        "field": "s10[9].timelineEnd",
+        "old": 153.827,
+        "new": 247.16
+       },
+       {
+        "field": "s11[10].eventId",
+        "old": "e91",
+        "new": "e222"
+       },
+       {
+        "field": "s11[10].sourceStart",
+        "old": 1576.6,
+        "new": 3539.8
+       },
+       {
+        "field": "s11[10].sourceEnd",
+        "old": 1596.6,
+        "new": 3575.8
+       },
+       {
+        "field": "s11[10].timelineStart",
+        "old": 153.827,
+        "new": 247.16
+       },
+       {
+        "field": "s11[10].timelineEnd",
+        "old": 173.827,
+        "new": 283.16
+       }
+      ],
+      "oldFingerprint": "0ceb625b78651ecc970ba3d699122e2a2d2dc819",
+      "newFingerprint": "5a322e22e45d21b469911abb99ee75ca24bbaed5",
+      "oldDuration": 322.456,
+      "newDuration": 301.16,
+      "oldInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+      "newInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+      "oldValidation": {
+       "ok": true,
+       "errors": [],
+       "checks": {
+        "segmentsPositive": true,
+        "timelineContinuous": true,
+        "cutRespected": true,
+        "hookPresent": true,
+        "endingPresent": true,
+        "precedenceComplete": true,
+        "overHardLimit": false,
+        "underTarget85": false,
+        "protectedIntact": true,
+        "candidateIdsValid": true
+       },
+       "precedenceMissing": [],
+       "hardLimit": 324.0,
+       "total": 322.456
+      },
+      "newValidation": null
+     },
+     "oldPlanId": "p_d8b3d5dc823f",
+     "newPlanId": "p_76823a8fe7ca"
+    },
+    "run3-vs-run4": {
+     "inputSame": true,
+     "promptSame": true,
+     "rawSame": false,
+     "planSame": false,
+     "promptDiffChunks": [],
+     "rawDiffChunks": [
+      "chunk001",
+      "chunk002",
+      "chunk003"
+     ],
+     "chunks": [
+      {
+       "key": "chunk001",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "7b7a1860f88e4852",
+        "7b7a1860f88e4852"
+       ],
+       "rawSha1": [
+        "b666980051ca6f2c",
+        "7dadfe5bec92221b"
+       ],
+       "keepOnlyA": [
+        "u151ca1bcdb",
+        "u24b817e908",
+        "u2ea9dc9e0c",
+        "u38d170bb5a",
+        "u47c8a51fdc",
+        "u4be3489de3",
+        "u5f4953203b",
+        "u62bb03a351",
+        "u70a1b0ed97",
+        "u742d46482a",
+        "u8e0a4b2bc5",
+        "ua50092b230",
+        "uc12823029e",
+        "ud1334aadda",
+        "ue596278873"
+       ],
+       "keepOnlyB": [
+        "u27f7d1fe86",
+        "u60cb86b612"
+       ],
+       "cutOnlyA": [
+        "u27f7d1fe86",
+        "u60cb86b612"
+       ],
+       "cutOnlyB": [
+        "u151ca1bcdb",
+        "u24b817e908",
+        "u2ea9dc9e0c",
+        "u38d170bb5a",
+        "u47c8a51fdc",
+        "u4be3489de3",
+        "u5f4953203b",
+        "u62bb03a351",
+        "u70a1b0ed97",
+        "u742d46482a",
+        "u8e0a4b2bc5",
+        "ua50092b230",
+        "uc12823029e",
+        "ud1334aadda",
+        "ue596278873"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      },
+      {
+       "key": "chunk002",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "565cb8f4c088820c",
+        "565cb8f4c088820c"
+       ],
+       "rawSha1": [
+        "1920d6c056d1ae2f",
+        "08f9f9547fe09390"
+       ],
+       "keepOnlyA": [
+        "u1781264cec",
+        "u6d36447cd8",
+        "u83e0ea14d7",
+        "u9df762f689",
+        "uad769761b1",
+        "ufc8756db03"
+       ],
+       "keepOnlyB": [
+        "u3152f95572",
+        "u4527115298",
+        "u916b801ca0",
+        "u9872613056",
+        "ubd35ec46c7",
+        "uf6ea74f82b"
+       ],
+       "cutOnlyA": [
+        "u3152f95572",
+        "u4527115298",
+        "u45679a205e",
+        "u916b801ca0",
+        "u9872613056",
+        "ubd35ec46c7",
+        "uc36cbfcc44",
+        "uf6ea74f82b"
+       ],
+       "cutOnlyB": [
+        "u1781264cec",
+        "u6d36447cd8",
+        "u83e0ea14d7",
+        "u9df762f689",
+        "uad769761b1",
+        "ufc8756db03"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      },
+      {
+       "key": "chunk003",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "d6a6f621786eb17e",
+        "d6a6f621786eb17e"
+       ],
+       "rawSha1": [
+        "f7ced052bc539d0e",
+        "0fea5e206040006d"
+       ],
+       "keepOnlyA": [
+        "u36c2584549",
+        "ud23ae0b6dd"
+       ],
+       "keepOnlyB": [
+        "u38a6744792",
+        "u570f344e7c"
+       ],
+       "cutOnlyA": [
+        "u38a6744792",
+        "u570f344e7c"
+       ],
+       "cutOnlyB": [
+        "u36c2584549",
+        "u50e2e68888",
+        "ud23ae0b6dd"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      }
+     ],
+     "planDiff": {
+      "identical": false,
+      "diffs": [
+       {
+        "field": "segmentCount",
+        "old": 12,
+        "new": 16
+       },
+       {
+        "field": "s1[0].eventId",
+        "old": "e42",
+        "new": "e4"
+       },
+       {
+        "field": "s1[0].sourceStart",
+        "old": 724.76,
+        "new": 86.0
+       },
+       {
+        "field": "s1[0].sourceEnd",
+        "old": 751.68,
+        "new": 122.84
+       },
+       {
+        "field": "s1[0].timelineEnd",
+        "old": 26.92,
+        "new": 36.84
+       },
+       {
+        "field": "s2[1].eventId",
+        "old": "e27",
+        "new": "e8"
+       },
+       {
+        "field": "s2[1].sourceStart",
+        "old": 511.04,
+        "new": 136.76
+       },
+       {
+        "field": "s2[1].sourceEnd",
+        "old": 539.32,
+        "new": 166.0
+       },
+       {
+        "field": "s2[1].timelineStart",
+        "old": 26.92,
+        "new": 36.84
+       },
+       {
+        "field": "s2[1].timelineEnd",
+        "old": 55.2,
+        "new": 66.08
+       },
+       {
+        "field": "s3[2].eventId",
+        "old": "e40",
+        "new": "e11"
+       },
+       {
+        "field": "s3[2].sourceStart",
+        "old": 699.92,
+        "new": 175.72
+       },
+       {
+        "field": "s3[2].sourceEnd",
+        "old": 724.76,
+        "new": 204.16
+       },
+       {
+        "field": "s3[2].timelineStart",
+        "old": 55.2,
+        "new": 66.08
+       },
+       {
+        "field": "s3[2].timelineEnd",
+        "old": 80.04,
+        "new": 94.52
+       },
+       {
+        "field": "s4[3].eventId",
+        "old": "e62",
+        "new": "e12"
+       },
+       {
+        "field": "s4[3].sourceStart",
+        "old": 1044.56,
+        "new": 205.76
+       },
+       {
+        "field": "s4[3].sourceEnd",
+        "old": 1081.76,
+        "new": 207.516
+       },
+       {
+        "field": "s4[3].timelineStart",
+        "old": 80.04,
+        "new": 94.52
+       },
+       {
+        "field": "s4[3].timelineEnd",
+        "old": 117.24,
+        "new": 96.276
+       },
+       {
+        "field": "s5[4].eventId",
+        "old": "e83",
+        "new": "e40"
+       },
+       {
+        "field": "s5[4].sourceStart",
+        "old": 1434.96,
+        "new": 699.92
+       },
+       {
+        "field": "s5[4].sourceEnd",
+        "old": 1439.8,
+        "new": 724.76
+       },
+       {
+        "field": "s5[4].timelineStart",
+        "old": 117.24,
+        "new": 96.276
+       },
+       {
+        "field": "s5[4].timelineEnd",
+        "old": 122.08,
+        "new": 121.116
+       },
+       {
+        "field": "s6[5].eventId",
+        "old": "e114",
+        "new": "e50"
+       },
+       {
+        "field": "s6[5].sourceStart",
+        "old": 1955.28,
+        "new": 802.56
+       },
+       {
+        "field": "s6[5].sourceEnd",
+        "old": 1982.36,
+        "new": 810.8
+       },
+       {
+        "field": "s6[5].timelineStart",
+        "old": 122.08,
+        "new": 121.116
+       },
+       {
+        "field": "s6[5].timelineEnd",
+        "old": 149.16,
+        "new": 129.356
+       },
+       {
+        "field": "s7[6].eventId",
+        "old": "e173",
+        "new": "e97"
+       },
+       {
+        "field": "s7[6].sourceStart",
+        "old": 2960.8,
+        "new": 1678.56
+       },
+       {
+        "field": "s7[6].sourceEnd",
+        "old": 3003.8,
+        "new": 1695.56
+       },
+       {
+        "field": "s7[6].timelineStart",
+        "old": 149.16,
+        "new": 129.356
+       },
+       {
+        "field": "s7[6].timelineEnd",
+        "old": 192.16,
+        "new": 146.356
+       },
+       {
+        "field": "s8[7].eventId",
+        "old": "e188",
+        "new": "e97"
+       },
+       {
+        "field": "s8[7].sourceStart",
+        "old": 3105.8,
+        "new": 1697.52
+       },
+       {
+        "field": "s8[7].sourceEnd",
+        "old": 3130.8,
+        "new": 1714.4
+       },
+       {
+        "field": "s8[7].timelineStart",
+        "old": 192.16,
+        "new": 146.356
+       },
+       {
+        "field": "s8[7].timelineEnd",
+        "old": 217.16,
+        "new": 163.236
+       },
+       {
+        "field": "s9[8].eventId",
+        "old": "e193",
+        "new": "e108"
+       },
+       {
+        "field": "s9[8].sourceStart",
+        "old": 3209.8,
+        "new": 1874.4
+       },
+       {
+        "field": "s9[8].sourceEnd",
+        "old": 3224.8,
+        "new": 1920.28
+       },
+       {
+        "field": "s9[8].timelineStart",
+        "old": 217.16,
+        "new": 163.236
+       },
+       {
+        "field": "s9[8].timelineEnd",
+        "old": 232.16,
+        "new": 209.116
+       },
+       {
+        "field": "s10[9].eventId",
+        "old": "e219",
+        "new": "e114"
+       },
+       {
+        "field": "s10[9].sourceStart",
+        "old": 3526.8,
+        "new": 1955.28
+       },
+       {
+        "field": "s10[9].sourceEnd",
+        "old": 3541.8,
+        "new": 1982.36
+       },
+       {
+        "field": "s10[9].timelineStart",
+        "old": 232.16,
+        "new": 209.116
+       },
+       {
+        "field": "s10[9].timelineEnd",
+        "old": 247.16,
+        "new": 236.196
+       }
+      ],
+      "oldFingerprint": "5a322e22e45d21b469911abb99ee75ca24bbaed5",
+      "newFingerprint": "e1b5a331a7e336a4fa5c007e35ce417a86ef7f19",
+      "oldDuration": 301.16,
+      "newDuration": 323.356,
+      "oldInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+      "newInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+      "oldValidation": {
+       "ok": true,
+       "errors": [],
+       "checks": {
+        "segmentsPositive": true,
+        "timelineContinuous": true,
+        "cutRespected": true,
+        "hookPresent": true,
+        "endingPresent": true,
+        "precedenceComplete": true,
+        "overHardLimit": false,
+        "underTarget85": false,
+        "protectedIntact": true,
+        "candidateIdsValid": true
+       },
+       "precedenceMissing": [],
+       "hardLimit": 324.0,
+       "total": 301.16
+      },
+      "newValidation": null
+     },
+     "oldPlanId": "p_76823a8fe7ca",
+     "newPlanId": "p_f0525b4a480c"
+    },
+    "run4-vs-run5": {
+     "inputSame": true,
+     "promptSame": true,
+     "rawSame": false,
+     "planSame": false,
+     "promptDiffChunks": [],
+     "rawDiffChunks": [
+      "chunk001",
+      "chunk002",
+      "chunk003"
+     ],
+     "chunks": [
+      {
+       "key": "chunk001",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "7b7a1860f88e4852",
+        "7b7a1860f88e4852"
+       ],
+       "rawSha1": [
+        "7dadfe5bec92221b",
+        "cfa538ce6ab377d9"
+       ],
+       "keepOnlyA": [
+        "u27f7d1fe86",
+        "u5392cc8971",
+        "u5acd407720",
+        "u60cb86b612",
+        "ucfd2f55c9f",
+        "ud72e2b221e",
+        "ufa4506181f"
+       ],
+       "keepOnlyB": [
+        "u47c8a51fdc",
+        "u742d46482a",
+        "u8e0a4b2bc5"
+       ],
+       "cutOnlyA": [
+        "u07e2bf060b",
+        "u0c6383ac18",
+        "u151ca1bcdb",
+        "u1ddf0e3370",
+        "u24b817e908",
+        "u24b89bdcf7",
+        "u2ea9dc9e0c",
+        "u2f16c5ea8d",
+        "u326f46bc7d",
+        "u38d170bb5a",
+        "u3a3919cb71",
+        "u3cb3480710",
+        "u3d1e71cf15",
+        "u43585ce484",
+        "u47c8a51fdc",
+        "u4be3489de3",
+        "u4fc6b6b981",
+        "u592c3ff7b2",
+        "u5eec111afe",
+        "u5f4953203b",
+        "u5fe29b3276",
+        "u60fd1b621e",
+        "u62bb03a351",
+        "u654220fa00",
+        "u676f5b57ce",
+        "u6e860bd10b",
+        "u6fcd92422b",
+        "u70a1b0ed97",
+        "u742d46482a",
+        "u7c7ed2d0b4",
+        "u8126857687",
+        "u8e0a4b2bc5",
+        "u8f34bdf2b1",
+        "u9d68793404",
+        "ua40892a24d",
+        "ua50092b230",
+        "ua805a890e6",
+        "ub00c370de6",
+        "ub7a5c10535",
+        "uc12823029e",
+        "uc3acda640d",
+        "ud1334aadda",
+        "ud40c728c01",
+        "ud489e2098a",
+        "ue3abcbf7d1",
+        "ue596278873",
+        "ued8e9e9b43"
+       ],
+       "cutOnlyB": [
+        "u5acd407720",
+        "u60cb86b612",
+        "ufa4506181f"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      },
+      {
+       "key": "chunk002",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "565cb8f4c088820c",
+        "565cb8f4c088820c"
+       ],
+       "rawSha1": [
+        "08f9f9547fe09390",
+        "c0bffe08a11bd509"
+       ],
+       "keepOnlyA": [
+        "u4527115298",
+        "u916b801ca0"
+       ],
+       "keepOnlyB": [
+        "u50049df86a",
+        "ucd51f08e83"
+       ],
+       "cutOnlyA": [
+        "u50049df86a",
+        "u6d36447cd8",
+        "ucd51f08e83"
+       ],
+       "cutOnlyB": [
+        "u4527115298",
+        "u45679a205e",
+        "u916b801ca0",
+        "uc36cbfcc44"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      },
+      {
+       "key": "chunk003",
+       "promptSame": true,
+       "rawSame": false,
+       "promptSha1": [
+        "d6a6f621786eb17e",
+        "d6a6f621786eb17e"
+       ],
+       "rawSha1": [
+        "0fea5e206040006d",
+        "d4a7bf9732d74d91"
+       ],
+       "keepOnlyA": [
+        "u74b9f97b8b",
+        "ub1b2302c72"
+       ],
+       "keepOnlyB": [
+        "u0b0cc9c0e9",
+        "u154bdca679",
+        "u307701950c",
+        "u36c2584549",
+        "u469d9d7fdc",
+        "u539347bb33",
+        "ua86d3aa80f",
+        "ub5e85e32ef",
+        "ube068395e8",
+        "uc23734352d",
+        "ud23ae0b6dd",
+        "ud9ce953879"
+       ],
+       "cutOnlyA": [
+        "u0b0cc9c0e9",
+        "u154bdca679",
+        "u307701950c",
+        "u30f88e83af",
+        "u36c2584549",
+        "u469d9d7fdc",
+        "u50e2e68888",
+        "u539347bb33",
+        "ua86d3aa80f",
+        "ub5e85e32ef",
+        "ube068395e8",
+        "uc23734352d",
+        "ud23ae0b6dd",
+        "ud9ce953879"
+       ],
+       "cutOnlyB": [
+        "u74b9f97b8b",
+        "ub1b2302c72"
+       ],
+       "aReplayed": false,
+       "bReplayed": false,
+       "aRejected": "",
+       "bRejected": ""
+      }
+     ],
+     "planDiff": {
+      "identical": false,
+      "diffs": [
+       {
+        "field": "segmentCount",
+        "old": 16,
+        "new": 15
+       },
+       {
+        "field": "s1[0].eventId",
+        "old": "e4",
+        "new": "e21"
+       },
+       {
+        "field": "s1[0].sourceStart",
+        "old": 86.0,
+        "new": 402.2
+       },
+       {
+        "field": "s1[0].sourceEnd",
+        "old": 122.84,
+        "new": 428.16
+       },
+       {
+        "field": "s1[0].timelineEnd",
+        "old": 36.84,
+        "new": 25.96
+       },
+       {
+        "field": "s2[1].eventId",
+        "old": "e8",
+        "new": "e27"
+       },
+       {
+        "field": "s2[1].sourceStart",
+        "old": 136.76,
+        "new": 511.04
+       },
+       {
+        "field": "s2[1].sourceEnd",
+        "old": 166.0,
+        "new": 539.32
+       },
+       {
+        "field": "s2[1].timelineStart",
+        "old": 36.84,
+        "new": 25.96
+       },
+       {
+        "field": "s2[1].timelineEnd",
+        "old": 66.08,
+        "new": 54.24
+       },
+       {
+        "field": "s3[2].eventId",
+        "old": "e11",
+        "new": "e38"
+       },
+       {
+        "field": "s3[2].sourceStart",
+        "old": 175.72,
+        "new": 659.52
+       },
+       {
+        "field": "s3[2].sourceEnd",
+        "old": 204.16,
+        "new": 699.92
+       },
+       {
+        "field": "s3[2].timelineStart",
+        "old": 66.08,
+        "new": 54.24
+       },
+       {
+        "field": "s3[2].timelineEnd",
+        "old": 94.52,
+        "new": 94.64
+       },
+       {
+        "field": "s4[3].eventId",
+        "old": "e12",
+        "new": "e40"
+       },
+       {
+        "field": "s4[3].sourceStart",
+        "old": 205.76,
+        "new": 699.92
+       },
+       {
+        "field": "s4[3].sourceEnd",
+        "old": 207.516,
+        "new": 724.76
+       },
+       {
+        "field": "s4[3].timelineStart",
+        "old": 94.52,
+        "new": 94.64
+       },
+       {
+        "field": "s4[3].timelineEnd",
+        "old": 96.276,
+        "new": 119.48
+       },
+       {
+        "field": "s5[4].eventId",
+        "old": "e40",
+        "new": "e50"
+       },
+       {
+        "field": "s5[4].sourceStart",
+        "old": 699.92,
+        "new": 802.56
+       },
+       {
+        "field": "s5[4].sourceEnd",
+        "old": 724.76,
+        "new": 810.8
+       },
+       {
+        "field": "s5[4].timelineStart",
+        "old": 96.276,
+        "new": 119.48
+       },
+       {
+        "field": "s5[4].timelineEnd",
+        "old": 121.116,
+        "new": 127.72
+       },
+       {
+        "field": "s6[5].eventId",
+        "old": "e50",
+        "new": "e114"
+       },
+       {
+        "field": "s6[5].sourceStart",
+        "old": 802.56,
+        "new": 1955.28
+       },
+       {
+        "field": "s6[5].sourceEnd",
+        "old": 810.8,
+        "new": 1982.36
+       },
+       {
+        "field": "s6[5].timelineStart",
+        "old": 121.116,
+        "new": 127.72
+       },
+       {
+        "field": "s6[5].timelineEnd",
+        "old": 129.356,
+        "new": 154.8
+       },
+       {
+        "field": "s7[6].eventId",
+        "old": "e97",
+        "new": "e160"
+       },
+       {
+        "field": "s7[6].sourceStart",
+        "old": 1678.56,
+        "new": 2722.3
+       },
+       {
+        "field": "s7[6].sourceEnd",
+        "old": 1695.56,
+        "new": 2762.8
+       },
+       {
+        "field": "s7[6].timelineStart",
+        "old": 129.356,
+        "new": 154.8
+       },
+       {
+        "field": "s7[6].timelineEnd",
+        "old": 146.356,
+        "new": 195.3
+       },
+       {
+        "field": "s8[7].eventId",
+        "old": "e97",
+        "new": "e188"
+       },
+       {
+        "field": "s8[7].sourceStart",
+        "old": 1697.52,
+        "new": 3105.8
+       },
+       {
+        "field": "s8[7].sourceEnd",
+        "old": 1714.4,
+        "new": 3130.8
+       },
+       {
+        "field": "s8[7].timelineStart",
+        "old": 146.356,
+        "new": 195.3
+       },
+       {
+        "field": "s8[7].timelineEnd",
+        "old": 163.236,
+        "new": 220.3
+       },
+       {
+        "field": "s9[8].eventId",
+        "old": "e108",
+        "new": "e201"
+       },
+       {
+        "field": "s9[8].sourceStart",
+        "old": 1874.4,
+        "new": 3327.8
+       },
+       {
+        "field": "s9[8].sourceEnd",
+        "old": 1920.28,
+        "new": 3332.84
+       },
+       {
+        "field": "s9[8].timelineStart",
+        "old": 163.236,
+        "new": 220.3
+       },
+       {
+        "field": "s9[8].timelineEnd",
+        "old": 209.116,
+        "new": 225.34
+       },
+       {
+        "field": "s10[9].eventId",
+        "old": "e114",
+        "new": "e201"
+       },
+       {
+        "field": "s10[9].sourceStart",
+        "old": 1955.28,
+        "new": 3334.76
+       },
+       {
+        "field": "s10[9].sourceEnd",
+        "old": 1982.36,
+        "new": 3335.8
+       },
+       {
+        "field": "s10[9].timelineStart",
+        "old": 209.116,
+        "new": 225.34
+       },
+       {
+        "field": "s10[9].timelineEnd",
+        "old": 236.196,
+        "new": 226.38
+       }
+      ],
+      "oldFingerprint": "e1b5a331a7e336a4fa5c007e35ce417a86ef7f19",
+      "newFingerprint": "6ce2ebc3285c488067f8d3baebd76fbe93be7381",
+      "oldDuration": 323.356,
+      "newDuration": 293.963,
+      "oldInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+      "newInputSha256": "a3fe0aa13c3c3f341883e3c648d8ac793b5834194f40c8674393c78cb5a8556f",
+      "oldValidation": {
+       "ok": true,
+       "errors": [],
+       "checks": {
+        "segmentsPositive": true,
+        "timelineContinuous": true,
+        "cutRespected": true,
+        "hookPresent": true,
+        "endingPresent": true,
+        "precedenceComplete": true,
+        "overHardLimit": false,
+        "underTarget85": false,
+        "protectedIntact": true,
+        "candidateIdsValid": true
+       },
+       "precedenceMissing": [],
+       "hardLimit": 324.0,
+       "total": 323.356
+      },
+      "newValidation": null
+     },
+     "oldPlanId": "p_f0525b4a480c",
+     "newPlanId": "p_8c4ca0d14494"
+    }
+   }
+  }
+ }
+}
