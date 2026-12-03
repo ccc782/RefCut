@@ -1,0 +1,3112 @@
+diff --git a/app/core/quality_audit.py b/app/core/quality_audit.py
+new file mode 100644
+index 0000000..effd5eb
+--- /dev/null
++++ b/app/core/quality_audit.py
+@@ -0,0 +1,1760 @@
++# -*- coding: utf-8 -*-
++"""RefCut 第109轮 · 自主剪辑质量审计引擎。
++
++设计边界
++--------
++1. 只读：不修改方案、决策、工程、素材和成片。
++2. 证据优先：所有结论必须能回到 understanding 事件、决策快照、
++   工程时间线或真实成片帧/音频。
++3. 不把“工程跑通”当成“剪得好”。工程正确性和观看质量分开报告。
++4. 不自动改剪辑规则。审计只输出问题、证据、原因、修复方向，
++   是否采纳由人确认。
++
++五个维度
++--------
++- narrative     叙事完整性：前置、问答、关系顺序、线索收束
++- humor_conflict 笑点与冲突：高价值删除、上下文缺失、重复代表失效
++- pacing        剪辑节奏：过长/过短、静音、话题硬跳、源区间重叠
++- deletion      删减合理性：删除分类、预算、漏答、take 代表
++- av            画面与声音：成片元数据、抽帧、音轨、花字、推拉层
++
++审计快照
++--------
++`audit()` 返回的 snapshot 含输入文件 SHA256、参数、映射、问题和
++结果指纹。`replay()` 用同一快照重新计算并比较指纹，不依赖模型。
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import math
++import re
++import subprocess
++import sys
++from pathlib import Path
++from typing import Any, Callable
++
++try:  # 允许 `python -m core.quality_audit`
++    import engine  # type: ignore
++except Exception:  # pragma: no cover - 测试会先注入 app 路径
++    engine = None  # type: ignore
++
++
++AUDIT_VERSION = "refcut.quality-audit/1"
++SEVERITIES = ("P0", "P1", "P2", "P3")
++SEVERITY_RANK = {s: i for i, s in enumerate(SEVERITIES)}
++DIMENSIONS = ("narrative", "humor_conflict", "pacing", "deletion", "av")
++DIMENSION_CN = {
++    "narrative": "叙事完整性",
++    "humor_conflict": "笑点与冲突",
++    "pacing": "剪辑节奏",
++    "deletion": "删减合理性",
++    "av": "画面与声音",
++}
++
++FIX_DIRECTIONS = {
++    "narrative_missing_prerequisite": "改善提问与回答关系保护 / 前置事件补齐",
++    "narrative_relation_order": "改善事件关系排序，避免回应先于铺垫",
++    "narrative_source_overlap": "改善跨片段源区间去重与顺序校验",
++    "narrative_event_truncated": "改善事件级边界，避免截断关键表达",
++    "narrative_dialogue_incomplete": "改善提问/回答、质疑/回应的成对保护",
++    "narrative_thread_unclosed": "改善线索级收束，保留必要结果事件",
++    "humor_high_value_deleted": "改善笑点价值保护，避免高 humor 事件被误删",
++    "conflict_high_value_deleted": "改善冲突价值保护，避免高 conflict 事件被误删",
++    "importance_high_value_deleted": "改善重要度与上下文联合判断，不只看单一分数",
++    "humor_context_missing": "改善笑点铺垫与反应镜头补齐",
++    "conflict_context_missing": "改善冲突起因、升级、结果的组接",
++    "budget_high_value_drop": "改善预算优先级，先压缩上下文再牺牲高价值事件",
++    "deletion_replacement_missing": "改善 take 组代表版本保护：删除重复前必须确认代表已保留",
++    "deletion_attribution_mismatch": "修复删除单元与事件 ID 的归属一致性",
++    "deletion_model_omitted": "保留漏答定向补齐，禁止把漏答当删除",
++    "deletion_uncovered": "修复候选覆盖，禁止未决定候选进入成片",
++    "deletion_incomplete_analysis": "修复素材理解覆盖，未分析区间不得当作已判断",
++    "pacing_segment_too_long": "改善事件级压缩与内部停顿处理",
++    "pacing_segment_too_short": "改善短片段上下文，避免孤立笑点/反应",
++    "pacing_silence_high": "改善静音/停顿检测与片段边界",
++    "pacing_topic_jump": "改善跨话题转场与必要过渡",
++    "pacing_fragmented_thread": "改善同一线索的片段组接，减少机械切碎",
++    "av_black_frame": "检查片段边界与黑帧补齐",
++    "av_audio_missing": "检查音轨映射与导出音频",
++    "av_duration_mismatch": "检查时间线/导出时长与音画同步",
++    "av_metadata_mismatch": "检查工程分辨率、帧率与导出设置",
++    "av_caption_outside": "检查花字时间与片段边界",
++    "av_v2_unmatched": "检查推拉层与 V1 源区间对应关系",
++    "av_probe_failed": "检查成片可解码性与 ffprobe 环境",
++}
++
++
++# ------------------------------------------------------------------ 基础工具
++def _num(value: Any, default: float = 0.0) -> float:
++    try:
++        out = float(value)
++        return out if math.isfinite(out) else default
++    except Exception:
++        return default
++
++
++def _round(value: Any, ndigits: int = 3) -> float:
++    return round(_num(value), ndigits)
++
++
++def _read_json(path: str | Path) -> dict:
++    return json.loads(Path(path).read_text(encoding="utf-8"))
++
++
++def _sha256_file(path: str | Path) -> str:
++    h = hashlib.sha256()
++    with open(path, "rb") as fh:
++        for block in iter(lambda: fh.read(1024 * 1024), b""):
++            h.update(block)
++    return h.hexdigest()
++
++
++def _canonical(obj: Any) -> str:
++    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
++
++
++def _fingerprint(obj: Any) -> str:
++    return hashlib.sha256(_canonical(obj).encode("utf-8")).hexdigest()
++
++
++def _clip_duration(clip: dict) -> float:
++    speed = _num(clip.get("speed"), 1.0) or 1.0
++    return max(0.0, (_num(clip.get("srcEnd")) - _num(clip.get("srcStart"))) / speed)
++
++
++def _event_ids(value: Any) -> list[str]:
++    if isinstance(value, list):
++        return [str(x) for x in value if str(x).strip()]
++    if isinstance(value, str) and value.strip():
++        return [value.strip()]
++    return []
++
++
++def _event_id_set(*values: Any) -> set[str]:
++    out: set[str] = set()
++    for value in values:
++        out.update(_event_ids(value))
++    return out
++
++
++def _short(text: Any, limit: int = 180) -> str:
++    text = re.sub(r"\s+", " ", str(text or "")).strip()
++    return text[:limit]
++
++
++# ------------------------------------------------------------------ 输入装载
++def load_inputs(
++    plan_path: str | Path,
++    decision_path: str | Path,
++    project_path: str | Path | None = None,
++    understanding_path: str | Path | None = None,
++) -> dict:
++    plan_path = Path(plan_path).resolve()
++    decision_path = Path(decision_path).resolve()
++    plan = _read_json(plan_path)
++    decision = _read_json(decision_path)
++    if understanding_path is None:
++        understanding_path = (decision.get("understanding") or {}).get("path")
++    understanding_path = Path(str(understanding_path)).resolve() if understanding_path else None
++    understanding = _read_json(understanding_path) if understanding_path and understanding_path.exists() else {}
++    project_path = Path(project_path).resolve() if project_path else None
++    project = _read_json(project_path) if project_path and project_path.exists() else {}
++    return {
++        "plan": plan,
++        "decision": decision,
++        "understanding": understanding,
++        "project": project,
++        "paths": {
++            "plan": str(plan_path),
++            "decision": str(decision_path),
++            "understanding": str(understanding_path) if understanding_path else "",
++            "project": str(project_path) if project_path else "",
++        },
++    }
++
++
++def _source_text(utterances: list[dict], start: float, end: float, limit: int = 700) -> tuple[str, list]:
++    hits = [
++        u for u in utterances
++        if _num(u.get("end")) > start and _num(u.get("start")) < end and str(u.get("text") or "").strip()
++    ]
++    text = " ".join(str(u.get("text")).strip() for u in hits)
++    return text[:limit], [u.get("i") for u in hits]
++
++
++def _context_text(utterances: list[dict], start: float, end: float, pad: float = 10.0,
++                  limit: int = 500) -> dict:
++    before = [
++        u for u in utterances
++        if _num(u.get("end")) <= start and _num(u.get("end")) >= start - pad
++    ][-4:]
++    after = [
++        u for u in utterances
++        if _num(u.get("start")) >= end and _num(u.get("start")) <= end + pad
++    ][:4]
++    return {
++        "before": _short(" ".join(str(u.get("text") or "") for u in before), limit),
++        "after": _short(" ".join(str(u.get("text") or "") for u in after), limit),
++    }
++
++
++# ------------------------------------------------------------------ 映射构建
++def build_mapping(plan: dict, decision: dict, understanding: dict,
++                  project: dict | None = None) -> dict:
++    """建立原素材事件 ↔ 成片片段 ↔ 删除记录的双向索引。"""
++    project = project or {}
++    events = {str(e.get("id")): e for e in (understanding.get("events") or []) if e.get("id")}
++    utterances = understanding.get("utterances") or []
++    event_thread: dict[str, str] = {}
++    for thread in understanding.get("threads") or []:
++        topic = str(thread.get("topic") or "")
++        for raw in thread.get("events") or []:
++            eid = "e%s" % raw if str(raw).isdigit() else str(raw)
++            event_thread[eid] = topic
++    clips = project.get("clips") or []
++    v1 = [c for c in clips if str(c.get("track")) == "V1"]
++    t1 = [c for c in clips if str(c.get("track")) == "T1"]
++    v2 = [c for c in clips if str(c.get("track")) == "V2"]
++
++    snapshot = ((decision.get("input") or {}).get("snapshot") or {}).get("candidates") or []
++    units = snapshot or decision.get("candidates") or []
++    unit_by_id = {str(u.get("unitId")): u for u in units if u.get("unitId")}
++    selected_units = set(str(x) for x in ((decision.get("selection") or {}).get("chosen") or []))
++
++    segments: list[dict] = []
++    used_clip_ids: set[str] = set()
++    for seg in plan.get("segments") or []:
++        primary = str(seg.get("eventId") or "")
++        seg_event_ids = _event_ids(seg.get("eventIds")) or ([primary] if primary else [])
++        event = events.get(primary, {})
++        timeline_start = _num(seg.get("timelineStart"))
++        timeline_end = _num(seg.get("timelineEnd"))
++        candidates = [c for c in v1 if str(c.get("eventId")) == primary]
++        if not candidates:
++            candidates = [
++                c for c in v1
++                if _event_id_set(c.get("eventIds")) & set(seg_event_ids)
++            ]
++        clip = min(candidates, key=lambda c: abs(_num(c.get("start")) - timeline_start)) if candidates else None
++        if clip is not None:
++            output_start = _num(clip.get("start"))
++            output_end = output_start + _clip_duration(clip)
++            used_clip_ids.add(str(clip.get("id")))
++        else:
++            output_start, output_end = timeline_start, timeline_end
++        source_start = _num(seg.get("sourceStart"))
++        source_end = _num(seg.get("sourceEnd"))
++        event_duration = max(0.0, _num(event.get("end")) - _num(event.get("start")))
++        source_duration = max(0.0, source_end - source_start)
++        coverage = min(1.0, source_duration / event_duration) if event_duration > 0 else 0.0
++        related = sorted(_event_id_set(
++            seg.get("linkedEvents"),
++            event.get("relatedEventIds"),
++        ))
++        unit_id = ""
++        for uid, unit in unit_by_id.items():
++            if str(unit.get("eventId")) == primary and uid in selected_units:
++                if abs(_num(unit.get("start")) - source_start) <= max(1.0, source_duration * 0.1):
++                    unit_id = uid
++                    break
++        if not unit_id:
++            for uid in selected_units:
++                unit = unit_by_id.get(uid) or {}
++                if str(unit.get("eventId")) == primary:
++                    unit_id = uid
++                    break
++        text, utterance_ids = _source_text(utterances, source_start, source_end)
++        segments.append({
++            "segmentId": str(seg.get("segmentId") or ""),
++            "clipId": str(clip.get("id")) if clip else "",
++            "unitId": unit_id,
++            "sourceEventId": primary,
++            "sourceEventIds": seg_event_ids,
++            "sourceStart": _round(source_start),
++            "sourceEnd": _round(source_end),
++            "sourceDuration": _round(source_duration),
++            "outputStart": _round(output_start),
++            "outputEnd": _round(output_end),
++            "outputDuration": _round(max(0.0, output_end - output_start)),
++            "decision": str((clip or {}).get("decision") or seg.get("decision") or "keep"),
++            "decisionReason": _short((clip or {}).get("reason") or seg.get("reason"), 260),
++            "importance": _round((clip or {}).get("importance", seg.get("importance")), 4),
++            "narrativeRole": str(event.get("arcRole") or seg.get("role") or ""),
++            "eventType": str(event.get("type") or ""),
++            "eventForm": str(event.get("eventForm") or ""),
++            "thread": _short(event.get("thread") or event_thread.get(primary) or "", 80),
++            "relatedEventIds": related,
++            "parentEventId": str(event.get("parentEventId") or ""),
++            "groupId": str(seg.get("groupId") or event.get("groupId") or ""),
++            "eventDuration": _round(event_duration),
++            "coverageRatio": _round(coverage, 4),
++            "sourceText": text,
++            "utteranceIds": utterance_ids,
++            "auditStatus": "mapped" if clip is not None and event else ("partial" if event or clip else "unmapped"),
++            "hasT1": any(str(c.get("eventId")) == primary for c in t1),
++            "hasV2": any(str(c.get("eventId")) == primary for c in v2),
++        })
++    segments.sort(key=lambda x: (x["outputStart"], x["segmentId"]))
++
++    # 删除记录：方案 cut + 覆盖审计 + 决策 notChosen 合并
++    merged: dict[str, dict] = {}
++
++    def _ensure(uid: str) -> dict:
++        if uid not in merged:
++            unit = unit_by_id.get(uid) or {}
++            merged[uid] = {
++                "unitId": uid,
++                "eventId": str(unit.get("eventId") or ""),
++                "eventIdCandidates": set(),
++                "sourceStart": _round(unit.get("start")),
++                "sourceEnd": _round(unit.get("end")),
++                "type": str(unit.get("type") or ""),
++                "importance": _round(unit.get("importance"), 4),
++                "contextTier": str(unit.get("contextTier") or ""),
++                "kind": "other",
++                "status": "cut",
++                "reason": "",
++                "detail": "",
++                "replaceWith": "",
++                "takeGroupId": str(unit.get("takeGroupId") or ""),
++                "takeGroupRole": str(unit.get("takeGroupRole") or ""),
++                "attributionMismatch": False,
++            }
++        return merged[uid]
++
++    for row in plan.get("cut") or []:
++        uid = str(row.get("id") or "")
++        if not uid:
++            continue
++        item = _ensure(uid)
++        item["eventIdCandidates"].add(str(row.get("eventId") or ""))
++        item["sourceStart"] = _round(row.get("start", item["sourceStart"]))
++        item["sourceEnd"] = _round(row.get("end", item["sourceEnd"]))
++        item["kind"] = str(row.get("kind") or item["kind"])
++        item["status"] = "cut"
++        item["reason"] = _short(row.get("reason") or item["reason"], 260)
++        item["replaceWith"] = str(row.get("replaceWith") or item["replaceWith"] or "")
++
++    coverage = plan.get("coverageAudit") or {}
++    for row in coverage.get("rows") or []:
++        uid = str(row.get("unitId") or "")
++        if not uid:
++            continue
++        item = _ensure(uid)
++        item["eventIdCandidates"].add(str(row.get("eventId") or ""))
++        item["sourceStart"] = _round(row.get("start", item["sourceStart"]))
++        item["sourceEnd"] = _round(row.get("end", item["sourceEnd"]))
++        item["type"] = str(row.get("type") or item["type"])
++        item["importance"] = _round(row.get("importance", item["importance"]), 4)
++        item["contextTier"] = str(row.get("contextTier") or item["contextTier"])
++        reason = str(row.get("reason") or "")
++        detail = str(row.get("detail") or "")
++        item["detail"] = _short(detail or item["detail"], 300)
++        if reason.startswith("llm_cut:"):
++            item["kind"] = reason.split(":", 1)[1] or item["kind"]
++            item["status"] = "llm_cut"
++        elif reason:
++            item["kind"] = reason
++            item["status"] = reason
++        if detail and not item["reason"]:
++            item["reason"] = _short(detail, 260)
++
++    for row in ((decision.get("selection") or {}).get("notChosen") or []):
++        uid = str(row.get("unitId") or "")
++        if not uid:
++            continue
++        item = _ensure(uid)
++        item["eventIdCandidates"].add(str(row.get("eventId") or ""))
++        item["sourceStart"] = _round(row.get("start", item["sourceStart"]))
++        item["sourceEnd"] = _round(row.get("end", item["sourceEnd"]))
++        item["type"] = str(row.get("type") or item["type"])
++        item["importance"] = _round(row.get("importance", item["importance"]), 4)
++        if item["status"] == "cut" and item["kind"] == "other":
++            item["status"] = "not_selected"
++            item["kind"] = "not_selected"
++        if not item["reason"]:
++            item["reason"] = _short(row.get("reason") or "模型未选", 260)
++
++    cuts: list[dict] = []
++    for item in merged.values():
++        if item["unitId"] in selected_units:
++            continue
++        event_ids = sorted(x for x in item["eventIdCandidates"] if x)
++
++        def _event_score(eid: str) -> float:
++            value = (events.get(eid) or {}).get("value") or {}
++            return max(_num(value.get("humor")), _num(value.get("conflict")),
++                       _num(value.get("narrative")), _num(value.get("info")))
++
++        primary = max(event_ids, key=_event_score) if event_ids else item["eventId"]
++        event = events.get(primary, {})
++        value = event.get("value") or {}
++        replacement_kept = None
++        if item["replaceWith"]:
++            replacement_kept = item["replaceWith"] in selected_units
++        item.update({
++            "eventId": primary,
++            "eventIds": event_ids,
++            "attributionMismatch": len(event_ids) > 1,
++            "eventType": str(event.get("type") or item["type"] or ""),
++            "eventForm": str(event.get("eventForm") or ""),
++            "arcRole": str(event.get("arcRole") or ""),
++            "summary": _short(event.get("summary"), 220),
++            "value": value,
++            "replacementKept": replacement_kept,
++        })
++        item.pop("eventIdCandidates", None)
++        cuts.append(item)
++    cuts.sort(key=lambda x: (_num(x.get("sourceStart")), str(x.get("unitId"))))
++
++    by_source_event: dict[str, list[dict]] = {}
++    for seg in segments:
++        for eid in seg["sourceEventIds"] or [seg["sourceEventId"]]:
++            by_source_event.setdefault(str(eid), []).append({"type": "segment", "segmentId": seg["segmentId"]})
++    for cut in cuts:
++        for eid in cut["eventIds"] or [cut["eventId"]]:
++            by_source_event.setdefault(str(eid), []).append({"type": "cut", "unitId": cut["unitId"]})
++    by_output = {seg["clipId"]: seg for seg in segments if seg["clipId"]}
++    by_unit = {seg["unitId"]: seg for seg in segments if seg["unitId"]}
++
++    mapped_v1 = sum(1 for c in v1 if str(c.get("id")) in used_clip_ids)
++    mapping_ok = (
++        bool(segments)
++        and mapped_v1 == len(v1)
++        and all(seg["clipId"] for seg in segments)
++        and all(seg["sourceEventId"] for seg in segments)
++    )
++    stats = {
++        "segments": len(segments),
++        "mappedSegments": sum(1 for s in segments if s["clipId"]),
++        "v1Clips": len(v1),
++        "mappedV1Clips": mapped_v1,
++        "t1Clips": len(t1),
++        "v2Clips": len(v2),
++        "cutUnits": len(cuts),
++        "cutEvents": len({c["eventId"] for c in cuts if c["eventId"]}),
++        "keptEvents": len({s["sourceEventId"] for s in segments if s["sourceEventId"]}),
++        "understandingEvents": len(events),
++        "mappingOk": bool(mapping_ok),
++        "roundTripOk": bool(
++            all(by_output.get(s["clipId"]) is s for s in segments if s["clipId"])
++            and all(s["segmentId"] in {x.get("segmentId") for x in by_source_event.get(s["sourceEventId"], [])} for s in segments)
++        ),
++    }
++    return {
++        "segments": segments,
++        "cuts": cuts,
++        "bySourceEvent": by_source_event,
++        "byOutput": by_output,
++        "byUnit": by_unit,
++        "stats": stats,
++        "units": unit_by_id,
++        "selectedUnits": sorted(selected_units),
++        "events": events,
++        "utterances": utterances,
++        "project": project,
++        "sourcePath": str(plan.get("sourcePath") or (decision.get("source") or {}).get("path") or ""),
++    }
++
++
++# ------------------------------------------------------------------ 问题对象
++def _issue(
++    code: str,
++    level: str,
++    dimension: str,
++    title: str,
++    description: str,
++    *,
++    evidence: dict | None = None,
++    cause: str = "",
++    fix: str = "",
++    confidence: float = 0.8,
++    source: str = "rule",
++    event_ids: list[str] | None = None,
++    unit_ids: list[str] | None = None,
++    source_range: tuple[float, float] | None = None,
++    output_range: tuple[float, float] | None = None,
++    status: str = "open",
++) -> dict:
++    event_ids = [str(x) for x in (event_ids or []) if str(x)]
++    unit_ids = [str(x) for x in (unit_ids or []) if str(x)]
++    return {
++        "issueId": "",
++        "code": code,
++        "level": level,
++        "dimension": dimension,
++        "dimensionCn": DIMENSION_CN.get(dimension, dimension),
++        "title": title,
++        "description": _short(description, 700),
++        "evidence": evidence or {},
++        "cause": _short(cause, 400),
++        "fixSuggestion": fix or FIX_DIRECTIONS.get(code, "人工复核后决定"),
++        "fixDirection": FIX_DIRECTIONS.get(code, "人工复核后决定"),
++        "confidence": round(max(0.0, min(1.0, confidence)), 3),
++        "source": source,
++        "eventIds": event_ids,
++        "unitIds": unit_ids,
++        "sourceStart": _round(source_range[0]) if source_range else None,
++        "sourceEnd": _round(source_range[1]) if source_range else None,
++        "outputStart": _round(output_range[0]) if output_range else None,
++        "outputEnd": _round(output_range[1]) if output_range else None,
++        "status": status,
++    }
++
++
++def _dedupe_issues(issues: list[dict]) -> list[dict]:
++    seen: dict[str, dict] = {}
++    for issue in issues:
++        key = "|".join([
++            issue["code"],
++            ",".join(sorted(issue.get("unitIds") or [])),
++            ",".join(sorted(issue.get("eventIds") or [])),
++            str(issue.get("sourceStart")),
++        ])
++        if key not in seen:
++            seen[key] = issue
++        else:
++            old = seen[key]
++            # 保留更高等级、更高置信度的版本，合并证据
++            if (SEVERITY_RANK[issue["level"]], -issue["confidence"]) < (
++                SEVERITY_RANK[old["level"]], -old["confidence"]
++            ):
++                merged_evidence = dict(old.get("evidence") or {})
++                merged_evidence.update(issue.get("evidence") or {})
++                issue["evidence"] = merged_evidence
++                seen[key] = issue
++    out = list(seen.values())
++    out.sort(key=lambda x: (
++        SEVERITY_RANK.get(x["level"], 9),
++        DIMENSIONS.index(x["dimension"]) if x["dimension"] in DIMENSIONS else 9,
++        x["code"],
++        x.get("sourceStart") if x.get("sourceStart") is not None else 1e18,
++    ))
++    for idx, issue in enumerate(out, 1):
++        issue["issueId"] = "Q%03d" % idx
++    return out
++
++
++# ------------------------------------------------------------------ 五个维度
++def _check_narrative(mapping: dict) -> list[dict]:
++    issues: list[dict] = []
++    segments = mapping["segments"]
++    events = mapping["events"]
++    selected_units = set(mapping["selectedUnits"])
++    unit_by_id = mapping["units"]
++    selected_events: set[str] = set()
++    for seg in segments:
++        selected_events.update(seg["sourceEventIds"] or [seg["sourceEventId"]])
++    out_by_event: dict[str, list[dict]] = {}
++    for seg in segments:
++        for eid in seg["sourceEventIds"] or [seg["sourceEventId"]]:
++            out_by_event.setdefault(str(eid), []).append(seg)
++
++    # 1) requires 缺失 -> P0
++    for uid in sorted(selected_units):
++        unit = unit_by_id.get(uid) or {}
++        requires = [str(x) for x in (unit.get("requires") or []) if str(x)]
++        missing = [x for x in requires if x not in selected_units]
++        if missing:
++            seg = mapping["byUnit"].get(uid) or {}
++            issues.append(_issue(
++                "narrative_missing_prerequisite", "P0", "narrative",
++                "保留片段缺少必要前置",
++                "片段 %s 依赖的前置单元 %s 未被保留，观众可能看不懂当前内容。" % (uid, ", ".join(missing)),
++                evidence={"requires": requires, "missing": missing, "segment": seg.get("segmentId")},
++                cause="预算/模型取舍破坏了事件前置关系",
++                confidence=0.95,
++                event_ids=[seg.get("sourceEventId")] if seg.get("sourceEventId") else [],
++                unit_ids=[uid],
++                source_range=(seg.get("sourceStart"), seg.get("sourceEnd")) if seg else None,
++                output_range=(seg.get("outputStart"), seg.get("outputEnd")) if seg else None,
++            ))
++
++    # 2) 关系顺序倒置（父事件/回应出现在后面）
++    for seg in segments:
++        event = events.get(seg["sourceEventId"]) or {}
++        parent = str(event.get("parentEventId") or "")
++        if parent and parent in selected_events and parent != seg["sourceEventId"]:
++            parent_seg = (out_by_event.get(parent) or [None])[0]
++            if parent_seg and parent_seg["outputStart"] > seg["outputStart"] + 0.5:
++                issues.append(_issue(
++                    "narrative_relation_order", "P2", "narrative",
++                    "回应/结果先于铺垫出现",
++                    "事件 %s 是 %s 的回应/结果，但在成片中先出现（%.2fs < %.2fs）。可能是冷开场，也可能造成观众理解断层。"
++                    % (seg["sourceEventId"], parent, seg["outputStart"], parent_seg["outputStart"]),
++                    evidence={
++                        "event": seg["sourceEventId"], "parent": parent,
++                        "eventArcRole": event.get("arcRole"),
++                        "eventSummary": _short(event.get("summary"), 160),
++                        "parentSummary": _short((events.get(parent) or {}).get("summary"), 160),
++                    },
++                    cause="成片顺序按价值/节奏重排，但未校验事件关系方向",
++                    confidence=0.55,
++                    event_ids=[seg["sourceEventId"], parent],
++                    source_range=(seg["sourceStart"], seg["sourceEnd"]),
++                    output_range=(seg["outputStart"], seg["outputEnd"]),
++                    status="UNVERIFIED",
++                ))
++
++    # 3) 源区间重叠 / 倒置
++    for i, left in enumerate(segments):
++        for right in segments[i + 1:]:
++            overlap = min(left["sourceEnd"], right["sourceEnd"]) - max(left["sourceStart"], right["sourceStart"])
++            if overlap > 0.5:
++                issues.append(_issue(
++                    "narrative_source_overlap", "P2", "narrative",
++                    "两个成片片段使用了重叠的原素材区间",
++                    "片段 %s 与 %s 的源区间重叠 %.2fs，可能造成重复表达或前后倒置。"
++                    % (left["segmentId"], right["segmentId"], overlap),
++                    evidence={
++                        "left": {"segment": left["segmentId"], "source": [left["sourceStart"], left["sourceEnd"]],
++                                 "output": [left["outputStart"], left["outputEnd"]]},
++                        "right": {"segment": right["segmentId"], "source": [right["sourceStart"], right["sourceEnd"]],
++                                  "output": [right["outputStart"], right["outputEnd"]]},
++                        "overlapSeconds": round(overlap, 3),
++                    },
++                    cause="跨事件边界/叙事组接未做源区间去重",
++                    confidence=0.9,
++                    event_ids=[left["sourceEventId"], right["sourceEventId"]],
++                    source_range=(max(left["sourceStart"], right["sourceStart"]),
++                                  min(left["sourceEnd"], right["sourceEnd"])),
++                    output_range=(min(left["outputStart"], right["outputStart"]),
++                                  max(left["outputEnd"], right["outputEnd"])),
++                ))
++
++    # 4) 事件覆盖不足
++    for seg in segments:
++        if seg["eventDuration"] >= 8 and seg["coverageRatio"] < 0.7:
++            issues.append(_issue(
++                "narrative_event_truncated", "P2", "narrative",
++                "事件只保留了一部分",
++                "事件 %s 原长 %.2fs，片段只覆盖 %.2fs（%.0f%%）。可能截断关键表达或结果。"
++                % (seg["sourceEventId"], seg["eventDuration"], seg["sourceDuration"],
++                   seg["coverageRatio"] * 100),
++                evidence={
++                    "segment": seg["segmentId"], "eventDuration": seg["eventDuration"],
++                    "segmentDuration": seg["sourceDuration"], "coverageRatio": seg["coverageRatio"],
++                    "eventSummary": _short((events.get(seg["sourceEventId"]) or {}).get("summary"), 180),
++                },
++                cause="片段边界按预算/清理裁剪，未校验事件完整性",
++                confidence=0.7,
++                event_ids=[seg["sourceEventId"]],
++                source_range=(seg["sourceStart"], seg["sourceEnd"]),
++                output_range=(seg["outputStart"], seg["outputEnd"]),
++            ))
++
++    # 5) 可能问答不完整（单方质疑/冲突，无关联事件，摘要无回应词）
++    response_words = ("回应", "回答", "解释", "否认", "反问", "澄清", "道歉", "承认")
++    for seg in segments:
++        event = events.get(seg["sourceEventId"]) or {}
++        if str(event.get("eventForm")) != "单方":
++            continue
++        if str(event.get("type")) not in ("质疑", "提问", "争论", "现场冲突"):
++            continue
++        related_selected = [x for x in (event.get("relatedEventIds") or []) if str(x) in selected_events]
++        summary = str(event.get("summary") or "")
++        if related_selected or any(w in summary for w in response_words):
++            continue
++        issues.append(_issue(
++            "narrative_dialogue_incomplete", "P2", "narrative",
++            "单方质疑/冲突可能缺少回应",
++            "事件 %s 是单方%s，未关联到已保留的回应事件；摘要中也没有明确回应。需要人工确认是否问答不完整。"
++            % (seg["sourceEventId"], event.get("type")),
++            evidence={
++                "segment": seg["segmentId"], "eventType": event.get("type"),
++                "eventForm": event.get("eventForm"), "summary": _short(summary, 200),
++                "relatedEventIds": event.get("relatedEventIds") or [],
++            },
++            cause="事件关系未识别或回应事件被删除",
++            confidence=0.45,
++            event_ids=[seg["sourceEventId"]],
++            source_range=(seg["sourceStart"], seg["sourceEnd"]),
++            output_range=(seg["outputStart"], seg["outputEnd"]),
++            status="UNVERIFIED",
++        ))
++
++    # 6) 线索有始无终
++    for thread in mapping.get("threads") or []:
++        thread_events = ["e%s" % x if str(x).isdigit() else str(x) for x in (thread.get("events") or [])]
++        kept = [x for x in thread_events if x in selected_events]
++        if len(kept) < 2:
++            continue
++        result_events = []
++        for eid in thread_events:
++            event = events.get(eid) or {}
++            if str(event.get("type")) in ("结果", "收尾") or str(event.get("arcRole")) in ("结果", "收尾"):
++                result_events.append(eid)
++        if result_events and not any(x in selected_events for x in result_events):
++            related_segments = [s for s in segments if s["sourceEventId"] in kept]
++            src_start = min((s["sourceStart"] for s in related_segments), default=None)
++            src_end = max((s["sourceEnd"] for s in related_segments), default=None)
++            out_start = min((s["outputStart"] for s in related_segments), default=None)
++            out_end = max((s["outputEnd"] for s in related_segments), default=None)
++            issues.append(_issue(
++                "narrative_thread_unclosed", "P2", "narrative",
++                "叙事线索有始无终",
++                "线索“%s”保留了 %d 个事件（%s），但结果事件 %s 未保留。"
++                % (_short(thread.get("topic"), 40), len(kept), ", ".join(kept), ", ".join(result_events)),
++                evidence={
++                    "thread": _short(thread.get("topic"), 80),
++                    "kept": kept, "resultEvents": result_events,
++                    "note": _short(thread.get("note"), 260),
++                },
++                cause="按片段价值取舍，没有按线索闭环检查",
++                confidence=0.55,
++                event_ids=kept + result_events,
++                source_range=(src_start, src_end) if src_start is not None else None,
++                output_range=(out_start, out_end) if out_start is not None else None,
++                status="UNVERIFIED",
++            ))
++    return issues
++
++
++def _check_humor_conflict(mapping: dict) -> list[dict]:
++    issues: list[dict] = []
++    events = mapping["events"]
++    selected_units = set(mapping.get("selectedUnits") or [])
++    selected_events: set[str] = set()
++    for seg in mapping["segments"]:
++        selected_events.update(seg["sourceEventIds"] or [seg["sourceEventId"]])
++    seen_units: set[str] = set()
++    seen_events: set[str] = set()
++    seen_replacements: set[tuple[str, str]] = set()
++
++    for cut in mapping["cuts"]:
++        uid = cut["unitId"]
++        event = events.get(cut["eventId"]) or {}
++        value = event.get("value") or {}
++        humor = _num(value.get("humor"))
++        conflict = _num(value.get("conflict"))
++        importance = _num(cut.get("importance"), _num(value.get("narrative")))
++        range_src = (cut.get("sourceStart"), cut.get("sourceEnd"))
++        common = {
++            "evidence": {
++                "unitId": uid, "eventId": cut["eventId"], "kind": cut["kind"],
++                "status": cut["status"], "reason": cut.get("reason"),
++                "importance": importance, "humor": humor, "conflict": conflict,
++                "summary": _short(event.get("summary"), 220),
++                "replaceWith": cut.get("replaceWith") or "",
++                "replacementKept": cut.get("replacementKept"),
++            },
++            "event_ids": cut.get("eventIds") or [cut["eventId"]],
++            "unit_ids": [uid],
++            "source_range": range_src,
++        }
++        replacement = str(cut.get("replaceWith") or "")
++        if not replacement and cut.get("kind") == "duplicate":
++            found = re.findall(r"(?<![0-9A-Za-z])u[0-9a-f]{8,}", "%s %s" % (cut.get("reason"), cut.get("detail")))
++            replacement = found[0] if found else ""
++        replacement_kept = (replacement in selected_units) if replacement else None
++        common["evidence"]["replaceWith"] = replacement
++        common["evidence"]["replacementKept"] = replacement_kept
++        if replacement and replacement_kept is False:
++            rep_key = (cut["eventId"], replacement)
++            if rep_key in seen_replacements:
++                continue
++            seen_replacements.add(rep_key)
++            strong = bool(cut.get("replaceWith")) or any(
++                word in "%s %s" % (cut.get("reason"), cut.get("detail"))
++                for word in ("代表", "保留其一", "替代", "同结果", "同组")
++            )
++            issues.append(_issue(
++                "deletion_replacement_missing", "P1" if strong else "P2", "humor_conflict",
++                "重复删除指向的代表版本也未保留" if strong else "重复删除声称的替代片段未保留",
++                "单元 %s（事件 %s）按重复删除，指向代表 %s，但该代表同样未进入成片，导致整组内容全部丢失。"
++                % (uid, cut["eventId"], replacement),
++                cause="take 组代表选择与最终保留集合脱节",
++                confidence=0.95 if strong else 0.7,
++                **common,
++            ))
++            seen_units.add(uid)
++            seen_events.add(cut["eventId"])
++            continue
++        if cut.get("kind") == "duplicate" and not replacement:
++            issues.append(_issue(
++                "deletion_replacement_missing", "P2", "humor_conflict",
++                "重复删除缺少可验证的代表版本",
++                "单元 %s（事件 %s）被标记为重复，但没有可验证的替代单元。"
++                % (uid, cut["eventId"]),
++                cause="重复判断没有绑定已保留的代表版本",
++                confidence=0.6,
++                **common,
++            ))
++            seen_units.add(uid)
++            continue
++        if humor >= 0.8:
++            issues.append(_issue(
++                "humor_high_value_deleted", "P1", "humor_conflict",
++                "高价值笑点被删除",
++                "事件 %s 的 humor=%.2f，但以 %s 删除：%s"
++                % (cut["eventId"], humor, cut["kind"], _short(cut.get("reason"), 160)),
++                cause="笑点价值没有进入删除决策，或被“时长/主线”单一规则压过",
++                confidence=0.8,
++                **common,
++            ))
++            seen_units.add(uid)
++            seen_events.add(cut["eventId"])
++        elif conflict >= 0.75:
++            issues.append(_issue(
++                "conflict_high_value_deleted", "P1", "humor_conflict",
++                "高价值冲突被删除",
++                "事件 %s 的 conflict=%.2f，但以 %s 删除：%s"
++                % (cut["eventId"], conflict, cut["kind"], _short(cut.get("reason"), 160)),
++                cause="冲突价值没有进入删除决策，或被“重复/上下文”规则误伤",
++                confidence=0.8,
++                **common,
++            ))
++            seen_units.add(uid)
++            seen_events.add(cut["eventId"])
++        elif importance >= 0.75:
++            if cut["eventId"] in seen_events:
++                continue
++            issues.append(_issue(
++                "importance_high_value_deleted", "P2", "humor_conflict",
++                "高重要度事件被删除",
++                "事件 %s 的重要度为 %.2f，但以 %s 删除：%s"
++                % (cut["eventId"], importance, cut["kind"], _short(cut.get("reason"), 160)),
++                cause="重要度与上下文/预算的联合判断不足",
++                confidence=0.65,
++                **common,
++            ))
++            seen_units.add(uid)
++
++    # 保留的高价值事件缺少上下文
++    for seg in mapping["segments"]:
++        event = events.get(seg["sourceEventId"]) or {}
++        value = event.get("value") or {}
++        related = [str(x) for x in (event.get("relatedEventIds") or []) if str(x)]
++        related_selected = [x for x in related if x in selected_events]
++        humor = _num(value.get("humor"))
++        conflict = _num(value.get("conflict"))
++        if humor >= 0.6 and related and not related_selected:
++            issues.append(_issue(
++                "humor_context_missing", "P2", "humor_conflict",
++                "保留的笑点缺少铺垫/反应",
++                "事件 %s（humor=%.2f）已保留，但关联事件 %s 均未保留。"
++                % (seg["sourceEventId"], humor, ", ".join(related[:6])),
++                evidence={"segment": seg["segmentId"], "related": related,
++                          "summary": _short(event.get("summary"), 180)},
++                cause="笑点按单事件保留，未补齐上下文",
++                confidence=0.6,
++                event_ids=[seg["sourceEventId"]] + related[:6],
++                source_range=(seg["sourceStart"], seg["sourceEnd"]),
++                output_range=(seg["outputStart"], seg["outputEnd"]),
++                status="UNVERIFIED",
++            ))
++        if conflict >= 0.6 and related and not related_selected:
++            issues.append(_issue(
++                "conflict_context_missing", "P2", "humor_conflict",
++                "保留的冲突缺少升级/结果",
++                "事件 %s（conflict=%.2f）已保留，但关联事件 %s 均未保留。"
++                % (seg["sourceEventId"], conflict, ", ".join(related[:6])),
++                evidence={"segment": seg["segmentId"], "related": related,
++                          "summary": _short(event.get("summary"), 180)},
++                cause="冲突按单事件保留，未补齐升级/结果",
++                confidence=0.55,
++                event_ids=[seg["sourceEventId"]] + related[:6],
++                source_range=(seg["sourceStart"], seg["sourceEnd"]),
++                output_range=(seg["outputStart"], seg["outputEnd"]),
++                status="UNVERIFIED",
++            ))
++    return issues
++
++
++def _check_pacing(mapping: dict, av: dict | None = None) -> list[dict]:
++    issues: list[dict] = []
++    segments = mapping["segments"]
++    av_segments = {x.get("segmentId"): x for x in ((av or {}).get("segments") or [])}
++    for seg in segments:
++        duration = seg["outputDuration"]
++        if duration > 45:
++            issues.append(_issue(
++                "pacing_segment_too_long", "P2", "pacing",
++                "单段时长偏长",
++                "片段 %s 时长 %.2fs，超过 45s。需要确认内部是否有可压缩停顿或重复表达。"
++                % (seg["segmentId"], duration),
++                evidence={"segment": seg["segmentId"], "duration": duration,
++                          "role": seg["narrativeRole"], "summary": _short(seg["sourceText"], 180)},
++                cause="事件级压缩不足或长事件未拆分",
++                confidence=0.55,
++                event_ids=[seg["sourceEventId"]],
++                source_range=(seg["sourceStart"], seg["sourceEnd"]),
++                output_range=(seg["outputStart"], seg["outputEnd"]),
++                status="UNVERIFIED",
++            ))
++        if duration < 6:
++            issues.append(_issue(
++                "pacing_segment_too_short", "P2", "pacing",
++                "单段时长偏短",
++                "片段 %s 只有 %.2fs，可能不足以建立铺垫或反应。"
++                % (seg["segmentId"], duration),
++                evidence={"segment": seg["segmentId"], "duration": duration,
++                          "role": seg["narrativeRole"], "summary": _short(seg["sourceText"], 180)},
++                cause="短片段独立成段，上下文被切断",
++                confidence=0.6,
++                event_ids=[seg["sourceEventId"]],
++                source_range=(seg["sourceStart"], seg["sourceEnd"]),
++                output_range=(seg["outputStart"], seg["outputEnd"]),
++                status="UNVERIFIED",
++            ))
++        avs = av_segments.get(seg["segmentId"]) or {}
++        silence = _num((avs.get("audio") or {}).get("silenceRatio"), -1)
++        if silence >= 0.45 and duration >= 5:
++            issues.append(_issue(
++                "pacing_silence_high", "P2", "pacing",
++                "片段内静音占比偏高",
++                "片段 %s 的静音占比约 %.0f%%，可能存在未压缩停顿。"
++                % (seg["segmentId"], silence * 100),
++                evidence={"segment": seg["segmentId"], "silenceRatio": silence,
++                          "audio": avs.get("audio")},
++                cause="停顿/静音检测未进入片段压缩",
++                confidence=0.65,
++                source="audio",
++                event_ids=[seg["sourceEventId"]],
++                source_range=(seg["sourceStart"], seg["sourceEnd"]),
++                output_range=(seg["outputStart"], seg["outputEnd"]),
++            ))
++
++    # 话题硬跳：相邻片段源间隔 > 600s 且 thread 不同
++    for left, right in zip(segments, segments[1:]):
++        gap = right["sourceStart"] - left["sourceEnd"]
++        if gap > 600 and left["thread"] != right["thread"]:
++            issues.append(_issue(
++                "pacing_topic_jump", "P3", "pacing",
++                "相邻片段存在大跨度话题跳转",
++                "片段 %s → %s 的源间隔 %.0fs，且线索不同（%s → %s）。需要确认转场是否可理解。"
++                % (left["segmentId"], right["segmentId"], gap,
++                   left["thread"] or "未标注", right["thread"] or "未标注"),
++                evidence={"left": left["segmentId"], "right": right["segmentId"],
++                          "sourceGap": round(gap, 2),
++                          "leftThread": left["thread"], "rightThread": right["thread"]},
++                cause="跨话题组接没有过渡/提示",
++                confidence=0.5,
++                event_ids=[left["sourceEventId"], right["sourceEventId"]],
++                source_range=(left["sourceEnd"], right["sourceStart"]),
++                output_range=(left["outputEnd"], right["outputStart"]),
++                status="UNVERIFIED",
++            ))
++    return issues
++
++
++def _check_deletion(mapping: dict, plan: dict, decision: dict) -> list[dict]:
++    issues: list[dict] = []
++    contract = plan.get("contract") or {}
++    coverage = plan.get("coverage") or {}
++    cuts = mapping["cuts"]
++    counts: dict[str, int] = {}
++    for cut in cuts:
++        counts[cut["kind"]] = counts.get(cut["kind"], 0) + 1
++
++    if int(contract.get("violations") or 0) > 0:
++        issues.append(_issue(
++            "deletion_uncovered", "P0", "deletion",
++            "决策契约存在违规",
++            "contract.violations=%s，说明保留/删除集合没有满足全量覆盖或替代版本约束。"
++            % contract.get("violations"),
++            evidence={"contract": contract},
++            cause="模型输出未通过最终契约校验",
++            confidence=0.95,
++        ))
++    if int(contract.get("uncoveredCount") or 0) > 0:
++        issues.append(_issue(
++            "deletion_uncovered", "P1", "deletion",
++            "存在未决定候选",
++            "uncoveredCount=%s，未决定候选不应进入成片。" % contract.get("uncoveredCount"),
++            evidence={"uncovered": contract.get("uncovered"), "count": contract.get("uncoveredCount")},
++            cause="模型漏答或分块覆盖不完整",
++            confidence=0.95,
++        ))
++    if coverage and (not coverage.get("complete") or _num(coverage.get("coverageRatio")) < 0.98):
++        issues.append(_issue(
++            "deletion_incomplete_analysis", "P1", "deletion",
++            "素材理解覆盖不完整",
++            "coverageRatio=%s，complete=%s。未分析区间不能当作已判断。"
++            % (coverage.get("coverageRatio"), coverage.get("complete")),
++            evidence={"coverage": coverage},
++            cause="长视频窗口失败/跳过",
++            confidence=0.9,
++        ))
++    omitted = [c for c in cuts if c["kind"] == "model_omitted" or c["status"] == "model_omitted"]
++    if omitted:
++        issues.append(_issue(
++            "deletion_model_omitted", "P1", "deletion",
++            "存在模型漏答被当作删除",
++            "有 %d 个单元标记为 model_omitted。" % len(omitted),
++            evidence={"units": [c["unitId"] for c in omitted[:20]]},
++            cause="漏答补齐失败或未执行",
++            confidence=0.9,
++            unit_ids=[c["unitId"] for c in omitted[:20]],
++        ))
++    mismatches = [c for c in cuts if c.get("attributionMismatch")]
++    if mismatches:
++        issues.append(_issue(
++            "deletion_attribution_mismatch", "P3", "deletion",
++            "部分删除单元的事件归属不一致",
++            "%d 个删除单元在方案 cut 与决策 notChosen 中对应了不同 eventId，删除原因可能被记到相邻事件上。"
++            % len(mismatches),
++            evidence={
++                "count": len(mismatches),
++                "examples": [
++                    {"unitId": c["unitId"], "eventIds": c.get("eventIds"),
++                     "kind": c["kind"], "reason": _short(c.get("reason"), 120)}
++                    for c in mismatches[:12]
++                ],
++            },
++            cause="方案 cut 与决策 notChosen 的 eventId 映射不一致",
++            confidence=0.9,
++            event_ids=sorted({eid for c in mismatches for eid in (c.get("eventIds") or [])})[:30],
++            unit_ids=[c["unitId"] for c in mismatches[:12]],
++            source_range=(min(c["sourceStart"] for c in mismatches),
++                          max(c["sourceEnd"] for c in mismatches)),
++        ))
++    # 预算删除高价值
++    for cut in cuts:
++        if cut["kind"] != "budget_drop":
++            continue
++        event = mapping["events"].get(cut["eventId"]) or {}
++        value = event.get("value") or {}
++        humor, conflict = _num(value.get("humor")), _num(value.get("conflict"))
++        importance = _num(cut.get("importance"))
++        high = humor >= 0.75 or conflict >= 0.75 or importance >= 0.75
++        if humor >= 0.6 or conflict >= 0.6 or importance >= 0.7:
++            issues.append(_issue(
++                "budget_high_value_drop", "P1" if high else "P2", "deletion",
++                "预算删除牺牲了高价值内容",
++                "事件 %s（humor=%.2f, conflict=%.2f, importance=%.2f）被预算删除。"
++                % (cut["eventId"], humor, conflict, importance),
++                evidence={"unitId": cut["unitId"], "kind": cut["kind"],
++                          "reason": cut.get("reason"), "value": value},
++                cause="预算优先级只看价值分，未保护笑点/冲突",
++                confidence=0.75,
++                event_ids=[cut["eventId"]],
++                unit_ids=[cut["unitId"]],
++                source_range=(cut.get("sourceStart"), cut.get("sourceEnd")),
++            ))
++    return issues
++
++
++# ------------------------------------------------------------------ A/V 检查
++def _ffprobe(path: str | Path) -> dict:
++    if engine is None:
++        return {"ok": False, "error": "engine_not_loaded"}
++    cmd = [engine.FFPROBE, "-v", "error", "-print_format", "json",
++           "-show_format", "-show_streams", str(path)]
++    try:
++        proc = subprocess.run(cmd, capture_output=True, timeout=60,
++                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
++        if proc.returncode != 0:
++            return {"ok": False, "error": (proc.stderr or b"").decode("utf-8", "replace")[-400:]}
++        data = json.loads((proc.stdout or b"{}").decode("utf-8", "replace"))
++        video = next((s for s in data.get("streams", []) if s.get("codec_type") == "video"), {})
++        audio = next((s for s in data.get("streams", []) if s.get("codec_type") == "audio"), {})
++        fps_raw = str(video.get("r_frame_rate") or "0/1")
++        try:
++            num, den = fps_raw.split("/")
++            fps = float(num) / float(den or 1)
++        except Exception:
++            fps = 0.0
++        return {
++            "ok": True,
++            "duration": _round((data.get("format") or {}).get("duration")),
++            "width": int(video.get("width") or 0),
++            "height": int(video.get("height") or 0),
++            "fps": _round(fps, 3),
++            "videoCodec": str(video.get("codec_name") or ""),
++            "hasVideo": bool(video),
++            "hasAudio": bool(audio),
++            "audioCodec": str(audio.get("codec_name") or ""),
++            "audioDuration": _round(audio.get("duration")),
++        }
++    except Exception as exc:
++        return {"ok": False, "error": str(exc)[:400]}
++
++
++def _frame_stats(path: str | Path, t: float, width: int = 160) -> dict:
++    if engine is None:
++        return {"ok": False, "error": "engine_not_loaded"}
++    cmd = [engine.FFMPEG, "-v", "error", "-ss", f"{max(0.0, t):.3f}", "-i", str(path),
++           "-frames:v", "1", "-vf", f"scale={width}:-1", "-f", "rawvideo", "-pix_fmt", "gray", "-"]
++    try:
++        proc = subprocess.run(cmd, capture_output=True, timeout=30,
++                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
++        raw = proc.stdout or b""
++        if proc.returncode != 0 or not raw:
++            return {"ok": False, "error": (proc.stderr or b"").decode("utf-8", "replace")[-300:]}
++        vals = list(raw)
++        mean = sum(vals) / len(vals)
++        black = sum(1 for v in vals if v < 16) / len(vals)
++        return {"ok": True, "mean": round(mean, 2), "blackRatio": round(black, 4),
++                "min": min(vals), "max": max(vals)}
++    except Exception as exc:
++        return {"ok": False, "error": str(exc)[:300]}
++
++
++def _audio_stats(path: str | Path, start: float, dur: float, hop: float = 0.25) -> dict:
++    if engine is None:
++        return {"ok": False, "error": "engine_not_loaded"}
++    cmd = [engine.FFMPEG, "-v", "error", "-ss", f"{max(0.0, start):.3f}", "-i", str(path),
++           "-t", f"{max(0.1, dur):.3f}", "-vn", "-ac", "1", "-ar", "8000", "-f", "s16le", "-"]
++    try:
++        proc = subprocess.run(cmd, capture_output=True, timeout=60,
++                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
++        raw = proc.stdout or b""
++        if proc.returncode != 0 or not raw:
++            return {"ok": False, "error": (proc.stderr or b"").decode("utf-8", "replace")[-300:]}
++        try:
++            import numpy as np
++            pcm = np.frombuffer(raw[: len(raw) // 2 * 2], dtype="<i2").astype("float32") / 32768.0
++            win = max(1, int(8000 * hop))
++            count = len(pcm) // win
++            rms = np.sqrt(np.mean(pcm[: count * win].reshape(count, win) ** 2, axis=1)) if count else np.array([])
++            if rms.size == 0:
++                return {"ok": False, "error": "empty_audio"}
++            return {
++                "ok": True,
++                "hop": hop,
++                "windows": int(rms.size),
++                "silenceRatio": round(float((rms < 0.005).mean()), 4),
++                "mean": round(float(rms.mean()), 4),
++                "max": round(float(rms.max()), 4),
++                "startRms": round(float(rms[0]), 4),
++                "endRms": round(float(rms[-1]), 4),
++            }
++        except Exception:
++            # 无 numpy 时退回纯 Python
++            from array import array
++            pcm = array("h")
++            pcm.frombytes(raw[: len(raw) // 2 * 2])
++            win = max(1, int(8000 * hop))
++            vals = []
++            for i in range(0, len(pcm), win):
++                chunk = pcm[i:i + win]
++                if not chunk:
++                    continue
++                vals.append((sum(float(v) * float(v) for v in chunk) / len(chunk)) ** 0.5 / 32768.0)
++            if not vals:
++                return {"ok": False, "error": "empty_audio"}
++            return {
++                "ok": True, "hop": hop, "windows": len(vals),
++                "silenceRatio": round(sum(1 for v in vals if v < 0.005) / len(vals), 4),
++                "mean": round(sum(vals) / len(vals), 4),
++                "max": round(max(vals), 4),
++                "startRms": round(vals[0], 4),
++                "endRms": round(vals[-1], 4),
++            }
++    except Exception as exc:
++        return {"ok": False, "error": str(exc)[:300]}
++
++
++def _check_av(mapping: dict, video_path: str | Path | None,
++              source_path: str | Path | None = None) -> tuple[dict, list[dict]]:
++    issues: list[dict] = []
++    project = mapping.get("project") or {}
++    timeline_duration = _num(project.get("duration"), max(
++        (_num(s.get("timelineEnd")) for s in []), default=0.0))
++    if not timeline_duration:
++        timeline_duration = max((s["outputEnd"] for s in mapping["segments"]), default=0.0)
++    av: dict = {
++        "checked": False,
++        "video": str(video_path) if video_path else "",
++        "source": str(source_path) if source_path else "",
++        "metadata": {},
++        "segments": [],
++        "captions": [],
++        "v2": [],
++        "limitations": [],
++    }
++    if not video_path or not Path(video_path).exists():
++        av["limitations"].append("成片不存在，画面/声音维度标记 UNVERIFIED")
++        return av, issues
++    meta = _ffprobe(video_path)
++    av["metadata"] = meta
++    av["checked"] = bool(meta.get("ok"))
++    if not meta.get("ok"):
++        issues.append(_issue(
++            "av_probe_failed", "P2", "av",
++            "成片无法探测",
++            "ffprobe 失败：%s" % meta.get("error"),
++            evidence={"video": str(video_path), "error": meta.get("error")},
++            cause="成片损坏或 ffprobe 不可用",
++            confidence=0.9,
++            source="visual",
++        ))
++        return av, issues
++    if not meta.get("hasVideo"):
++        issues.append(_issue("av_probe_failed", "P1", "av", "成片没有视频流",
++                             "ffprobe 未发现视频流。", evidence=meta, source="visual", confidence=0.95))
++    if not meta.get("hasAudio"):
++        issues.append(_issue("av_audio_missing", "P1", "av", "成片没有音频流",
++                             "源素材/工程含音频，但成片未发现音频流。", evidence=meta,
++                             source="audio", confidence=0.95))
++    duration_diff = abs(_num(meta.get("duration")) - timeline_duration)
++    if timeline_duration and duration_diff > max(0.5, timeline_duration * 0.005):
++        issues.append(_issue(
++            "av_duration_mismatch", "P1", "av",
++            "成片时长与时间线不一致",
++            "成片 %.3fs，时间线 %.3fs，差 %.3fs。" % (_num(meta.get("duration")), timeline_duration, duration_diff),
++            evidence={"videoDuration": meta.get("duration"), "timelineDuration": timeline_duration},
++            cause="渲染/导出时间基准不一致",
++            confidence=0.9,
++            source="visual",
++        ))
++    if meta.get("hasAudio") and meta.get("audioDuration") and abs(_num(meta.get("audioDuration")) - _num(meta.get("duration"))) > 0.5:
++        issues.append(_issue(
++            "av_duration_mismatch", "P1", "av",
++            "音频与视频时长不一致",
++            "音频 %.3fs，视频 %.3fs。" % (_num(meta.get("audioDuration")), _num(meta.get("duration"))),
++            evidence={"audioDuration": meta.get("audioDuration"), "videoDuration": meta.get("duration")},
++            cause="音轨映射或导出截断",
++            confidence=0.85,
++            source="audio",
++        ))
++    for key, want in (("width", 1920), ("height", 1080)):
++        if meta.get(key) and project.get(key) and int(meta.get(key)) != int(project.get(key)):
++            issues.append(_issue(
++                "av_metadata_mismatch", "P1", "av",
++                "成片%s与工程设置不一致" % ("分辨率" if key == "width" else "高度"),
++                "成片 %s=%s，工程 %s=%s。" % (key, meta.get(key), key, project.get(key)),
++                evidence={"actual": meta.get(key), "project": project.get(key)},
++                source="visual", confidence=0.9,
++            ))
++    if meta.get("fps") and project.get("fps") and abs(_num(meta.get("fps")) - _num(project.get("fps"))) > 0.1:
++        issues.append(_issue(
++            "av_metadata_mismatch", "P2", "av",
++            "成片帧率与工程设置不一致",
++            "成片 %.3ffps，工程 %.3ffps。" % (_num(meta.get("fps")), _num(project.get("fps"))),
++            evidence={"actual": meta.get("fps"), "project": project.get("fps")},
++            source="visual", confidence=0.85,
++        ))
++
++    for seg in mapping["segments"]:
++        start = seg["outputStart"]
++        end = seg["outputEnd"]
++        duration = max(0.1, end - start)
++        first_t = start + min(0.2, duration * 0.1)
++        last_t = max(start, end - min(0.2, duration * 0.1))
++        first = _frame_stats(video_path, first_t)
++        last = _frame_stats(video_path, last_t)
++        audio = _audio_stats(video_path, start, duration) if meta.get("hasAudio") else {"ok": False, "error": "no_audio"}
++        av["segments"].append({
++            "segmentId": seg["segmentId"],
++            "outputStart": start,
++            "outputEnd": end,
++            "firstFrame": first,
++            "lastFrame": last,
++            "audio": audio,
++        })
++        for label, frame in (("首帧", first), ("末帧", last)):
++            if frame.get("ok") and _num(frame.get("mean")) < 8 and _num(frame.get("blackRatio")) > 0.9:
++                issues.append(_issue(
++                    "av_black_frame", "P2", "av",
++                    "片段%s接近全黑" % label,
++                    "片段 %s 的%s（t=%.2fs）平均亮度 %.1f，黑像素占比 %.0f%%。"
++                    % (seg["segmentId"], label, first_t if label == "首帧" else last_t,
++                       _num(frame.get("mean")), _num(frame.get("blackRatio")) * 100),
++                    evidence={"segment": seg["segmentId"], "frame": frame},
++                    cause="片段边界落在黑场/黑帧补齐区",
++                    confidence=0.75,
++                    source="visual",
++                    event_ids=[seg["sourceEventId"]],
++                    source_range=(seg["sourceStart"], seg["sourceEnd"]),
++                    output_range=(seg["outputStart"], seg["outputEnd"]),
++                ))
++
++    # 花字：T1 必须落在某个 V1 片段内
++    for cap in (project.get("clips") or []):
++        if str(cap.get("track")) != "T1":
++            continue
++        start = _num(cap.get("start"))
++        end = start + _clip_duration(cap)
++        hosts = [s for s in mapping["segments"]
++                 if s["outputStart"] - 0.05 <= start < s["outputEnd"] - 0.01]
++        host = max(hosts, key=lambda s: s["outputStart"]) if hosts else None
++        ok = bool(host and end <= host["outputEnd"] + 0.1 and str(cap.get("text") or "").strip())
++        av["captions"].append({
++            "clipId": cap.get("id"), "start": _round(start), "end": _round(end),
++            "text": _short(cap.get("text"), 80), "host": host["segmentId"] if host else "",
++            "ok": ok,
++        })
++        if not ok:
++            issues.append(_issue(
++                "av_caption_outside", "P3", "av",
++                "花字超出片段边界或为空",
++                "花字 %s（%s）没有完整落在 V1 片段内。" % (cap.get("id"), _short(cap.get("text"), 40)),
++                evidence={"clipId": cap.get("id"), "start": start, "end": end,
++                          "host": host["segmentId"] if host else ""},
++                cause="花字时间与片段边界未对齐",
++                confidence=0.8,
++                source="visual",
++            ))
++
++    # 推拉层：V2 必须能找到同源 V1
++    for layer in (project.get("clips") or []):
++        if str(layer.get("track")) != "V2":
++            continue
++        match = [
++            s for s in mapping["segments"]
++            if abs(s["outputStart"] - _num(layer.get("start"))) < 0.2
++            and abs(s["sourceStart"] - _num(layer.get("srcStart"))) < 0.2
++            and abs(s["sourceEnd"] - _num(layer.get("srcEnd"))) < 0.2
++        ]
++        av["v2"].append({
++            "clipId": layer.get("id"), "eventId": layer.get("eventId"),
++            "start": _round(layer.get("start")), "matched": bool(match),
++            "segment": match[0]["segmentId"] if match else "",
++        })
++        if not match:
++            issues.append(_issue(
++                "av_v2_unmatched", "P2", "av",
++                "推拉层找不到对应 V1 片段",
++                "V2 片段 %s（事件 %s）与任何 V1 的源区间/时间不一致。"
++                % (layer.get("id"), layer.get("eventId")),
++                evidence={"clipId": layer.get("id"), "eventId": layer.get("eventId"),
++                          "src": [layer.get("srcStart"), layer.get("srcEnd")]},
++                cause="推拉层生成时源区间/时间未对齐",
++                confidence=0.8,
++                source="visual",
++            ))
++
++    if not meta.get("hasAudio"):
++        av["limitations"].append("成片无音轨，声音质量未验证")
++    if not any(x.get("ok") for x in av["segments"] for x in (x.get("firstFrame"), x.get("lastFrame"))):
++        av["limitations"].append("抽帧失败，画面质量未验证")
++    return av, issues
++
++
++# ------------------------------------------------------------------ 人工复核队列
++def build_review_queue(issues: list[dict], mapping: dict, av: dict,
++                       max_items: int = 24) -> list[dict]:
++    events = mapping["events"]
++    utterances = mapping["utterances"]
++    rows: list[dict] = []
++    used: set[str] = set()
++    for issue in issues:
++        if issue["level"] not in ("P0", "P1", "P2"):
++            continue
++        key = issue["issueId"]
++        if key in used:
++            continue
++        used.add(key)
++        src_range = (issue.get("sourceStart"), issue.get("sourceEnd"))
++        out_range = (issue.get("outputStart"), issue.get("outputEnd"))
++        context = {"before": "", "after": ""}
++        if src_range[0] is not None and src_range[1] is not None:
++            context = _context_text(utterances, src_range[0], src_range[1])
++        rows.append({
++            "reviewId": "R%03d" % (len(rows) + 1),
++            "issueId": issue["issueId"],
++            "level": issue["level"],
++            "dimension": issue["dimension"],
++            "title": issue["title"],
++            "systemJudgment": issue["description"],
++            "whyReview": issue["cause"],
++            "question": "请确认：%s 是否确实影响观看？" % issue["title"],
++            "sourceEventIds": issue["eventIds"],
++            "sourceStart": src_range[0],
++            "sourceEnd": src_range[1],
++            "outputStart": out_range[0],
++            "outputEnd": out_range[1],
++            "contextBefore": context.get("before", ""),
++            "contextAfter": context.get("after", ""),
++            "confidence": issue["confidence"],
++            "status": issue["status"],
++            "playback": {
++                "source": {"path": mapping.get("sourcePath", ""),
++                           "t": src_range[0]},
++                "output": {"path": av.get("video", ""), "t": out_range[0]},
++            },
++        })
++        if len(rows) >= max_items:
++            break
++    return rows
++
++
++def build_fix_map(issues: list[dict]) -> list[dict]:
++    grouped: dict[str, dict] = {}
++    for issue in issues:
++        code = issue["code"]
++        item = grouped.setdefault(code, {
++            "code": code,
++            "dimension": issue["dimension"],
++            "dimensionCn": issue["dimensionCn"],
++            "direction": issue["fixDirection"],
++            "count": 0,
++            "levels": {},
++            "examples": [],
++        })
++        item["count"] += 1
++        item["levels"][issue["level"]] = item["levels"].get(issue["level"], 0) + 1
++        if len(item["examples"]) < 5:
++            item["examples"].append({
++                "issueId": issue["issueId"], "level": issue["level"],
++                "eventIds": issue["eventIds"], "title": issue["title"],
++            })
++    out = list(grouped.values())
++    out.sort(key=lambda x: (
++        min(SEVERITY_RANK.get(k, 9) for k in x["levels"]),
++        -x["count"], x["code"],
++    ))
++    return out
++
++
++# ------------------------------------------------------------------ 汇总
++def _dimension_status(issues: list[dict], dimension: str) -> str:
++    levels = {x["level"] for x in issues if x["dimension"] == dimension}
++    if "P0" in levels or "P1" in levels:
++        return "PARTIAL"
++    if "P2" in levels or "P3" in levels:
++        return "PARTIAL"
++    return "PASS"
++
++
++def _summary(issues: list[dict], mapping: dict, av: dict) -> dict:
++    counts = {level: sum(1 for x in issues if x["level"] == level) for level in SEVERITIES}
++    by_dimension = {
++        dim: {
++            "issues": sum(1 for x in issues if x["dimension"] == dim),
++            "levels": {level: sum(1 for x in issues if x["dimension"] == dim and x["level"] == level)
++                       for level in SEVERITIES},
++            "status": ("PARTIAL" if dim == "av" and not av.get("checked")
++                       else _dimension_status(issues, dim)),
++        }
++        for dim in DIMENSIONS
++    }
++    return {
++        "counts": counts,
++        "total": len(issues),
++        "byDimension": by_dimension,
++        "mapping": mapping["stats"],
++        "av": {
++            "checked": av.get("checked"),
++            "duration": (av.get("metadata") or {}).get("duration"),
++            "width": (av.get("metadata") or {}).get("width"),
++            "height": (av.get("metadata") or {}).get("height"),
++            "fps": (av.get("metadata") or {}).get("fps"),
++            "hasAudio": (av.get("metadata") or {}).get("hasAudio"),
++            "segmentsChecked": len(av.get("segments") or []),
++            "captions": len(av.get("captions") or []),
++            "v2Layers": len(av.get("v2") or []),
++        },
++    }
++
++
++def audit(
++    plan_path: str | Path,
++    decision_path: str | Path,
++    project_path: str | Path | None = None,
++    understanding_path: str | Path | None = None,
++    video_path: str | Path | None = None,
++    source_path: str | Path | None = None,
++    *,
++    options: dict | None = None,
++) -> dict:
++    options = dict(options or {})
++    inputs = load_inputs(plan_path, decision_path, project_path, understanding_path)
++    plan, decision, understanding, project = (
++        inputs["plan"], inputs["decision"], inputs["understanding"], inputs["project"]
++    )
++    mapping = build_mapping(plan, decision, understanding, project)
++    mapping["threads"] = understanding.get("threads") or []
++
++    issues: list[dict] = []
++    issues += _check_narrative(mapping)
++    issues += _check_humor_conflict(mapping)
++    issues += _check_deletion(mapping, plan, decision)
++    av, av_issues = _check_av(mapping, video_path, source_path)
++    issues += av_issues
++    issues += _check_pacing(mapping, av)
++    issues = _dedupe_issues(issues)
++    p1_events = {
++        eid for issue in issues if issue["level"] == "P1"
++        for eid in (issue.get("eventIds") or [])
++    }
++    issues = [
++        issue for issue in issues
++        if not (
++            issue["code"] in ("importance_high_value_deleted", "deletion_replacement_missing")
++            and issue["level"] == "P2"
++            and set(issue.get("eventIds") or []) & p1_events
++        )
++    ]
++    for idx, issue in enumerate(issues, 1):
++        issue["issueId"] = "Q%03d" % idx
++
++    review = build_review_queue(issues, mapping, av, int(options.get("maxReview") or 24))
++    fix_map = build_fix_map(issues)
++    summary = _summary(issues, mapping, av)
++    input_hashes = {}
++    for name, path in inputs["paths"].items():
++        if path and Path(path).exists():
++            input_hashes[name] = {"path": path, "sha256": _sha256_file(path)}
++        elif path:
++            input_hashes[name] = {"path": path, "sha256": "", "missing": True}
++    if video_path and Path(video_path).exists():
++        input_hashes["video"] = {"path": str(Path(video_path).resolve()),
++                                 "sha256": _sha256_file(video_path)}
++    if source_path and Path(source_path).exists():
++        input_hashes["source"] = {"path": str(Path(source_path).resolve()),
++                                  "sha256": _sha256_file(source_path)}
++    result_core = {
++        "version": AUDIT_VERSION,
++        "summary": summary,
++        "issues": issues,
++        "mappingStats": mapping["stats"],
++        "fixMap": fix_map,
++    }
++    result_fingerprint = _fingerprint(result_core)
++    snapshot = {
++        "schema": "refcut.quality-audit.snapshot/1",
++        "version": AUDIT_VERSION,
++        "inputs": input_hashes,
++        "options": options,
++        "mappingStats": mapping["stats"],
++        "resultFingerprint": result_fingerprint,
++    }
++    return {
++        "schema": "refcut.quality-audit/1",
++        "version": AUDIT_VERSION,
++        "inputs": input_hashes,
++        "options": options,
++        "mapping": mapping,
++        "issues": issues,
++        "summary": summary,
++        "review": review,
++        "fixMap": fix_map,
++        "av": av,
++        "snapshot": snapshot,
++        "resultFingerprint": result_fingerprint,
++        "modelCalls": 0,
++        "semanticEngine": "event-evidence-rules",
++    }
++
++
++def replay(snapshot_path: str | Path) -> dict:
++    snapshot = _read_json(snapshot_path)
++    inputs = snapshot.get("inputs") or {}
++    opts = snapshot.get("options") or {}
++    paths = {k: (v or {}).get("path") for k, v in inputs.items()}
++    for key in ("plan", "decision"):
++        if not paths.get(key):
++            raise ValueError("snapshot missing %s path" % key)
++    for key, meta in inputs.items():
++        path = (meta or {}).get("path")
++        if path and Path(path).exists() and meta.get("sha256"):
++            actual = _sha256_file(path)
++            if actual != meta["sha256"]:
++                return {
++                    "ok": False,
++                    "reason": "input_changed",
++                    "file": key,
++                    "expected": meta["sha256"],
++                    "actual": actual,
++                }
++    result = audit(
++        paths["plan"], paths["decision"],
++        project_path=paths.get("project"),
++        understanding_path=paths.get("understanding"),
++        video_path=paths.get("video"),
++        source_path=paths.get("source"),
++        options=opts,
++    )
++    ok = result["resultFingerprint"] == snapshot.get("resultFingerprint")
++    return {
++        "ok": ok,
++        "expected": snapshot.get("resultFingerprint"),
++        "actual": result["resultFingerprint"],
++        "summary": result["summary"],
++        "issues": len(result["issues"]),
++    }
++
++
++# ------------------------------------------------------------------ 报告
++def _fmt_range(start, end) -> str:
++    if start is None or end is None:
++        return "—"
++    return "%.2f–%.2fs" % (_num(start), _num(end))
++
++
++def write_report(result: dict, path: str | Path, title: str = "剪辑质量审计") -> str:
++    path = Path(path)
++    path.parent.mkdir(parents=True, exist_ok=True)
++    s = result["summary"]
++    lines = [
++        "# %s" % title,
++        "",
++        "- 审计版本：`%s`" % result["version"],
++        "- 结果指纹：`%s`" % result["resultFingerprint"],
++        "- 模型调用：%d（本轮语义判断来自已有事件字段，未新增模型调用）" % result["modelCalls"],
++        "- 语义引擎：`%s`" % result["semanticEngine"],
++        "",
++        "## 一、总体结论",
++        "",
++        "| 维度 | P0 | P1 | P2 | P3 | 状态 |",
++        "| --- | ---: | ---: | ---: | ---: | --- |",
++    ]
++    for dim in DIMENSIONS:
++        d = s["byDimension"][dim]
++        lines.append("| %s | %d | %d | %d | %d | %s |" % (
++            DIMENSION_CN[dim],
++            d["levels"]["P0"], d["levels"]["P1"], d["levels"]["P2"], d["levels"]["P3"],
++            d["status"],
++        ))
++    lines += [
++        "",
++        "- 问题总数：%d（P0=%d / P1=%d / P2=%d / P3=%d）" % (
++            s["total"], s["counts"]["P0"], s["counts"]["P1"], s["counts"]["P2"], s["counts"]["P3"]),
++        "- 映射：%d 个片段，%d 个 V1，%d 个删除单元；mappingOk=%s，roundTripOk=%s" % (
++            s["mapping"]["segments"], s["mapping"]["v1Clips"], s["mapping"]["cutUnits"],
++            s["mapping"]["mappingOk"], s["mapping"]["roundTripOk"]),
++        "- 成片：%s×%s @ %sfps，%ss；抽检 %d 段，花字 %d 条，推拉 %d 层" % (
++            s["av"]["width"], s["av"]["height"], s["av"]["fps"], s["av"]["duration"],
++            s["av"]["segmentsChecked"], s["av"]["captions"], s["av"]["v2Layers"]),
++        "",
++        "## 二、问题清单",
++        "",
++    ]
++    if not result["issues"]:
++        lines.append("本轮没有自动发现问题。没有发现问题不等于观看质量优秀，仍需人工评审。")
++    for issue in result["issues"]:
++        lines += [
++            "### %s [%s] %s" % (issue["issueId"], issue["level"], issue["title"]),
++            "",
++            "- 维度：%s" % issue["dimensionCn"],
++            "- 原素材：%s；成片：%s" % (
++                _fmt_range(issue.get("sourceStart"), issue.get("sourceEnd")),
++                _fmt_range(issue.get("outputStart"), issue.get("outputEnd"))),
++            "- 事件：%s；单元：%s" % (
++                ", ".join(issue["eventIds"]) or "—", ", ".join(issue["unitIds"]) or "—"),
++            "- 描述：%s" % issue["description"],
++            "- 原因：%s" % issue["cause"],
++            "- 修复方向：%s" % issue["fixSuggestion"],
++            "- 置信度：%.2f；状态：%s；来源：%s" % (
++                issue["confidence"], issue["status"], issue["source"]),
++            "",
++        ]
++    lines += ["## 三、人工重点观看清单", ""]
++    if result["review"]:
++        lines += [
++            "| 编号 | 等级 | 问题 | 原素材位置 | 成片位置 | 需要确认 |",
++            "| --- | --- | --- | --- | --- | --- |",
++        ]
++        for row in result["review"]:
++            lines.append("| %s | %s | %s | %s | %s | %s |" % (
++                row["reviewId"], row["level"], row["title"],
++                _fmt_range(row.get("sourceStart"), row.get("sourceEnd")),
++                _fmt_range(row.get("outputStart"), row.get("outputEnd")),
++                row["question"],
++            ))
++        lines += ["", "配套播放页：`review.html`（可直接跳转原素材/成片时间）。", ""]
++    else:
++        lines += ["本轮没有需要人工重点观看的条目。", ""]
++    lines += ["## 四、问题到修复方向的映射", "",
++              "| 代码 | 维度 | 次数 | 方向 |", "| --- | --- | ---: | --- |"]
++    for item in result["fixMap"]:
++        lines.append("| `%s` | %s | %d | %s |" % (
++            item["code"], item["dimensionCn"], item["count"], item["direction"]))
++    lines += [
++        "",
++        "## 五、限制与未验证项",
++        "",
++    ]
++    limits = list((result.get("av") or {}).get("limitations") or [])
++    if not result["av"].get("checked"):
++        limits.append("成片未探测，画面/声音维度为 UNVERIFIED")
++    if not result["mapping"]["stats"].get("mappingOk"):
++        limits.append("原素材与成片映射不完整")
++    if not limits:
++        limits.append("无")
++    lines += ["- " + x for x in limits]
++    lines += [
++        "",
++        "> 本报告只给出证据支持的问题和修复方向，不自动修改剪辑规则。"
++        "工程链路通过不等于观看质量通过；主观质量仍需人工评审。",
++        "",
++    ]
++    path.write_text("\n".join(lines), encoding="utf-8")
++    return str(path)
++
++
++def write_review_html(result: dict, path: str | Path, title: str = "人工重点观看清单") -> str:
++    path = Path(path)
++    path.parent.mkdir(parents=True, exist_ok=True)
++    source_path = ((result.get("av") or {}).get("source") or "")
++    video_path = ((result.get("av") or {}).get("video") or "")
++    rows = result.get("review") or []
++    html = [
++        "<!doctype html><meta charset='utf-8'><title>%s</title>" % title,
++        "<style>body{font-family:system-ui,'Microsoft YaHei',sans-serif;margin:24px;background:#111;color:#eee}"
++        "table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #333;padding:8px;vertical-align:top}"
++        "button{background:#2d7;border:0;padding:6px 10px;border-radius:4px;cursor:pointer;margin:2px}"
++        "video{width:48%;background:#000;margin:8px 1%}.muted{color:#999;font-size:12px}"
++        "tr:hover{background:#1b1b1b}</style>",
++        "<h1>%s</h1>" % title,
++        "<p class='muted'>点击“看原素材/看成片”跳转对应时间。审计结果只读，不改工程。</p>",
++        "<video id='vsrc' controls src='%s'></video>" % Path(source_path).as_uri() if source_path and Path(source_path).exists() else "<p class='muted'>原素材未提供</p>",
++        "<video id='vout' controls src='%s'></video>" % Path(video_path).as_uri() if video_path and Path(video_path).exists() else "<p class='muted'>成片未提供</p>",
++        "<table><tr><th>编号</th><th>等级</th><th>问题</th><th>位置</th><th>系统判断</th><th>需要确认</th><th>播放</th></tr>",
++    ]
++    for row in rows:
++        st = row.get("sourceStart")
++        ot = row.get("outputStart")
++        html.append(
++            "<tr><td>%s</td><td>%s</td><td>%s</td><td>原 %s<br>成 %s</td><td>%s</td><td>%s</td>"
++            "<td><button onclick=\"seek('vsrc',%s)\">看原素材</button>"
++            "<button onclick=\"seek('vout',%s)\">看成片</button></td></tr>" % (
++                row["reviewId"], row["level"], row["title"],
++                _fmt_range(row.get("sourceStart"), row.get("sourceEnd")),
++                _fmt_range(row.get("outputStart"), row.get("outputEnd")),
++                row["systemJudgment"], row["question"],
++                "null" if st is None else st, "null" if ot is None else ot,
++            )
++        )
++    html += [
++        "</table>",
++        "<script>function seek(id,t){if(t===null)return;var v=document.getElementById(id);if(!v)return;"
++        "v.currentTime=Math.max(0,t);v.play();}</script>",
++    ]
++    path.write_text("\n".join(html), encoding="utf-8")
++    return str(path)
++
++
++# ------------------------------------------------------------------ CLI
++def main(argv: list[str] | None = None) -> int:
++    parser = argparse.ArgumentParser(description="RefCut 剪辑质量审计")
++    parser.add_argument("--plan", required=False)
++    parser.add_argument("--decision", required=False)
++    parser.add_argument("--project")
++    parser.add_argument("--understanding")
++    parser.add_argument("--video")
++    parser.add_argument("--source")
++    parser.add_argument("--outdir", required=False)
++    parser.add_argument("--replay")
++    args = parser.parse_args(argv)
++    if args.replay:
++        out = replay(args.replay)
++        print(json.dumps(out, ensure_ascii=False, indent=2))
++        return 0 if out.get("ok") else 1
++    if not args.plan or not args.decision or not args.outdir:
++        parser.error("--plan/--decision/--outdir are required unless --replay")
++    result = audit(args.plan, args.decision, args.project, args.understanding,
++                   args.video, args.source)
++    outdir = Path(args.outdir)
++    outdir.mkdir(parents=True, exist_ok=True)
++    (outdir / "audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
++    (outdir / "snapshot.json").write_text(json.dumps(result["snapshot"], ensure_ascii=False, indent=2), encoding="utf-8")
++    write_report(result, outdir / "report.md")
++    write_review_html(result, outdir / "review.html")
++    print(json.dumps({
++        "ok": True,
++        "fingerprint": result["resultFingerprint"],
++        "issues": result["summary"]["counts"],
++        "total": result["summary"]["total"],
++        "outdir": str(outdir),
++    }, ensure_ascii=False, indent=2))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git "a/docs/\347\254\254109\350\275\256-\350\207\252\344\270\273\345\211\252\350\276\221\350\264\250\351\207\217\345\256\241\350\256\241\347\263\273\347\273\237.md" "b/docs/\347\254\254109\350\275\256-\350\207\252\344\270\273\345\211\252\350\276\221\350\264\250\351\207\217\345\256\241\350\256\241\347\263\273\347\273\237.md"
+new file mode 100644
+index 0000000..d86daca
+--- /dev/null
++++ "b/docs/\347\254\254109\350\275\256-\350\207\252\344\270\273\345\211\252\350\276\221\350\264\250\351\207\217\345\256\241\350\256\241\347\263\273\347\273\237.md"
+@@ -0,0 +1,677 @@
++# 第109轮：自主剪辑质量审计系统落地
++
++> 基线：`master` · `49e9616`（第108轮已推送）
++> 本轮性质：只读审计能力建设 + 真实成片验收，不改剪辑决策、不改渲染、不改 UI。
++> 结论口径：工程链路、自动审计、主观观看质量分开报告，不互相替代。
++
++---
++
++## 0. 结论（先给三态）
++
++| 验收项 | 结论 | 依据 |
++| --- | --- | --- |
++| 审计引擎 | **PASS** | 对 4min / 60min 真实成片完整运行，输出问题、证据、原因、修复方向；快照重放指纹一致 |
++| 原片与成片双向映射 | **PASS** | 4min：4/4 段、4/4 V1；60min：16/16 段、16/16 V1；`mappingOk=true`、`roundTripOk=true` |
++| 叙事完整性 | **PARTIAL** | 4min 1 个 P2；60min 4 个 P2（缺回应、截断、源区间重叠、线索未收束） |
++| 笑点与冲突 | **PARTIAL** | 4min 2 个 P1；60min 17 个问题（7 P1 / 10 P2） |
++| 剪辑节奏 | **PARTIAL** | 4min 2 个 P2；60min 1 个 P2 + 1 个 P3 |
++| 删减合理性 | **PARTIAL** | 4min 1 个 P3；60min 1 个 P2 + 1 个 P3（P1 的 take 代表失效归入笑点与冲突维度） |
++| 画面与声音 | **PASS（自动检查）** | 4min / 60min 均 1080p、音轨正常、花字与推拉层全部匹配；主观质量仍为 `HUMAN_REVIEW_PENDING` |
++| 人工评审 | **PENDING** | 已生成 5 + 23 条重点观看清单，尚未人工确认 |
++
++本轮没有发现 P0。31 个自动问题中，P1=9、P2=19、P3=3。
++这些是“有证据的待复核问题”，不是“已定罪”的剪辑错误；P1 尤其需要人工观看确认。
++
++---
++
++## 1. 本轮实际完成了什么
++
++1. 新增独立审计模块 `app/core/quality_audit.py`（1760 行）：
++   - 原素材事件 ↔ 成片片段 ↔ 删除单元的双向映射；
++   - 叙事完整性、笑点与冲突、剪辑节奏、删减合理性、画面与声音五维检查；
++   - P0–P3 分级、置信度、证据、原因、修复方向；
++   - 人工重点观看队列与可跳转播放页；
++   - 审计快照、输入 SHA256、结果指纹与离线重放。
++2. 新增只读运行入口 `scripts/round109/run_audit.py`（81 行）：
++   - 读取既有 plan / decision / project / understanding / 成片；
++   - 输出 `audit.json / snapshot.json / mapping.json / report.md / review.html / summary.json / replay.json`；
++   - 运行后自动做一次快照重放校验。
++3. 新增测试 `scripts/round109/test_round109.py`（512 行，34 项检查）：
++   - 映射、五维判定、P0–P3、重放篡改、真实 ffmpeg 小素材的 AV 检查、缺失输入降级。
++4. 新增历史回归脚本 `scripts/round109/run_regression.ps1`。
++5. 对第107轮决策快照 + 第108轮真实导出成片执行了两份正式审计：
++   - `docs/verification/round109/audit-4min/`
++   - `docs/verification/round109/audit-60min/`
++6. 未修改 `render.py`、`decide.py`、`cleanup.py`、`take_groups.py`、`cut_contract.py`、
++   Web UI、Agent Runtime、工程格式；未重新调用模型、未重新生成方案、未重新导出。
++
++### 能力状态
++
++| 能力 | 状态 |
++| --- | --- |
++| 五维规则审计 | 已完成 |
++| 双向映射与删除归因 | 已完成 |
++| 快照 / 离线重放 | 已完成 |
++| 人工重点观看队列 | 已完成（待人工执行） |
++| 独立 AI 语义复审 | 未做（本轮明确复用已有事件语义，不新增模型调用） |
++| 人物反应镜头 / 音画对应 / BGM 干扰 | 未验证 |
++| 人工观看确认 | 未完成（PENDING） |
++
++---
++
++## 2. 开发前检查
++
++- 分支：`master`
++- HEAD：`49e96163734af490b44b95208de102fa6a38e93a`
++- 工作区：开始前干净；本轮只新增文件。
++- 第108轮基线：398/398 测试通过，4min / 60min 真实导出 PASS，
++  观看质量为 `HUMAN_REVIEW_PENDING`。
++- 本轮使用的 4min / 60min 方案、决策、工程、成片均来自第105 / 107 / 108 轮既有产物，
++  没有重新生成。
++
++---
++
++## 3. 现有剪辑质量能力审计
++
++### 3.1 已经存在、本轮直接复用的能力
++
++| 能力 | 位置 | 本轮用法 |
++| --- | --- | --- |
++| 事件结构：时间、类型、叙事角色、人物、线索 | `app/core/understanding.py` | 审计的事件主键、源时间、`arcRole`、`thread` |
++| 多维价值：`humor / conflict / narrative / info / completeness / contextDependency` | `understanding.py` 的 `evaluate_event` / `apply_event_values` | 笑点、冲突、重要度删除判断 |
++| 事件关系：`parentEventId / relatedEventIds / groupId` | `understanding.py` 事件合并阶段 | 回应顺序、上下文缺失、问答完整性 |
++| 候选单元、快照、选择集合 | `app/core/decide.py` 的 `_units` / `_snap` / `decision_snapshot` | 删除单元与保留单元的权威来源 |
++| 删除记录：`plan.cut`、`coverageAudit.rows`、`decision.selection.notChosen` | `decide.py` 的 `_cut_rows` / `_coverage_audit` / `_decision_record` | 删除分类、原因、替代单元 |
++| 契约与漏答补齐 | `decide.py` 的 `_llm_pick` / `_final_validate` / `cut_contract.py` | `violations / uncoveredCount / model_omitted` 检查 |
++| 预算与前置 | `decide.py` 的 `_fit_budget` / `_compress_context` / `_ensure_antecedents` | 预算删除、前置缺失检查 |
++| take 组 | `app/core/take_groups.py` | 重复删除代表是否保留 |
++| 九阶段清理 | `app/core/cleanup.py` | 删除原因分类的补充证据 |
++| 工程时间线 | `.refcut` 的 `clips` / `tracks` / `duration` | V1 成片时间、T1 花字、V2 推拉层 |
++| ASR 句子时间戳 | understanding 的 `utterances` | 原素材上下文摘录 |
++| ffmpeg / ffprobe | `engine.py` | 成片元数据、抽帧、音频 RMS |
++
++### 3.2 只有数据、没有进入质量验收的
++
++1. `value.humor / conflict / narrative / importance` 参与了决策打分，
++   但没有在“删除之后”检查高价值内容是否被误删。
++2. `parentEventId / relatedEventIds` 参与了决策的前置补齐，
++   但没有在最终成片里校验“回应是否晚于铺垫”“笑点是否有反应”。
++3. `coverageAudit` 记录了每个候选的保留/删除原因，
++   但没有被汇总成可读的质量问题。
++4. `project` 中 T1 / V2 与 V1 的对应关系没有自动交叉校验。
++5. 逐字时间戳、说话人、画面信息存在，但没有统一的“成片质量”消费方。
++
++### 3.3 可以直接从现有素材推导的
++
++- 源事件 → 成片片段：`plan.segments` + `project.clips(V1)`。
++- 成片片段 → 源事件：同一对字段反向索引。
++- 删除单元 → 事件 / 原因 / 分类：`plan.cut` + `coverageAudit.rows` + `decision.notChosen`。
++- 原素材上下文：`understanding.utterances`。
++- 成片技术质量：`ffprobe` + 首末帧抽样 + 音频 RMS。
++- 花字 / 推拉层一致性：`project.clips` 的 T1 / V2 与 V1 时间、源区间比对。
++
++### 3.4 本轮确实缺失、需要补的
++
++- 统一的“原素材 ↔ 成片 ↔ 删除”索引和往返校验；
++- 五维问题模型（等级、证据、原因、修复方向、置信度、来源）；
++- 人工重点观看队列和可跳转播放页；
++- 审计快照、输入哈希、结果指纹和离线重放；
++- 从问题代码到剪辑改进方向的映射。
++
++本轮只补这些，不重写已有理解、决策、清理、时间线和渲染。
++
++---
++
++## 4. 审计引擎设计
++
++### 4.1 输入与输出
++
++输入（全部只读）：
++
++```text
++plan.json         第107轮方案（segments / cut / contract / coverage / coverageAudit）
++decision.json     第107轮决策（候选快照 / chosen / notChosen / understanding.path）
++project.refcut    第108轮工程（V1 / T1 / V2 / fps / 分辨率 / duration）
++understanding     第101轮理解（events / utterances / threads）
++成片 mp4          第108轮真实导出
++原素材 mp4        仅用于人工复核定位，不重新分析
++```
++
++输出：
++
++```text
++audit.json      完整问题、映射、AV 证据、快照
++snapshot.json   输入 SHA256 + 参数 + 结果指纹
++mapping.json    双向索引与统计
++report.md       人读报告
++review.html     双播放器人工复核页
++summary.json    机读汇总
++replay.json     快照重放校验
++```
++
++### 4.2 双向映射
++
++时间单位统一为秒，与现有 `plan` / `project` 完全一致，不另建时间体系。
++
++- `sourceStart / sourceEnd` 来自 `plan.segments`；
++- `outputStart` 来自 `project.clips(V1).start`；
++- `outputEnd = outputStart + (srcEnd - srcStart) / speed`；
++- 不用片段排序推算时间，不用帧号另算一套；
++- `bySourceEvent`：事件 → 成片片段或删除单元；
++- `byOutput`：V1 clipId → 片段；
++- `byUnit`：候选 unitId → 片段；
++- `roundTripOk` 同时校验两个方向都能命中。
++
++### 4.3 五个维度与判定要点
++
++| 维度 | 主要规则 | 典型等级 |
++| --- | --- | --- |
++| 叙事完整性 | `requires` 前置缺失；回应先于铺垫；源区间重叠；事件覆盖 <70%；单方质疑无回应；线索有结果事件但未保留 | P0 / P2 |
++| 笑点与冲突 | 高 `humor` / `conflict` 事件被删；重复删除的代表未保留；保留的高价值事件缺关联上下文 | P1 / P2 |
++| 剪辑节奏 | 单段 >45s；单段 <6s；静音 ≥45%；相邻片段源间隔 >600s 且线索不同 | P2 / P3 |
++| 删减合理性 | 契约违规；未决定候选；理解覆盖不足；`model_omitted`；删除归属不一致；`budget_drop` 牺牲高价值 | P0–P3 |
++| 画面与声音 | 成片可探测；视频/音频流；时长与时间线；分辨率/帧率；首末帧黑帧；音轨静音比；花字越界；V2 失配 | P1–P3 |
++
++### 4.4 问题对象
++
++每个问题至少包含：
++
++```text
++issueId / level / dimension / code / title / description
++sourceStart / sourceEnd / outputStart / outputEnd
++eventIds / unitIds / evidence / cause / fixSuggestion / fixDirection
++confidence / source / status
++```
++
++`source` 区分：`rule`（程序规则）、`visual`（抽帧/工程）、`audio`（音频）。
++`status` 区分：`open`、`UNVERIFIED`。
++
++### 4.5 人工复核与修复映射
++
++- `build_review_queue`：只收 P0–P2，最多 24 条；每条带原片/成片时间、
++  前后文、系统判断、争议原因、需要确认的问题、`playback` 路径。
++- `build_fix_map`：按问题代码聚合次数、等级和修复方向。
++- 审计只给方向，不自动改规则。
++
++### 4.6 快照与重放
++
++- 快照记录 plan / decision / understanding / project / video / source 的 SHA256；
++- `replay(snapshot)` 先校验输入哈希，再重算问题与指纹；
++- 输入变化返回 `reason=input_changed`，不覆盖原结果；
++- 本轮两次独立运行的指纹完全一致。
++
++---
++
++## 5. 双向映射结果
++
++### 5.1 4 分钟素材
++
++| 指标 | 值 |
++| --- | ---: |
++| 成片片段 | 4 |
++| 已映射片段 | 4 |
++| V1 片段 | 4 |
++| 已映射 V1 | 4 |
++| T1 花字 | 3 |
++| V2 推拉层 | 1 |
++| 删除单元 | 3 |
++| 删除事件 | 3 |
++| 保留事件 | 4 |
++| 理解事件总数 | 15 |
++| mappingOk | true |
++| roundTripOk | true |
++
++### 5.2 60 分钟素材
++
++| 指标 | 值 |
++| --- | ---: |
++| 成片片段 | 16 |
++| 已映射片段 | 16 |
++| V1 片段 | 16 |
++| 已映射 V1 | 16 |
++| T1 花字 | 14 |
++| V2 推拉层 | 7 |
++| 删除单元 | 137 |
++| 删除事件 | 130 |
++| 保留事件 | 16 |
++| 理解事件总数 | 224 |
++| mappingOk | true |
++| roundTripOk | true |
++
++60 分钟 137 个删除单元来自 3 个分块、153 个候选；
++其中 109 个显式 cut、44 个 keep、3 个漏答后补齐、0 个最终漏答。
++删除单元数量大于事件数，是因为同一事件可能对应多个候选单元。
++
++---
++
++## 6. 五维审计结果
++
++### 6.1 4 分钟素材
++
++成片：1920×1080 @ 30fps，109.461s；方案目标 120s；音轨正常。
++
++| 维度 | P0 | P1 | P2 | P3 | 状态 |
++| --- | ---: | ---: | ---: | ---: | --- |
++| 叙事完整性 | 0 | 0 | 1 | 0 | PARTIAL |
++| 笑点与冲突 | 0 | 2 | 0 | 0 | PARTIAL |
++| 剪辑节奏 | 0 | 0 | 2 | 0 | PARTIAL |
++| 删减合理性 | 0 | 0 | 0 | 1 | PARTIAL |
++| 画面与声音 | 0 | 0 | 0 | 0 | PASS |
++
++**P1-1：高价值冲突被删除（e6/e9）**
++
++- 源时间：119.68–161.84s。
++- 事件：e6，`conflict=0.88`，摘要为双方围绕“是否剧本”的持续争论。
++- 删除分类：`context_only`。
++- 删除理由：认为核心冲突已被保留的 `u528931bc8f` 覆盖，此段为上下文补充。
++- 审计判断：冲突强度高，删除理由是否成立需要人工观看确认；
++  如果保留版本确实完整覆盖同一冲突，则这是合理去重，不是缺陷。
++- 置信度：0.80；状态：open。
++
++**P1-2：高价值笑点被删除（e11）**
++
++- 源时间：170.56–188.76s。
++- 事件：e11，`humor=0.92`，摘要为“改名因为狗都不去”的自嘲/调侃，并引起对方大笑。
++- 删除分类：`not_selected`。
++- 删除理由：偏离主线话题、重要性较低。
++- 审计判断：这是典型“主线相关性 vs 笑点价值”的取舍，需要人工判断
++  该笑点是否值得为它牺牲主线时长。
++- 置信度：0.80；状态：open。
++
++**P2：回应先于铺垫（e3/e2）**
++
++- e3 是 e2 的回应，但成片中 e3 在 25.08s 出现，e2 在 30.84s 出现。
++- 可能是冷开场设计，也可能造成理解断层；置信度 0.55，状态 `UNVERIFIED`。
++
++**P2：单段 46.16s（s3，e5）**
++
++- 成片 30.84–77.00s，原素材 50.00–96.16s。
++- 需要确认内部是否有可压缩停顿/重复表达；不是自动判错。
++
++**P2：单段 5.76s（s2，e3）**
++
++- 成片 25.08–30.84s。
++- 可能不足以建立铺垫或反应，需要与相邻片段一起看。
++
++**P3：删除归属不一致**
++
++- 2 个删除单元在 `plan.cut` 与 `decision.notChosen` 中对应不同 eventId：
++  `u4f423341d7`（e6/e9）、`ue903e0f501`（e12/e13）。
++- 影响删除原因归因，不影响成片内容；置信度 0.90。
++
++**画面与声音**
++
++- ffprobe：1920×1080、30fps、109.461s、H.264 + AAC。
++- 4/4 片段首末帧非黑；音频 RMS 正常；3/3 花字在片段内；1/1 V2 与 V1 匹配。
++- 未检查人物反应镜头、BGM 干扰、音量突变、说话人画面一致性。
++
++### 6.2 60 分钟素材
++
++成片：1920×1080 @ 50fps，323.14s；方案目标 300s；音轨正常。
++
++| 维度 | P0 | P1 | P2 | P3 | 状态 |
++| --- | ---: | ---: | ---: | ---: | --- |
++| 叙事完整性 | 0 | 0 | 4 | 0 | PARTIAL |
++| 笑点与冲突 | 0 | 7 | 10 | 0 | PARTIAL |
++| 剪辑节奏 | 0 | 0 | 1 | 1 | PARTIAL |
++| 删减合理性 | 0 | 0 | 1 | 1 | PARTIAL |
++| 画面与声音 | 0 | 0 | 0 | 0 | PASS |
++
++#### P1：5 个重复删除的代表版本也未保留
++
++这组问题最具体、最可验证：删除单元声称“保留代表”，但代表单元本身不在
++`selection.chosen` 中，导致整组内容全部丢失。
++
++| 问题 | 删除单元 | 事件 | 指向代表 | 源时间 | 删除分类 |
++| --- | --- | --- | --- | --- | --- |
++| Q001 | `u7c7ed2d0b4` | e16/e17 | `u24b89bdcf7` | 309.20–341.60s | duplicate |
++| Q002 | `u0c6383ac18` | e42 | `ucfd2f55c9f` | 751.68–780.80s | duplicate |
++| Q003 | `uad769761b1` | e173/e174 | `u1781264cec` | 2960.80–3003.80s | filler/替代 |
++| Q004 | `u8c3a372b70` | e187/e188 | `u1b6b04430c` | 3105.80–3130.80s | duplicate |
++| Q005 | `ub1af85c1f3` | e200 | `ub5e85e32ef` | 3327.80–3332.80s | duplicate |
++
++其中 Q004 的事件重要度 0.8528，Q001/Q002 的冲突分约 0.68–0.70，
++说明不是纯低价值内容。该问题与第107轮“预算保护”不同，属于
++**take 组代表选择与最终保留集合脱节**。
++
++#### P1：2 个高价值笑点被删除
++
++| 问题 | 事件 | humor | 源时间 | 删除分类与理由 |
++| --- | --- | ---: | --- | --- |
++| Q006 | e51 | 0.92 | 814.16–832.16s | `filler`：APP 名称调侃，与主线纠纷无关 |
++| Q007 | e107/e108 | 0.92 | 1874.40–1920.28s | `low_value`：寻找录屏的催促，过程性内容 |
++
++Q007 的摘要包含“像竞争对手偷拍后台剧本”的玩笑，属于有上下文的互动笑点；
++是否保留取决于主线取舍，需人工确认。
++
++#### P2：叙事完整性 4 项
++
++1. **单方质疑缺回应（e11，成片 49.96–78.40s）**：
++   事件为单方质疑，未关联到已保留的回应事件，摘要也没有明确回应词。
++2. **事件只保留一部分（e117）**：
++   原事件 2022.12–2029.613s，成片只覆盖 166.84–174.333s。
++3. **两个成片片段源区间重叠（e222/e219）**：
++   源区间 3539.80–3541.80s 重叠，成片 272.133–323.133s；
++   可能造成重复表达或前后倒置。
++4. **线索有始无终（e4/e6/e11/e33）**：
++   线索保留了 4 个事件，但结果事件 e33 未保留，成片 0–78.40s。
++
++#### P2：5 个替代片段未保留（非强代表）
++
++| 问题 | 事件 | 源时间 | 说明 |
++| --- | --- | --- | --- |
++| Q012 | e31 | 571.52–601.96s | 与代表部分重叠，代表未保留 |
++| Q013 | e34 | 625.52–670.40s | 强调“飞升打手”诉求，代表未保留 |
++| Q014 | e62 | 1044.56–1081.76s | 售后核实阶段的新叙事分支，代表未保留 |
++| Q015 | e164 | 2816.80–2841.80s | 同结果替代版本 |
++| Q016 | e164 | 2841.80–2855.80s | 同结果替代版本 |
++
++这些是 P2 而非 P1，因为删除理由只声称“部分重叠/替代”，
++没有明确承诺保留某个强代表。
++
++#### P2：5 个重要度 ≥0.75 的事件被删除
++
++| 事件 | 重要度 | 源时间 | 删除理由摘要 |
++| --- | ---: | --- | --- |
++| e38 | 0.7897 | 659.52–699.92s | 模型未选，非预算/重复 |
++| e48 | 0.7715 | 789.40–802.56s | “大将军”称呼调侃，趣味优先但预算紧 |
++| e83 | 0.7684 | 1434.96–1439.80s | 指令核实投诉时间，setup |
++| e153 | 0.7517 | 2610.80–2639.80s | 询问枪/争嘴，较平淡摩擦 |
++| e155/e156 | 0.7720 | 2641.80–2701.80s | 嘲讽“菜/备枪”，冲突但被更核心内容覆盖 |
++
++#### P2/P3：节奏与预算
++
++- **P2 单段 49.96s（e4，成片 0–49.96s）**：开场段偏长，需确认内部停顿。
++- **P3 话题硬跳（e50 → e114）**：源间隔 1144s，线索不同；
++  成片位置 139.76s，需确认转场是否可理解。
++- **P2 预算删除高价值（e203，3361.80–3378.80s）**：
++  预算超目标时被最小超额裁剪丢弃，价值分 0.55，属边界情况。
++
++#### P3：删除归属不一致
++
++31 个 eventId 涉及 2 个以上删除单元归属不一致，聚合为 1 条 P3。
++这是记账问题，不直接影响成片。
++
++**画面与声音**
++
++- ffprobe：1920×1080、50fps、323.14s、H.264 + AAC。
++- 16/16 片段首末帧非黑；音频 RMS 正常；14/14 花字在片段内；7/7 V2 与 V1 匹配。
++- 未检查人物反应镜头、BGM 干扰、音量突变、说话人画面一致性。
++
++---
++
++## 7. P0–P3 问题清单
++
++### 7.1 4 分钟（6 条）
++
++| ID | 等级 | 代码 | 事件 | 源时间 | 成片时间 |
++| --- | --- | --- | --- | --- | --- |
++| Q001 | P1 | conflict_high_value_deleted | e6/e9 | 119.68–161.84 | — |
++| Q002 | P1 | humor_high_value_deleted | e11 | 170.56–188.76 | — |
++| Q003 | P2 | narrative_relation_order | e3/e2 | 25.36–31.12 | 25.08–30.84 |
++| Q004 | P2 | pacing_segment_too_long | e5 | 50.00–96.16 | 30.84–77.00 |
++| Q005 | P2 | pacing_segment_too_short | e3 | 25.36–31.12 | 25.08–30.84 |
++| Q006 | P3 | deletion_attribution_mismatch | e6/e9/e12/e13 | 119.68–213.16 | — |
++
++### 7.2 60 分钟（25 条）
++
++| ID | 等级 | 代码 | 事件 | 源时间 | 成片时间 |
++| --- | --- | --- | --- | --- | --- |
++| Q001 | P1 | deletion_replacement_missing | e16/e17 | 309.20–341.60 | — |
++| Q002 | P1 | deletion_replacement_missing | e42 | 751.68–780.80 | — |
++| Q003 | P1 | deletion_replacement_missing | e173/e174 | 2960.80–3003.80 | — |
++| Q004 | P1 | deletion_replacement_missing | e187/e188 | 3105.80–3130.80 | — |
++| Q005 | P1 | deletion_replacement_missing | e200 | 3327.80–3332.80 | — |
++| Q006 | P1 | humor_high_value_deleted | e51 | 814.16–832.16 | — |
++| Q007 | P1 | humor_high_value_deleted | e107/e108 | 1874.40–1920.28 | — |
++| Q008 | P2 | narrative_dialogue_incomplete | e11 | 175.72–204.16 | 49.96–78.40 |
++| Q009 | P2 | narrative_event_truncated | e117 | 2022.12–2029.613 | 166.84–174.333 |
++| Q010 | P2 | narrative_source_overlap | e222/e219 | 3539.80–3541.80 | 272.133–323.133 |
++| Q011 | P2 | narrative_thread_unclosed | e4/e6/e11/e33 | 86.00–204.16 | 0.00–78.40 |
++| Q012 | P2 | deletion_replacement_missing | e31 | 571.52–601.96 | — |
++| Q013 | P2 | deletion_replacement_missing | e34 | 625.52–670.40 | — |
++| Q014 | P2 | deletion_replacement_missing | e62 | 1044.56–1081.76 | — |
++| Q015 | P2 | deletion_replacement_missing | e164 | 2816.80–2841.80 | — |
++| Q016 | P2 | deletion_replacement_missing | e164 | 2841.80–2855.80 | — |
++| Q017 | P2 | importance_high_value_deleted | e38 | 659.52–699.92 | — |
++| Q018 | P2 | importance_high_value_deleted | e48 | 789.40–802.56 | — |
++| Q019 | P2 | importance_high_value_deleted | e83 | 1434.96–1439.80 | — |
++| Q020 | P2 | importance_high_value_deleted | e153 | 2610.80–2639.80 | — |
++| Q021 | P2 | importance_high_value_deleted | e155/e156 | 2641.80–2701.80 | — |
++| Q022 | P2 | pacing_segment_too_long | e4 | 86.00–135.96 | 0.00–49.96 |
++| Q023 | P2 | budget_high_value_drop | e203 | 3361.80–3378.80 | — |
++| Q024 | P3 | pacing_topic_jump | e50/e114 | 810.80–1955.28 | 139.76 |
++| Q025 | P3 | deletion_attribution_mismatch | 31 个 eventId | 309.20–3490.80 | — |
++
++完整证据（每个问题的描述、原因、置信度、状态、原始证据）见：
++
++- `docs/verification/round109/audit-4min/audit.json`
++- `docs/verification/round109/audit-60min/audit.json`
++
++---
++
++## 8. 人工重点观看清单
++
++不需要逐条阅读字幕，也不需要重新标注整段视频。
++
++### 8.1 4 分钟（5 条）
++
++打开 `docs/verification/round109/audit-4min/review.html`，可直接跳转原片/成片。
++
++| 编号 | 等级 | 问题 | 原素材位置 | 成片位置 |
++| --- | --- | --- | --- | --- |
++| R001 | P1 | 高价值冲突被删除 | 119.68–161.84s | — |
++| R002 | P1 | 高价值笑点被删除 | 170.56–188.76s | — |
++| R003 | P2 | 回应先于铺垫 | 25.36–31.12s | 25.08–30.84s |
++| R004 | P2 | 单段偏长 46.16s | 50.00–96.16s | 30.84–77.00s |
++| R005 | P2 | 单段偏短 5.76s | 25.36–31.12s | 25.08–30.84s |
++
++### 8.2 60 分钟（23 条）
++
++打开 `docs/verification/round109/audit-60min/review.html`。
++
++优先看 7 条 P1：
++
++| 编号 | 问题 | 原素材位置 |
++| --- | --- | --- |
++| R001 | 重复删除代表未保留（e16/e17） | 309.20–341.60s |
++| R002 | 重复删除代表未保留（e42） | 751.68–780.80s |
++| R003 | 重复删除代表未保留（e173/e174） | 2960.80–3003.80s |
++| R004 | 重复删除代表未保留（e187/e188） | 3105.80–3130.80s |
++| R005 | 重复删除代表未保留（e200） | 3327.80–3332.80s |
++| R006 | 高价值笑点被删除（e51） | 814.16–832.16s |
++| R007 | 高价值笑点被删除（e107/e108） | 1874.40–1920.28s |
++
++其余 16 条 P2 覆盖：单方质疑缺回应、事件截断、源区间重叠、线索未收束、
++5 个替代片段未保留、5 个高重要度删除、开场段偏长、预算边界删除。
++
++每条记录都包含：
++
++- 原素材播放位置；
++- 成片播放位置（保留片段才有）；
++- 前后必要上下文；
++- 系统原始判断；
++- 争议原因；
++- 需要确认的问题。
++
++人工评审状态：**PENDING**。本轮没有代替人工给主观结论。
++
++---
++
++## 9. 问题到剪辑修复方向的映射
++
++本轮只建立“问题 → 方向”，不自动改规则。
++
++### 4 分钟
++
++| 代码 | 次数 | 方向 |
++| --- | ---: | --- |
++| `conflict_high_value_deleted` | 1 | 改善冲突价值保护，避免高 conflict 事件被误删 |
++| `humor_high_value_deleted` | 1 | 改善笑点价值保护，避免高 humor 事件被误删 |
++| `narrative_relation_order` | 1 | 改善事件关系排序，避免回应先于铺垫 |
++| `pacing_segment_too_long` | 1 | 改善事件级压缩与内部停顿处理 |
++| `pacing_segment_too_short` | 1 | 改善短片段上下文，避免孤立笑点/反应 |
++| `deletion_attribution_mismatch` | 1 | 修复删除单元与事件 ID 的归属一致性 |
++
++### 60 分钟
++
++| 代码 | 次数 | 方向 |
++| --- | ---: | --- |
++| `deletion_replacement_missing` | 10（5 P1 + 5 P2） | 改善 take 组代表版本保护：删除重复前必须确认代表已保留 |
++| `humor_high_value_deleted` | 2 | 改善笑点价值保护，避免高 humor 事件被误删 |
++| `importance_high_value_deleted` | 5 | 改善重要度与上下文联合判断，不只看单一分数 |
++| `budget_high_value_drop` | 1 | 改善预算优先级，先压缩上下文再牺牲高价值事件 |
++| `narrative_dialogue_incomplete` | 1 | 改善提问/回答、质疑/回应的成对保护 |
++| `narrative_event_truncated` | 1 | 改善事件级边界，避免截断关键表达 |
++| `narrative_source_overlap` | 1 | 改善跨片段源区间去重与顺序校验 |
++| `narrative_thread_unclosed` | 1 | 改善线索级收束，保留必要结果事件 |
++| `pacing_segment_too_long` | 1 | 改善事件级压缩与内部停顿处理 |
++| `deletion_attribution_mismatch` | 1 | 修复删除单元与事件 ID 的归属一致性 |
++| `pacing_topic_jump` | 1 | 改善跨话题转场与必要过渡 |
++
++### 优先级建议（需人工确认后执行）
++
++1. **P1 代表失效**：`take_groups` 删除重复前，必须验证 `replaceWith` 在
++   `selection.chosen` 中；若不在，改为保留当前单元或重新选择代表。
++   这是 60 分钟最明确的真实缺陷。
++2. **P1 笑点/冲突保护**：删除决策不能只看 `importance` 和主线相关性；
++   对 `humor ≥ 0.8`、`conflict ≥ 0.75` 的单元，删除前必须有替代覆盖证据。
++3. **P2 事件边界**：46–50s 长段、5.76s 短段、e117 截断，说明事件级压缩
++   和边界校验仍有空间。
++4. **P2 问答/线索闭环**：单方质疑缺回应、线索结果事件缺失，应进入
++   `decide.py` 的成对保护和线索收束检查。
++5. **P3 记账一致性**：删除单元与事件 ID 的归属应统一，否则后续审计和
++   预算解释都会偏移。
++
++---
++
++## 10. 审计快照与离线重放
++
++### 10.1 指纹
++
++| 素材 | 结果指纹 |
++| --- | --- |
++| 4min | `7b0f20f1a12ddef6eb15f6fa770a0bebf8719f392e089b8870ccb649ef3b560b` |
++| 60min | `4d3990a5e3df705803a1489e2ceb9280996ec66b5f3951c78caeaad1bb7c099f` |
++
++两次独立运行（首次 + 带日志复跑）指纹一致；`replay.json` 均为 `ok=true`。
++
++### 10.2 输入哈希（前 16 位）
++
++| 输入 | 4min | 60min |
++| --- | --- | --- |
++| plan | `4bbfec5d04cf7b8e` | `63a56897cadd0524` |
++| decision | `981bbb04a5354ae1` | `91e418d511d043eb` |
++| understanding | `7ba21e5772cd7df0` | `340979cda7d62b5a` |
++| project | `d7dedba670fa5759` | `37e00a006e4d3fa0` |
++| video | `387667d93f06c0cf` | `191f7a6c97eceb4a` |
++| source | `1e64b8af9dff3267` | `1d0d4f1665e18c06` |
++
++完整 SHA256 见 `snapshot.json`。
++
++### 10.3 篡改检测
++
++单元测试已验证：
++
++- 相同输入重放：指纹一致；
++- 修改 plan 的 `targetDuration` 后重放：返回 `ok=false`、`reason=input_changed`，
++  不覆盖原快照。
++
++### 10.4 模型调用
++
++- `modelCalls = 0`；
++- 语义字段来自第101轮 understanding 的既有产物；
++- 本轮没有 API Key、没有新的付费调用、没有联网模型请求；
++- 重放不依赖云端模型。
++
++---
++
++## 11. 测试与历史回归
++
++### 11.1 本轮新增测试
++
++`scripts/round109/test_round109.py`：**34/34 PASS**。
++
++覆盖：
++
++- 映射完整性、双向查找、删除单元归属；
++- P0 前置缺失；
++- P1 高价值笑点/冲突删除、重复代表未保留；
++- P2 叙事顺序/截断/线索未收束、节奏过长/过短、预算删除；
++- P3 归属不一致；
++- 契约违规 / 未决定候选 / `model_omitted`；
++- 快照重放一致与输入篡改检测；
++- 真实 ffmpeg 小素材：ffprobe、音轨、花字越界、V2 失配、黑帧；
++- 缺失工程/理解/成片时的降级；
++- 报告与复核 HTML 输出。
++
++### 11.2 历史回归
++
++`scripts/round109/run_regression.ps1`：round100–109 全部测试。
++
++| 轮次 | 结果 | 耗时 |
++| --- | --- | ---: |
++| round100 | 43/43 PASS | 2.3s |
++| round101 | 37/37 PASS | 1.0s |
++| round102 | 47/47 PASS | 2.0s |
++| round103 | 63/63 PASS | 3.1s |
++| round104 | 28/28 PASS | 1.0s |
++| round105 | 32/32 PASS | 1.0s |
++| round106 | 76/76 PASS | 1.0s |
++| round107 | 29/29 PASS | 1.0s |
++| round108 | 43/43 PASS | 3.0s |
++| round109 | 34/34 PASS | 2.0s |
++| **合计** | **432/432 PASS** | — |
++
++回归日志：`docs/verification/round109/regression/`。
++测试运行会更新部分历史 verification JSON 的时间戳，已用 `git checkout --`
++恢复，未进入本轮提交。
++
++---
++
++## 12. 限制与未验证项
++
++1. **语义判断来源**：笑点/冲突/叙事关系来自第101轮 AI 事件字段，
++   本轮用确定性规则检查这些字段，没有新增独立 AI 语义复审。
++   因此“AI 认为这是笑点”本身仍可能有误，审计不能替代人工。
++2. **P1 不是最终判决**：4min 的 e6/e9 可能是合理去重；e11 可能是主动取舍。
++   报告将其列为待复核，而不是已确认错误。
++3. **画面主观质量未验证**：没有检查人物反应镜头、说话人画面一致性、
++   BGM/音效干扰、音量突变、花字遮挡关键画面。
++4. **音频检查是阈值级**：只统计静音比例和 RMS，不是感知质量评估。
++5. **删除事件没有成片时间**：这是正确的，因为被删除内容不在成片中；
++   人工复核用原素材时间定位。
++6. **结论绑定快照**：60min 使用第107轮 run3 决策与第108轮 final2 工程；
++   换方案/换导出后必须重新审计。
++7. **人工评审未完成**：`review.html` 已准备好，但本轮没有代替人工给主观结论。
++8. **没有自动改规则**：本轮只建立问题到方向的映射，未修改
++   `decide.py` / `cleanup.py` / `take_groups.py`。
++
++---
++
++## 13. Git 与工作区
++
++（提交后回填）
++
++---
++
++## 14. 下一轮建议
++
++按证据强度排序：
++
++1. **修复 take 组代表失效**：60min 的 5 个 P1 是最明确、最可验证的缺陷；
++   先加“代表必须在 chosen 中”的硬校验，再谈预算。
++2. **高价值删除保护**：对 humor/conflict 高值单元，删除必须带替代覆盖证据；
++   不能只用 importance 或主线相关性。
++3. **事件边界与节奏**：处理 46–50s 长段、5.76s 短段、e117 截断；
++   优先压缩内部停顿/重复，不切碎叙事。
++4. **问答与线索闭环**：单方质疑缺回应、线索结果事件缺失，
++   应在决策层形成成对保护，而不是审计后补救。
++5. **源区间去重与转场**：e222/e219 重叠、e50→e114 大跨度话题跳转，
++   需要组接时的源区间校验和过渡提示。
++6. **人工评审**：先看 4min 的 5 条和 60min 的 7 条 P1；
++   确认后再决定哪些 P2 值得修。
++
++> 本轮验收标准不是“分数更高”，而是“能发现具体问题、定位原素材与成片时间、
++> 解释原因、给出有证据的修复方向”。工程测试通过不等于观看质量通过；
++> 主观质量仍以人工评审为准。
+diff --git a/scripts/round109/run_audit.py b/scripts/round109/run_audit.py
+new file mode 100644
+index 0000000..c9c9b53
+--- /dev/null
++++ b/scripts/round109/run_audit.py
+@@ -0,0 +1,81 @@
++# -*- coding: utf-8 -*-
++"""第109轮 · 对已有方案/工程/成片执行剪辑质量审计。
++
++只读输入，不重新跑理解、不重新决策、不重新导出。
++"""
++from __future__ import annotations
++
++import argparse
++import json
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "app"))
++
++from core import quality_audit as qa  # noqa: E402
++
++
++def main(argv=None) -> int:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--plan", required=True)
++    ap.add_argument("--decision", required=True)
++    ap.add_argument("--project")
++    ap.add_argument("--understanding")
++    ap.add_argument("--video")
++    ap.add_argument("--source")
++    ap.add_argument("--outdir", required=True)
++    ap.add_argument("--label", default="audit")
++    ap.add_argument("--max-review", type=int, default=24)
++    ap.add_argument("--no-replay-check", action="store_true")
++    args = ap.parse_args(argv)
++
++    outdir = Path(args.outdir)
++    outdir.mkdir(parents=True, exist_ok=True)
++    result = qa.audit(
++        args.plan, args.decision, args.project, args.understanding,
++        args.video, args.source,
++        options={"maxReview": args.max_review, "label": args.label},
++    )
++    (outdir / "audit.json").write_text(
++        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
++    (outdir / "snapshot.json").write_text(
++        json.dumps(result["snapshot"], ensure_ascii=False, indent=2), encoding="utf-8")
++    mapping = {
++        "stats": result["mapping"]["stats"],
++        "segments": result["mapping"]["segments"],
++        "cuts": result["mapping"]["cuts"],
++        "bySourceEvent": result["mapping"]["bySourceEvent"],
++        "byOutput": result["mapping"]["byOutput"],
++        "byUnit": result["mapping"]["byUnit"],
++        "sourcePath": result["mapping"].get("sourcePath", ""),
++    }
++    (outdir / "mapping.json").write_text(
++        json.dumps(mapping, ensure_ascii=False, indent=2), encoding="utf-8")
++    qa.write_report(result, outdir / "report.md", title="%s · 剪辑质量审计" % args.label)
++    qa.write_review_html(result, outdir / "review.html", title="%s · 人工重点观看" % args.label)
++    summary = {
++        "label": args.label,
++        "fingerprint": result["resultFingerprint"],
++        "counts": result["summary"]["counts"],
++        "total": result["summary"]["total"],
++        "dimensions": result["summary"]["byDimension"],
++        "mapping": result["summary"]["mapping"],
++        "av": result["summary"]["av"],
++        "modelCalls": result["modelCalls"],
++        "semanticEngine": result["semanticEngine"],
++        "outdir": str(outdir),
++    }
++    (outdir / "summary.json").write_text(
++        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
++    if not args.no_replay_check:
++        replay = qa.replay(outdir / "snapshot.json")
++        (outdir / "replay.json").write_text(
++            json.dumps(replay, ensure_ascii=False, indent=2), encoding="utf-8")
++        summary["replay"] = replay
++    print(json.dumps(summary, ensure_ascii=False, indent=2))
++    return 0 if (summary.get("replay") or {}).get("ok", True) else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/scripts/round109/run_regression.ps1 b/scripts/round109/run_regression.ps1
+new file mode 100644
+index 0000000..6a19c35
+--- /dev/null
++++ b/scripts/round109/run_regression.ps1
+@@ -0,0 +1,52 @@
++# 第109轮 · 历史回归：round100-109 全部测试脚本。
++# 只读业务代码；测试自身可能更新 docs/verification 下的结果 JSON，
++# 运行后用 git 恢复非本轮文件。
++$ErrorActionPreference = "Continue"
++$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
++Set-Location $root
++$env:PYTHONIOENCODING = "utf-8"
++$out = Join-Path $root "docs\verification\round109\regression"
++New-Item -ItemType Directory -Force -Path $out | Out-Null
++
++$tests = @(
++    @{ round = "round100"; path = "scripts\round100\test_round100.py" },
++    @{ round = "round101"; path = "scripts\round101\test_round101.py" },
++    @{ round = "round102"; path = "scripts\round102\test_round102.py" },
++    @{ round = "round103"; path = "scripts\round103\test_round103.py" },
++    @{ round = "round104"; path = "scripts\round104\test_cut_contract.py" },
++    @{ round = "round105"; path = "scripts\round105\test_round105.py" },
++    @{ round = "round106"; path = "scripts\round106\test_round106.py" },
++    @{ round = "round107"; path = "scripts\round107\test_round107.py" },
++    @{ round = "round108"; path = "scripts\round108\test_round108.py" },
++    @{ round = "round109"; path = "scripts\round109\test_round109.py" }
++)
++
++$summary = @()
++foreach ($t in $tests) {
++    $log = Join-Path $out ("{0}.log" -f $t.round)
++    $started = Get-Date
++    $p = Start-Process -FilePath "python" -ArgumentList @($t.path) `
++        -WorkingDirectory $root -NoNewWindow -Wait -PassThru `
++        -RedirectStandardOutput $log -RedirectStandardError ($log + ".err")
++    $elapsed = [math]::Round(((Get-Date) - $started).TotalSeconds, 1)
++    if ((Get-Item ($log + ".err")).Length -gt 0) {
++        Get-Content ($log + ".err") | Add-Content $log
++    }
++    Remove-Item ($log + ".err") -ErrorAction SilentlyContinue
++    $tail = Get-Content $log -Tail 3 -ErrorAction SilentlyContinue
++    $line = ($tail | Where-Object { $_ -match "^\d+/\d+ PASS" } | Select-Object -Last 1)
++    if (-not $line) { $line = ($tail -join " ") }
++    $summary += [pscustomobject]@{
++        round = $t.round
++        exitCode = $p.ExitCode
++        result = $line
++        seconds = $elapsed
++        log = ("docs/verification/round109/regression/{0}.log" -f $t.round)
++    }
++    Write-Host ("[{0}] exit={1} {2} ({3}s)" -f $t.round, $p.ExitCode, $line, $elapsed)
++}
++
++$summary | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 (Join-Path $out "summary.json")
++$failed = @($summary | Where-Object { $_.exitCode -ne 0 })
++Write-Host ("`nTOTAL {0} rounds, FAILED {1}" -f $summary.Count, $failed.Count)
++exit $(if ($failed.Count -gt 0) { 1 } else { 0 })
+diff --git a/scripts/round109/test_round109.py b/scripts/round109/test_round109.py
+new file mode 100644
+index 0000000..2fa0438
+--- /dev/null
++++ b/scripts/round109/test_round109.py
+@@ -0,0 +1,512 @@
++# -*- coding: utf-8 -*-
++"""第109轮单元/回归测试：质量审计引擎。
++
++覆盖：
++- 原素材事件 ↔ 成片片段 ↔ 删除单元双向映射
++- 五维检查的关键判定（P0/P1/P2/P3）
++- 审计快照与离线重放（含输入被篡改的检测）
++- 真实 ffmpeg 小素材上的画面/声音检查
++- 报告与人工复核清单输出
++"""
++from __future__ import annotations
++
++import json
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "app"))
++
++import engine  # noqa: E402
++from core import quality_audit as qa  # noqa: E402
++
++TMP = Path(tempfile.mkdtemp(prefix="refcut109-"))
++RES = []
++
++
++def check(name, cond, detail=""):
++    RES.append({"name": name, "ok": bool(cond), "detail": str(detail)[:500]})
++    print(("PASS " if cond else "FAIL ") + name
++          + ("  | " + str(detail)[:200] if detail else ""), flush=True)
++    return bool(cond)
++
++
++def write_json(path, obj):
++    path = Path(path)
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
++    return path
++
++
++def make_fixture():
++    """默认用例：2 个保留事件 + 1 个被删除的高价值笑点。"""
++    understanding = {
++        "events": [
++            {"id": "e1", "start": 0, "end": 20, "type": "开场", "arcRole": "开场",
++             "summary": "开场介绍双方立场", "thread": "主线",
++             "value": {"humor": 0.1, "conflict": 0.1, "narrative": 0.5, "info": 0.5}},
++            {"id": "e2", "start": 30, "end": 50, "type": "互怼", "arcRole": "冲突升级",
++             "summary": "两人互怼逐步升级", "thread": "主线", "relatedEventIds": ["e1"],
++             "value": {"humor": 0.3, "conflict": 0.85, "narrative": 0.6, "info": 0.3}},
++            {"id": "e3", "start": 60, "end": 70, "type": "笑点", "arcRole": "笑点",
++             "summary": "突然反转引发爆笑", "thread": "主线", "relatedEventIds": ["e2"],
++             "value": {"humor": 0.92, "conflict": 0.2, "narrative": 0.4, "info": 0.2}},
++            {"id": "e4", "start": 80, "end": 95, "type": "提问", "arcRole": "提问",
++             "eventForm": "单方", "summary": "单方质疑对方动机", "thread": "副线",
++             "value": {"humor": 0.1, "conflict": 0.4, "narrative": 0.5, "info": 0.4}},
++        ],
++        "utterances": [
++            {"i": 0, "start": 0, "end": 5, "text": "大家好，今天聊一下这个事"},
++            {"i": 1, "start": 30, "end": 35, "text": "你这话就不对了"},
++            {"i": 2, "start": 60, "end": 65, "text": "结果他突然来了一句"},
++        ],
++        "threads": [],
++    }
++    plan = {
++        "schema": "refcut.plan/1", "planId": "p_test", "sourcePath": "C:/tmp/src.mp4",
++        "sourceDuration": 300, "targetDuration": 120, "style": "variety",
++        "segments": [
++            {"segmentId": "s1", "eventId": "e1", "eventIds": ["e1"], "sourceStart": 0,
++             "sourceEnd": 20, "timelineStart": 0, "timelineEnd": 20, "decision": "keep",
++             "role": "开场", "importance": 0.5},
++            {"segmentId": "s2", "eventId": "e2", "eventIds": ["e2"], "sourceStart": 30,
++             "sourceEnd": 50, "timelineStart": 20, "timelineEnd": 40, "decision": "keep",
++             "role": "冲突升级", "importance": 0.7},
++        ],
++        "cut": [
++            {"id": "u3", "eventId": "e3", "start": 60, "end": 70, "kind": "model_cut",
++             "reason": "模型判断为普通闲聊"},
++        ],
++        "contract": {"violations": 0, "uncoveredCount": 0},
++        "coverage": {"complete": True, "coverageRatio": 1.0},
++        "coverageAudit": {"rows": []},
++    }
++    decision = {
++        "schema": "refcut.decision/1",
++        "input": {"snapshot": {"candidates": [
++            {"unitId": "u1", "eventId": "e1", "start": 0, "end": 20,
++             "importance": 0.5, "type": "开场"},
++            {"unitId": "u2", "eventId": "e2", "start": 30, "end": 50,
++             "importance": 0.7, "type": "互怼"},
++            {"unitId": "u3", "eventId": "e3", "start": 60, "end": 70,
++             "importance": 0.6, "type": "笑点"},
++            {"unitId": "u4", "eventId": "e4", "start": 80, "end": 95,
++             "importance": 0.4, "type": "提问"},
++        ]}},
++        "selection": {"chosen": ["u1", "u2"], "notChosen": []},
++    }
++    project = {
++        "version": 1, "name": "t", "fps": 30, "width": 1920, "height": 1080,
++        "duration": 40,
++        "clips": [
++            {"id": "c1", "track": "V1", "start": 0, "srcStart": 0, "srcEnd": 20,
++             "eventId": "e1", "eventIds": ["e1"], "duration": 20},
++            {"id": "c2", "track": "V1", "start": 20, "srcStart": 30, "srcEnd": 50,
++             "eventId": "e2", "eventIds": ["e2"], "duration": 20},
++        ],
++    }
++    return plan, decision, understanding, project
++
++
++def write_case(name, plan, decision, understanding, project):
++    base = TMP / name
++    base.mkdir(parents=True, exist_ok=True)
++    up = write_json(base / "understanding.json", understanding)
++    decision = json.loads(json.dumps(decision))
++    decision.setdefault("understanding", {})["path"] = str(up)
++    return {
++        "plan": write_json(base / "plan.json", plan),
++        "decision": write_json(base / "decision.json", decision),
++        "understanding": up,
++        "project": write_json(base / "project.refcut", project),
++        "dir": base,
++    }
++
++
++# ------------------------------------------------------------------ 映射
++def test_mapping():
++    plan, decision, understanding, project = make_fixture()
++    paths = write_case("mapping", plan, decision, understanding, project)
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    stats = mapping["stats"]
++    check("映射：2 段全部对齐 V1", stats["segments"] == 2
++          and stats["mappedV1Clips"] == stats["v1Clips"] == 2, stats)
++    check("映射：mappingOk / roundTripOk", stats["mappingOk"] and stats["roundTripOk"])
++    check("映射：成片片段反查原素材",
++          mapping["byOutput"]["c1"]["sourceEventId"] == "e1"
++          and mapping["byUnit"]["u2"]["sourceEventId"] == "e2")
++    check("映射：原素材事件定位到成片",
++          mapping["bySourceEvent"]["e1"][0]["type"] == "segment"
++          and mapping["bySourceEvent"]["e3"][0]["type"] == "cut")
++    check("映射：删除单元含原因与分类",
++          mapping["cuts"][0]["unitId"] == "u3"
++          and mapping["cuts"][0]["kind"] == "model_cut"
++          and "普通闲聊" in mapping["cuts"][0]["reason"])
++    return paths, mapping
++
++
++def test_attribution_mismatch():
++    plan, decision, understanding, project = make_fixture()
++    plan["coverageAudit"]["rows"].append({
++        "unitId": "u3", "eventId": "e3", "start": 60, "end": 70, "type": "笑点",
++        "importance": 0.6, "reason": "model_cut",
++    })
++    # 方案 cut 把同一单元记到了 e2 上
++    plan["cut"][0]["eventId"] = "e2"
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    cut = next(c for c in mapping["cuts"] if c["unitId"] == "u3")
++    check("映射：归属不一致被识别",
++          cut["attributionMismatch"] and set(cut["eventIds"]) == {"e2", "e3"},
++          cut["eventIds"])
++    issues = qa._check_deletion(mapping, plan, decision)
++    mism = [x for x in issues if x["code"] == "deletion_attribution_mismatch"]
++    check("删减：归属不一致聚合为一条 P3",
++          len(mism) == 1 and mism[0]["level"] == "P3", len(mism))
++
++
++def test_narrative():
++    # P0：保留单元缺少必要前置
++    plan, decision, understanding, project = make_fixture()
++    decision["selection"]["chosen"] = ["u2"]
++    decision["input"]["snapshot"]["candidates"][1]["requires"] = ["u1"]
++    plan["segments"] = [plan["segments"][1]]
++    plan["segments"][0]["timelineStart"] = 0
++    plan["segments"][0]["timelineEnd"] = 20
++    project["clips"] = [project["clips"][1]]
++    project["clips"][0]["start"] = 0
++    project["duration"] = 20
++    plan["cut"] = []
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_narrative(mapping)
++    p0 = [x for x in issues if x["code"] == "narrative_missing_prerequisite"]
++    check("叙事：缺前置判 P0", len(p0) == 1 and p0[0]["level"] == "P0", len(p0))
++
++    # P2：回应先于铺垫
++    plan, decision, understanding, project = make_fixture()
++    understanding["events"][1]["parentEventId"] = "e1"  # e2 是 e1 的回应
++    plan["segments"][1]["timelineStart"] = 0
++    plan["segments"][1]["timelineEnd"] = 20
++    plan["segments"][0]["timelineStart"] = 20
++    plan["segments"][0]["timelineEnd"] = 40
++    project["clips"][1]["start"] = 0
++    project["clips"][0]["start"] = 20
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_narrative(mapping)
++    order = [x for x in issues if x["code"] == "narrative_relation_order"]
++    check("叙事：回应先于铺垫判 P2", len(order) == 1 and order[0]["level"] == "P2",
++          len(order))
++
++    # P2：线索有始无终
++    plan, decision, understanding, project = make_fixture()
++    understanding["events"][3]["type"] = "结果"
++    understanding["events"][3]["arcRole"] = "结果"
++    understanding["threads"] = [{"topic": "账号租赁争议", "events": ["e1", "e2", "e4"]}]
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    mapping["threads"] = understanding["threads"]
++    issues = qa._check_narrative(mapping)
++    thread = [x for x in issues if x["code"] == "narrative_thread_unclosed"]
++    check("叙事：线索未收束判 P2", len(thread) == 1 and thread[0]["level"] == "P2",
++          len(thread))
++
++    # P2：事件只保留一部分
++    plan, decision, understanding, project = make_fixture()
++    plan["segments"][0]["sourceEnd"] = 10
++    project["clips"][0]["srcEnd"] = 10
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_narrative(mapping)
++    trunc = [x for x in issues if x["code"] == "narrative_event_truncated"]
++    check("叙事：覆盖不足判 P2", len(trunc) == 1 and trunc[0]["level"] == "P2",
++          len(trunc))
++
++
++def test_humor_conflict():
++    plan, decision, understanding, project = make_fixture()
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_humor_conflict(mapping)
++    humor = [x for x in issues if x["code"] == "humor_high_value_deleted"]
++    check("笑点：humor=0.92 被删判 P1",
++          len(humor) == 1 and humor[0]["level"] == "P1"
++          and "e3" in humor[0]["eventIds"], len(humor))
++
++    # 高价值冲突被删
++    plan, decision, understanding, project = make_fixture()
++    plan["cut"] = [{"id": "u4", "eventId": "e4", "start": 80, "end": 95,
++                    "kind": "model_cut", "reason": "模型判断为主线无关"}]
++    understanding["events"][3]["value"]["conflict"] = 0.8
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_humor_conflict(mapping)
++    conflict = [x for x in issues if x["code"] == "conflict_high_value_deleted"]
++    check("冲突：conflict=0.8 被删判 P1",
++          len(conflict) == 1 and conflict[0]["level"] == "P1", len(conflict))
++
++    # 重复删除指向的代表也未保留 -> P1
++    plan, decision, understanding, project = make_fixture()
++    understanding["events"].append({
++        "id": "e5", "start": 100, "end": 110, "type": "笑点", "summary": "同组重复笑点",
++        "value": {"humor": 0.9, "conflict": 0.1},
++    })
++    plan["cut"] = [{"id": "u5", "eventId": "e5", "start": 100, "end": 110,
++                    "kind": "duplicate", "reason": "同组重复，保留代表",
++                    "replaceWith": "u99"}]
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_humor_conflict(mapping)
++    repl = [x for x in issues if x["code"] == "deletion_replacement_missing"]
++    check("笑点：重复删除代表未保留判 P1",
++          len(repl) == 1 and repl[0]["level"] == "P1"
++          and not [x for x in issues if x["code"] == "humor_high_value_deleted"],
++          len(repl))
++
++
++def test_deletion():
++    # 契约违规 P0 / 未决定候选 P1
++    plan, decision, understanding, project = make_fixture()
++    plan["contract"] = {"violations": 1, "uncoveredCount": 2}
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_deletion(mapping, plan, decision)
++    levels = sorted(x["level"] for x in issues if x["code"] == "deletion_uncovered")
++    check("删减：契约违规 P0 + 未决定 P1", levels == ["P0", "P1"], levels)
++
++    # 模型漏答
++    plan, decision, understanding, project = make_fixture()
++    understanding["events"].append({"id": "e6", "start": 120, "end": 130,
++                                    "type": "闲聊", "value": {}})
++    plan["cut"] = []
++    plan["coverageAudit"]["rows"] = [{
++        "unitId": "u6", "eventId": "e6", "start": 120, "end": 130,
++        "type": "闲聊", "importance": 0.2, "reason": "model_omitted",
++    }]
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_deletion(mapping, plan, decision)
++    omitted = [x for x in issues if x["code"] == "deletion_model_omitted"]
++    check("删减：model_omitted 判 P1", len(omitted) == 1 and omitted[0]["level"] == "P1",
++          len(omitted))
++
++    # 预算删除高重要度
++    plan, decision, understanding, project = make_fixture()
++    understanding["events"].append({
++        "id": "e7", "start": 140, "end": 160, "type": "铺垫",
++        "value": {"humor": 0.2, "conflict": 0.2, "narrative": 0.8},
++    })
++    plan["cut"] = []
++    plan["coverageAudit"]["rows"] = [{
++        "unitId": "u7", "eventId": "e7", "start": 140, "end": 160,
++        "type": "铺垫", "importance": 0.8, "reason": "budget_drop",
++    }]
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_deletion(mapping, plan, decision)
++    budget = [x for x in issues if x["code"] == "budget_high_value_drop"]
++    check("删减：预算删除高价值判 P1", len(budget) == 1 and budget[0]["level"] == "P1",
++          len(budget))
++
++
++def test_pacing():
++    plan, decision, understanding, project = make_fixture()
++    understanding["events"][0]["end"] = 50
++    plan["segments"][0]["sourceEnd"] = 50
++    plan["segments"][0]["timelineEnd"] = 50
++    project["clips"][0]["srcEnd"] = 50
++    plan["segments"][1]["sourceStart"] = 55
++    plan["segments"][1]["sourceEnd"] = 60
++    plan["segments"][1]["timelineStart"] = 50
++    plan["segments"][1]["timelineEnd"] = 55
++    project["clips"][1]["start"] = 50
++    project["clips"][1]["srcStart"] = 55
++    project["clips"][1]["srcEnd"] = 60
++    project["duration"] = 55
++    understanding["events"][1]["start"] = 55
++    understanding["events"][1]["end"] = 60
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    issues = qa._check_pacing(mapping, None)
++    long_ = [x for x in issues if x["code"] == "pacing_segment_too_long"]
++    short = [x for x in issues if x["code"] == "pacing_segment_too_short"]
++    check("节奏：单段 >45s 判 P2", len(long_) == 1 and long_[0]["level"] == "P2",
++          len(long_))
++    check("节奏：单段 <6s 判 P2", len(short) == 1 and short[0]["level"] == "P2",
++          len(short))
++
++
++# ------------------------------------------------------------------ 重放 / 报告
++def test_replay_and_reports():
++    plan, decision, understanding, project = make_fixture()
++    paths = write_case("replay", plan, decision, understanding, project)
++    result = qa.audit(paths["plan"], paths["decision"], paths["project"],
++                      paths["understanding"])
++    snap = write_json(paths["dir"] / "snapshot.json", result["snapshot"])
++    replay = qa.replay(snap)
++    check("重放：同输入指纹一致", replay["ok"] and replay["issues"] == len(result["issues"]),
++          replay.get("issues"))
++    # 篡改 plan 后重放必须拒绝
++    plan2 = json.loads(paths["plan"].read_text(encoding="utf-8"))
++    plan2["targetDuration"] = 999
++    write_json(paths["plan"], plan2)
++    replay2 = qa.replay(snap)
++    check("重放：输入被篡改时拒绝",
++          (not replay2["ok"]) and replay2.get("reason") == "input_changed",
++          replay2.get("reason"))
++
++    # 报告与人工复核清单
++    report = qa.write_report(result, paths["dir"] / "report.md", title="测试审计")
++    html = qa.write_review_html(result, paths["dir"] / "review.html", title="测试观看清单")
++    report_text = Path(report).read_text(encoding="utf-8")
++    html_text = Path(html).read_text(encoding="utf-8")
++    check("输出：Markdown 报告含问题编号",
++          "Q001" in report_text and "测试审计" in report_text
++          and "问题清单" in report_text)
++    check("输出：复核页含原片/成片定位",
++          "<!doctype html>" in html_text.lower() and "原素材" in html_text
++          and "成片" in html_text)
++    check("汇总：问题分级统计完整",
++          set(result["summary"]["counts"]) == {"P0", "P1", "P2", "P3"}
++          and result["summary"]["total"] == len(result["issues"]))
++    check("复核队列：只收 P0-P2 且带播放位置",
++          all(x["level"] in ("P0", "P1", "P2") for x in result["review"])
++          and all("playback" in x for x in result["review"]))
++    check("修复映射：问题代码有对应方向",
++          result["fixMap"] and all(x["direction"] for x in result["fixMap"]))
++
++
++# ------------------------------------------------------------------ 画面/声音
++def run(cmd, timeout=120):
++    return subprocess.run(cmd, capture_output=True, timeout=timeout,
++                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
++
++
++def make_video(path, seconds=4, source="testsrc2", size="320x180", rate=30):
++    if "=" in source:
++        lavfi = f"{source}:size={size}:rate={rate}:duration={seconds}"
++    else:
++        lavfi = f"{source}=size={size}:rate={rate}:duration={seconds}"
++    p = run([engine.FFMPEG, "-y", "-v", "error",
++             "-f", "lavfi", "-i", lavfi,
++             "-f", "lavfi", "-i", f"sine=frequency=440:duration={seconds}",
++             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac",
++             "-shortest", str(path)])
++    if p.returncode != 0:
++        raise RuntimeError(p.stderr.decode("utf-8", "replace")[:500])
++    return str(path)
++
++
++def av_fixture(video_seconds=4):
++    plan, decision, understanding, project = make_fixture()
++    plan["segments"] = [{
++        "segmentId": "s1", "eventId": "e1", "eventIds": ["e1"], "sourceStart": 0,
++        "sourceEnd": video_seconds, "timelineStart": 0, "timelineEnd": video_seconds,
++        "decision": "keep", "role": "开场", "importance": 0.5,
++    }]
++    plan["cut"] = []
++    decision["selection"]["chosen"] = ["u1"]
++    understanding["events"] = [understanding["events"][0]]
++    understanding["events"][0]["end"] = video_seconds
++    project["width"], project["height"], project["fps"] = 320, 180, 30
++    project["duration"] = video_seconds
++    project["clips"] = [
++        {"id": "c1", "track": "V1", "start": 0, "srcStart": 0,
++         "srcEnd": video_seconds, "eventId": "e1", "eventIds": ["e1"]},
++        {"id": "t1", "track": "T1", "start": 0.5, "srcStart": 0.5, "srcEnd": 1.5,
++         "text": "测试花字", "eventId": "e1"},
++        {"id": "v2", "track": "V2", "start": 0, "srcStart": 0,
++         "srcEnd": video_seconds, "eventId": "e1"},
++    ]
++    return plan, decision, understanding, project
++
++
++def test_av():
++    video = make_video(TMP / "good.mp4", seconds=4)
++    plan, decision, understanding, project = av_fixture(4)
++    mapping = qa.build_mapping(plan, decision, understanding, project)
++    av, issues = qa._check_av(mapping, video)
++    check("画面：ffprobe 读取成功且无 AV 问题",
++          av["checked"] and not issues
++          and av["metadata"]["width"] == 320 and av["metadata"]["fps"] == 30.0,
++          {"issues": [x["code"] for x in issues], "meta": av["metadata"]})
++    check("画面：音轨/花字/推拉层证据齐全",
++          av["metadata"]["hasAudio"] and len(av["captions"]) == 1
++          and av["captions"][0]["ok"] and len(av["v2"]) == 1 and av["v2"][0]["matched"],
++          {"captions": av["captions"], "v2": av["v2"]})
++
++    # 工程分辨率与成片不一致 -> P1
++    project2 = json.loads(json.dumps(project))
++    project2["width"] = 1920
++    mapping2 = qa.build_mapping(plan, decision, understanding, project2)
++    _, issues2 = qa._check_av(mapping2, video)
++    meta = [x for x in issues2 if x["code"] == "av_metadata_mismatch"]
++    check("画面：分辨率不一致判 P1",
++          len(meta) == 1 and meta[0]["level"] == "P1", len(meta))
++
++    # 花字越界 -> P3
++    project3 = json.loads(json.dumps(project))
++    project3["clips"][1]["start"] = 3.5
++    project3["clips"][1]["srcStart"] = 3.5
++    project3["clips"][1]["srcEnd"] = 4.5
++    mapping3 = qa.build_mapping(plan, decision, understanding, project3)
++    _, issues3 = qa._check_av(mapping3, video)
++    cap = [x for x in issues3 if x["code"] == "av_caption_outside"]
++    check("画面：花字越界判 P3", len(cap) == 1 and cap[0]["level"] == "P3", len(cap))
++
++    # 推拉层找不到 V1 -> P2
++    project4 = json.loads(json.dumps(project))
++    project4["clips"][2]["srcStart"] = 2
++    project4["clips"][2]["srcEnd"] = 6
++    mapping4 = qa.build_mapping(plan, decision, understanding, project4)
++    _, issues4 = qa._check_av(mapping4, video)
++    v2 = [x for x in issues4 if x["code"] == "av_v2_unmatched"]
++    check("画面：推拉层失配判 P2", len(v2) == 1 and v2[0]["level"] == "P2", len(v2))
++
++    # 黑帧 -> P2
++    black = make_video(TMP / "black.mp4", seconds=2, source="color=black")
++    plan_b, decision_b, understanding_b, project_b = av_fixture(2)
++    mapping_b = qa.build_mapping(plan_b, decision_b, understanding_b, project_b)
++    _, issues_b = qa._check_av(mapping_b, black)
++    black_issues = [x for x in issues_b if x["code"] == "av_black_frame"]
++    check("画面：片段首末帧全黑判 P2",
++          black_issues and all(x["level"] == "P2" for x in black_issues),
++          [x["level"] for x in black_issues])
++
++    # 成片不存在 -> UNVERIFIED
++    av_missing, issues_missing = qa._check_av(mapping, TMP / "nope.mp4")
++    check("画面：成片缺失标记 UNVERIFIED",
++          (not av_missing["checked"]) and av_missing["limitations"]
++          and not [x for x in issues_missing if x["code"] == "av_probe_failed"],
++          av_missing["limitations"])
++
++
++def test_degraded_inputs():
++    plan, decision, understanding, project = make_fixture()
++    plan["contract"] = {"violations": 1, "uncoveredCount": 0}
++    decision.pop("understanding", None)
++    paths = write_case("degraded", plan, decision, understanding, project)
++    # 不存在的工程/理解/视频路径不应崩溃
++    result = qa.audit(paths["plan"], paths["decision"],
++                      project_path=TMP / "missing.refcut",
++                      understanding_path=TMP / "missing.json",
++                      video_path=TMP / "missing.mp4")
++    check("降级：缺失输入不崩溃且 AV 未验证",
++          result["summary"]["total"] >= 1
++          and not result["av"]["checked"]
++          and result["av"]["limitations"], result["summary"]["total"])
++
++
++def main():
++    test_mapping()
++    test_attribution_mismatch()
++    test_narrative()
++    test_humor_conflict()
++    test_deletion()
++    test_pacing()
++    test_replay_and_reports()
++    test_av()
++    test_degraded_inputs()
++    ok = sum(1 for r in RES if r["ok"])
++    print("\n%d/%d PASS" % (ok, len(RES)))
++    out = ROOT / "docs" / "verification" / "round109" / "test-round109.json"
++    out.parent.mkdir(parents=True, exist_ok=True)
++    out.write_text(json.dumps({"total": len(RES), "pass": ok,
++                               "results": RES}, ensure_ascii=False, indent=1),
++                   encoding="utf-8")
++    return 0 if ok == len(RES) else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

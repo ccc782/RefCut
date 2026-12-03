@@ -1,0 +1,4156 @@
+{
+  "schema": "refcut.quality-audit/1",
+  "version": "refcut.quality-audit/1",
+  "inputs": {
+    "plan": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round105\\real-4min\\after105-run1-plan.json",
+      "sha256": "4bbfec5d04cf7b8e929f3049b5f186928769e4f847b0c9f21c9922341586d925"
+    },
+    "decision": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round105\\real-4min\\after105-run1-decision.json",
+      "sha256": "981bbb04a5354ae10daaa23fcda78f1b1b609477652178658940144c26461020"
+    },
+    "understanding": {
+      "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\understanding.json",
+      "sha256": "7ba21e5772cd7df048ad3ca3b5425c2544832646442f32a5a278e7bcdd06c58e"
+    },
+    "project": {
+      "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.refcut",
+      "sha256": "d7dedba670fa5759b48d356d724aa2d39d9bd256a5f6a94063a0c647a1bda0f9"
+    },
+    "video": {
+      "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.mp4",
+      "sha256": "387667d93f06c0cff82e8abd5a7ad1619b3dacadd9e59b4e9cfa10e422d83d73"
+    },
+    "source": {
+      "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+      "sha256": "1e64b8af9dff3267077de29eb232872384ef68089f9caece541690087647e468"
+    }
+  },
+  "options": {
+    "maxReview": 24,
+    "label": "4min"
+  },
+  "mapping": {
+    "segments": [
+      {
+        "segmentId": "s1",
+        "clipId": "c2",
+        "unitId": "u492ddfa26c",
+        "sourceEventId": "e1",
+        "sourceEventIds": [
+          "e1"
+        ],
+        "sourceStart": 0.0,
+        "sourceEnd": 25.08,
+        "sourceDuration": 25.08,
+        "outputStart": 0.0,
+        "outputEnd": 25.08,
+        "outputDuration": 25.08,
+        "decision": "keep",
+        "decisionReason": "核心澄清与事实陈述，确立冲突背景，必须保留作为前置",
+        "importance": 0.5,
+        "narrativeRole": "提出问题",
+        "eventType": "解释",
+        "eventForm": "单方",
+        "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "relatedEventIds": [],
+        "parentEventId": "",
+        "groupId": "g1",
+        "eventDuration": 25.08,
+        "coverageRatio": 1.0,
+        "sourceText": "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以 认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说",
+        "utteranceIds": [
+          0,
+          1
+        ],
+        "auditStatus": "mapped",
+        "hasT1": false,
+        "hasV2": false
+      },
+      {
+        "segmentId": "s2",
+        "clipId": "c3",
+        "unitId": "uc7969f2e8c",
+        "sourceEventId": "e3",
+        "sourceEventIds": [
+          "e3"
+        ],
+        "sourceStart": 25.36,
+        "sourceEnd": 31.12,
+        "sourceDuration": 5.76,
+        "outputStart": 25.08,
+        "outputEnd": 30.84,
+        "outputDuration": 5.76,
+        "decision": "keep",
+        "decisionReason": "高趣味度笑点（花两块钱），调节节奏，保留",
+        "importance": 0.64,
+        "narrativeRole": "回应",
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "thread": "",
+        "relatedEventIds": [
+          "e10",
+          "e2",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "parentEventId": "e2",
+        "groupId": "g2",
+        "eventDuration": 5.76,
+        "coverageRatio": 1.0,
+        "sourceText": "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对 然后最后的话打完这个单",
+        "utteranceIds": [
+          2
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      {
+        "segmentId": "s3",
+        "clipId": "c4",
+        "unitId": "u528931bc8f",
+        "sourceEventId": "e5",
+        "sourceEventIds": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "sourceStart": 50.0,
+        "sourceEnd": 96.16,
+        "sourceDuration": 46.16,
+        "outputStart": 30.84,
+        "outputEnd": 77.0,
+        "outputDuration": 46.16,
+        "decision": "keep",
+        "decisionReason": "高重要度互怼，推进冲突核心，保留",
+        "importance": 0.932,
+        "narrativeRole": "冲突",
+        "eventType": "互怼",
+        "eventForm": "现场",
+        "thread": "",
+        "relatedEventIds": [
+          "e10",
+          "e2",
+          "e3",
+          "e4",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "parentEventId": "e2",
+        "groupId": "g2",
+        "eventDuration": 22.12,
+        "coverageRatio": 1.0,
+        "sourceText": "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 平台售后给我的方案就是只是把这个500块钱变成了600块钱 然后到最后是给变成了650块钱 就是6500个钻石吗 但是我我一直讲的是 我的重点是要飞升这个打手 为什么这种毒瘤还要留在要死保这个打手啊 难道是这个水虎电竞 啊算了 我换句话说吧 难道是刘旭东真的有剧本吗 这还要保 好 我讲完了 ok 行 那我回答你一个问题 你是剧本吗 我应该不是吧 不是怎么还能是应该不是啊 你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下",
+        "utteranceIds": [
+          5,
+          6,
+          7
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": true
+      },
+      {
+        "segmentId": "s4",
+        "clipId": "c5",
+        "unitId": "u7f6a97c78a",
+        "sourceEventId": "e15",
+        "sourceEventIds": [
+          "e14",
+          "e15"
+        ],
+        "sourceStart": 213.16,
+        "sourceEnd": 245.659,
+        "sourceDuration": 32.499,
+        "outputStart": 77.0,
+        "outputEnd": 109.499,
+        "outputDuration": 32.499,
+        "decision": "keep",
+        "decisionReason": "情绪转折点（紧张/道歉），作为叙事收尾，保留",
+        "importance": 0.698,
+        "narrativeRole": "冲突",
+        "eventType": "转述冲突",
+        "eventForm": "转述",
+        "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "relatedEventIds": [
+          "e14"
+        ],
+        "parentEventId": "",
+        "groupId": "g5",
+        "eventDuration": 13.48,
+        "coverageRatio": 1.0,
+        "sourceText": "不好意思啊 老板 那以前有不好的体验给你道个歉啊 不好意思 以后再来啊 没毛病 今天没处理好 我就去飘柔充卡了 没毛病 没毛病 行 ok ok 行 来水虎店就你这边说什么情况 我这边简单说一下 首先不好意思 跟老板先说就不好意思 因为我那个 我是店长 然后第一时间对接到我下来的时候 就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前 因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明",
+        "utteranceIds": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      }
+    ],
+    "cuts": [
+      {
+        "unitId": "u4f423341d7",
+        "eventId": "e6",
+        "sourceStart": 119.68,
+        "sourceEnd": 161.84,
+        "type": "互怼",
+        "importance": 0.7641,
+        "contextTier": "",
+        "kind": "context_only",
+        "status": "cut",
+        "reason": "重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长",
+        "detail": "",
+        "replaceWith": "",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "attributionMismatch": true,
+        "eventIds": [
+          "e6",
+          "e9"
+        ],
+        "eventType": "争论",
+        "eventForm": "现场",
+        "arcRole": "冲突",
+        "summary": "左侧男子抓住右侧男子用词上的模糊性，就“剧本”问题与其进行持续的严肃争论，双方各执一词，缺乏笑声或调侃氛围。",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.88,
+          "humor": 0.0,
+          "info": 0.25,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.85,
+          "duration": 23.2,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        },
+        "replacementKept": null
+      },
+      {
+        "unitId": "ub1683a89d3",
+        "eventId": "e11",
+        "sourceStart": 170.56,
+        "sourceEnd": 188.76,
+        "type": "调侃",
+        "importance": 0.6808,
+        "contextTier": "",
+        "kind": "not_selected",
+        "status": "not_selected",
+        "reason": "偏离主线话题（改名/狗都不去），重要性较低，删除",
+        "detail": "",
+        "replaceWith": "",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "attributionMismatch": false,
+        "eventIds": [
+          "e11"
+        ],
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "arcRole": "回应",
+        "summary": "左侧男子解释自己改名是因为“狗都不去”，带有自嘲或调侃老板的意味，引起右侧男子大笑。",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.92,
+          "info": 0.25,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.95,
+          "duration": 18.2,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        },
+        "replacementKept": null
+      },
+      {
+        "unitId": "ue903e0f501",
+        "eventId": "e12",
+        "sourceStart": 189.52,
+        "sourceEnd": 213.16,
+        "type": "调侃",
+        "importance": 0.6693,
+        "contextTier": "",
+        "kind": "low_value",
+        "status": "cut",
+        "reason": "过渡性调侃，无新增信息，且时长限制下需删除",
+        "detail": "",
+        "replaceWith": "",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "attributionMismatch": true,
+        "eventIds": [
+          "e12",
+          "e13"
+        ],
+        "eventType": "解释",
+        "eventForm": "单方",
+        "arcRole": "回应",
+        "summary": "右侧男子详细列举了针对消费者和俱乐部的赔偿要求，包括退一赔三、赔偿320元、停业30天及开除涉事人员等。",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.867,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 23.64,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        },
+        "replacementKept": null
+      }
+    ],
+    "bySourceEvent": {
+      "e1": [
+        {
+          "type": "segment",
+          "segmentId": "s1"
+        }
+      ],
+      "e3": [
+        {
+          "type": "segment",
+          "segmentId": "s2"
+        }
+      ],
+      "e4": [
+        {
+          "type": "segment",
+          "segmentId": "s3"
+        }
+      ],
+      "e2": [
+        {
+          "type": "segment",
+          "segmentId": "s3"
+        }
+      ],
+      "e5": [
+        {
+          "type": "segment",
+          "segmentId": "s3"
+        }
+      ],
+      "e7": [
+        {
+          "type": "segment",
+          "segmentId": "s3"
+        }
+      ],
+      "e14": [
+        {
+          "type": "segment",
+          "segmentId": "s4"
+        }
+      ],
+      "e15": [
+        {
+          "type": "segment",
+          "segmentId": "s4"
+        }
+      ],
+      "e6": [
+        {
+          "type": "cut",
+          "unitId": "u4f423341d7"
+        }
+      ],
+      "e9": [
+        {
+          "type": "cut",
+          "unitId": "u4f423341d7"
+        }
+      ],
+      "e11": [
+        {
+          "type": "cut",
+          "unitId": "ub1683a89d3"
+        }
+      ],
+      "e12": [
+        {
+          "type": "cut",
+          "unitId": "ue903e0f501"
+        }
+      ],
+      "e13": [
+        {
+          "type": "cut",
+          "unitId": "ue903e0f501"
+        }
+      ]
+    },
+    "byOutput": {
+      "c2": {
+        "segmentId": "s1",
+        "clipId": "c2",
+        "unitId": "u492ddfa26c",
+        "sourceEventId": "e1",
+        "sourceEventIds": [
+          "e1"
+        ],
+        "sourceStart": 0.0,
+        "sourceEnd": 25.08,
+        "sourceDuration": 25.08,
+        "outputStart": 0.0,
+        "outputEnd": 25.08,
+        "outputDuration": 25.08,
+        "decision": "keep",
+        "decisionReason": "核心澄清与事实陈述，确立冲突背景，必须保留作为前置",
+        "importance": 0.5,
+        "narrativeRole": "提出问题",
+        "eventType": "解释",
+        "eventForm": "单方",
+        "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "relatedEventIds": [],
+        "parentEventId": "",
+        "groupId": "g1",
+        "eventDuration": 25.08,
+        "coverageRatio": 1.0,
+        "sourceText": "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以 认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说",
+        "utteranceIds": [
+          0,
+          1
+        ],
+        "auditStatus": "mapped",
+        "hasT1": false,
+        "hasV2": false
+      },
+      "c3": {
+        "segmentId": "s2",
+        "clipId": "c3",
+        "unitId": "uc7969f2e8c",
+        "sourceEventId": "e3",
+        "sourceEventIds": [
+          "e3"
+        ],
+        "sourceStart": 25.36,
+        "sourceEnd": 31.12,
+        "sourceDuration": 5.76,
+        "outputStart": 25.08,
+        "outputEnd": 30.84,
+        "outputDuration": 5.76,
+        "decision": "keep",
+        "decisionReason": "高趣味度笑点（花两块钱），调节节奏，保留",
+        "importance": 0.64,
+        "narrativeRole": "回应",
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "thread": "",
+        "relatedEventIds": [
+          "e10",
+          "e2",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "parentEventId": "e2",
+        "groupId": "g2",
+        "eventDuration": 5.76,
+        "coverageRatio": 1.0,
+        "sourceText": "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对 然后最后的话打完这个单",
+        "utteranceIds": [
+          2
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      "c4": {
+        "segmentId": "s3",
+        "clipId": "c4",
+        "unitId": "u528931bc8f",
+        "sourceEventId": "e5",
+        "sourceEventIds": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "sourceStart": 50.0,
+        "sourceEnd": 96.16,
+        "sourceDuration": 46.16,
+        "outputStart": 30.84,
+        "outputEnd": 77.0,
+        "outputDuration": 46.16,
+        "decision": "keep",
+        "decisionReason": "高重要度互怼，推进冲突核心，保留",
+        "importance": 0.932,
+        "narrativeRole": "冲突",
+        "eventType": "互怼",
+        "eventForm": "现场",
+        "thread": "",
+        "relatedEventIds": [
+          "e10",
+          "e2",
+          "e3",
+          "e4",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "parentEventId": "e2",
+        "groupId": "g2",
+        "eventDuration": 22.12,
+        "coverageRatio": 1.0,
+        "sourceText": "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 平台售后给我的方案就是只是把这个500块钱变成了600块钱 然后到最后是给变成了650块钱 就是6500个钻石吗 但是我我一直讲的是 我的重点是要飞升这个打手 为什么这种毒瘤还要留在要死保这个打手啊 难道是这个水虎电竞 啊算了 我换句话说吧 难道是刘旭东真的有剧本吗 这还要保 好 我讲完了 ok 行 那我回答你一个问题 你是剧本吗 我应该不是吧 不是怎么还能是应该不是啊 你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下",
+        "utteranceIds": [
+          5,
+          6,
+          7
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": true
+      },
+      "c5": {
+        "segmentId": "s4",
+        "clipId": "c5",
+        "unitId": "u7f6a97c78a",
+        "sourceEventId": "e15",
+        "sourceEventIds": [
+          "e14",
+          "e15"
+        ],
+        "sourceStart": 213.16,
+        "sourceEnd": 245.659,
+        "sourceDuration": 32.499,
+        "outputStart": 77.0,
+        "outputEnd": 109.499,
+        "outputDuration": 32.499,
+        "decision": "keep",
+        "decisionReason": "情绪转折点（紧张/道歉），作为叙事收尾，保留",
+        "importance": 0.698,
+        "narrativeRole": "冲突",
+        "eventType": "转述冲突",
+        "eventForm": "转述",
+        "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "relatedEventIds": [
+          "e14"
+        ],
+        "parentEventId": "",
+        "groupId": "g5",
+        "eventDuration": 13.48,
+        "coverageRatio": 1.0,
+        "sourceText": "不好意思啊 老板 那以前有不好的体验给你道个歉啊 不好意思 以后再来啊 没毛病 今天没处理好 我就去飘柔充卡了 没毛病 没毛病 行 ok ok 行 来水虎店就你这边说什么情况 我这边简单说一下 首先不好意思 跟老板先说就不好意思 因为我那个 我是店长 然后第一时间对接到我下来的时候 就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前 因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明",
+        "utteranceIds": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      }
+    },
+    "byUnit": {
+      "u492ddfa26c": {
+        "segmentId": "s1",
+        "clipId": "c2",
+        "unitId": "u492ddfa26c",
+        "sourceEventId": "e1",
+        "sourceEventIds": [
+          "e1"
+        ],
+        "sourceStart": 0.0,
+        "sourceEnd": 25.08,
+        "sourceDuration": 25.08,
+        "outputStart": 0.0,
+        "outputEnd": 25.08,
+        "outputDuration": 25.08,
+        "decision": "keep",
+        "decisionReason": "核心澄清与事实陈述，确立冲突背景，必须保留作为前置",
+        "importance": 0.5,
+        "narrativeRole": "提出问题",
+        "eventType": "解释",
+        "eventForm": "单方",
+        "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "relatedEventIds": [],
+        "parentEventId": "",
+        "groupId": "g1",
+        "eventDuration": 25.08,
+        "coverageRatio": 1.0,
+        "sourceText": "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以 认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说",
+        "utteranceIds": [
+          0,
+          1
+        ],
+        "auditStatus": "mapped",
+        "hasT1": false,
+        "hasV2": false
+      },
+      "uc7969f2e8c": {
+        "segmentId": "s2",
+        "clipId": "c3",
+        "unitId": "uc7969f2e8c",
+        "sourceEventId": "e3",
+        "sourceEventIds": [
+          "e3"
+        ],
+        "sourceStart": 25.36,
+        "sourceEnd": 31.12,
+        "sourceDuration": 5.76,
+        "outputStart": 25.08,
+        "outputEnd": 30.84,
+        "outputDuration": 5.76,
+        "decision": "keep",
+        "decisionReason": "高趣味度笑点（花两块钱），调节节奏，保留",
+        "importance": 0.64,
+        "narrativeRole": "回应",
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "thread": "",
+        "relatedEventIds": [
+          "e10",
+          "e2",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "parentEventId": "e2",
+        "groupId": "g2",
+        "eventDuration": 5.76,
+        "coverageRatio": 1.0,
+        "sourceText": "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对 然后最后的话打完这个单",
+        "utteranceIds": [
+          2
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      "u528931bc8f": {
+        "segmentId": "s3",
+        "clipId": "c4",
+        "unitId": "u528931bc8f",
+        "sourceEventId": "e5",
+        "sourceEventIds": [
+          "e4",
+          "e2",
+          "e5",
+          "e7"
+        ],
+        "sourceStart": 50.0,
+        "sourceEnd": 96.16,
+        "sourceDuration": 46.16,
+        "outputStart": 30.84,
+        "outputEnd": 77.0,
+        "outputDuration": 46.16,
+        "decision": "keep",
+        "decisionReason": "高重要度互怼，推进冲突核心，保留",
+        "importance": 0.932,
+        "narrativeRole": "冲突",
+        "eventType": "互怼",
+        "eventForm": "现场",
+        "thread": "",
+        "relatedEventIds": [
+          "e10",
+          "e2",
+          "e3",
+          "e4",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "parentEventId": "e2",
+        "groupId": "g2",
+        "eventDuration": 22.12,
+        "coverageRatio": 1.0,
+        "sourceText": "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 平台售后给我的方案就是只是把这个500块钱变成了600块钱 然后到最后是给变成了650块钱 就是6500个钻石吗 但是我我一直讲的是 我的重点是要飞升这个打手 为什么这种毒瘤还要留在要死保这个打手啊 难道是这个水虎电竞 啊算了 我换句话说吧 难道是刘旭东真的有剧本吗 这还要保 好 我讲完了 ok 行 那我回答你一个问题 你是剧本吗 我应该不是吧 不是怎么还能是应该不是啊 你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下",
+        "utteranceIds": [
+          5,
+          6,
+          7
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": true
+      },
+      "u7f6a97c78a": {
+        "segmentId": "s4",
+        "clipId": "c5",
+        "unitId": "u7f6a97c78a",
+        "sourceEventId": "e15",
+        "sourceEventIds": [
+          "e14",
+          "e15"
+        ],
+        "sourceStart": 213.16,
+        "sourceEnd": 245.659,
+        "sourceDuration": 32.499,
+        "outputStart": 77.0,
+        "outputEnd": 109.499,
+        "outputDuration": 32.499,
+        "decision": "keep",
+        "decisionReason": "情绪转折点（紧张/道歉），作为叙事收尾，保留",
+        "importance": 0.698,
+        "narrativeRole": "冲突",
+        "eventType": "转述冲突",
+        "eventForm": "转述",
+        "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "relatedEventIds": [
+          "e14"
+        ],
+        "parentEventId": "",
+        "groupId": "g5",
+        "eventDuration": 13.48,
+        "coverageRatio": 1.0,
+        "sourceText": "不好意思啊 老板 那以前有不好的体验给你道个歉啊 不好意思 以后再来啊 没毛病 今天没处理好 我就去飘柔充卡了 没毛病 没毛病 行 ok ok 行 来水虎店就你这边说什么情况 我这边简单说一下 首先不好意思 跟老板先说就不好意思 因为我那个 我是店长 然后第一时间对接到我下来的时候 就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前 因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明",
+        "utteranceIds": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      }
+    },
+    "stats": {
+      "segments": 4,
+      "mappedSegments": 4,
+      "v1Clips": 4,
+      "mappedV1Clips": 4,
+      "t1Clips": 3,
+      "v2Clips": 1,
+      "cutUnits": 3,
+      "cutEvents": 3,
+      "keptEvents": 4,
+      "understandingEvents": 15,
+      "mappingOk": true,
+      "roundTripOk": true
+    },
+    "units": {
+      "u492ddfa26c": {
+        "order": 1,
+        "unitId": "u492ddfa26c",
+        "eventId": "e1",
+        "start": 0.0,
+        "end": 25.08,
+        "type": "解释",
+        "importance": 0.5,
+        "stage": "window"
+      },
+      "uc7969f2e8c": {
+        "order": 2,
+        "unitId": "uc7969f2e8c",
+        "eventId": "e3",
+        "start": 25.36,
+        "end": 31.12,
+        "type": "调侃",
+        "importance": 0.6399,
+        "stage": "window"
+      },
+      "u528931bc8f": {
+        "order": 3,
+        "unitId": "u528931bc8f",
+        "eventId": "e5",
+        "start": 50.0,
+        "end": 96.16,
+        "type": "互怼",
+        "importance": 0.9317,
+        "stage": "window"
+      },
+      "u4f423341d7": {
+        "order": 4,
+        "unitId": "u4f423341d7",
+        "eventId": "e9",
+        "start": 119.68,
+        "end": 161.84,
+        "type": "互怼",
+        "importance": 0.7641,
+        "stage": "window"
+      },
+      "ub1683a89d3": {
+        "order": 5,
+        "unitId": "ub1683a89d3",
+        "eventId": "e11",
+        "start": 170.56,
+        "end": 188.76,
+        "type": "调侃",
+        "importance": 0.6808,
+        "stage": "window"
+      },
+      "ue903e0f501": {
+        "order": 6,
+        "unitId": "ue903e0f501",
+        "eventId": "e13",
+        "start": 189.52,
+        "end": 213.16,
+        "type": "调侃",
+        "importance": 0.6693,
+        "stage": "window"
+      },
+      "u7f6a97c78a": {
+        "order": 7,
+        "unitId": "u7f6a97c78a",
+        "eventId": "e15",
+        "start": 213.16,
+        "end": 245.659,
+        "type": "转述冲突",
+        "importance": 0.6979,
+        "stage": "window"
+      }
+    },
+    "selectedUnits": [
+      "u492ddfa26c",
+      "u528931bc8f",
+      "u7f6a97c78a",
+      "uc7969f2e8c"
+    ],
+    "events": {
+      "e1": {
+        "type": "解释",
+        "start": 0.0,
+        "end": 25.08,
+        "u": [
+          0,
+          1
+        ],
+        "who": [
+          "右侧戴眼镜男子"
+        ],
+        "summary": "右侧男子针对“水谷电竞全是剧本”的说法进行反驳，并详细澄清了售后的流程，说明不需要刷礼物就能上卖，并举例称自己只花了2块钱",
+        "context": "左侧男子可能之前或直播间观众提出了关于“剧本”或“避雷”的质疑",
+        "quotes": [
+          "那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本",
+          "然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱",
+          "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以",
+          "认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说"
+        ],
+        "visual": [
+          "画面00:01-00:08，右侧男子边说边做手势",
+          "画面00:11，左侧男子点头回应"
+        ],
+        "confidence": 0.9,
+        "needsContext": true,
+        "window": 0,
+        "recallConfirmed": true,
+        "recallWhy": "主播澄清售后不需要刷礼物，仅花两块钱，反驳“必须刷钱”的误解",
+        "typeRaw": "解释",
+        "typeConfidence": 0.9,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本",
+          "然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱",
+          "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以",
+          "认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e1",
+        "groupId": "g1",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [],
+        "whoConfidence": 0.0,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "提出问题",
+        "threadTopic": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "arcPosition": 0,
+        "arcSize": 4,
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.9,
+          "narrative": 0.8,
+          "person": 0.5,
+          "contextDependency": 0.85,
+          "confidence": 0.9,
+          "duration": 25.08,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "提出问题"
+        }
+      },
+      "e2": {
+        "type": "转述冲突",
+        "start": 50.0,
+        "end": 87.92,
+        "u": [
+          5,
+          6
+        ],
+        "who": [
+          "左侧黑衣男子"
+        ],
+        "summary": "左侧男子向右侧男子详细转述因遭遇平台打手恶意攻击、侮辱特定电竞战队而寻求售后未果的经过，重点强调对打手处理的诉求。",
+        "context": "unknown",
+        "quotes": [
+          "甚至他骂了东哥 骂了李永电竞",
+          "那个打手立马就把我拉黑了",
+          "我的诉求是打手必须飞升",
+          "我的订单了 所以这才是导致我来售后的原因"
+        ],
+        "visual": [
+          "左侧男子全程讲述，偶尔配合手势（如00:53.75）",
+          "右侧男子在00:33.75和00:41.25出现“我都跟他讲了”、“这个打手立马就把我拉黑了”等字幕反应，并在00:36.25有手托下巴的动作，处于认真倾听状态",
+          "左侧男子主导讲述，配合手部动作；右侧男子低头托腮，专注倾听"
+        ],
+        "confidence": 0.95,
+        "needsContext": false,
+        "window": 1,
+        "recallConfirmed": true,
+        "recallWhy": "讲述打手辱骂、拉黑并取消订单的过程，客服解释为“手滑”，转述过去的冲突",
+        "typeRaw": "转述冲突",
+        "typeConfidence": 0.95,
+        "typeBasis": "逐秒复核：画面显示左侧男子在单方向右侧男子叙述过去发生的与平台和打手的冲突经历（'我订单了'、'我的诉求是...'），并非现场发生的新冲突，故判定为转述冲突。情绪上，男方对于平台只给少量赔偿且未处理打手的结果表示不解和不满（'为什么这种毒瘤...'），但表达方式相对克制，属于一种带着情绪的陈述。",
+        "typeUncertain": false,
+        "eventForm": "转述",
+        "emotionRaw": "不满",
+        "emotionType": "不满",
+        "emotionIntensity": 0.7,
+        "emotionExpression": "略带无奈的陈述",
+        "emotionEvidenceText": [
+          "我的重点是要飞升这个打手 / 为什么这种毒瘤还要留在"
+        ],
+        "emotionEvidenceVisual": [
+          "左侧男子在讲述过程中眉头微皱，表情严肃，手扶眼镜框，显示出对结果不满意的无奈感"
+        ],
+        "emotionConfidence": 0.9,
+        "emotionSource": "deep",
+        "emotion": "不满",
+        "id": "e2",
+        "groupId": "g2",
+        "parentEventId": null,
+        "relatedEventIds": [
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9",
+          "e10"
+        ],
+        "personIds": [
+          "P1",
+          "P3"
+        ],
+        "whoConfidence": 0.6,
+        "deep": {
+          "verdict": "refine",
+          "summary": "左侧男子向右侧男子详细转述因遭遇平台打手恶意攻击、侮辱特定电竞战队而寻求售后未果的经过，重点强调对打手处理的诉求。",
+          "confidence": 0.95,
+          "start": 50.0,
+          "end": 87.92,
+          "type": "转述冲突",
+          "emotionType": "不满",
+          "emotionExpression": "略带无奈的陈述",
+          "emotionEvidence": "我的重点是要飞升这个打手 / 为什么这种毒瘤还要留在"
+        },
+        "visualEvidenceInsufficient": false,
+        "arcRole": "冲突",
+        "threadTopic": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "arcPosition": 1,
+        "arcSize": 4,
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.71,
+          "humor": 0.0,
+          "info": 0.45,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.95,
+          "duration": 37.92,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      },
+      "e3": {
+        "type": "调侃",
+        "start": 25.36,
+        "end": 31.12,
+        "u": [
+          2
+        ],
+        "who": [
+          "右侧戴眼镜男子",
+          "左侧黑衣短发男子"
+        ],
+        "summary": "右侧男子以“花两块钱”作为笑点进行调侃，确认没有刷礼物，左侧男子笑着表示认同",
+        "context": "紧接上一条澄清内容",
+        "quotes": [
+          "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对"
+        ],
+        "visual": [
+          "画面00:26，左侧男子明显张嘴大笑，表情愉悦",
+          "画面00:28，右侧男子面带微笑，眼神看向左侧男子"
+        ],
+        "confidence": 0.8,
+        "needsContext": false,
+        "window": 0,
+        "typeRaw": "调侃",
+        "typeConfidence": 0.8,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "玩笑",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "带笑夸张吐槽",
+        "emotionEvidenceText": [
+          "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对"
+        ],
+        "emotionEvidenceVisual": [
+          "画面00:26，左侧男子明显张嘴大笑，表情愉悦",
+          "画面00:28，右侧男子面带微笑，眼神看向左侧男子"
+        ],
+        "emotionConfidence": 0.48,
+        "emotionSource": "inferred",
+        "emotion": "调侃",
+        "id": "e3",
+        "groupId": "g2",
+        "parentEventId": "e2",
+        "relatedEventIds": [
+          "e2",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9",
+          "e10"
+        ],
+        "personIds": [
+          "P1"
+        ],
+        "whoConfidence": 0.82,
+        "visualEvidenceInsufficient": false,
+        "arcRole": "回应",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.92,
+          "info": 0.25,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.8,
+          "duration": 5.76,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e4": {
+        "type": "解释",
+        "start": 50.0,
+        "end": 73.96,
+        "u": [
+          5
+        ],
+        "who": [
+          "左侧黑衣男子"
+        ],
+        "summary": "左侧男子详细解释了自己订单售后经历的赔付金额（从500到650块钻石），以及自己对“飞升（封禁）”打手的要求",
+        "context": "unknown",
+        "quotes": [
+          "我订单了 所以这才是导致我来售后的原因",
+          "就是6500个钻石吗",
+          "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 "
+        ],
+        "visual": [
+          "左侧男子在01:01-01:13期间持续陈述，画面中表情相对平稳"
+        ],
+        "confidence": 0.8,
+        "needsContext": false,
+        "window": 2,
+        "recallConfirmed": true,
+        "recallWhy": "说明平台赔偿方案（500-650元）及自己的诉求（封禁打手、向他人道歉），展现维权过程",
+        "typeRaw": "解释",
+        "typeConfidence": 0.8,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "我订单了 所以这才是导致我来售后的原因",
+          "就是6500个钻石吗",
+          "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 "
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e4",
+        "groupId": "g2",
+        "parentEventId": "e2",
+        "relatedEventIds": [
+          "e2",
+          "e3",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9",
+          "e10"
+        ],
+        "personIds": [
+          "P1"
+        ],
+        "whoConfidence": 0.62,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.7,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.8,
+          "duration": 23.96,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e5": {
+        "type": "互怼",
+        "start": 74.04,
+        "end": 96.16,
+        "u": [
+          6,
+          7
+        ],
+        "who": [
+          "右侧戴眼镜男子",
+          "左侧黑衣男子"
+        ],
+        "summary": "戴眼镜男子针对左侧男子是否配合“水虎电竞”做剧本进行带笑式的连珠炮式质疑，左侧男子在笑中否认并反问“塞钱”的假设，双方处于轻松调侃的对峙中。",
+        "context": "左侧男子提到自己的诉求（飞升打手）和平台回应",
+        "quotes": [
+          "你是剧本吗 我应该不是吧",
+          "你问你到底是不是剧本 我目前来说不是",
+          "你问到底是不是剧本 我目前来说不是",
+          "但是我我一直讲的是 我的重点是要飞升这个打手 为什么这种毒瘤还要留在要死保这个打手啊 难道是这个水虎电竞 啊算了 我换句话说吧 难道是刘旭东真的有剧本吗 这还要保 好 我讲完了 ok 行 那我回答你一个问题 你是剧本吗 我应该不是吧 不是怎么还能是应该不是啊"
+        ],
+        "visual": [
+          "01:28.75左侧男子有抬手抓头/整理头发的动作，表现出心虚或不安",
+          "01:21.25左侧男子手放在胸前",
+          "画面中两人均位于同一空间，表情多为微笑或大笑，气氛明显比“质疑”更偏向玩笑",
+          "戴眼镜男子在说话时身体前倾，表情生动，左侧男子身体后仰或侧身，呈现出一种被“逗”的状态"
+        ],
+        "confidence": 0.9,
+        "needsContext": false,
+        "window": 2,
+        "recallConfirmed": true,
+        "recallWhy": "主播反问“你是不是剧本”，对方回应“应该不是”，形成轻微对抗",
+        "typeRaw": "质疑",
+        "typeConfidence": 0.9,
+        "typeBasis": "逐秒复核：原判断中的‘紧张’和‘质疑’与画面不符。虽然戴眼镜男子确实在质疑，但由于两人（尤其是被质疑者）全程带笑、互动轻松，且戴眼镜男子在结尾抛出“塞钱”的假设也是在开玩笑，整个事件形态更倾向于带有攻击性的调侃（互怼），而非严肃的现场冲突或单纯的单向质疑。",
+        "typeUncertain": false,
+        "eventForm": "现场",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.8,
+        "emotionExpression": "带笑追问与无奈否认",
+        "emotionEvidenceText": [
+          "你是剧本吗 我应该不是吧 / 不是怎么还能是应该不是啊 / 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了"
+        ],
+        "emotionEvidenceVisual": [
+          "01:30.16-01:33.16 左侧男子面对质疑露出明显的笑容，嘴角上扬且面部放松，并未表现出紧张或愤怒",
+          "01:28.75 左侧男子虽有抓头整理头发的动作，但结合整体笑容，更多是表现一种“你讲得有点道理但我被问住了”的尴尬调侃感，而非心虚",
+          "画面中两人均位于同一空间，表情多为微笑或大笑，气氛明显比“质疑”更偏向玩笑",
+          "戴眼镜男子在说话时身体前倾，表情生动，左侧男子身体后仰或侧身，呈现出一种被“逗”的状态"
+        ],
+        "emotionConfidence": 0.95,
+        "emotionSource": "deep",
+        "emotion": "调侃",
+        "id": "e5",
+        "groupId": "g2",
+        "parentEventId": "e2",
+        "relatedEventIds": [
+          "e2",
+          "e3",
+          "e4",
+          "e6",
+          "e7",
+          "e8",
+          "e9",
+          "e10"
+        ],
+        "personIds": [
+          "P3",
+          "P1"
+        ],
+        "whoConfidence": 0.62,
+        "deep": {
+          "verdict": "refine",
+          "summary": "戴眼镜男子针对左侧男子是否配合“水虎电竞”做剧本进行带笑式的连珠炮式质疑，左侧男子在笑中否认并反问“塞钱”的假设，双方处于轻松调侃的对峙中。",
+          "confidence": 0.9,
+          "start": 74.04,
+          "end": 96.16,
+          "type": "互怼",
+          "emotionType": "调侃",
+          "emotionExpression": "带笑追问与无奈否认",
+          "emotionEvidence": "你是剧本吗 我应该不是吧 / 不是怎么还能是应该不是啊 / 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了"
+        },
+        "typeChangedByDeep": true,
+        "visualEvidenceInsufficient": false,
+        "arcRole": "冲突",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.94,
+          "humor": 0.0,
+          "info": 0.25,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 22.12,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      },
+      "e6": {
+        "type": "争论",
+        "start": 119.68,
+        "end": 142.88,
+        "u": [
+          11,
+          12
+        ],
+        "who": [
+          "左侧黑衣短发男子",
+          "右侧戴圆框眼镜男子"
+        ],
+        "summary": "左侧男子抓住右侧男子用词上的模糊性，就“剧本”问题与其进行持续的严肃争论，双方各执一词，缺乏笑声或调侃氛围。",
+        "context": "unknown",
+        "quotes": [
+          "你问你到底是不是剧本",
+          "没有啊 我从此之中就只有他们售后",
+          "不那为啥是应该是呢",
+          "你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下"
+        ],
+        "visual": [
+          "01:38.75 左侧男子皱眉/眯眼表示质疑",
+          "01:53.75 左侧男子嘴巴大张，情绪激动",
+          "01:51.25 右侧男子双手摊开表示否定",
+          "左侧男子皱眉/眯眼表示质疑（01:38.75）",
+          "左侧男子嘴巴大张，情绪激动（01:53.75）",
+          "右侧男子双手摊开表示否定（01:51.25）"
+        ],
+        "confidence": 0.85,
+        "needsContext": true,
+        "window": 3,
+        "recallConfirmed": true,
+        "recallWhy": "嘉宾解释自己确实下单且有录屏证据，主播却抓住'应该不是'这个模糊词进行逻辑驳斥，气氛变得尖锐，是典型的现场辩论冲突。",
+        "typeRaw": "互怼",
+        "typeConfidence": 0.85,
+        "typeBasis": "逐秒复核：虽然涉及互怼的追问，但双方语气中缺乏笑声或玩笑成分，属于单方面连续追问与认真对峙的争论过程。",
+        "typeUncertain": false,
+        "eventForm": "现场",
+        "emotionRaw": "不满",
+        "emotionType": "不满",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "语速加快，表情严肃，带有质问语气",
+        "emotionEvidenceText": [
+          "「不那为啥是应该是呢 那我找你是不是剧本 是剧本就是剧本 不是剧本就不是剧本 咋还来个应该是剧本 我说应该不是剧本 不应该不 你为啥会说应该不是剧本 不就是剧本就」 / 「但是平台售后也是给出的方案 他并不能飞车飞上这个打手 我也不知道是不是剧本 就是我不知道为什么这种人还要留在东东啊 不是我说你这个是不是剧本 反正目前在我这边不」"
+        ],
+        "emotionEvidenceVisual": [
+          "01:38.75 左侧男子皱眉/眯眼表示质疑",
+          "左侧男子皱眉/眯眼表示质疑（01:38.75）"
+        ],
+        "emotionConfidence": 0.85,
+        "emotionSource": "deep",
+        "emotion": "不满",
+        "id": "e6",
+        "groupId": "g2",
+        "parentEventId": "e2",
+        "relatedEventIds": [
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e7",
+          "e8",
+          "e9",
+          "e10"
+        ],
+        "personIds": [
+          "P1",
+          "P3"
+        ],
+        "whoConfidence": 0.82,
+        "deep": {
+          "verdict": "refine",
+          "summary": "左侧男子抓住右侧男子用词上的模糊性，就“剧本”问题与其进行持续的严肃争论，双方各执一词，缺乏笑声或调侃氛围。",
+          "confidence": 0.85,
+          "start": 119.68,
+          "end": 142.88,
+          "type": "争论",
+          "emotionType": "不满",
+          "emotionExpression": "语速加快，表情严肃，带有质问语气",
+          "emotionEvidence": "「不那为啥是应该是呢 那我找你是不是剧本 是剧本就是剧本 不是剧本就不是剧本 咋还来个应该是剧本 我说应该不是剧本 不应该不 你为啥会说应该不是剧本 不就是剧本就」 / 「但是平台售后也是给出的方案 他并不能飞车飞上这个打手 我也不知道是不是剧本 就是我不知道为什么这种人还要留在东东啊 不是我说你这个是不是剧本 反正目前在我这边不」"
+        },
+        "typeChangedByDeep": true,
+        "visualEvidenceInsufficient": false,
+        "arcRole": "冲突",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.88,
+          "humor": 0.0,
+          "info": 0.25,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.85,
+          "duration": 23.2,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      },
+      "e7": {
+        "type": "调侃",
+        "start": 87.92,
+        "end": 90.0,
+        "u": [
+          7
+        ],
+        "who": [],
+        "summary": "对方幽默假设“万一私底下塞钱了”，增加轻松感，属于笑点/调侃",
+        "context": "unknown",
+        "quotes": [
+          "你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下"
+        ],
+        "visual": [],
+        "confidence": 0.8,
+        "needsContext": false,
+        "stage": "recall",
+        "recallBlock": 1,
+        "recallWhy": "对方幽默假设“万一私底下塞钱了”，增加轻松感，属于笑点/调侃",
+        "window": 2,
+        "candidate": false,
+        "typeRaw": "调侃",
+        "typeConfidence": 0.8,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e7",
+        "groupId": "g2",
+        "parentEventId": "e2",
+        "relatedEventIds": [
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e8",
+          "e9",
+          "e10"
+        ],
+        "personIds": [],
+        "whoConfidence": 0.0,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.6,
+          "info": 0.25,
+          "narrative": 0.7,
+          "person": 0.0,
+          "contextDependency": 0.45,
+          "confidence": 0.8,
+          "duration": 2.08,
+          "evidenceSources": [
+            "recall",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e8": {
+        "type": "质疑",
+        "start": 119.68,
+        "end": 161.84,
+        "u": [
+          11,
+          12,
+          13
+        ],
+        "who": [
+          "右侧戴眼镜男子",
+          "左侧黑衣男子"
+        ],
+        "summary": "左侧男子基于平台售后方案，反复向右侧男子质疑当前纠纷是否为“剧本”，右侧男子回应称在自己这边目前不是剧本。",
+        "context": "unknown",
+        "quotes": [
+          "那我找你是不是剧本",
+          "就是我不知道为什么这种人还要留在东东",
+          "反正目前在我这边不是剧本",
+          "但是平台售后也是给出的方案 他并不能飞车飞上这个打手 我也不知道是不是剧本 就是我不知道为什么这种人还要留在东东啊 不是我说你这个是不是剧本 反正目前在我这边不是剧本"
+        ],
+        "visual": [
+          "两人在办公室内面对面坐着，神情略显严肃，正在沟通工作/生活纠纷。",
+          "左侧黑衣男子身体前倾，指向对方，进行连续追问；右侧戴眼镜男子托腮或正视，神情严肃进行回应。"
+        ],
+        "confidence": 0.95,
+        "needsContext": false,
+        "window": 4,
+        "recallConfirmed": true,
+        "recallWhy": "关于'到底是不是剧本'的争论升级，主播要求给出肯定答案，嘉宾试图用'平台售后'来解释自己的不确定性，双方陷入言语拉锯，高潮部分。",
+        "typeRaw": "质疑",
+        "typeConfidence": 0.95,
+        "typeBasis": "逐秒复核：左侧男子反复使用“是不是剧本”的句式进行追问，符合“单方面连续追问”的质疑定义，而非互怼（右侧回应较为被动且没有反击）或争论（氛围未完全对立）。虽然左侧男子在131.88秒有笑容，但在132.88秒及之后的关键对话回合中（134-142秒），画面显示其表情转为严肃和疑惑，且核心行为是“求证”而非“玩笑”，故情绪判定为紧张/不满。",
+        "typeUncertain": false,
+        "eventForm": "现场",
+        "emotionRaw": "紧张",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "那我找你是不是剧本 / 大将军觉得我这个是剧本吗"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e8",
+        "groupId": "g2",
+        "parentEventId": "e2",
+        "relatedEventIds": [
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e9",
+          "e10"
+        ],
+        "personIds": [
+          "P3",
+          "P1"
+        ],
+        "whoConfidence": 0.62,
+        "deep": {
+          "verdict": "refine",
+          "summary": "左侧男子基于平台售后方案，反复向右侧男子质疑当前纠纷是否为“剧本”，右侧男子回应称在自己这边目前不是剧本。",
+          "confidence": 0.95,
+          "start": 119.68,
+          "end": 161.84,
+          "type": "质疑",
+          "emotionType": "紧张",
+          "emotionExpression": "反复追问",
+          "emotionEvidence": "那我找你是不是剧本 / 大将军觉得我这个是剧本吗"
+        },
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "紧张",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "冲突",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.7,
+          "humor": 0.0,
+          "info": 0.25,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.95,
+          "duration": 42.16,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      },
+      "e9": {
+        "type": "互怼",
+        "start": 143.76,
+        "end": 161.84,
+        "u": [
+          13
+        ],
+        "who": [
+          "左侧黑衣短发男子",
+          "右侧黑衣戴眼镜男子"
+        ],
+        "summary": "左侧男子反复质疑直播是否剧本，右侧男子在调侃中连续否认，两人形成互相追问的互怼局面。",
+        "context": "直播过程中的互动",
+        "quotes": [
+          "我问你这个是不是剧本",
+          "那就不是肯定不是"
+        ],
+        "visual": [
+          "右侧男子做出“那不是”的否定手势",
+          "左侧男子表情略带挑衅",
+          "左侧男子多次开口追问、表情略带挑衅，身体前倾",
+          "右侧男子多次微笑、带笑否认，并伴随否定手势",
+          "画面中两人都没有愤怒或紧张迹象，气氛轻松"
+        ],
+        "confidence": 0.92,
+        "needsContext": false,
+        "window": 5,
+        "typeRaw": "互怼",
+        "typeConfidence": 0.92,
+        "typeBasis": "逐秒复核：画面显示左侧男子反复追问‘你是不是剧本’，右侧男子以带笑、轻松方式否认；台词多次出现‘不是剧本’、‘肯定不是’，配合否定手势，整体属于现场互怼而非单方质疑或严肃争论；情绪类型为调侃，强度适中。",
+        "typeUncertain": false,
+        "eventForm": "现场",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.35,
+        "emotionExpression": "带笑追问与轻松否认",
+        "emotionEvidenceText": [
+          "我问你这个是不是剧本 / 那就不是肯定不是 / 你这个名字看的有点像剧本"
+        ],
+        "emotionEvidenceVisual": [
+          "左侧男子眉头微皱、嘴巴张开追问，带一点挑衅",
+          "右侧男子多次嘴角上扬、带笑否认，并做出‘那不是’的否定手势",
+          "右侧男子多次微笑、带笑否认，并伴随否定手势"
+        ],
+        "emotionConfidence": 0.88,
+        "emotionSource": "deep",
+        "emotion": "调侃",
+        "id": "e9",
+        "groupId": "g2",
+        "parentEventId": "e2",
+        "relatedEventIds": [
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e10"
+        ],
+        "personIds": [
+          "P1",
+          "P3"
+        ],
+        "whoConfidence": 0.82,
+        "deep": {
+          "verdict": "confirm",
+          "summary": "左侧男子反复质疑直播是否剧本，右侧男子在调侃中连续否认，两人形成互相追问的互怼局面。",
+          "confidence": 0.92,
+          "start": 143.76,
+          "end": 161.84,
+          "type": "互怼",
+          "emotionType": "调侃",
+          "emotionExpression": "带笑追问与轻松否认",
+          "emotionEvidence": "我问你这个是不是剧本 / 那就不是肯定不是 / 你这个名字看的有点像剧本"
+        },
+        "visualEvidenceInsufficient": false,
+        "arcRole": "冲突",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.805,
+          "humor": 0.0,
+          "info": 0.15,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.92,
+          "duration": 18.08,
+          "evidenceSources": [
+            "window",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      },
+      "e10": {
+        "type": "解释",
+        "start": 143.76,
+        "end": 161.84,
+        "u": [
+          13
+        ],
+        "who": [
+          "左侧黑衣男子",
+          "右侧戴眼镜男子"
+        ],
+        "summary": "左侧男子反复追问以确定真相，右侧男子最终确认自己不是剧本，并认为对方（打手）如果是剧本，那自己肯定不是，从而化解了左侧男子的疑虑。",
+        "context": "左侧男子之前不确定对方是否为剧本，导致沟通存在分歧。",
+        "quotes": [
+          "你到底是不是",
+          "我觉得不是",
+          "最起码你这上来肯定不是剧本吧"
+        ],
+        "visual": [
+          "左侧男子在02:23.75到02:26.75期间身体前倾，眼神专注地注视着右侧男子，动作表现出迫切想知道真相的心情。右侧男子在02:28.75时面部表情相对放松，给出了否定回答。"
+        ],
+        "confidence": 0.85,
+        "needsContext": false,
+        "window": 4,
+        "typeRaw": "解释",
+        "typeConfidence": 0.85,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "现场",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "你到底是不是",
+          "我觉得不是",
+          "最起码你这上来肯定不是剧本吧"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e10",
+        "groupId": "g2",
+        "parentEventId": "e2",
+        "relatedEventIds": [
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7",
+          "e8",
+          "e9"
+        ],
+        "personIds": [
+          "P1",
+          "P3"
+        ],
+        "whoConfidence": 0.62,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.658,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.85,
+          "duration": 18.08,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e11": {
+        "type": "调侃",
+        "start": 170.56,
+        "end": 188.76,
+        "u": [
+          15,
+          16,
+          18
+        ],
+        "who": [
+          "左侧黑衣短发男子",
+          "左侧黑衣男子"
+        ],
+        "summary": "左侧男子解释自己改名是因为“狗都不去”，带有自嘲或调侃老板的意味，引起右侧男子大笑。",
+        "context": "承接上一轮对话后的轻松互动",
+        "quotes": [
+          "你的名字里面有一些符号...狗都不去飘柔是吗",
+          "对啊 对啊 还有一点就是你的app的名字",
+          "没事 他呢 他名字有符号 我就是你的名字里面有一些符号 咱们去掉符号 你的名字叫狗都不去飘柔 是吗",
+          "我才改了这个名字",
+          "知道我今天来啊老板 狗都不去",
+          "哈哈哈狗都不去"
+        ],
+        "visual": [
+          "两人均表现出开心的笑容",
+          "左侧男子做出指向动作",
+          "左侧男子解释名字来源，表情生动；右侧男子（西装）在 03:03.75 露出笑容"
+        ],
+        "confidence": 0.95,
+        "needsContext": false,
+        "window": 5,
+        "recallConfirmed": true,
+        "recallWhy": "主播突然转换话题调侃嘉宾的APP名字'狗都不去飘柔'，嘉宾解释是自己后来改的名字，这一转折打破了之前的紧张气氛，制造笑点。",
+        "windows": [
+          5,
+          6
+        ],
+        "mergedFrom": [
+          {
+            "window": 6,
+            "start": 176.92,
+            "end": 188.76,
+            "type": "调侃"
+          }
+        ],
+        "crossWindowMerged": true,
+        "typeRaw": "调侃",
+        "typeConfidence": 0.95,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "玩笑",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "带笑夸张吐槽",
+        "emotionEvidenceText": [
+          "你的名字里面有一些符号...狗都不去飘柔是吗",
+          "对啊 对啊 还有一点就是你的app的名字",
+          "没事 他呢 他名字有符号 我就是你的名字里面有一些符号 咱们去掉符号 你的名字叫狗都不去飘柔 是吗",
+          "我才改了这个名字"
+        ],
+        "emotionEvidenceVisual": [
+          "两人均表现出开心的笑容",
+          "左侧男子解释名字来源，表情生动；右侧男子（西装）在 03:03.75 露出笑容"
+        ],
+        "emotionConfidence": 0.55,
+        "emotionSource": "inferred",
+        "emotion": "调侃",
+        "id": "e11",
+        "groupId": "g3",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P1",
+          "P3"
+        ],
+        "whoConfidence": 0.6,
+        "visualEvidenceInsufficient": false,
+        "arcRole": "回应",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.92,
+          "info": 0.25,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.95,
+          "duration": 18.2,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e12": {
+        "type": "解释",
+        "start": 189.52,
+        "end": 213.16,
+        "u": [
+          19,
+          20
+        ],
+        "who": [
+          "右侧西装男子"
+        ],
+        "summary": "右侧男子详细列举了针对消费者和俱乐部的赔偿要求，包括退一赔三、赔偿320元、停业30天及开除涉事人员等。",
+        "context": "接前面的调侃，进入正式处理或复盘流程",
+        "quotes": [
+          "你写的要求是针对对",
+          "第一退一赔三",
+          "再加停业整顿30天",
+          "ok"
+        ],
+        "visual": [
+          "右侧男子（西装）表情严肃，依次口述各项要求，左手或右手有轻微手势辅助表达"
+        ],
+        "confidence": 0.9,
+        "needsContext": false,
+        "window": 6,
+        "recallConfirmed": true,
+        "recallWhy": "详细复述冲突诉求（退一赔三、停业整顿等），展示矛盾的核心和严重性，为后续处理做铺垫",
+        "typeRaw": "解释",
+        "typeConfidence": 0.9,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "你写的要求是针对对",
+          "第一退一赔三",
+          "再加停业整顿30天",
+          "ok"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e12",
+        "groupId": "g4",
+        "parentEventId": null,
+        "relatedEventIds": [
+          "e13"
+        ],
+        "personIds": [
+          "P3"
+        ],
+        "whoConfidence": 0.82,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "threadTopic": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "arcPosition": 2,
+        "arcSize": 4,
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.867,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 23.64,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e13": {
+        "type": "调侃",
+        "start": 201.92,
+        "end": 213.16,
+        "u": [
+          20
+        ],
+        "who": [
+          "左侧短发男子"
+        ],
+        "summary": "左侧男子戏谑地询问右侧男子为何叫“狗都不去飘柔”。",
+        "context": "unknown",
+        "quotes": [
+          "为什么你名字叫狗都不去飘柔啊",
+          "我当然是在飘柔消费过"
+        ],
+        "visual": [
+          "左侧男子双手合十",
+          "右侧男子略带无奈/配合的神情"
+        ],
+        "confidence": 0.8,
+        "needsContext": false,
+        "window": 7,
+        "typeRaw": "调侃",
+        "typeConfidence": 0.8,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "为什么你名字叫狗都不去飘柔啊",
+          "我当然是在飘柔消费过"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e13",
+        "groupId": "g4",
+        "parentEventId": "e12",
+        "relatedEventIds": [
+          "e12"
+        ],
+        "personIds": [
+          "P1",
+          "P3"
+        ],
+        "whoConfidence": 0.6,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.6,
+          "info": 0.2,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.8,
+          "duration": 11.24,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e14": {
+        "type": "解释",
+        "start": 213.16,
+        "end": 241.2,
+        "u": [
+          21,
+          23,
+          24
+        ],
+        "who": [
+          "右侧戴眼镜男子"
+        ],
+        "summary": "右侧男子先代表店家向左侧男子道歉，随后自称店长，开始详细解释之前的售后对接情况及处理版本。",
+        "context": "左侧男子提出了“退一赔三”等高额诉求",
+        "quotes": [
+          "以前有不好的体验给你道个歉",
+          "我是店长",
+          "第一时间对接到我下来的时候",
+          "售后就跟我说"
+        ],
+        "visual": [
+          "右侧男子身体前倾",
+          "双手摊开或指向对方",
+          "两人低头看屏幕"
+        ],
+        "confidence": 0.9,
+        "needsContext": false,
+        "window": 7,
+        "recallConfirmed": true,
+        "recallWhy": "从追责投诉反转为道歉与和解，顾客表示已去充卡，化解冲突",
+        "typeRaw": "解释",
+        "typeConfidence": 0.9,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "以前有不好的体验给你道个歉",
+          "我是店长",
+          "第一时间对接到我下来的时候",
+          "售后就跟我说"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e14",
+        "groupId": "g5",
+        "parentEventId": "e15",
+        "relatedEventIds": [
+          "e15"
+        ],
+        "personIds": [
+          "P3",
+          "P1"
+        ],
+        "whoConfidence": 0.6,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.7,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 28.04,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e15": {
+        "type": "转述冲突",
+        "start": 232.2,
+        "end": 245.68,
+        "u": [
+          24,
+          25
+        ],
+        "who": [
+          "右侧戴眼镜黑发男子"
+        ],
+        "summary": "右侧男子向左侧男子（老板）解释，转述了之前对方（打手）在凌晨时分发生的行为（打到凌晨、八个车）。",
+        "context": "unknown",
+        "quotes": [
+          "就是咱们已经拉群的那个时候",
+          "因为当时他们是打到凌晨",
+          "然后他们已经打了个8车一",
+          "ok 行 来水虎店就你这边说什么情况 我这边简单说一下 首先不好意思 跟老板先说就不好意思 因为我那个 我是店长 然后第一时间对接到我下来的时候"
+        ],
+        "visual": [
+          "右侧男子一直在说话，左侧男子偶尔眨眼，画面下方字幕显示“打到凌晨”、“8车一”等字样",
+          "03:54.68-03:56.68：左侧男子（戴眼镜）向右侧男子点头，似乎在听对方解释，神态认真。",
+          "03:57.68-03:59.68：左侧男子低头垂眸，神情略显严肃或尴尬。",
+          "04:00.68-04:04.68：两人并排坐着，右侧男子持续进行解释，左侧男子偶尔眨眼或看向斜下方，没有交流手势。"
+        ],
+        "confidence": 0.95,
+        "needsContext": true,
+        "window": 8,
+        "recallConfirmed": true,
+        "recallWhy": "店长介入，转述之前发生的肢体冲突细节（打到凌晨、打手情况），补充背景信息",
+        "typeRaw": "转述冲突",
+        "typeConfidence": 0.95,
+        "typeBasis": "逐秒复核：台词中“简单先说一下”、“当时”、“已经是”等词汇，以及具体的时间描述“凌晨四五点”，均表明这是对过去发生的冲突事件的汇报/解释（转述）。画面中两人神态平静但带有一定的严肃感，符合汇报纠纷的语境。",
+        "typeUncertain": false,
+        "eventForm": "转述",
+        "emotionRaw": "紧张",
+        "emotionType": "紧张",
+        "emotionIntensity": 0.4,
+        "emotionExpression": "略带歉意的陈述",
+        "emotionEvidenceText": [
+          "「就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前」 / 「因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明」"
+        ],
+        "emotionEvidenceVisual": [
+          "右侧男子（发言者）全程注视左侧男子，表情严肃且带有歉意（眉头微蹙，没有笑容）。"
+        ],
+        "emotionConfidence": 0.8,
+        "emotionSource": "deep",
+        "emotion": "紧张",
+        "id": "e15",
+        "groupId": "g5",
+        "parentEventId": null,
+        "relatedEventIds": [
+          "e14"
+        ],
+        "personIds": [
+          "P3",
+          "P1"
+        ],
+        "whoConfidence": 0.6,
+        "deep": {
+          "verdict": "confirm",
+          "summary": "右侧男子向左侧男子（老板）解释，转述了之前对方（打手）在凌晨时分发生的行为（打到凌晨、八个车）。",
+          "confidence": 0.95,
+          "start": 232.2,
+          "end": 245.68,
+          "type": "转述冲突",
+          "emotionType": "紧张",
+          "emotionExpression": "略带歉意的陈述",
+          "emotionEvidence": "「就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前」 / 「因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明」"
+        },
+        "visualEvidenceInsufficient": false,
+        "arcRole": "冲突",
+        "threadTopic": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "arcPosition": 3,
+        "arcSize": 4,
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.62,
+          "humor": 0.0,
+          "info": 0.45,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.95,
+          "duration": 13.48,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      }
+    },
+    "utterances": [
+      {
+        "i": 0,
+        "start": 0.0,
+        "end": 8.4,
+        "text": "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以",
+        "gender": "",
+        "speaker": "S1",
+        "personId": null,
+        "personConfidence": 0.0,
+        "personBasis": "同座位候选不唯一",
+        "f0": 152.1,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面00:00-00:08，该男子眼神看向左侧，口型与台词吻合，左手有轻微手势辅助表达",
+        "emotionEvidenceText": [
+          "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 1,
+        "start": 8.4,
+        "end": 25.08,
+        "text": "认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说",
+        "gender": "",
+        "speaker": "S1",
+        "personId": null,
+        "personConfidence": 0.0,
+        "personBasis": "同座位候选不唯一",
+        "f0": 162.4,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面00:08-00:25，该男子持续说话，表情认真，偶尔点头，似乎在解释流程",
+        "emotionEvidenceText": [
+          "认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 2,
+        "start": 25.36,
+        "end": 31.12,
+        "text": "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对 然后最后的话打完这个单",
+        "gender": "",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 156.9,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "口型与字幕“打完这个单”吻合，讲述语气平稳，没有夸张表情。",
+        "emotionEvidenceText": [
+          "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对 然后最后的话打完这个单"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 3,
+        "start": 31.12,
+        "end": 41.2,
+        "text": "甚至他骂了东哥 骂了李永电竞 我都跟他讲了 我说我不受后你们 算了 也不容易 我看他们 因为这个纪录不是 好像是新的俱乐部吧 也没接多少单 结果就是他们走了之后 这个打手立马就把我拉黑了",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 171.3,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "左侧男子持续讲述，右侧男子在“我都跟他讲了”（00:33.75）字幕处点头表示认同。",
+        "emotionEvidenceText": [
+          "甚至他骂了东哥 骂了李永电竞 我都跟他讲了 我说我不受后你们 算了 也不容易 我看他们 因为这个纪录不是 好像是新的俱乐部吧 也没接多少单 结果就是他们走了之后 这个打手立马就把我拉黑了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 4,
+        "start": 41.2,
+        "end": 48.92,
+        "text": "然后把我的订单取消了 本来我还有15滴血 直接把我订单取消了 我就问他什么情况 结果发过去就是红色港大号了 然后我就问客服什么情况 那客服说是打手手滑了",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 177.2,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "左侧男子配合画面字幕“红色感叹号”讲解，情绪平稳；右侧男子保持倾听姿态。",
+        "emotionEvidenceText": [
+          "然后把我的订单取消了 本来我还有15滴血 直接把我订单取消了 我就问他什么情况 结果发过去就是红色港大号了 然后我就问客服什么情况 那客服说是打手手滑了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 5,
+        "start": 50.0,
+        "end": 73.96,
+        "text": "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 平台售后给我的方案就是只是把这个500块钱变成了600块钱 然后到最后是给变成了650块钱 就是6500个钻石吗",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 164.3,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "该男子神情平静地陈述着售后过程，语气像是在描述事实",
+        "emotionEvidenceText": [
+          "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 平台售后给我的方案就是只是把这个500块钱变成了600块钱 然后到最后是给变成了650块钱 就是6500个钻石吗"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 6,
+        "start": 74.04,
+        "end": 87.92,
+        "text": "但是我我一直讲的是 我的重点是要飞升这个打手 为什么这种毒瘤还要留在要死保这个打手啊 难道是这个水虎电竞 啊算了 我换句话说吧 难道是刘旭东真的有剧本吗 这还要保 好 我讲完了 ok 行 那我回答你一个问题 你是剧本吗 我应该不是吧 不是怎么还能是应该不是啊",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 167.4,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "台词后半段“好我讲完了ok行那我回答你一个问题你是剧本吗”像是针对左侧男子的提问，戴眼镜男子在此刻保持相对平静的姿态",
+        "emotionEvidenceText": [
+          "但是我我一直讲的是 我的重点是要飞升这个打手 为什么这种毒瘤还要留在要死保这个打手啊 难道是这个水虎电竞 啊算了 我换句话说吧 难道是刘旭东真的有剧本吗 这还要保 好 我讲完了 ok 行 那我回答你一个问题 你是剧本吗 我应该不是吧 不是怎么还能是应该不是啊"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本",
+        "emotionEvidenceBasis": "文本",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 7,
+        "start": 87.92,
+        "end": 96.16,
+        "text": "你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 157.1,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面显示右侧男子正在说话（01:31.25, 01:33.75），字幕对应“我目前来说不是...万一水虎电竞他这个...”。他神态平和，逻辑清晰。",
+        "emotionEvidenceText": [
+          "你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 8,
+        "start": 98.36,
+        "end": 105.36,
+        "text": "水虎电竞给你塞钱了 我说万一吗 不是你 你万一你到底跟水虎到底有没有搞剧本 没有啊 我从此之中就只有他们售后",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 173.4,
+        "emotion": "unknown",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "证据不足",
+        "emotionEvidence": "画面01:38.75处左侧男子正对着右侧看，字幕“水虎电竞给你塞钱了”及后续追问。左侧男子的神情带有挑逗和怀疑。",
+        "emotionEvidenceText": [
+          "水虎电竞给你塞钱了 我说万一吗 不是你 你万一你到底跟水虎到底有没有搞剧本 没有啊 我从此之中就只有他们售后"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.75,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 9,
+        "start": 105.36,
+        "end": 113.36,
+        "text": "售后部门联系过我 他们店长都从来没有联系过我 一个道歉也没讲过 不过那你到那你是我找的剧本吗 应该不是不是不是咋是应该不是",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 165.4,
+        "emotion": "委屈",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面01:46.25-01:48.75，男子在陈述“售后部门联系过我...一个道歉也没讲过”，语气中带有一丝对遭遇的无奈和不满，但在解释时比较克制。",
+        "emotionEvidenceText": [
+          "售后部门联系过我 他们店长都从来没有联系过我 一个道歉也没讲过 不过那你到那你是我找的剧本吗 应该不是不是不是咋是应该不是"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "委屈",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 10,
+        "start": 113.36,
+        "end": 119.48,
+        "text": "应该不是是啥呀 就是我也真的下了单呀 然后也真的出了件事情啊 所有录屏也在啊",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 181.8,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面01:53.75-01:58.75，男子陈述事实“就是我也真的下了单呀...录屏也在啊”。此时左侧男子情绪激动（嘴大张），右侧男子表情相对镇定。",
+        "emotionEvidenceText": [
+          "应该不是是啥呀 就是我也真的下了单呀 然后也真的出了件事情啊 所有录屏也在啊"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 11,
+        "start": 119.68,
+        "end": 133.48,
+        "text": "不那为啥是应该是呢 那我找你是不是剧本 是剧本就是剧本 不是剧本就不是剧本 咋还来个应该是剧本 我说应该不是剧本 不应该不 你为啥会说应该不是剧本 不就是剧本就是剧本 不是剧本就不是剧本 因为我联系咱们平台售后吗",
+        "gender": "",
+        "speaker": "S3",
+        "personId": "P1",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 195.9,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "面对右侧男子的质问，该男子回应逻辑清晰（02:03.75字幕“不是剧本就是剧本”），并解释原委（02:08.75“你为啥会说应该不是剧本”），最后在02:13.75表示“但是平台售后也是给出的方案”。",
+        "emotionEvidenceText": [
+          "不那为啥是应该是呢 那我找你是不是剧本 是剧本就是剧本 不是剧本就不是剧本 咋还来个应该是剧本 我说应该不是剧本 不应该不 你为啥会说应该不是剧本 不就是剧本就是剧本 不是剧本就不是剧本 因为我联系咱们平台售后吗"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 12,
+        "start": 133.48,
+        "end": 142.88,
+        "text": "但是平台售后也是给出的方案 他并不能飞车飞上这个打手 我也不知道是不是剧本 就是我不知道为什么这种人还要留在东东啊 不是我说你这个是不是剧本 反正目前在我这边不是剧本",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 167.8,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "该男子打断或确认对方信息（02:21.25字幕“不是我说你这个是不是剧本”），并明确表示“反正目前在我这边不是剧本”。",
+        "emotionEvidenceText": [
+          "但是平台售后也是给出的方案 他并不能飞车飞上这个打手 我也不知道是不是剧本 就是我不知道为什么这种人还要留在东东啊 不是我说你这个是不是剧本 反正目前在我这边不是剧本"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 13,
+        "start": 143.76,
+        "end": 161.84,
+        "text": "就是你 你到底是不是 我问你这个是不是剧本 大将军觉得我这个是剧本吗 我觉得不是 那就不是肯定不是哎呀我那就不是 我说你这个是不是剧本 不是说前面的是不是剧本 就说你这个是不是剧本 不是剧本 你这个不是剧本那ok了 那你说打手都说咱们都是剧本 最起码你这上来肯定不是剧本吧 不是剧本",
+        "gender": "",
+        "speaker": "S3",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 176.8,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "回答“那就不是肯定不是”，试图澄清事实",
+        "emotionEvidenceText": [
+          "就是你 你到底是不是 我问你这个是不是剧本 大将军觉得我这个是剧本吗 我觉得不是 那就不是肯定不是哎呀我那就不是 我说你这个是不是剧本 不是说前面的是不是剧本 就说你这个是不是剧本 不是剧本 你这个不是剧本那ok了 那你说打手都说咱们都是剧本 最起码你这上来肯定不是剧本吧 不是剧本"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 14,
+        "start": 161.84,
+        "end": 168.64,
+        "text": "对啊 对啊 还有一点就是你的app的名字",
+        "gender": "",
+        "speaker": "S3",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 158.0,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "转移话题提到“APP的名字”，试图结束关于剧本的讨论",
+        "emotionEvidenceText": [
+          "对啊 对啊 还有一点就是你的app的名字"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 15,
+        "start": 170.56,
+        "end": 176.92,
+        "text": "没事 他呢 他名字有符号 我就是你的名字里面有一些符号 咱们去掉符号 你的名字叫狗都不去飘柔 是吗",
+        "gender": "",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 154.1,
+        "emotion": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "语气与表情综合表达",
+        "emotionEvidence": "开玩笑说对方名字去掉符号是“狗都不去飘柔”，画面中两人均面带笑容",
+        "emotionEvidenceText": [
+          "没事 他呢 他名字有符号 我就是你的名字里面有一些符号 咱们去掉符号 你的名字叫狗都不去飘柔 是吗"
+        ],
+        "emotionEvidenceVisual": [
+          "开玩笑说对方名字去掉符号是“狗都不去飘柔”，画面中两人均面带笑容"
+        ],
+        "emotionConfidence": 0.9,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": false,
+        "emotionSource": "window"
+      },
+      {
+        "i": 16,
+        "start": 176.92,
+        "end": 181.96,
+        "text": "不是 我原本原本不叫这个名字 然后我收后了 我才改了个名字",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 150.9,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "左侧男子说“我才改了这个名字”，配合画面 03:01.25 和 03:03.75 字幕及表情",
+        "emotionEvidenceText": [
+          "不是 我原本原本不叫这个名字 然后我收后了 我才改了个名字"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 17,
+        "start": 181.96,
+        "end": 184.68,
+        "text": "不必的",
+        "gender": "",
+        "speaker": "S2",
+        "personId": null,
+        "personConfidence": 0.0,
+        "personBasis": "画面说话人无法对应到座位",
+        "f0": 249.2,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "“不必的”这句台词在转写中出现在 03:01.96-03:04.68 之间，对应画面中左侧男子在解释名字来源，可能是他在说（自我纠正）或右侧男子的插话（画面中右侧男子在 03:03.75 有大动作，但未开口），由于画面未清晰展示张嘴，暂归为unknown",
+        "emotionEvidenceText": [
+          "不必的"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本",
+        "emotionEvidenceBasis": "文本",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 18,
+        "start": 184.68,
+        "end": 188.76,
+        "text": "知道我今天来了 老板 狗都不去",
+        "gender": "",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 158.6,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "左侧男子说“知道我今天来啊老板 狗都不去”，画面 03:04.68 和 03:08.75 左侧男子在讲话，字幕显示相应内容，右侧男子在听",
+        "emotionEvidenceText": [
+          "知道我今天来了 老板 狗都不去"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 19,
+        "start": 189.52,
+        "end": 201.92,
+        "text": "我看啊 你写的要求是针对消费者要求退一赔三 然后为带左轮红包按照点单需值所赔320块 要求打手自正 针对俱乐部要求打俱乐部停月30天 涉事打手飞升开除加扣除双紧",
+        "gender": "",
+        "speaker": "S2",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 148.9,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "右侧男子列举索赔要求，画面 03:11.25 至 03:21.25 右侧男子在讲话，字幕依次显示“你写的要求是针对对”、“然后未带左轮红包”、“按照点单须知赔偿320块”、“针对俱乐部要求打俱乐部停业30天”、“涉事达手飞升开除扣除双金”",
+        "emotionEvidenceText": [
+          "我看啊 你写的要求是针对消费者要求退一赔三 然后为带左轮红包按照点单需值所赔320块 要求打手自正 针对俱乐部要求打俱乐部停月30天 涉事打手飞升开除加扣除双紧"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 20,
+        "start": 201.92,
+        "end": 213.16,
+        "text": "咱们这的诉求是第一退一赔三 第二赔偿320 再加停业整顿30天 打手飞升开除扣除双紧 对 ok 你你是去过飘柔吗 为什么你名字叫狗都不去飘柔啊 我当然是在飘柔消费过",
+        "gender": "",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 142.7,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面03:31.25左侧男子双手合十带有表演感，右侧男子注视左侧。台词提到“狗都不去飘柔”这种戏谑的说法。",
+        "emotionEvidenceText": [
+          "咱们这的诉求是第一退一赔三 第二赔偿320 再加停业整顿30天 打手飞升开除扣除双紧 对 ok 你你是去过飘柔吗 为什么你名字叫狗都不去飘柔啊 我当然是在飘柔消费过"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 21,
+        "start": 213.16,
+        "end": 218.84,
+        "text": "不好意思啊 老板 那以前有不好的体验给你道个歉啊 不好意思 以后再来啊",
+        "gender": "",
+        "speaker": "S2",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 117.7,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "台词中反复使用“不好意思”、“给您道个歉”，画面03:33.75-03:36.25右侧男子身体前倾，表情平和。",
+        "emotionEvidenceText": [
+          "不好意思啊 老板 那以前有不好的体验给你道个歉啊 不好意思 以后再来啊"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本",
+        "emotionEvidenceBasis": "文本",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 22,
+        "start": 219.56,
+        "end": 223.32,
+        "text": "没毛病 今天没处理好 我就去飘柔充卡了 没毛病 没毛病 行 ok",
+        "gender": "",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 142.3,
+        "emotion": "开心",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "台词“没毛病 行 ok”表示认可。画面03:38.75左侧男子笑容明显。",
+        "emotionEvidenceText": [
+          "没毛病 今天没处理好 我就去飘柔充卡了 没毛病 没毛病 行 ok"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "开心",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 23,
+        "start": 223.32,
+        "end": 232.2,
+        "text": "ok 行 来水虎店就你这边说什么情况 我这边简单说一下 首先不好意思 跟老板先说就不好意思 因为我那个 我是店长 然后第一时间对接到我下来的时候",
+        "gender": "",
+        "speaker": "S3",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 135.7,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "台词表明身份为“店长”并解释对接情况。画面03:43.75-03:48.75右侧男子持续发言，语速平稳。",
+        "emotionEvidenceText": [
+          "ok 行 来水虎店就你这边说什么情况 我这边简单说一下 首先不好意思 跟老板先说就不好意思 因为我那个 我是店长 然后第一时间对接到我下来的时候"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本",
+        "emotionEvidenceBasis": "文本",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 24,
+        "start": 232.2,
+        "end": 241.2,
+        "text": "就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前",
+        "gender": "",
+        "speaker": "S3",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 126.0,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面 04:00-04:04 中，右侧男子视线主要朝下或平视，口型开合，正在讲述；左侧男子主要作为倾听者",
+        "emotionEvidenceText": [
+          "就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 25,
+        "start": 241.2,
+        "end": 245.68,
+        "text": "因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明",
+        "gender": "",
+        "speaker": "S3",
+        "personId": "P3",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 136.7,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "叙述内容涉及具体时间点（凌晨四五点）和数量（八个车一），语气像是在陈述事实",
+        "emotionEvidenceText": [
+          "因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      }
+    ],
+    "project": {
+      "version": 2,
+      "name": "未命名项目",
+      "fps": 30.0,
+      "width": 1920,
+      "height": 1080,
+      "assets": {
+        "a1": {
+          "duration": 245.659,
+          "width": 1920,
+          "height": 1080,
+          "fps": 30.0,
+          "hasAudio": true,
+          "id": "a1",
+          "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "name": "clip_talk_4min.mp4",
+          "kind": "video"
+        }
+      },
+      "tracks": [
+        {
+          "id": "V1",
+          "kind": "video",
+          "name": "V1",
+          "muted": false,
+          "hidden": false,
+          "locked": false,
+          "volume": 1.0
+        },
+        {
+          "id": "V2",
+          "kind": "video",
+          "name": "V2 · AI推拉",
+          "muted": false,
+          "hidden": false,
+          "locked": false,
+          "volume": 1.0
+        },
+        {
+          "id": "A1",
+          "kind": "audio",
+          "name": "A1",
+          "muted": false,
+          "hidden": false,
+          "locked": false,
+          "volume": 1.0
+        },
+        {
+          "id": "T1",
+          "kind": "text",
+          "name": "T1",
+          "muted": false,
+          "hidden": false,
+          "locked": false,
+          "volume": 1.0
+        }
+      ],
+      "clips": [
+        {
+          "id": "c2",
+          "track": "V1",
+          "assetId": "a1",
+          "start": 0.0,
+          "srcStart": 0.0,
+          "srcEnd": 25.08,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "核心澄清与事实陈述，确立冲突背景，必须保留作为前置",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_25f5275c6795",
+          "sourceId": "b78cbdde15fa",
+          "eventId": "e1",
+          "role": "开场",
+          "decision": "keep",
+          "importance": 0.5,
+          "eventIds": [
+            "e1"
+          ],
+          "duration": 25.08,
+          "end": 25.08,
+          "assetName": "clip_talk_4min.mp4",
+          "assetPath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "assetDuration": 245.659
+        },
+        {
+          "id": "c3",
+          "track": "V1",
+          "assetId": "a1",
+          "start": 25.08,
+          "srcStart": 25.36,
+          "srcEnd": 31.12,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "高趣味度笑点（花两块钱），调节节奏，保留",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_25f5275c6795",
+          "sourceId": "b78cbdde15fa",
+          "eventId": "e3",
+          "role": "笑点",
+          "decision": "keep",
+          "importance": 0.64,
+          "eventIds": [
+            "e3"
+          ],
+          "duration": 5.76,
+          "end": 30.84,
+          "assetName": "clip_talk_4min.mp4",
+          "assetPath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "assetDuration": 245.659
+        },
+        {
+          "id": "c4",
+          "track": "V1",
+          "assetId": "a1",
+          "start": 30.84,
+          "srcStart": 50.0,
+          "srcEnd": 96.16,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "高重要度互怼，推进冲突核心，保留",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_25f5275c6795",
+          "sourceId": "b78cbdde15fa",
+          "eventId": "e5",
+          "role": "冲突",
+          "decision": "keep",
+          "importance": 0.932,
+          "eventIds": [
+            "e4",
+            "e2",
+            "e5",
+            "e7"
+          ],
+          "duration": 46.16,
+          "end": 77.0,
+          "assetName": "clip_talk_4min.mp4",
+          "assetPath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "assetDuration": 245.659
+        },
+        {
+          "id": "c5",
+          "track": "V1",
+          "assetId": "a1",
+          "start": 77.0,
+          "srcStart": 213.16,
+          "srcEnd": 245.659,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "情绪转折点（紧张/道歉），作为叙事收尾，保留",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_25f5275c6795",
+          "sourceId": "b78cbdde15fa",
+          "eventId": "e15",
+          "role": "收尾",
+          "decision": "keep",
+          "importance": 0.698,
+          "eventIds": [
+            "e14",
+            "e15"
+          ],
+          "duration": 32.499,
+          "end": 109.499,
+          "assetName": "clip_talk_4min.mp4",
+          "assetPath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "assetDuration": 245.659
+        },
+        {
+          "id": "c6",
+          "track": "V2",
+          "assetId": "a1",
+          "start": 30.84,
+          "srcStart": 50.0,
+          "srcEnd": 96.16,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.12,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "AI 推拉",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_25f5275c6795",
+          "sourceId": "b78cbdde15fa",
+          "eventId": "e5",
+          "duration": 46.16,
+          "end": 77.0,
+          "assetName": "clip_talk_4min.mp4",
+          "assetPath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "assetDuration": 245.659
+        },
+        {
+          "id": "c7",
+          "track": "T1",
+          "assetId": "a1",
+          "start": 25.08,
+          "srcStart": 0.0,
+          "srcEnd": 4.0,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "对不对两块也没刷对不对对对对",
+          "page": "",
+          "pageParams": {},
+          "style": "huazi",
+          "reason": "AI 重点字幕",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_25f5275c6795",
+          "eventId": "e3",
+          "duration": 4.0,
+          "end": 29.08,
+          "assetName": "clip_talk_4min.mp4",
+          "assetPath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "assetDuration": 245.659
+        },
+        {
+          "id": "c8",
+          "track": "T1",
+          "assetId": "a1",
+          "start": 30.84,
+          "srcStart": 0.0,
+          "srcEnd": 4.0,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "我订单了所以这才是导致我来售",
+          "page": "",
+          "pageParams": {},
+          "style": "huazi",
+          "reason": "AI 重点字幕",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_25f5275c6795",
+          "eventId": "e5",
+          "duration": 4.0,
+          "end": 34.84,
+          "assetName": "clip_talk_4min.mp4",
+          "assetPath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "assetDuration": 245.659
+        },
+        {
+          "id": "c9",
+          "track": "T1",
+          "assetId": "a1",
+          "start": 77.0,
+          "srcStart": 0.0,
+          "srcEnd": 4.0,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "以前有不好的体验给你道个歉",
+          "page": "",
+          "pageParams": {},
+          "style": "huazi",
+          "reason": "AI 重点字幕",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_25f5275c6795",
+          "eventId": "e15",
+          "duration": 4.0,
+          "end": 81.0,
+          "assetName": "clip_talk_4min.mp4",
+          "assetPath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "assetDuration": 245.659
+        }
+      ],
+      "markers": [
+        {
+          "id": "m10",
+          "t": 0.0,
+          "label": "plan:p_25f5275c6795 e1 开场"
+        },
+        {
+          "id": "m14",
+          "t": 0.0,
+          "label": "plan:p_25f5275c6795:applied"
+        },
+        {
+          "id": "m11",
+          "t": 25.08,
+          "label": "plan:p_25f5275c6795 e3 笑点"
+        },
+        {
+          "id": "m12",
+          "t": 30.84,
+          "label": "plan:p_25f5275c6795 e5 冲突"
+        },
+        {
+          "id": "m13",
+          "t": 77.0,
+          "label": "plan:p_25f5275c6795 e15 收尾"
+        }
+      ],
+      "revision": 11,
+      "seq": 14,
+      "duration": 109.499
+    },
+    "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4",
+    "threads": [
+      {
+        "topic": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+        "events": [
+          1,
+          2,
+          12,
+          15
+        ],
+        "arc": [
+          "提出问题",
+          "冲突",
+          "回应",
+          "冲突"
+        ],
+        "eventTypes": [
+          "解释",
+          "转述冲突",
+          "解释",
+          "转述冲突"
+        ],
+        "timeOrderFixed": true,
+        "note": "e1中右侧男子先反驳“全是剧本”的指控，澄清售后流程；随后e2左侧男子转述具体冲突经历，强调打手侮辱战队且售后未果，构成对e1澄清的反驳/质疑；e15右侧男子进一步转述对方凌晨的激进行为（打到凌晨、八个车），加剧冲突细节；最后e12右侧男子列出详细的赔偿诉求（退一赔三、停业等）作为对前述冲突的正式回应和收尾解决方案。",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "issues": [
+    {
+      "issueId": "Q001",
+      "code": "conflict_high_value_deleted",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "dimensionCn": "笑点与冲突",
+      "title": "高价值冲突被删除",
+      "description": "事件 e6 的 conflict=0.88，但以 context_only 删除：重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长",
+      "evidence": {
+        "unitId": "u4f423341d7",
+        "eventId": "e6",
+        "kind": "context_only",
+        "status": "cut",
+        "reason": "重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长",
+        "importance": 0.7641,
+        "humor": 0.0,
+        "conflict": 0.88,
+        "summary": "左侧男子抓住右侧男子用词上的模糊性，就“剧本”问题与其进行持续的严肃争论，双方各执一词，缺乏笑声或调侃氛围。",
+        "replaceWith": "",
+        "replacementKept": null
+      },
+      "cause": "冲突价值没有进入删除决策，或被“重复/上下文”规则误伤",
+      "fixSuggestion": "改善冲突价值保护，避免高 conflict 事件被误删",
+      "fixDirection": "改善冲突价值保护，避免高 conflict 事件被误删",
+      "confidence": 0.8,
+      "source": "rule",
+      "eventIds": [
+        "e6",
+        "e9"
+      ],
+      "unitIds": [
+        "u4f423341d7"
+      ],
+      "sourceStart": 119.68,
+      "sourceEnd": 161.84,
+      "outputStart": null,
+      "outputEnd": null,
+      "status": "open"
+    },
+    {
+      "issueId": "Q002",
+      "code": "humor_high_value_deleted",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "dimensionCn": "笑点与冲突",
+      "title": "高价值笑点被删除",
+      "description": "事件 e11 的 humor=0.92，但以 not_selected 删除：偏离主线话题（改名/狗都不去），重要性较低，删除",
+      "evidence": {
+        "unitId": "ub1683a89d3",
+        "eventId": "e11",
+        "kind": "not_selected",
+        "status": "not_selected",
+        "reason": "偏离主线话题（改名/狗都不去），重要性较低，删除",
+        "importance": 0.6808,
+        "humor": 0.92,
+        "conflict": 0.0,
+        "summary": "左侧男子解释自己改名是因为“狗都不去”，带有自嘲或调侃老板的意味，引起右侧男子大笑。",
+        "replaceWith": "",
+        "replacementKept": null
+      },
+      "cause": "笑点价值没有进入删除决策，或被“时长/主线”单一规则压过",
+      "fixSuggestion": "改善笑点价值保护，避免高 humor 事件被误删",
+      "fixDirection": "改善笑点价值保护，避免高 humor 事件被误删",
+      "confidence": 0.8,
+      "source": "rule",
+      "eventIds": [
+        "e11"
+      ],
+      "unitIds": [
+        "ub1683a89d3"
+      ],
+      "sourceStart": 170.56,
+      "sourceEnd": 188.76,
+      "outputStart": null,
+      "outputEnd": null,
+      "status": "open"
+    },
+    {
+      "issueId": "Q003",
+      "code": "narrative_relation_order",
+      "level": "P2",
+      "dimension": "narrative",
+      "dimensionCn": "叙事完整性",
+      "title": "回应/结果先于铺垫出现",
+      "description": "事件 e3 是 e2 的回应/结果，但在成片中先出现（25.08s < 30.84s）。可能是冷开场，也可能造成观众理解断层。",
+      "evidence": {
+        "event": "e3",
+        "parent": "e2",
+        "eventArcRole": "回应",
+        "eventSummary": "右侧男子以“花两块钱”作为笑点进行调侃，确认没有刷礼物，左侧男子笑着表示认同",
+        "parentSummary": "左侧男子向右侧男子详细转述因遭遇平台打手恶意攻击、侮辱特定电竞战队而寻求售后未果的经过，重点强调对打手处理的诉求。"
+      },
+      "cause": "成片顺序按价值/节奏重排，但未校验事件关系方向",
+      "fixSuggestion": "改善事件关系排序，避免回应先于铺垫",
+      "fixDirection": "改善事件关系排序，避免回应先于铺垫",
+      "confidence": 0.55,
+      "source": "rule",
+      "eventIds": [
+        "e3",
+        "e2"
+      ],
+      "unitIds": [],
+      "sourceStart": 25.36,
+      "sourceEnd": 31.12,
+      "outputStart": 25.08,
+      "outputEnd": 30.84,
+      "status": "UNVERIFIED"
+    },
+    {
+      "issueId": "Q004",
+      "code": "pacing_segment_too_long",
+      "level": "P2",
+      "dimension": "pacing",
+      "dimensionCn": "剪辑节奏",
+      "title": "单段时长偏长",
+      "description": "片段 s3 时长 46.16s，超过 45s。需要确认内部是否有可压缩停顿或重复表达。",
+      "evidence": {
+        "segment": "s3",
+        "duration": 46.16,
+        "role": "冲突",
+        "summary": "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 平台售后给我的方案就是只是把这个500块"
+      },
+      "cause": "事件级压缩不足或长事件未拆分",
+      "fixSuggestion": "改善事件级压缩与内部停顿处理",
+      "fixDirection": "改善事件级压缩与内部停顿处理",
+      "confidence": 0.55,
+      "source": "rule",
+      "eventIds": [
+        "e5"
+      ],
+      "unitIds": [],
+      "sourceStart": 50.0,
+      "sourceEnd": 96.16,
+      "outputStart": 30.84,
+      "outputEnd": 77.0,
+      "status": "UNVERIFIED"
+    },
+    {
+      "issueId": "Q005",
+      "code": "pacing_segment_too_short",
+      "level": "P2",
+      "dimension": "pacing",
+      "dimensionCn": "剪辑节奏",
+      "title": "单段时长偏短",
+      "description": "片段 s2 只有 5.76s，可能不足以建立铺垫或反应。",
+      "evidence": {
+        "segment": "s2",
+        "duration": 5.76,
+        "role": "回应",
+        "summary": "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对 然后最后的话打完这个单"
+      },
+      "cause": "短片段独立成段，上下文被切断",
+      "fixSuggestion": "改善短片段上下文，避免孤立笑点/反应",
+      "fixDirection": "改善短片段上下文，避免孤立笑点/反应",
+      "confidence": 0.6,
+      "source": "rule",
+      "eventIds": [
+        "e3"
+      ],
+      "unitIds": [],
+      "sourceStart": 25.36,
+      "sourceEnd": 31.12,
+      "outputStart": 25.08,
+      "outputEnd": 30.84,
+      "status": "UNVERIFIED"
+    },
+    {
+      "issueId": "Q006",
+      "code": "deletion_attribution_mismatch",
+      "level": "P3",
+      "dimension": "deletion",
+      "dimensionCn": "删减合理性",
+      "title": "部分删除单元的事件归属不一致",
+      "description": "2 个删除单元在方案 cut 与决策 notChosen 中对应了不同 eventId，删除原因可能被记到相邻事件上。",
+      "evidence": {
+        "count": 2,
+        "examples": [
+          {
+            "unitId": "u4f423341d7",
+            "eventIds": [
+              "e6",
+              "e9"
+            ],
+            "kind": "context_only",
+            "reason": "重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长"
+          },
+          {
+            "unitId": "ue903e0f501",
+            "eventIds": [
+              "e12",
+              "e13"
+            ],
+            "kind": "low_value",
+            "reason": "过渡性调侃，无新增信息，且时长限制下需删除"
+          }
+        ]
+      },
+      "cause": "方案 cut 与决策 notChosen 的 eventId 映射不一致",
+      "fixSuggestion": "修复删除单元与事件 ID 的归属一致性",
+      "fixDirection": "修复删除单元与事件 ID 的归属一致性",
+      "confidence": 0.9,
+      "source": "rule",
+      "eventIds": [
+        "e12",
+        "e13",
+        "e6",
+        "e9"
+      ],
+      "unitIds": [
+        "u4f423341d7",
+        "ue903e0f501"
+      ],
+      "sourceStart": 119.68,
+      "sourceEnd": 213.16,
+      "outputStart": null,
+      "outputEnd": null,
+      "status": "open"
+    }
+  ],
+  "summary": {
+    "counts": {
+      "P0": 0,
+      "P1": 2,
+      "P2": 3,
+      "P3": 1
+    },
+    "total": 6,
+    "byDimension": {
+      "narrative": {
+        "issues": 1,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 1,
+          "P3": 0
+        },
+        "status": "PARTIAL"
+      },
+      "humor_conflict": {
+        "issues": 2,
+        "levels": {
+          "P0": 0,
+          "P1": 2,
+          "P2": 0,
+          "P3": 0
+        },
+        "status": "PARTIAL"
+      },
+      "pacing": {
+        "issues": 2,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 2,
+          "P3": 0
+        },
+        "status": "PARTIAL"
+      },
+      "deletion": {
+        "issues": 1,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 1
+        },
+        "status": "PARTIAL"
+      },
+      "av": {
+        "issues": 0,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "status": "PASS"
+      }
+    },
+    "mapping": {
+      "segments": 4,
+      "mappedSegments": 4,
+      "v1Clips": 4,
+      "mappedV1Clips": 4,
+      "t1Clips": 3,
+      "v2Clips": 1,
+      "cutUnits": 3,
+      "cutEvents": 3,
+      "keptEvents": 4,
+      "understandingEvents": 15,
+      "mappingOk": true,
+      "roundTripOk": true
+    },
+    "av": {
+      "checked": true,
+      "duration": 109.461,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "hasAudio": true,
+      "segmentsChecked": 4,
+      "captions": 3,
+      "v2Layers": 1
+    }
+  },
+  "review": [
+    {
+      "reviewId": "R001",
+      "issueId": "Q001",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "title": "高价值冲突被删除",
+      "systemJudgment": "事件 e6 的 conflict=0.88，但以 context_only 删除：重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长",
+      "whyReview": "冲突价值没有进入删除决策，或被“重复/上下文”规则误伤",
+      "question": "请确认：高价值冲突被删除 是否确实影响观看？",
+      "sourceEventIds": [
+        "e6",
+        "e9"
+      ],
+      "sourceStart": 119.68,
+      "sourceEnd": 161.84,
+      "outputStart": null,
+      "outputEnd": null,
+      "contextBefore": "售后部门联系过我 他们店长都从来没有联系过我 一个道歉也没讲过 不过那你到那你是我找的剧本吗 应该不是不是不是咋是应该不是 应该不是是啥呀 就是我也真的下了单呀 然后也真的出了件事情啊 所有录屏也在啊",
+      "contextAfter": "对啊 对啊 还有一点就是你的app的名字 没事 他呢 他名字有符号 我就是你的名字里面有一些符号 咱们去掉符号 你的名字叫狗都不去飘柔 是吗",
+      "confidence": 0.8,
+      "status": "open",
+      "playback": {
+        "source": {
+          "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "t": 119.68
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.mp4",
+          "t": null
+        }
+      }
+    },
+    {
+      "reviewId": "R002",
+      "issueId": "Q002",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "title": "高价值笑点被删除",
+      "systemJudgment": "事件 e11 的 humor=0.92，但以 not_selected 删除：偏离主线话题（改名/狗都不去），重要性较低，删除",
+      "whyReview": "笑点价值没有进入删除决策，或被“时长/主线”单一规则压过",
+      "question": "请确认：高价值笑点被删除 是否确实影响观看？",
+      "sourceEventIds": [
+        "e11"
+      ],
+      "sourceStart": 170.56,
+      "sourceEnd": 188.76,
+      "outputStart": null,
+      "outputEnd": null,
+      "contextBefore": "就是你 你到底是不是 我问你这个是不是剧本 大将军觉得我这个是剧本吗 我觉得不是 那就不是肯定不是哎呀我那就不是 我说你这个是不是剧本 不是说前面的是不是剧本 就说你这个是不是剧本 不是剧本 你这个不是剧本那ok了 那你说打手都说咱们都是剧本 最起码你这上来肯定不是剧本吧 不是剧本 对啊 对啊 还有一点就是你的app的名字",
+      "contextAfter": "我看啊 你写的要求是针对消费者要求退一赔三 然后为带左轮红包按照点单需值所赔320块 要求打手自正 针对俱乐部要求打俱乐部停月30天 涉事打手飞升开除加扣除双紧",
+      "confidence": 0.8,
+      "status": "open",
+      "playback": {
+        "source": {
+          "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "t": 170.56
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.mp4",
+          "t": null
+        }
+      }
+    },
+    {
+      "reviewId": "R003",
+      "issueId": "Q003",
+      "level": "P2",
+      "dimension": "narrative",
+      "title": "回应/结果先于铺垫出现",
+      "systemJudgment": "事件 e3 是 e2 的回应/结果，但在成片中先出现（25.08s < 30.84s）。可能是冷开场，也可能造成观众理解断层。",
+      "whyReview": "成片顺序按价值/节奏重排，但未校验事件关系方向",
+      "question": "请确认：回应/结果先于铺垫出现 是否确实影响观看？",
+      "sourceEventIds": [
+        "e3",
+        "e2"
+      ],
+      "sourceStart": 25.36,
+      "sourceEnd": 31.12,
+      "outputStart": 25.08,
+      "outputEnd": 30.84,
+      "contextBefore": "认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说",
+      "contextAfter": "甚至他骂了东哥 骂了李永电竞 我都跟他讲了 我说我不受后你们 算了 也不容易 我看他们 因为这个纪录不是 好像是新的俱乐部吧 也没接多少单 结果就是他们走了之后 这个打手立马就把我拉黑了",
+      "confidence": 0.55,
+      "status": "UNVERIFIED",
+      "playback": {
+        "source": {
+          "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "t": 25.36
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.mp4",
+          "t": 25.08
+        }
+      }
+    },
+    {
+      "reviewId": "R004",
+      "issueId": "Q004",
+      "level": "P2",
+      "dimension": "pacing",
+      "title": "单段时长偏长",
+      "systemJudgment": "片段 s3 时长 46.16s，超过 45s。需要确认内部是否有可压缩停顿或重复表达。",
+      "whyReview": "事件级压缩不足或长事件未拆分",
+      "question": "请确认：单段时长偏长 是否确实影响观看？",
+      "sourceEventIds": [
+        "e5"
+      ],
+      "sourceStart": 50.0,
+      "sourceEnd": 96.16,
+      "outputStart": 30.84,
+      "outputEnd": 77.0,
+      "contextBefore": "甚至他骂了东哥 骂了李永电竞 我都跟他讲了 我说我不受后你们 算了 也不容易 我看他们 因为这个纪录不是 好像是新的俱乐部吧 也没接多少单 结果就是他们走了之后 这个打手立马就把我拉黑了 然后把我的订单取消了 本来我还有15滴血 直接把我订单取消了 我就问他什么情况 结果发过去就是红色港大号了 然后我就问客服什么情况 那客服说是打手手滑了",
+      "contextAfter": "水虎电竞给你塞钱了 我说万一吗 不是你 你万一你到底跟水虎到底有没有搞剧本 没有啊 我从此之中就只有他们售后 售后部门联系过我 他们店长都从来没有联系过我 一个道歉也没讲过 不过那你到那你是我找的剧本吗 应该不是不是不是咋是应该不是",
+      "confidence": 0.55,
+      "status": "UNVERIFIED",
+      "playback": {
+        "source": {
+          "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "t": 50.0
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.mp4",
+          "t": 30.84
+        }
+      }
+    },
+    {
+      "reviewId": "R005",
+      "issueId": "Q005",
+      "level": "P2",
+      "dimension": "pacing",
+      "title": "单段时长偏短",
+      "systemJudgment": "片段 s2 只有 5.76s，可能不足以建立铺垫或反应。",
+      "whyReview": "短片段独立成段，上下文被切断",
+      "question": "请确认：单段时长偏短 是否确实影响观看？",
+      "sourceEventIds": [
+        "e3"
+      ],
+      "sourceStart": 25.36,
+      "sourceEnd": 31.12,
+      "outputStart": 25.08,
+      "outputEnd": 30.84,
+      "contextBefore": "认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说",
+      "contextAfter": "甚至他骂了东哥 骂了李永电竞 我都跟他讲了 我说我不受后你们 算了 也不容易 我看他们 因为这个纪录不是 好像是新的俱乐部吧 也没接多少单 结果就是他们走了之后 这个打手立马就把我拉黑了",
+      "confidence": 0.6,
+      "status": "UNVERIFIED",
+      "playback": {
+        "source": {
+          "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+          "t": 25.36
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.mp4",
+          "t": 25.08
+        }
+      }
+    }
+  ],
+  "fixMap": [
+    {
+      "code": "conflict_high_value_deleted",
+      "dimension": "humor_conflict",
+      "dimensionCn": "笑点与冲突",
+      "direction": "改善冲突价值保护，避免高 conflict 事件被误删",
+      "count": 1,
+      "levels": {
+        "P1": 1
+      },
+      "examples": [
+        {
+          "issueId": "Q001",
+          "level": "P1",
+          "eventIds": [
+            "e6",
+            "e9"
+          ],
+          "title": "高价值冲突被删除"
+        }
+      ]
+    },
+    {
+      "code": "humor_high_value_deleted",
+      "dimension": "humor_conflict",
+      "dimensionCn": "笑点与冲突",
+      "direction": "改善笑点价值保护，避免高 humor 事件被误删",
+      "count": 1,
+      "levels": {
+        "P1": 1
+      },
+      "examples": [
+        {
+          "issueId": "Q002",
+          "level": "P1",
+          "eventIds": [
+            "e11"
+          ],
+          "title": "高价值笑点被删除"
+        }
+      ]
+    },
+    {
+      "code": "narrative_relation_order",
+      "dimension": "narrative",
+      "dimensionCn": "叙事完整性",
+      "direction": "改善事件关系排序，避免回应先于铺垫",
+      "count": 1,
+      "levels": {
+        "P2": 1
+      },
+      "examples": [
+        {
+          "issueId": "Q003",
+          "level": "P2",
+          "eventIds": [
+            "e3",
+            "e2"
+          ],
+          "title": "回应/结果先于铺垫出现"
+        }
+      ]
+    },
+    {
+      "code": "pacing_segment_too_long",
+      "dimension": "pacing",
+      "dimensionCn": "剪辑节奏",
+      "direction": "改善事件级压缩与内部停顿处理",
+      "count": 1,
+      "levels": {
+        "P2": 1
+      },
+      "examples": [
+        {
+          "issueId": "Q004",
+          "level": "P2",
+          "eventIds": [
+            "e5"
+          ],
+          "title": "单段时长偏长"
+        }
+      ]
+    },
+    {
+      "code": "pacing_segment_too_short",
+      "dimension": "pacing",
+      "dimensionCn": "剪辑节奏",
+      "direction": "改善短片段上下文，避免孤立笑点/反应",
+      "count": 1,
+      "levels": {
+        "P2": 1
+      },
+      "examples": [
+        {
+          "issueId": "Q005",
+          "level": "P2",
+          "eventIds": [
+            "e3"
+          ],
+          "title": "单段时长偏短"
+        }
+      ]
+    },
+    {
+      "code": "deletion_attribution_mismatch",
+      "dimension": "deletion",
+      "dimensionCn": "删减合理性",
+      "direction": "修复删除单元与事件 ID 的归属一致性",
+      "count": 1,
+      "levels": {
+        "P3": 1
+      },
+      "examples": [
+        {
+          "issueId": "Q006",
+          "level": "P3",
+          "eventIds": [
+            "e12",
+            "e13",
+            "e6",
+            "e9"
+          ],
+          "title": "部分删除单元的事件归属不一致"
+        }
+      ]
+    }
+  ],
+  "av": {
+    "checked": true,
+    "video": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.mp4",
+    "source": "C:\\RefCutTest\\clip_talk_4min.mp4",
+    "metadata": {
+      "ok": true,
+      "duration": 109.461,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "videoCodec": "h264",
+      "hasVideo": true,
+      "hasAudio": true,
+      "audioCodec": "aac",
+      "audioDuration": 109.461
+    },
+    "segments": [
+      {
+        "segmentId": "s1",
+        "outputStart": 0.0,
+        "outputEnd": 25.08,
+        "firstFrame": {
+          "ok": true,
+          "mean": 101.85,
+          "blackRatio": 0.1869,
+          "min": 0,
+          "max": 255
+        },
+        "lastFrame": {
+          "ok": true,
+          "mean": 102.94,
+          "blackRatio": 0.1878,
+          "min": 0,
+          "max": 255
+        },
+        "audio": {
+          "ok": true,
+          "hop": 0.25,
+          "windows": 100,
+          "silenceRatio": 0.0,
+          "mean": 0.1173,
+          "max": 0.1846,
+          "startRms": 0.1243,
+          "endRms": 0.0165
+        }
+      },
+      {
+        "segmentId": "s2",
+        "outputStart": 25.08,
+        "outputEnd": 30.84,
+        "firstFrame": {
+          "ok": true,
+          "mean": 104.08,
+          "blackRatio": 0.1828,
+          "min": 0,
+          "max": 255
+        },
+        "lastFrame": {
+          "ok": true,
+          "mean": 102.32,
+          "blackRatio": 0.1771,
+          "min": 0,
+          "max": 255
+        },
+        "audio": {
+          "ok": true,
+          "hop": 0.25,
+          "windows": 23,
+          "silenceRatio": 0.0,
+          "mean": 0.1084,
+          "max": 0.1868,
+          "startRms": 0.0728,
+          "endRms": 0.136
+        }
+      },
+      {
+        "segmentId": "s3",
+        "outputStart": 30.84,
+        "outputEnd": 77.0,
+        "firstFrame": {
+          "ok": true,
+          "mean": 111.46,
+          "blackRatio": 0.1579,
+          "min": 0,
+          "max": 255
+        },
+        "lastFrame": {
+          "ok": true,
+          "mean": 113.32,
+          "blackRatio": 0.1575,
+          "min": 0,
+          "max": 255
+        },
+        "audio": {
+          "ok": true,
+          "hop": 0.25,
+          "windows": 184,
+          "silenceRatio": 0.0,
+          "mean": 0.1922,
+          "max": 0.2883,
+          "startRms": 0.2325,
+          "endRms": 0.0898
+        }
+      },
+      {
+        "segmentId": "s4",
+        "outputStart": 77.0,
+        "outputEnd": 109.499,
+        "firstFrame": {
+          "ok": true,
+          "mean": 100.43,
+          "blackRatio": 0.178,
+          "min": 0,
+          "max": 255
+        },
+        "lastFrame": {
+          "ok": true,
+          "mean": 105.04,
+          "blackRatio": 0.1593,
+          "min": 0,
+          "max": 255
+        },
+        "audio": {
+          "ok": true,
+          "hop": 0.25,
+          "windows": 129,
+          "silenceRatio": 0.1473,
+          "mean": 0.0699,
+          "max": 0.1535,
+          "startRms": 0.0563,
+          "endRms": 0.0939
+        }
+      }
+    ],
+    "captions": [
+      {
+        "clipId": "c7",
+        "start": 25.08,
+        "end": 29.08,
+        "text": "对不对两块也没刷对不对对对对",
+        "host": "s2",
+        "ok": true
+      },
+      {
+        "clipId": "c8",
+        "start": 30.84,
+        "end": 34.84,
+        "text": "我订单了所以这才是导致我来售",
+        "host": "s3",
+        "ok": true
+      },
+      {
+        "clipId": "c9",
+        "start": 77.0,
+        "end": 81.0,
+        "text": "以前有不好的体验给你道个歉",
+        "host": "s4",
+        "ok": true
+      }
+    ],
+    "v2": [
+      {
+        "clipId": "c6",
+        "eventId": "e5",
+        "start": 30.84,
+        "matched": true,
+        "segment": "s3"
+      }
+    ],
+    "limitations": []
+  },
+  "snapshot": {
+    "schema": "refcut.quality-audit.snapshot/1",
+    "version": "refcut.quality-audit/1",
+    "inputs": {
+      "plan": {
+        "path": "C:\\CLuda\\RefCut\\docs\\verification\\round105\\real-4min\\after105-run1-plan.json",
+        "sha256": "4bbfec5d04cf7b8e929f3049b5f186928769e4f847b0c9f21c9922341586d925"
+      },
+      "decision": {
+        "path": "C:\\CLuda\\RefCut\\docs\\verification\\round105\\real-4min\\after105-run1-decision.json",
+        "sha256": "981bbb04a5354ae10daaa23fcda78f1b1b609477652178658940144c26461020"
+      },
+      "understanding": {
+        "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\understanding.json",
+        "sha256": "7ba21e5772cd7df048ad3ca3b5425c2544832646442f32a5a278e7bcdd06c58e"
+      },
+      "project": {
+        "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.refcut",
+        "sha256": "d7dedba670fa5759b48d356d724aa2d39d9bd256a5f6a94063a0c647a1bda0f9"
+      },
+      "video": {
+        "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.mp4",
+        "sha256": "387667d93f06c0cff82e8abd5a7ad1619b3dacadd9e59b4e9cfa10e422d83d73"
+      },
+      "source": {
+        "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+        "sha256": "1e64b8af9dff3267077de29eb232872384ef68089f9caece541690087647e468"
+      }
+    },
+    "options": {
+      "maxReview": 24,
+      "label": "4min"
+    },
+    "mappingStats": {
+      "segments": 4,
+      "mappedSegments": 4,
+      "v1Clips": 4,
+      "mappedV1Clips": 4,
+      "t1Clips": 3,
+      "v2Clips": 1,
+      "cutUnits": 3,
+      "cutEvents": 3,
+      "keptEvents": 4,
+      "understandingEvents": 15,
+      "mappingOk": true,
+      "roundTripOk": true
+    },
+    "resultFingerprint": "7b0f20f1a12ddef6eb15f6fa770a0bebf8719f392e089b8870ccb649ef3b560b"
+  },
+  "resultFingerprint": "7b0f20f1a12ddef6eb15f6fa770a0bebf8719f392e089b8870ccb649ef3b560b",
+  "modelCalls": 0,
+  "semanticEngine": "event-evidence-rules"
+}

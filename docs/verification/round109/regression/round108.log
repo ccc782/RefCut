@@ -1,0 +1,45 @@
+PASS V1 每段一条独立输入  | ['c2', 'c3', 'c4']
+PASS 每条输入都带 -ss/-t  | (6, 6, 3, 3)
+PASS V1 连续铺满时不再铺黑底  | [0:v]trim=start=0.000:end=2.000,setpts=(PTS-STARTPTS)/1,fps=30,scale=320:180:force_original_aspect_ratio=decrease,setsar
+PASS 不再用 setpts=PTS+ 推时间
+PASS 输入按源区间 seek  | ['-ss', '0.000', '-t', '2.000', '-i', 'C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut108-206_qszi\\a.mp4']
+PASS 输出视频标签存在  | cc0_2
+PASS 音频标签存在  | aoutl
+PASS 音频归零时间基准
+PASS 两段推拉各一条输入  | ['c2', 'c3', 'c4']
+PASS 推拉用 tpad 补前置透明帧  | 2
+PASS overlay 窗口按时间线起点
+PASS 推拉层不再推 PTS
+PASS 推拉居中裁切（负偏移）
+PASS V1 不从 0 开始时铺黑底
+PASS 空隙段用 tpad 放到 1.0s
+PASS 黑底只生成一次  | 1
+PASS 奇尺寸先 setsar=1 再 pad
+PASS pad 目标比输入大 2px  | [0:v]trim=start=0.000:end=1.000,setpts=(PTS-STARTPTS)/1,fps=30,scale=715:401:force_original_aspect_ratio=decrease,setsar=1,pad=717:403:(ow-iw)/2:(oh-ih)/2:0x00000000,crop=715:401:(iw-715)/2:(ih-401)/2
+PASS 奇尺寸滤镜图被 ffmpeg 接受  | {'exit': 0, 'err': ''}
+PASS 花字写入 ASS 起点 3s  | ['Dialogue: 0,0:00:03.00,0:00:05.00,subtitle,,0,0,0,,测试花字']
+PASS ASS 文字内容保留
+PASS 字幕轨进入滤镜图
+PASS 20 段各一条输入  | 20
+PASS 长图不推 PTS
+PASS 长图仍从 0 铺满，不铺黑底
+PASS 20 段长图被 ffmpeg 接受  | {'exit': 0, 'err': ''}
+PASS 构建滤镜图不改时间线时长  | (4.0, 4.0)
+PASS 真实工程 V1/V2 数量 round105-r108-4min-final.refcut  | (4, 1)
+PASS 真实工程 T1 数量 round105-r108-4min-final.refcut  | 3
+PASS 真实工程时长不变 round105-r108-4min-final.refcut  | (109.499, 109.499)
+PASS 真实工程帧率不变 round105-r108-4min-final.refcut  | (30.0, 30)
+PASS 真实工程逐段输入数 round105-r108-4min-final.refcut  | (5, 5)
+PASS 真实工程无 setpts=PTS+ round105-r108-4min-final.refcut
+PASS 真实工程 V2 全用 tpad round105-r108-4min-final.refcut  | (1, 1, 1)
+PASS 真实工程 V1 铺满不铺黑底 round105-r108-4min-final.refcut
+PASS 真实工程 V1/V2 数量 round105-r108-60min-final2.refcut  | (16, 7)
+PASS 真实工程 T1 数量 round105-r108-60min-final2.refcut  | 14
+PASS 真实工程时长不变 round105-r108-60min-final2.refcut  | (323.133, 323.133)
+PASS 真实工程帧率不变 round105-r108-60min-final2.refcut  | (50.0, 50)
+PASS 真实工程逐段输入数 round105-r108-60min-final2.refcut  | (23, 23)
+PASS 真实工程无 setpts=PTS+ round105-r108-60min-final2.refcut
+PASS 真实工程 V2 全用 tpad round105-r108-60min-final2.refcut  | (4, 4, 7)
+PASS 真实工程 V1 铺满不铺黑底 round105-r108-60min-final2.refcut
+
+43/43 PASS

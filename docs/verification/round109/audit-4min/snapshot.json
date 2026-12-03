@@ -1,0 +1,49 @@
+{
+  "schema": "refcut.quality-audit.snapshot/1",
+  "version": "refcut.quality-audit/1",
+  "inputs": {
+    "plan": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round105\\real-4min\\after105-run1-plan.json",
+      "sha256": "4bbfec5d04cf7b8e929f3049b5f186928769e4f847b0c9f21c9922341586d925"
+    },
+    "decision": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round105\\real-4min\\after105-run1-decision.json",
+      "sha256": "981bbb04a5354ae10daaa23fcda78f1b1b609477652178658940144c26461020"
+    },
+    "understanding": {
+      "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\understanding.json",
+      "sha256": "7ba21e5772cd7df048ad3ca3b5425c2544832646442f32a5a278e7bcdd06c58e"
+    },
+    "project": {
+      "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.refcut",
+      "sha256": "d7dedba670fa5759b48d356d724aa2d39d9bd256a5f6a94063a0c647a1bda0f9"
+    },
+    "video": {
+      "path": "C:\\RefCutTest\\refcut108-4min-final\\round105-r108-4min-final.mp4",
+      "sha256": "387667d93f06c0cff82e8abd5a7ad1619b3dacadd9e59b4e9cfa10e422d83d73"
+    },
+    "source": {
+      "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+      "sha256": "1e64b8af9dff3267077de29eb232872384ef68089f9caece541690087647e468"
+    }
+  },
+  "options": {
+    "maxReview": 24,
+    "label": "4min"
+  },
+  "mappingStats": {
+    "segments": 4,
+    "mappedSegments": 4,
+    "v1Clips": 4,
+    "mappedV1Clips": 4,
+    "t1Clips": 3,
+    "v2Clips": 1,
+    "cutUnits": 3,
+    "cutEvents": 3,
+    "keptEvents": 4,
+    "understandingEvents": 15,
+    "mappingOk": true,
+    "roundTripOk": true
+  },
+  "resultFingerprint": "7b0f20f1a12ddef6eb15f6fa770a0bebf8719f392e089b8870ccb649ef3b560b"
+}
