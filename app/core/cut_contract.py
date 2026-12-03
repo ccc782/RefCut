@@ -28,7 +28,8 @@ KEEP_ROLES = ("开场", "铺垫", "冲突", "笑点", "反转", "收尾", "信�
               "质疑", "调侃", "回应", "高潮", "过渡", "结果", "其他")
 
 CUT_KINDS = ("low_value", "duplicate", "context_only", "filler",
-             "repeat", "retake", "misspeak", "abandoned", "other")
+             "repeat", "retake", "misspeak", "abandoned", "broadcast_ops",
+             "other")
 
 REPLACEMENT_KINDS = ("repeat", "retake", "misspeak")
 
@@ -158,8 +159,16 @@ def normalize(obj, units, strict=True):
         seen.add(uid)
         role = str((row or {}).get("role") or "")[:12]
         reason = str((row or {}).get("reason") or "")[:200]
-        keep.append({"id": uid, "role": role if role in KEEP_ROLES else "",
-                     "reason": reason})
+        item = {"id": uid, "role": role if role in KEEP_ROLES else "",
+                "reason": reason}
+        # 第112轮：内容功能与语义裁切建议必须原样进入方案，不能丢在解析层。
+        fn = str((row or {}).get("function") or "").strip()[:20]
+        if fn:
+            item["function"] = fn
+        trim = (row or {}).get("trim")
+        if isinstance(trim, (list, tuple)) and len(trim) == 2:
+            item["trim"] = list(trim)
+        keep.append(item)
 
     kept = {r["id"] for r in keep}
     raw_cut = obj.get("cut", obj.get("drop", [])) if isinstance(obj, dict) else []

@@ -25,7 +25,7 @@
   {
    "name": "输入按源区间 seek",
    "ok": true,
-   "detail": "['-ss', '0.000', '-t', '2.000', '-i', 'C:\\\\Users\\\\xinwang\\\\AppData\\\\Local\\\\Temp\\\\refcut108-f29r41b6\\\\a.mp4']"
+   "detail": "['-ss', '0.000', '-t', '2.000', '-i', 'C:\\\\Users\\\\xinwang\\\\AppData\\\\Local\\\\Temp\\\\refcut108-11a_v8ta\\\\a.mp4']"
   },
   {
    "name": "输出视频标签存在",

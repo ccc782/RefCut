@@ -1,0 +1,4956 @@
+{
+  "schema": "refcut.quality-audit/1",
+  "version": "refcut.quality-audit/1",
+  "inputs": {
+    "plan": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round112\\real-piaorou\\plan.json",
+      "sha256": "2c1e4cfcb739b2711f9e50f37cb66715fe01109de7361e970dff6379413db672"
+    },
+    "decision": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round112\\real-piaorou\\decision.json",
+      "sha256": "caf053343d62738c3f29033c9ea25fa8cfc065341c7e54431cba3ee71ee2ff28"
+    },
+    "understanding": {
+      "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\8044e44e50e0\\understanding.json",
+      "sha256": "89a14f950a0691d1eb389878ef3e9ce1af6fa55bea6c7c62dfa6d17ec323f254"
+    },
+    "project": {
+      "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.refcut",
+      "sha256": "6c25766dc2f451d94c3f6c12000ae7b05d8fcb28af0c1acdcf5f21ce5f6692b4"
+    },
+    "video": {
+      "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.mp4",
+      "sha256": "c1529758de36f9971b63662cce9f04724bf47a183200956068e12b473a96d41d"
+    },
+    "source": {
+      "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+      "sha256": "9f57e62e018c0ec5d80131789ad8627f22658024ef9a143ebd3eea142ba38bfc"
+    }
+  },
+  "options": {
+    "maxReview": 24,
+    "label": "第112轮飘柔修复后"
+  },
+  "mapping": {
+    "segments": [
+      {
+        "segmentId": "s1",
+        "clipId": "c2",
+        "unitId": "u9bf1a06815",
+        "sourceEventId": "e1",
+        "sourceEventIds": [
+          "e1"
+        ],
+        "sourceStart": 0.0,
+        "sourceEnd": 30.6,
+        "sourceDuration": 30.6,
+        "outputStart": 0.0,
+        "outputEnd": 30.6,
+        "outputDuration": 30.6,
+        "decision": "keep",
+        "decisionReason": "奠定轻松基调，引入'乐不思蜀'主题",
+        "importance": 0.685,
+        "narrativeRole": "铺垫",
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "thread": "直播间互动与‘乐不思蜀’梗的延续",
+        "relatedEventIds": [],
+        "parentEventId": "",
+        "groupId": "g1",
+        "eventDuration": 30.6,
+        "coverageRatio": 1.0,
+        "sourceText": "哎呦我兄弟兄弟来了来了来了这个说白了啊现在已经在东东定定待三天了明天也不走后天也不走啊 还是那句话已经乐不思蜀了 大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟 已经不走了啊 他已经走不了了兄弟 没毛病吧 啊乐不思蜀了已经 嘿嘿嘿嘿嘿",
+        "utteranceIds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      {
+        "segmentId": "s2",
+        "clipId": "c3",
+        "unitId": "ubb7f745237",
+        "sourceEventId": "e3",
+        "sourceEventIds": [
+          "e3",
+          "e4"
+        ],
+        "sourceStart": 52.44,
+        "sourceEnd": 78.04,
+        "sourceDuration": 25.6,
+        "outputStart": 30.6,
+        "outputEnd": 56.2,
+        "outputDuration": 25.6,
+        "decision": "keep",
+        "decisionReason": "引出'新学员强行观摩'的故事 / 核心冲突，学员拒绝离开的强硬态度",
+        "importance": 0.68,
+        "narrativeRole": "提出问题",
+        "eventType": "转述冲突",
+        "eventForm": "转述",
+        "thread": "新学员强行观摩的冲突故事",
+        "relatedEventIds": [
+          "e4"
+        ],
+        "parentEventId": "",
+        "groupId": "g3",
+        "eventDuration": 9.52,
+        "coverageRatio": 1.0,
+        "sourceText": "哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了 人过来学习了一直大将就来的第一天就跟我说 哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了 结果来一句明天也行反正就是他他必须得他必须得看他必须得看 他必须得看全程观摩一下哎呀兄弟",
+        "utteranceIds": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      {
+        "segmentId": "s3",
+        "clipId": "c4",
+        "unitId": "ua7741e8bfc",
+        "sourceEventId": "e7",
+        "sourceEventIds": [
+          "e7",
+          "e8",
+          "e10",
+          "e9",
+          "e11"
+        ],
+        "sourceStart": 86.4,
+        "sourceEnd": 99.2,
+        "sourceDuration": 12.8,
+        "outputStart": 56.2,
+        "outputEnd": 69.0,
+        "outputDuration": 12.8,
+        "decision": "split",
+        "decisionReason": "'软禁'梗的强化，趣味度高",
+        "importance": 0.713,
+        "narrativeRole": "回应",
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "thread": "",
+        "relatedEventIds": [
+          "e10",
+          "e11",
+          "e8",
+          "e9"
+        ],
+        "parentEventId": "e9",
+        "groupId": "g7",
+        "eventDuration": 37.72,
+        "coverageRatio": 0.3393,
+        "sourceText": "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了 搞搞了对吧其实软禁了这差不多了也就等于收编了啊明天就回西安了嘿嘿嘿嘿嘿",
+        "utteranceIds": [
+          18,
+          19
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      {
+        "segmentId": "s4",
+        "clipId": "c5",
+        "unitId": "u669605b65d",
+        "sourceEventId": "e12",
+        "sourceEventIds": [
+          "e12",
+          "e13"
+        ],
+        "sourceStart": 149.92,
+        "sourceEnd": 162.8,
+        "sourceDuration": 12.88,
+        "outputStart": 69.0,
+        "outputEnd": 81.88,
+        "outputDuration": 12.88,
+        "decision": "keep",
+        "decisionReason": "'榜一'事件的冲突，阻止离开 / 解释'榜一'开庭的由来，信息完整",
+        "importance": 0.495,
+        "narrativeRole": "冲突",
+        "eventType": "回应",
+        "eventForm": "单方",
+        "thread": "直播间人员流动与‘榜一’开庭事件",
+        "relatedEventIds": [
+          "e13"
+        ],
+        "parentEventId": "",
+        "groupId": "g8",
+        "eventDuration": 6.76,
+        "coverageRatio": 1.0,
+        "sourceText": "不让他走了 不让他走了 来来来来来来 榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+        "utteranceIds": [
+          28,
+          29,
+          30
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": true
+      }
+    ],
+    "cuts": [
+      {
+        "unitId": "u12e6e50e26",
+        "eventId": "e2",
+        "sourceStart": 29.6,
+        "sourceEnd": 52.44,
+        "type": "调侃",
+        "importance": 0.6775,
+        "contextTier": "optional",
+        "kind": "broadcast_ops",
+        "status": "llm_cut",
+        "reason": "礼物感谢与'人气好'的吐槽，属于直播运营且非核心冲突",
+        "detail": "礼物感谢与'人气好'的吐槽，属于直播运营且非核心冲突",
+        "replaceWith": "",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "attributionMismatch": false,
+        "eventIds": [
+          "e2"
+        ],
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "arcRole": "回应",
+        "summary": "右侧男子感谢直播间礼物并调侃另一位主播（东东定定）人气好到不想走，左侧男子配合演出羡慕的表情",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.92,
+          "info": 0.242,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 22.84,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        },
+        "replacementKept": null
+      },
+      {
+        "unitId": "uc4bc99dcab",
+        "eventId": "e5",
+        "sourceStart": 73.92,
+        "sourceEnd": 81.56,
+        "type": "调侃",
+        "importance": 0.5916,
+        "contextTier": "core",
+        "kind": "other",
+        "status": "llm_cut",
+        "reason": "与 u9fdf79eb43 源区间重叠，裁完不足原长 60%，整段放弃",
+        "detail": "与 u9fdf79eb43 源区间重叠，裁完不足原长 60%，整段放弃",
+        "replaceWith": "",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "attributionMismatch": false,
+        "eventIds": [
+          "e5"
+        ],
+        "eventType": "调侃",
+        "eventForm": "单方",
+        "arcRole": "回应",
+        "summary": "男子调侃这种'强制围观'的场面，并表示无奈接受",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.6,
+          "info": 0.308,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.8,
+          "duration": 7.64,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        },
+        "replacementKept": null
+      },
+      {
+        "unitId": "uc125d21e96",
+        "eventId": "e6",
+        "sourceStart": 81.56,
+        "sourceEnd": 92.0,
+        "type": "解释",
+        "importance": 0.5095,
+        "contextTier": "core",
+        "kind": "other",
+        "status": "llm_cut",
+        "reason": "与 ua7741e8bfc 源区间重叠，裁完不足原长 60%，整段放弃",
+        "detail": "与 ua7741e8bfc 源区间重叠，裁完不足原长 60%，整段放弃",
+        "replaceWith": "",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "attributionMismatch": false,
+        "eventIds": [
+          "e6"
+        ],
+        "eventType": "解释",
+        "eventForm": "单方",
+        "arcRole": "结果",
+        "summary": "男子解释核心人物（可能指被围观者或某关键角色）现在回不去了，暗示某种僵局或现状",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.9,
+          "narrative": 0.8,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.7,
+          "duration": 10.44,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "结果"
+        },
+        "replacementKept": null
+      },
+      {
+        "unitId": "u0a6259d8c0",
+        "eventId": "e7",
+        "sourceStart": 114.0,
+        "sourceEnd": 144.16,
+        "type": "调侃",
+        "importance": 0.5564,
+        "contextTier": "context",
+        "kind": "duplicate",
+        "status": "llm_cut",
+        "reason": "同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+        "detail": "同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+        "replaceWith": "ua7741e8bfc",
+        "takeGroupId": "t1",
+        "takeGroupRole": "alternative",
+        "attributionMismatch": false,
+        "eventIds": [
+          "e7"
+        ],
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "arcRole": "回应",
+        "summary": "右侧男子调侃一位未出镜的朋友（或嘉宾）被‘收编’或‘软禁’在淮南/西安，形容其在这里吃喝玩乐乐不思蜀。",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.92,
+          "info": 0.25,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 37.72,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        },
+        "replacementKept": true
+      },
+      {
+        "unitId": "u7168a7448e",
+        "eventId": "e7",
+        "sourceStart": 144.16,
+        "sourceEnd": 152.76,
+        "type": "调侃",
+        "importance": 0.5564,
+        "contextTier": "context",
+        "kind": "duplicate",
+        "status": "llm_cut",
+        "reason": "同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+        "detail": "同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+        "replaceWith": "ua7741e8bfc",
+        "takeGroupId": "t1",
+        "takeGroupRole": "alternative",
+        "attributionMismatch": false,
+        "eventIds": [
+          "e7"
+        ],
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "arcRole": "回应",
+        "summary": "右侧男子调侃一位未出镜的朋友（或嘉宾）被‘收编’或‘软禁’在淮南/西安，形容其在这里吃喝玩乐乐不思蜀。",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.92,
+          "info": 0.25,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 37.72,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        },
+        "replacementKept": true
+      },
+      {
+        "unitId": "ub24eb417c0",
+        "eventId": "e14",
+        "sourceStart": 162.8,
+        "sourceEnd": 184.4,
+        "type": "回应",
+        "importance": 0.4389,
+        "contextTier": "context",
+        "kind": "broadcast_ops",
+        "status": "llm_cut",
+        "reason": "打电话与感谢观众，属于直播运营",
+        "detail": "打电话与感谢观众，属于直播运营",
+        "replaceWith": "",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "attributionMismatch": false,
+        "eventIds": [
+          "e14"
+        ],
+        "eventType": "回应",
+        "eventForm": "单方",
+        "arcRole": "回应",
+        "summary": "右侧男子拿起手机联系相关“明星”，并在直播中感谢观众",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.7,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.8,
+          "duration": 21.6,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        },
+        "replacementKept": null
+      },
+      {
+        "unitId": "uf1df96c769",
+        "eventId": "e15",
+        "sourceStart": 200.4,
+        "sourceEnd": 216.56,
+        "type": "转述冲突",
+        "importance": 0.6529,
+        "contextTier": "core",
+        "kind": "other",
+        "status": "llm_cut",
+        "reason": "旧事重提，与主线（新学员/榜一）无关，节奏会断",
+        "detail": "旧事重提，与主线（新学员/榜一）无关，节奏会断",
+        "replaceWith": "",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "attributionMismatch": false,
+        "eventIds": [
+          "e15"
+        ],
+        "eventType": "转述冲突",
+        "eventForm": "转述",
+        "arcRole": "冲突",
+        "summary": "主播向观众转述昨日喝酒时与某人闹翻的过去，并吐槽该人为'纯小人'，左侧观众听完后调侃对方'个子挺大，人挺小'。",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.59,
+          "humor": 0.0,
+          "info": 0.242,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.95,
+          "duration": 16.16,
+          "evidenceSources": [
+            "window",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        },
+        "replacementKept": null
+      }
+    ],
+    "bySourceEvent": {
+      "e1": [
+        {
+          "type": "segment",
+          "segmentId": "s1"
+        }
+      ],
+      "e3": [
+        {
+          "type": "segment",
+          "segmentId": "s2"
+        }
+      ],
+      "e4": [
+        {
+          "type": "segment",
+          "segmentId": "s2"
+        }
+      ],
+      "e7": [
+        {
+          "type": "segment",
+          "segmentId": "s3"
+        },
+        {
+          "type": "cut",
+          "unitId": "u0a6259d8c0"
+        },
+        {
+          "type": "cut",
+          "unitId": "u7168a7448e"
+        }
+      ],
+      "e8": [
+        {
+          "type": "segment",
+          "segmentId": "s3"
+        }
+      ],
+      "e10": [
+        {
+          "type": "segment",
+          "segmentId": "s3"
+        }
+      ],
+      "e9": [
+        {
+          "type": "segment",
+          "segmentId": "s3"
+        }
+      ],
+      "e11": [
+        {
+          "type": "segment",
+          "segmentId": "s3"
+        }
+      ],
+      "e12": [
+        {
+          "type": "segment",
+          "segmentId": "s4"
+        }
+      ],
+      "e13": [
+        {
+          "type": "segment",
+          "segmentId": "s4"
+        }
+      ],
+      "e2": [
+        {
+          "type": "cut",
+          "unitId": "u12e6e50e26"
+        }
+      ],
+      "e5": [
+        {
+          "type": "cut",
+          "unitId": "uc4bc99dcab"
+        }
+      ],
+      "e6": [
+        {
+          "type": "cut",
+          "unitId": "uc125d21e96"
+        }
+      ],
+      "e14": [
+        {
+          "type": "cut",
+          "unitId": "ub24eb417c0"
+        }
+      ],
+      "e15": [
+        {
+          "type": "cut",
+          "unitId": "uf1df96c769"
+        }
+      ]
+    },
+    "byOutput": {
+      "c2": {
+        "segmentId": "s1",
+        "clipId": "c2",
+        "unitId": "u9bf1a06815",
+        "sourceEventId": "e1",
+        "sourceEventIds": [
+          "e1"
+        ],
+        "sourceStart": 0.0,
+        "sourceEnd": 30.6,
+        "sourceDuration": 30.6,
+        "outputStart": 0.0,
+        "outputEnd": 30.6,
+        "outputDuration": 30.6,
+        "decision": "keep",
+        "decisionReason": "奠定轻松基调，引入'乐不思蜀'主题",
+        "importance": 0.685,
+        "narrativeRole": "铺垫",
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "thread": "直播间互动与‘乐不思蜀’梗的延续",
+        "relatedEventIds": [],
+        "parentEventId": "",
+        "groupId": "g1",
+        "eventDuration": 30.6,
+        "coverageRatio": 1.0,
+        "sourceText": "哎呦我兄弟兄弟来了来了来了这个说白了啊现在已经在东东定定待三天了明天也不走后天也不走啊 还是那句话已经乐不思蜀了 大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟 已经不走了啊 他已经走不了了兄弟 没毛病吧 啊乐不思蜀了已经 嘿嘿嘿嘿嘿",
+        "utteranceIds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      "c3": {
+        "segmentId": "s2",
+        "clipId": "c3",
+        "unitId": "ubb7f745237",
+        "sourceEventId": "e3",
+        "sourceEventIds": [
+          "e3",
+          "e4"
+        ],
+        "sourceStart": 52.44,
+        "sourceEnd": 78.04,
+        "sourceDuration": 25.6,
+        "outputStart": 30.6,
+        "outputEnd": 56.2,
+        "outputDuration": 25.6,
+        "decision": "keep",
+        "decisionReason": "引出'新学员强行观摩'的故事 / 核心冲突，学员拒绝离开的强硬态度",
+        "importance": 0.68,
+        "narrativeRole": "提出问题",
+        "eventType": "转述冲突",
+        "eventForm": "转述",
+        "thread": "新学员强行观摩的冲突故事",
+        "relatedEventIds": [
+          "e4"
+        ],
+        "parentEventId": "",
+        "groupId": "g3",
+        "eventDuration": 9.52,
+        "coverageRatio": 1.0,
+        "sourceText": "哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了 人过来学习了一直大将就来的第一天就跟我说 哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了 结果来一句明天也行反正就是他他必须得他必须得看他必须得看 他必须得看全程观摩一下哎呀兄弟",
+        "utteranceIds": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      "c4": {
+        "segmentId": "s3",
+        "clipId": "c4",
+        "unitId": "ua7741e8bfc",
+        "sourceEventId": "e7",
+        "sourceEventIds": [
+          "e7",
+          "e8",
+          "e10",
+          "e9",
+          "e11"
+        ],
+        "sourceStart": 86.4,
+        "sourceEnd": 99.2,
+        "sourceDuration": 12.8,
+        "outputStart": 56.2,
+        "outputEnd": 69.0,
+        "outputDuration": 12.8,
+        "decision": "split",
+        "decisionReason": "'软禁'梗的强化，趣味度高",
+        "importance": 0.713,
+        "narrativeRole": "回应",
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "thread": "",
+        "relatedEventIds": [
+          "e10",
+          "e11",
+          "e8",
+          "e9"
+        ],
+        "parentEventId": "e9",
+        "groupId": "g7",
+        "eventDuration": 37.72,
+        "coverageRatio": 0.3393,
+        "sourceText": "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了 搞搞了对吧其实软禁了这差不多了也就等于收编了啊明天就回西安了嘿嘿嘿嘿嘿",
+        "utteranceIds": [
+          18,
+          19
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      "c5": {
+        "segmentId": "s4",
+        "clipId": "c5",
+        "unitId": "u669605b65d",
+        "sourceEventId": "e12",
+        "sourceEventIds": [
+          "e12",
+          "e13"
+        ],
+        "sourceStart": 149.92,
+        "sourceEnd": 162.8,
+        "sourceDuration": 12.88,
+        "outputStart": 69.0,
+        "outputEnd": 81.88,
+        "outputDuration": 12.88,
+        "decision": "keep",
+        "decisionReason": "'榜一'事件的冲突，阻止离开 / 解释'榜一'开庭的由来，信息完整",
+        "importance": 0.495,
+        "narrativeRole": "冲突",
+        "eventType": "回应",
+        "eventForm": "单方",
+        "thread": "直播间人员流动与‘榜一’开庭事件",
+        "relatedEventIds": [
+          "e13"
+        ],
+        "parentEventId": "",
+        "groupId": "g8",
+        "eventDuration": 6.76,
+        "coverageRatio": 1.0,
+        "sourceText": "不让他走了 不让他走了 来来来来来来 榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+        "utteranceIds": [
+          28,
+          29,
+          30
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": true
+      }
+    },
+    "byUnit": {
+      "u9bf1a06815": {
+        "segmentId": "s1",
+        "clipId": "c2",
+        "unitId": "u9bf1a06815",
+        "sourceEventId": "e1",
+        "sourceEventIds": [
+          "e1"
+        ],
+        "sourceStart": 0.0,
+        "sourceEnd": 30.6,
+        "sourceDuration": 30.6,
+        "outputStart": 0.0,
+        "outputEnd": 30.6,
+        "outputDuration": 30.6,
+        "decision": "keep",
+        "decisionReason": "奠定轻松基调，引入'乐不思蜀'主题",
+        "importance": 0.685,
+        "narrativeRole": "铺垫",
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "thread": "直播间互动与‘乐不思蜀’梗的延续",
+        "relatedEventIds": [],
+        "parentEventId": "",
+        "groupId": "g1",
+        "eventDuration": 30.6,
+        "coverageRatio": 1.0,
+        "sourceText": "哎呦我兄弟兄弟来了来了来了这个说白了啊现在已经在东东定定待三天了明天也不走后天也不走啊 还是那句话已经乐不思蜀了 大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟 已经不走了啊 他已经走不了了兄弟 没毛病吧 啊乐不思蜀了已经 嘿嘿嘿嘿嘿",
+        "utteranceIds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      "ubb7f745237": {
+        "segmentId": "s2",
+        "clipId": "c3",
+        "unitId": "ubb7f745237",
+        "sourceEventId": "e3",
+        "sourceEventIds": [
+          "e3",
+          "e4"
+        ],
+        "sourceStart": 52.44,
+        "sourceEnd": 78.04,
+        "sourceDuration": 25.6,
+        "outputStart": 30.6,
+        "outputEnd": 56.2,
+        "outputDuration": 25.6,
+        "decision": "keep",
+        "decisionReason": "引出'新学员强行观摩'的故事 / 核心冲突，学员拒绝离开的强硬态度",
+        "importance": 0.68,
+        "narrativeRole": "提出问题",
+        "eventType": "转述冲突",
+        "eventForm": "转述",
+        "thread": "新学员强行观摩的冲突故事",
+        "relatedEventIds": [
+          "e4"
+        ],
+        "parentEventId": "",
+        "groupId": "g3",
+        "eventDuration": 9.52,
+        "coverageRatio": 1.0,
+        "sourceText": "哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了 人过来学习了一直大将就来的第一天就跟我说 哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了 结果来一句明天也行反正就是他他必须得他必须得看他必须得看 他必须得看全程观摩一下哎呀兄弟",
+        "utteranceIds": [
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      "ua7741e8bfc": {
+        "segmentId": "s3",
+        "clipId": "c4",
+        "unitId": "ua7741e8bfc",
+        "sourceEventId": "e7",
+        "sourceEventIds": [
+          "e7",
+          "e8",
+          "e10",
+          "e9",
+          "e11"
+        ],
+        "sourceStart": 86.4,
+        "sourceEnd": 99.2,
+        "sourceDuration": 12.8,
+        "outputStart": 56.2,
+        "outputEnd": 69.0,
+        "outputDuration": 12.8,
+        "decision": "split",
+        "decisionReason": "'软禁'梗的强化，趣味度高",
+        "importance": 0.713,
+        "narrativeRole": "回应",
+        "eventType": "调侃",
+        "eventForm": "玩笑",
+        "thread": "",
+        "relatedEventIds": [
+          "e10",
+          "e11",
+          "e8",
+          "e9"
+        ],
+        "parentEventId": "e9",
+        "groupId": "g7",
+        "eventDuration": 37.72,
+        "coverageRatio": 0.3393,
+        "sourceText": "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了 搞搞了对吧其实软禁了这差不多了也就等于收编了啊明天就回西安了嘿嘿嘿嘿嘿",
+        "utteranceIds": [
+          18,
+          19
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": false
+      },
+      "u669605b65d": {
+        "segmentId": "s4",
+        "clipId": "c5",
+        "unitId": "u669605b65d",
+        "sourceEventId": "e12",
+        "sourceEventIds": [
+          "e12",
+          "e13"
+        ],
+        "sourceStart": 149.92,
+        "sourceEnd": 162.8,
+        "sourceDuration": 12.88,
+        "outputStart": 69.0,
+        "outputEnd": 81.88,
+        "outputDuration": 12.88,
+        "decision": "keep",
+        "decisionReason": "'榜一'事件的冲突，阻止离开 / 解释'榜一'开庭的由来，信息完整",
+        "importance": 0.495,
+        "narrativeRole": "冲突",
+        "eventType": "回应",
+        "eventForm": "单方",
+        "thread": "直播间人员流动与‘榜一’开庭事件",
+        "relatedEventIds": [
+          "e13"
+        ],
+        "parentEventId": "",
+        "groupId": "g8",
+        "eventDuration": 6.76,
+        "coverageRatio": 1.0,
+        "sourceText": "不让他走了 不让他走了 来来来来来来 榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+        "utteranceIds": [
+          28,
+          29,
+          30
+        ],
+        "auditStatus": "mapped",
+        "hasT1": true,
+        "hasV2": true
+      }
+    },
+    "stats": {
+      "segments": 4,
+      "mappedSegments": 4,
+      "v1Clips": 4,
+      "mappedV1Clips": 4,
+      "t1Clips": 4,
+      "v2Clips": 1,
+      "cutUnits": 7,
+      "cutEvents": 6,
+      "keptEvents": 4,
+      "understandingEvents": 16,
+      "mappingOk": true,
+      "roundTripOk": true
+    },
+    "units": {
+      "u9bf1a06815": {
+        "order": 1,
+        "unitId": "u9bf1a06815",
+        "eventId": "e1",
+        "eventIds": [
+          "e1"
+        ],
+        "groupId": "g1",
+        "start": 0.0,
+        "end": 30.6,
+        "type": "调侃",
+        "importance": 0.6846,
+        "confidence": 0.9,
+        "thread": "直播间互动与‘乐不思蜀’梗的延续",
+        "arcRole": "铺垫",
+        "prevUnitId": "",
+        "nextUnitId": "ua7741e8bfc",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "context",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "ae9cbbee2037e3bd"
+      },
+      "u12e6e50e26": {
+        "order": 2,
+        "unitId": "u12e6e50e26",
+        "eventId": "e2",
+        "eventIds": [
+          "e2"
+        ],
+        "groupId": "g2",
+        "start": 29.6,
+        "end": 52.44,
+        "type": "调侃",
+        "importance": 0.6775,
+        "confidence": 0.9,
+        "thread": "",
+        "arcRole": "回应",
+        "prevUnitId": "",
+        "nextUnitId": "",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "optional",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "b37831148cc4260f"
+      },
+      "ubb7f745237": {
+        "order": 3,
+        "unitId": "ubb7f745237",
+        "eventId": "e3",
+        "eventIds": [
+          "e3"
+        ],
+        "groupId": "g3",
+        "start": 52.44,
+        "end": 61.96,
+        "type": "转述冲突",
+        "importance": 0.6802,
+        "confidence": 0.95,
+        "thread": "新学员强行观摩的冲突故事",
+        "arcRole": "提出问题",
+        "prevUnitId": "",
+        "nextUnitId": "u9fdf79eb43",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "setup",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "a5449948a9d43e0a"
+      },
+      "u9fdf79eb43": {
+        "order": 4,
+        "unitId": "u9fdf79eb43",
+        "eventId": "e4",
+        "eventIds": [
+          "e4"
+        ],
+        "groupId": "g4",
+        "start": 61.96,
+        "end": 78.04,
+        "type": "转述冲突",
+        "importance": 0.5605,
+        "confidence": 0.98,
+        "thread": "新学员强行观摩的冲突故事",
+        "arcRole": "冲突",
+        "prevUnitId": "ubb7f745237",
+        "nextUnitId": "uc4bc99dcab",
+        "requires": [
+          "ubb7f745237"
+        ],
+        "prevRelation": "question_answer",
+        "contextTier": "core",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "7a07fe903f2f3768"
+      },
+      "uc4bc99dcab": {
+        "order": 5,
+        "unitId": "uc4bc99dcab",
+        "eventId": "e5",
+        "eventIds": [
+          "e5"
+        ],
+        "groupId": "g5",
+        "start": 73.92,
+        "end": 81.56,
+        "type": "调侃",
+        "importance": 0.5916,
+        "confidence": 0.8,
+        "thread": "新学员强行观摩的冲突故事",
+        "arcRole": "回应",
+        "prevUnitId": "u9fdf79eb43",
+        "nextUnitId": "uc125d21e96",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "context",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "e4cfa8d9c31dacb3"
+      },
+      "uc125d21e96": {
+        "order": 6,
+        "unitId": "uc125d21e96",
+        "eventId": "e6",
+        "eventIds": [
+          "e6"
+        ],
+        "groupId": "g6",
+        "start": 81.56,
+        "end": 92.0,
+        "type": "解释",
+        "importance": 0.5095,
+        "confidence": 0.7,
+        "thread": "新学员强行观摩的冲突故事",
+        "arcRole": "结果",
+        "prevUnitId": "uc4bc99dcab",
+        "nextUnitId": "",
+        "requires": [
+          "ubb7f745237"
+        ],
+        "prevRelation": "",
+        "contextTier": "core",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "18af3a1bed6c9b45"
+      },
+      "ua7741e8bfc": {
+        "order": 7,
+        "unitId": "ua7741e8bfc",
+        "eventId": "e7",
+        "eventIds": [
+          "e7",
+          "e8",
+          "e10",
+          "e9",
+          "e11"
+        ],
+        "groupId": "g7",
+        "start": 86.4,
+        "end": 114.0,
+        "type": "调侃",
+        "importance": 0.7134,
+        "confidence": 0.9,
+        "thread": "直播间互动与‘乐不思蜀’梗的延续",
+        "arcRole": "回应",
+        "prevUnitId": "u9bf1a06815",
+        "nextUnitId": "",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "context",
+        "takeGroupId": "t1",
+        "takeGroupRole": "representative",
+        "quotesSha1": "cf8bdda7e10ed9d5"
+      },
+      "u0a6259d8c0": {
+        "order": 8,
+        "unitId": "u0a6259d8c0",
+        "eventId": "e7",
+        "eventIds": [
+          "e7",
+          "e8",
+          "e10",
+          "e9",
+          "e11"
+        ],
+        "groupId": "g7",
+        "start": 114.0,
+        "end": 144.16,
+        "type": "调侃",
+        "importance": 0.5564,
+        "confidence": 0.9,
+        "thread": "直播间互动与‘乐不思蜀’梗的延续",
+        "arcRole": "回应",
+        "prevUnitId": "",
+        "nextUnitId": "",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "context",
+        "takeGroupId": "t1",
+        "takeGroupRole": "alternative",
+        "quotesSha1": "cf8bdda7e10ed9d5"
+      },
+      "u7168a7448e": {
+        "order": 9,
+        "unitId": "u7168a7448e",
+        "eventId": "e7",
+        "eventIds": [
+          "e7",
+          "e8",
+          "e10",
+          "e9",
+          "e11"
+        ],
+        "groupId": "g7",
+        "start": 144.16,
+        "end": 152.76,
+        "type": "调侃",
+        "importance": 0.5564,
+        "confidence": 0.9,
+        "thread": "直播间互动与‘乐不思蜀’梗的延续",
+        "arcRole": "回应",
+        "prevUnitId": "",
+        "nextUnitId": "",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "context",
+        "takeGroupId": "t1",
+        "takeGroupRole": "alternative",
+        "quotesSha1": "cf8bdda7e10ed9d5"
+      },
+      "u669605b65d": {
+        "order": 10,
+        "unitId": "u669605b65d",
+        "eventId": "e12",
+        "eventIds": [
+          "e12"
+        ],
+        "groupId": "g8",
+        "start": 149.92,
+        "end": 156.68,
+        "type": "回应",
+        "importance": 0.4948,
+        "confidence": 0.7,
+        "thread": "直播间人员流动与‘榜一’开庭事件",
+        "arcRole": "冲突",
+        "prevUnitId": "",
+        "nextUnitId": "u20f78e21da",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "core",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "2752caed89d8b213"
+      },
+      "u20f78e21da": {
+        "order": 11,
+        "unitId": "u20f78e21da",
+        "eventId": "e13",
+        "eventIds": [
+          "e13"
+        ],
+        "groupId": "g9",
+        "start": 156.68,
+        "end": 162.8,
+        "type": "解释",
+        "importance": 0.4541,
+        "confidence": 0.6,
+        "thread": "直播间人员流动与‘榜一’开庭事件",
+        "arcRole": "回应",
+        "prevUnitId": "u669605b65d",
+        "nextUnitId": "",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "context",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "6436656358e44007"
+      },
+      "ub24eb417c0": {
+        "order": 12,
+        "unitId": "ub24eb417c0",
+        "eventId": "e14",
+        "eventIds": [
+          "e14"
+        ],
+        "groupId": "g10",
+        "start": 162.8,
+        "end": 184.4,
+        "type": "回应",
+        "importance": 0.4389,
+        "confidence": 0.8,
+        "thread": "",
+        "arcRole": "回应",
+        "prevUnitId": "",
+        "nextUnitId": "",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "context",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "5713fb3906da999b"
+      },
+      "uf1df96c769": {
+        "order": 13,
+        "unitId": "uf1df96c769",
+        "eventId": "e15",
+        "eventIds": [
+          "e15",
+          "e16"
+        ],
+        "groupId": "g11",
+        "start": 200.4,
+        "end": 216.56,
+        "type": "转述冲突",
+        "importance": 0.6529,
+        "confidence": 0.95,
+        "thread": "",
+        "arcRole": "冲突",
+        "prevUnitId": "",
+        "nextUnitId": "",
+        "requires": [],
+        "prevRelation": "",
+        "contextTier": "core",
+        "takeGroupId": "",
+        "takeGroupRole": "",
+        "quotesSha1": "41cd4f07bdda038b"
+      }
+    },
+    "selectedUnits": [
+      "u20f78e21da",
+      "u669605b65d",
+      "u9bf1a06815",
+      "u9fdf79eb43",
+      "ua7741e8bfc",
+      "ubb7f745237"
+    ],
+    "events": {
+      "e1": {
+        "type": "调侃",
+        "start": 0.0,
+        "end": 30.6,
+        "u": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "who": [
+          "右侧戴眼镜男子",
+          "左侧黑羽绒服男子"
+        ],
+        "summary": "右侧男子调侃一位“兄弟”（可能指左侧男子或其同伴）“乐不思蜀”、“走不了”，左侧男子配合做出抱头无奈状，两人在笑谈中结束这段对话。",
+        "context": "unknown",
+        "quotes": [
+          "已经乐不思蜀了",
+          "要吃的有吃的... 要美女给美女",
+          "他已经走不了了兄弟",
+          "大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟"
+        ],
+        "visual": [
+          "左侧男子在00:21.25双手抱头，右侧男子随后放下手机与左侧男子对视而笑"
+        ],
+        "confidence": 0.9,
+        "needsContext": true,
+        "window": 0,
+        "recallConfirmed": true,
+        "recallWhy": "主播夸张地描述某位“大将军”朋友在丹东“乐不思蜀”，要吃的喝的美女都有，形成一种搞笑的滞留画面。",
+        "typeRaw": "调侃",
+        "typeConfidence": 0.9,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "玩笑",
+        "emotionRaw": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "已经乐不思蜀了",
+          "要吃的有吃的... 要美女给美女",
+          "他已经走不了了兄弟",
+          "大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e1",
+        "groupId": "g1",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P1",
+          "P2"
+        ],
+        "whoConfidence": 0.82,
+        "visualEvidenceInsufficient": true,
+        "emotionEvidenceVisualUnsupported": [
+          "左侧男子在00:21.25双手抱头，右侧男子随后放下手机与左侧男子对视而笑"
+        ],
+        "emotionCandidate": "调侃",
+        "emotionEvidenceNote": "画面证据不支持原情绪判断（例如笑容不能证明平静），情绪类型降为 unknown",
+        "arcRole": "铺垫",
+        "threadTopic": "直播间互动与‘乐不思蜀’梗的延续",
+        "arcPosition": 0,
+        "arcSize": 2,
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.6,
+          "info": 0.45,
+          "narrative": 0.9,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.9,
+          "duration": 30.6,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "铺垫"
+        }
+      },
+      "e2": {
+        "type": "调侃",
+        "start": 29.6,
+        "end": 52.44,
+        "u": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "who": [
+          "右侧戴眼镜男子",
+          "左侧黑衣男子"
+        ],
+        "summary": "右侧男子感谢直播间礼物并调侃另一位主播（东东定定）人气好到不想走，左侧男子配合演出羡慕的表情",
+        "context": "直播互动环节，右侧主播正在回应观众礼物",
+        "quotes": [
+          "感谢感谢感谢感谢悠悠xii送的抖音号",
+          "东东定定确实好",
+          "不想走了"
+        ],
+        "visual": [
+          "左侧男子00:43.75手扶额头，00:46.25双手合十",
+          "右侧男子00:38.75-00:41.25说话时带有笑意"
+        ],
+        "confidence": 0.9,
+        "needsContext": false,
+        "window": 1,
+        "typeRaw": "调侃",
+        "typeConfidence": 0.9,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "玩笑",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "带笑夸张吐槽",
+        "emotionEvidenceText": [
+          "感谢感谢感谢感谢悠悠xii送的抖音号",
+          "东东定定确实好",
+          "不想走了"
+        ],
+        "emotionEvidenceVisual": [
+          "左侧男子00:43.75手扶额头，00:46.25双手合十",
+          "右侧男子00:38.75-00:41.25说话时带有笑意"
+        ],
+        "emotionConfidence": 0.54,
+        "emotionSource": "inferred",
+        "emotion": "调侃",
+        "id": "e2",
+        "groupId": "g2",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P1",
+          "P2"
+        ],
+        "whoConfidence": 0.62,
+        "visualEvidenceInsufficient": false,
+        "arcRole": "回应",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.92,
+          "info": 0.242,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 22.84,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e3": {
+        "type": "转述冲突",
+        "start": 52.44,
+        "end": 61.96,
+        "u": [
+          11,
+          12
+        ],
+        "who": [
+          "左侧黑衣男子",
+          "右侧戴眼镜男子"
+        ],
+        "summary": "右侧男子以调侃语气向左侧男子转述一位新学员首日因误以为有诉讼而引发的趣事",
+        "context": "上一段调侃的延续与话题转换",
+        "quotes": [
+          "羡慕死了兄弟",
+          "人过来学习了一直大将就来的第一天就跟我说",
+          "哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了"
+        ],
+        "visual": [
+          "左侧男子00:53.75左手抚胸，表情夸张",
+          "右侧男子00:58.75恢复平静叙述状态",
+          "00:49.44-00:51.44 右侧男子开怀大笑，左侧男子双手合十",
+          "00:52.44 左侧男子左手抚胸，配合台词表现'羡慕'或'笑得不行'的夸张动作",
+          "00:58.44-01:02.44 右侧男子转为较为平静的叙述状态，嘴角仍带有笑意"
+        ],
+        "confidence": 0.95,
+        "needsContext": false,
+        "window": 1,
+        "recallConfirmed": true,
+        "recallWhy": "主播转述朋友第一天就说想旁听开庭，主播本想让他走，但朋友坚持要全程观摩，形成一种小摩擦和笑点。",
+        "typeRaw": "转述冲突",
+        "typeConfidence": 0.95,
+        "typeBasis": "逐秒复核：1. 类型：台词中出现'第一天就跟我说'及后续内容'啥时候开庭'、'我在你旁边学习'，表明这是在叙述/转述过去发生的第三方对话，属于转述冲突（转述他人的不当言行）。 2. 事件形态：通过'跟他说'进行转述。 3. 情绪与强度：台词开头'哈哈哈哈羡慕死了'及画面中两人的大笑，定调为玩笑性质的'开心'，强度较高（0.8）。 4. 证据核对：左侧男子抚胸动作符合原判断描述，但核心内容是右侧男子的转述行为",
+        "typeUncertain": false,
+        "eventForm": "转述",
+        "emotionRaw": "开心",
+        "emotionType": "开心",
+        "emotionIntensity": 0.8,
+        "emotionExpression": "带笑调侃转述",
+        "emotionEvidenceText": [
+          "「哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了」: 哈哈哈哈羡慕死了兄弟 / 「哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了」: 我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了"
+        ],
+        "emotionEvidenceVisual": [
+          "右侧男子在00:49.44-00:51.44保持大笑，在讲述内容（01:01.44）时嘴角上扬，左侧男子配合大笑",
+          "00:49.44-00:51.44 右侧男子开怀大笑，左侧男子双手合十",
+          "00:58.44-01:02.44 右侧男子转为较为平静的叙述状态，嘴角仍带有笑意"
+        ],
+        "emotionConfidence": 0.95,
+        "emotionSource": "deep",
+        "emotion": "开心",
+        "id": "e3",
+        "groupId": "g3",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P2",
+          "P1"
+        ],
+        "whoConfidence": 0.62,
+        "deep": {
+          "verdict": "refine",
+          "summary": "右侧男子以调侃语气向左侧男子转述一位新学员首日因误以为有诉讼而引发的趣事",
+          "confidence": 0.95,
+          "start": 52.44,
+          "end": 61.96,
+          "type": "转述冲突",
+          "emotionType": "开心",
+          "emotionExpression": "带笑调侃转述",
+          "emotionEvidence": "「哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了」: 哈哈哈哈羡慕死了兄弟 / 「哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了」: 我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了"
+        },
+        "visualEvidenceInsufficient": false,
+        "arcRole": "提出问题",
+        "threadTopic": "新学员强行观摩的冲突故事",
+        "arcPosition": 0,
+        "arcSize": 4,
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.74,
+          "humor": 0.0,
+          "info": 0.45,
+          "narrative": 0.8,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.95,
+          "duration": 9.52,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "提出问题"
+        }
+      },
+      "e4": {
+        "type": "转述冲突",
+        "start": 61.96,
+        "end": 78.04,
+        "u": [
+          13,
+          14,
+          15
+        ],
+        "who": [
+          "右侧眼镜男子"
+        ],
+        "summary": "男子带笑转述第三人在旁听时态度强硬、拒绝离开且要求全程观摩的冲突故事，左侧听众配合笑声回应。",
+        "context": "unknown",
+        "quotes": [
+          "人过来学习了一直大将就来的第一天就跟我说",
+          "我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了",
+          "结果来一句明天也得看他必须得看全程观摩一下"
+        ],
+        "visual": [
+          "男子在讲述过程中配合手势，表情从平静到带有无奈/惊讶",
+          "画面中男子（右侧）在讲述过程中，嘴角一直上扬，眼神带着笑意",
+          "左侧同伴在 71.92-74.92 有明显笑出的表情，对男子的吐槽表示赞同",
+          "男子配合口头叙述做出了手部的比划动作"
+        ],
+        "confidence": 0.98,
+        "needsContext": false,
+        "window": 2,
+        "typeRaw": "转述冲突",
+        "typeConfidence": 0.98,
+        "typeBasis": "逐秒复核：根据规则，事件是发生在过去的故事（转述），虽然内容涉及对方态度强硬（冲突要素），但因为画面表现全程是带笑的吐槽（Smiling Retelling），情绪类型必须判为调侃而非愤怒。左侧同伴的笑也印证了这是一个幽默的讲段子/吐槽环节。",
+        "typeUncertain": false,
+        "eventForm": "转述",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.4,
+        "emotionExpression": "带笑吐槽",
+        "emotionEvidenceText": [
+          "「哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了」 / 「结果来一句明天也行反正就是他他必须得他必须得看他必须得看」 / 「他必须得看全程观摩一下哎呀兄弟」"
+        ],
+        "emotionEvidenceVisual": [
+          "65.92-75.92 男子嘴角上扬，保持微笑状态",
+          "画面中男子（右侧）在讲述过程中，嘴角一直上扬，眼神带着笑意"
+        ],
+        "emotionConfidence": 0.95,
+        "emotionSource": "deep",
+        "emotion": "调侃",
+        "id": "e4",
+        "groupId": "g4",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P1",
+          "P2"
+        ],
+        "whoConfidence": 0.6,
+        "deep": {
+          "verdict": "refine",
+          "summary": "男子带笑转述第三人在旁听时态度强硬、拒绝离开且要求全程观摩的冲突故事，左侧听众配合笑声回应。",
+          "confidence": 0.98,
+          "start": 61.96,
+          "end": 78.04,
+          "type": "转述冲突",
+          "emotionType": "调侃",
+          "emotionExpression": "带笑吐槽",
+          "emotionEvidence": "「哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了」 / 「结果来一句明天也行反正就是他他必须得他必须得看他必须得看」 / 「他必须得看全程观摩一下哎呀兄弟」"
+        },
+        "visualEvidenceInsufficient": false,
+        "arcRole": "冲突",
+        "threadTopic": "新学员强行观摩的冲突故事",
+        "arcPosition": 1,
+        "arcSize": 4,
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.62,
+          "humor": 0.0,
+          "info": 0.45,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.98,
+          "duration": 16.08,
+          "evidenceSources": [
+            "window",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      },
+      "e5": {
+        "type": "调侃",
+        "start": 73.92,
+        "end": 81.56,
+        "u": [
+          15,
+          16
+        ],
+        "who": [
+          "右侧眼镜男子"
+        ],
+        "summary": "男子调侃这种'强制围观'的场面，并表示无奈接受",
+        "context": "承接上文的'全程观摩'",
+        "quotes": [
+          "哎呀兄弟可以吗没毛病来好吧"
+        ],
+        "visual": [
+          "男子面部表情比较轻松，虽然是在讲述被'逼迫'看庭审，但语气并不沉重"
+        ],
+        "confidence": 0.8,
+        "needsContext": false,
+        "window": 2,
+        "typeRaw": "调侃",
+        "typeConfidence": 0.8,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "哎呀兄弟可以吗没毛病来好吧"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e5",
+        "groupId": "g5",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P1"
+        ],
+        "whoConfidence": 0.82,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "threadTopic": "新学员强行观摩的冲突故事",
+        "arcPosition": 2,
+        "arcSize": 4,
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.6,
+          "info": 0.308,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.8,
+          "duration": 7.64,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e6": {
+        "type": "解释",
+        "start": 81.56,
+        "end": 92.0,
+        "u": [
+          17,
+          18
+        ],
+        "who": [
+          "右侧眼镜男子"
+        ],
+        "summary": "男子解释核心人物（可能指被围观者或某关键角色）现在回不去了，暗示某种僵局或现状",
+        "context": "unknown",
+        "quotes": [
+          "收编也不收编嘛兄弟只要咱说白了",
+          "把他的主要这个核心人物留在淮南也回不去了",
+          "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了"
+        ],
+        "visual": [
+          "男子持续说话，左侧男子在旁聆听"
+        ],
+        "confidence": 0.7,
+        "needsContext": true,
+        "window": 2,
+        "recallConfirmed": true,
+        "recallWhy": "主播总结核心人物留在淮南（可能是口误或指代朋友滞留地）回不去西安，解释滞留原因。",
+        "typeRaw": "解释",
+        "typeConfidence": 0.7,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "收编也不收编嘛兄弟只要咱说白了",
+          "把他的主要这个核心人物留在淮南也回不去了",
+          "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e6",
+        "groupId": "g6",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P1",
+          "P2"
+        ],
+        "whoConfidence": 0.6,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "结果",
+        "threadTopic": "新学员强行观摩的冲突故事",
+        "arcPosition": 3,
+        "arcSize": 4,
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.9,
+          "narrative": 0.8,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.7,
+          "duration": 10.44,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "结果"
+        }
+      },
+      "e7": {
+        "type": "调侃",
+        "start": 86.4,
+        "end": 124.12,
+        "u": [
+          18,
+          19,
+          22
+        ],
+        "who": [
+          "右侧戴眼镜男子"
+        ],
+        "summary": "右侧男子调侃一位未出镜的朋友（或嘉宾）被‘收编’或‘软禁’在淮南/西安，形容其在这里吃喝玩乐乐不思蜀。",
+        "context": "unknown",
+        "quotes": [
+          "把他的主主要这个核心人物留在淮南也回不去了",
+          "搞搞了对吧其实软禁了",
+          "要啥给他啥 反正就是让他乐不思蜀就行了",
+          "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了"
+        ],
+        "visual": [
+          "01:38.75 右侧男子大笑",
+          "01:53.75 右侧男子用手势辅助说话",
+          "左侧男子作为反应者，表情从平静到微笑"
+        ],
+        "confidence": 0.9,
+        "needsContext": false,
+        "window": 3,
+        "recallConfirmed": true,
+        "recallWhy": "主播用‘软禁’、‘回不去’形容嘉宾留在淮南的状态，带有明显的玩笑和夸大色彩，制造笑点",
+        "typeRaw": "调侃",
+        "typeConfidence": 0.9,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "玩笑",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "带笑夸张吐槽",
+        "emotionEvidenceText": [
+          "把他的主主要这个核心人物留在淮南也回不去了",
+          "搞搞了对吧其实软禁了",
+          "要啥给他啥 反正就是让他乐不思蜀就行了",
+          "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了"
+        ],
+        "emotionEvidenceVisual": [
+          "01:38.75 右侧男子大笑",
+          "左侧男子作为反应者，表情从平静到微笑"
+        ],
+        "emotionConfidence": 0.54,
+        "emotionSource": "inferred",
+        "emotion": "调侃",
+        "id": "e7",
+        "groupId": "g7",
+        "parentEventId": "e9",
+        "relatedEventIds": [
+          "e8",
+          "e9",
+          "e10",
+          "e11"
+        ],
+        "personIds": [
+          "P1",
+          "P2"
+        ],
+        "whoConfidence": 0.6,
+        "visualEvidenceInsufficient": false,
+        "arcRole": "回应",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.92,
+          "info": 0.25,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 37.72,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e8": {
+        "type": "回应",
+        "start": 99.2,
+        "end": 113.0,
+        "u": [
+          20,
+          21
+        ],
+        "who": [
+          "右侧戴眼镜男子"
+        ],
+        "summary": "主播（右侧男子）感谢直播间用户‘悠悠’送的礼物，并玩‘悠悠哥/悠悠姐’的称呼梗。",
+        "context": "直播过程中收到礼物",
+        "quotes": [
+          "感谢悠悠xii送的那个礼物",
+          "是悠悠哥吗哎呦我感谢悠悠姐"
+        ],
+        "visual": [
+          "01:46.25-01:51.25 右侧男子看手机/屏幕确认礼物信息"
+        ],
+        "confidence": 0.8,
+        "needsContext": false,
+        "window": 3,
+        "typeRaw": "回应",
+        "typeConfidence": 0.8,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "感谢悠悠xii送的那个礼物",
+          "是悠悠哥吗哎呦我感谢悠悠姐"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e8",
+        "groupId": "g7",
+        "parentEventId": "e9",
+        "relatedEventIds": [
+          "e7",
+          "e9",
+          "e10",
+          "e11"
+        ],
+        "personIds": [
+          "P1"
+        ],
+        "whoConfidence": 0.82,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.667,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.8,
+          "duration": 13.8,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e9": {
+        "type": "调侃",
+        "start": 114.0,
+        "end": 152.76,
+        "u": [
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "who": [
+          "右侧戴眼镜男子",
+          "左侧黑衣男子"
+        ],
+        "summary": "右侧男子戏称将左侧男子留在直播间“乐不思蜀”，两人互动愉快，最后大笑。",
+        "context": "unknown",
+        "quotes": [
+          "要啥给他啥 反正就是让他乐不思蜀就行了",
+          "我直播完了礼物给你分一半可以啊",
+          "哈哈哈哈哈哈",
+          "ok 兄弟来通电通电全网啊飘柔一倒闭"
+        ],
+        "visual": [
+          "02:23左侧男子大笑",
+          "02:28两人都在笑",
+          "02:13左侧男子手持红色手机"
+        ],
+        "confidence": 0.9,
+        "needsContext": false,
+        "window": 4,
+        "recallConfirmed": true,
+        "recallWhy": "主播突然宣布‘飘柔（嘉宾昵称）倒闭’并强调‘不让他走了’，通过夸张的反转和重复动作（哈哈哈哈）制造现场喜剧效果",
+        "typeRaw": "调侃",
+        "typeConfidence": 0.9,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "玩笑",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "带笑夸张吐槽",
+        "emotionEvidenceText": [
+          "要啥给他啥 反正就是让他乐不思蜀就行了",
+          "我直播完了礼物给你分一半可以啊",
+          "哈哈哈哈哈哈",
+          "ok 兄弟来通电通电全网啊飘柔一倒闭"
+        ],
+        "emotionEvidenceVisual": [
+          "02:23左侧男子大笑"
+        ],
+        "emotionConfidence": 0.54,
+        "emotionSource": "inferred",
+        "emotion": "调侃",
+        "id": "e9",
+        "groupId": "g7",
+        "parentEventId": null,
+        "relatedEventIds": [
+          "e7",
+          "e8",
+          "e10",
+          "e11"
+        ],
+        "personIds": [
+          "P1",
+          "P2"
+        ],
+        "whoConfidence": 0.62,
+        "visualEvidenceInsufficient": false,
+        "arcRole": "反转",
+        "threadTopic": "直播间互动与‘乐不思蜀’梗的延续",
+        "arcPosition": 1,
+        "arcSize": 2,
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.92,
+          "info": 0.45,
+          "narrative": 0.95,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.9,
+          "duration": 38.76,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "反转"
+        }
+      },
+      "e10": {
+        "type": "解释",
+        "start": 114.0,
+        "end": 124.12,
+        "u": [
+          22
+        ],
+        "who": [],
+        "summary": "针对之前‘软禁’的调侃进行解释，强调是招待而非非法拘禁，并提到‘乐不思蜀’，延续之前的幽默氛围",
+        "context": "unknown",
+        "quotes": [
+          "悠悠姐干啥呀我也没有说非法拘禁 只是说他来这玩的好 对吧 又有聊天的 又能喝 又能吃 要啥给他啥 反正就是让他乐不思蜀就行了"
+        ],
+        "visual": [],
+        "confidence": 0.8,
+        "needsContext": true,
+        "stage": "recall",
+        "recallBlock": 2,
+        "recallWhy": "针对之前‘软禁’的调侃进行解释，强调是招待而非非法拘禁，并提到‘乐不思蜀’，延续之前的幽默氛围",
+        "window": 3,
+        "candidate": false,
+        "typeRaw": "解释",
+        "typeConfidence": 0.8,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "悠悠姐干啥呀我也没有说非法拘禁 只是说他来这玩的好 对吧 又有聊天的 又能喝 又能吃 要啥给他啥 反正就是让他乐不思蜀就行了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e10",
+        "groupId": "g7",
+        "parentEventId": "e9",
+        "relatedEventIds": [
+          "e7",
+          "e8",
+          "e9",
+          "e11"
+        ],
+        "personIds": [],
+        "whoConfidence": 0.0,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.7,
+          "narrative": 0.7,
+          "person": 0.0,
+          "contextDependency": 0.85,
+          "confidence": 0.8,
+          "duration": 10.12,
+          "evidenceSources": [
+            "recall",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e11": {
+        "type": "其他",
+        "start": 130.48,
+        "end": 137.64,
+        "u": [
+          24
+        ],
+        "who": [],
+        "summary": "主播提出‘直播礼物分一半’的诱人条件来留住嘉宾，属于一种带有商业互动的互动桥段",
+        "context": "unknown",
+        "quotes": [
+          "管啥飘柔啊 在这天天陪我直播不停吗 我直播完了礼物给你分一半可以啊没毛病吧 行 兄弟"
+        ],
+        "visual": [],
+        "confidence": 0.6,
+        "needsContext": false,
+        "stage": "recall",
+        "recallBlock": 2,
+        "recallWhy": "主播提出‘直播礼物分一半’的诱人条件来留住嘉宾，属于一种带有商业互动的互动桥段",
+        "window": 4,
+        "candidate": false,
+        "typeRaw": "其他",
+        "typeConfidence": 0.6,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": true,
+        "eventForm": "单方",
+        "emotionRaw": "",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "证据不足",
+        "emotionEvidenceText": [
+          "管啥飘柔啊 在这天天陪我直播不停吗 我直播完了礼物给你分一半可以啊没毛病吧 行 兄弟"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.36,
+        "emotionSource": "inferred",
+        "emotion": "unknown",
+        "id": "e11",
+        "groupId": "g7",
+        "parentEventId": "e9",
+        "relatedEventIds": [
+          "e7",
+          "e8",
+          "e9",
+          "e10"
+        ],
+        "personIds": [],
+        "whoConfidence": 0.0,
+        "visualEvidenceInsufficient": true,
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.7,
+          "narrative": 0.7,
+          "person": 0.0,
+          "contextDependency": 0.45,
+          "confidence": 0.6,
+          "duration": 7.16,
+          "evidenceSources": [
+            "recall",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e12": {
+        "type": "回应",
+        "start": 149.92,
+        "end": 156.68,
+        "u": [
+          28,
+          29
+        ],
+        "who": [
+          "右侧戴眼镜男子"
+        ],
+        "summary": "右侧男子试图阻拦某人离开，并热情招呼人来",
+        "context": "unknown",
+        "quotes": [
+          "不让他走了 不让他走了",
+          "来来来来来来"
+        ],
+        "visual": [
+          "02:31.25 右侧男子笑得很开心，身体朝向左侧"
+        ],
+        "confidence": 0.7,
+        "needsContext": true,
+        "window": 5,
+        "typeRaw": "回应",
+        "typeConfidence": 0.7,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "不让他走了 不让他走了",
+          "来来来来来来"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e12",
+        "groupId": "g8",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P1",
+          "P2"
+        ],
+        "whoConfidence": 0.6,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "冲突",
+        "threadTopic": "直播间人员流动与‘榜一’开庭事件",
+        "arcPosition": 0,
+        "arcSize": 2,
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.792,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.7,
+          "duration": 6.76,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      },
+      "e13": {
+        "type": "解释",
+        "start": 156.68,
+        "end": 162.8,
+        "u": [
+          30
+        ],
+        "who": [
+          "右侧戴眼镜男子"
+        ],
+        "summary": "右侧男子向观众解释“榜一”又来开庭的事情",
+        "context": "unknown",
+        "quotes": [
+          "榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+          "少少电竞那个事是吧 我去跟少少电竞打个电话"
+        ],
+        "visual": [
+          "02:36.25 右侧男子开始说话，神情变得有些认真"
+        ],
+        "confidence": 0.6,
+        "needsContext": true,
+        "window": 5,
+        "recallConfirmed": true,
+        "recallWhy": "话题转折到‘榜一开庭’和‘少少电竞’，主播开始打电话联系，为后续可能发生的冲突或反转做铺垫，虽然本段未展示结果，但‘打电话’这一动作本身具有悬念感",
+        "typeRaw": "解释",
+        "typeConfidence": 0.6,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+          "少少电竞那个事是吧 我去跟少少电竞打个电话"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e13",
+        "groupId": "g9",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P1"
+        ],
+        "whoConfidence": 0.82,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "threadTopic": "直播间人员流动与‘榜一’开庭事件",
+        "arcPosition": 1,
+        "arcSize": 2,
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.9,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.6,
+          "duration": 6.12,
+          "evidenceSources": [
+            "window",
+            "recall",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e14": {
+        "type": "回应",
+        "start": 162.8,
+        "end": 184.4,
+        "u": [
+          31,
+          32,
+          33
+        ],
+        "who": [
+          "右侧戴眼镜男子"
+        ],
+        "summary": "右侧男子拿起手机联系相关“明星”，并在直播中感谢观众",
+        "context": "unknown",
+        "quotes": [
+          "我去跟少少电竞打个电话",
+          "喂 喂 哥 来来直播间",
+          "感谢王子 感谢这些电竞负责人"
+        ],
+        "visual": [
+          "02:58.75 右侧男子左手拿着手机，屏幕朝向自己，似乎在查看内容或通话"
+        ],
+        "confidence": 0.8,
+        "needsContext": true,
+        "window": 5,
+        "typeRaw": "回应",
+        "typeConfidence": 0.8,
+        "typeBasis": "原判断与证据一致",
+        "typeUncertain": false,
+        "eventForm": "单方",
+        "emotionRaw": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidenceText": [
+          "我去跟少少电竞打个电话",
+          "喂 喂 哥 来来直播间",
+          "感谢王子 感谢这些电竞负责人"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "emotionSource": "text-only",
+        "emotion": "unknown",
+        "id": "e14",
+        "groupId": "g10",
+        "parentEventId": null,
+        "relatedEventIds": [],
+        "personIds": [
+          "P1"
+        ],
+        "whoConfidence": 0.82,
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown",
+        "arcRole": "回应",
+        "value": {
+          "completeness": 0.9,
+          "conflict": 0.0,
+          "humor": 0.0,
+          "info": 0.7,
+          "narrative": 0.7,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.8,
+          "duration": 21.6,
+          "evidenceSources": [
+            "window",
+            "visual",
+            "text"
+          ],
+          "arcRole": "回应"
+        }
+      },
+      "e15": {
+        "type": "转述冲突",
+        "start": 200.4,
+        "end": 216.56,
+        "u": [
+          36,
+          37
+        ],
+        "who": [
+          "右侧戴眼镜穿黑卫衣男子"
+        ],
+        "summary": "主播向观众转述昨日喝酒时与某人闹翻的过去，并吐槽该人为'纯小人'，左侧观众听完后调侃对方'个子挺大，人挺小'。",
+        "context": "直播间日常互动",
+        "quotes": [
+          "我联系一下啊",
+          "找不到这个人了",
+          "闹白了 没微信啊",
+          "我他妈恨他一辈子"
+        ],
+        "visual": [
+          "右侧男子在讲述过程中表情从大笑（03:03.75）转为专注，在03:26.25时再次大笑",
+          "左侧男子全程配合，表情多为微笑",
+          "右侧主播在03:21-03:32讲述过去冲突，表情生动，多次露出笑容",
+          "左侧观众在03:32配合主播的吐槽，嘴角上扬，神态轻松"
+        ],
+        "confidence": 0.95,
+        "needsContext": false,
+        "window": 6,
+        "typeRaw": "转述冲突",
+        "typeConfidence": 0.95,
+        "typeBasis": "逐秒复核：该事件发生在过去（昨天喝酒），属于典型的'转述冲突'；虽然台词中有'恨他一辈子'的强烈词汇，但结合画面中两人持续的笑容和最后的调侃结尾，实际情绪表达为'调侃'。",
+        "typeUncertain": false,
+        "eventForm": "转述",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.3,
+        "emotionExpression": "带笑吐槽",
+        "emotionEvidenceText": [
+          "「那关系好啦 昨天喝酒都说了 别扯肚子了 我喝酒了 我他妈恨他一辈子 纯小人 你知道吗 找的脑脑子挺大一个大挺大个儿」 / 「知道吗 个子挺大 人挺小 不不认识啊」"
+        ],
+        "emotionEvidenceVisual": [
+          "主播（右）在讲述'恨他一辈子'时面部表情夸张且带有笑意（03:21, 03:24），非愤怒状态",
+          "右侧主播在03:21-03:32讲述过去冲突，表情生动，多次露出笑容",
+          "左侧观众在03:32配合主播的吐槽，嘴角上扬，神态轻松"
+        ],
+        "emotionConfidence": 0.9,
+        "emotionSource": "deep",
+        "emotion": "调侃",
+        "id": "e15",
+        "groupId": "g11",
+        "parentEventId": null,
+        "relatedEventIds": [
+          "e16"
+        ],
+        "personIds": [
+          "P1",
+          "P3"
+        ],
+        "whoConfidence": 0.6,
+        "deep": {
+          "verdict": "refine",
+          "summary": "主播向观众转述昨日喝酒时与某人闹翻的过去，并吐槽该人为'纯小人'，左侧观众听完后调侃对方'个子挺大，人挺小'。",
+          "confidence": 0.95,
+          "start": 200.4,
+          "end": 216.56,
+          "type": "转述冲突",
+          "emotionType": "调侃",
+          "emotionExpression": "带笑吐槽",
+          "emotionEvidence": "「那关系好啦 昨天喝酒都说了 别扯肚子了 我喝酒了 我他妈恨他一辈子 纯小人 你知道吗 找的脑脑子挺大一个大挺大个儿」 / 「知道吗 个子挺大 人挺小 不不认识啊」"
+        },
+        "visualEvidenceInsufficient": false,
+        "arcRole": "冲突",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.59,
+          "humor": 0.0,
+          "info": 0.242,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.45,
+          "confidence": 0.95,
+          "duration": 16.16,
+          "evidenceSources": [
+            "window",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      },
+      "e16": {
+        "type": "转述冲突",
+        "start": 200.4,
+        "end": 216.56,
+        "u": [
+          36,
+          37
+        ],
+        "who": [
+          "左侧黑衣男子"
+        ],
+        "summary": "左侧男子带笑转述昨日酒局冲突，通过调侃对方“个头大心眼小”来展示对第三方的鄙视。",
+        "context": "根据台词‘昨天喝酒都说了 别扯肚子了’推测，这是延续昨晚酒后抱怨话题的后续。",
+        "quotes": [
+          "我他妈恨他一辈子 纯小人",
+          "找的脑脑子挺大一个大挺大个儿"
+        ],
+        "visual": [
+          "左侧男子（推断）说话时手部有动作",
+          "右侧男子全程手部抵住嘴部，表现出对左侧言论的反应",
+          "左侧男子在03:25.56-03:31.56期间持续说话，神态具有表演性",
+          "右侧男子在03:28.56-03:38.56期间手部托腮/捂嘴，身体姿态放松",
+          "双方无肢体对立，氛围属于轻松的闲聊"
+        ],
+        "confidence": 0.9,
+        "needsContext": true,
+        "window": 7,
+        "typeRaw": "互怼",
+        "typeConfidence": 0.9,
+        "typeBasis": "逐秒复核：台词中出现“昨天喝酒都说了”，说明所陈述的事件（冲突）发生在过去，属于“转述”而非“现场互怼”。左侧男子虽然使用了“恨”和“小人”等词，但画面中其嘴角上扬（微笑），且右侧听者也保持轻松姿态，表明这不是愤怒的宣泄，而是一种带有优越感的吐槽或调侃。",
+        "typeUncertain": false,
+        "eventForm": "转述",
+        "emotionRaw": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "带笑夸张吐槽",
+        "emotionEvidenceText": [
+          "纯小人 / 我他妈恨他一辈子 / 个子挺大 人挺小"
+        ],
+        "emotionEvidenceVisual": [
+          "左侧男子说话时嘴角上扬，表情生动（如03:22.56、03:24.56）",
+          "右侧男子在03:28.56-03:38.56期间手部托腮/捂嘴，身体姿态放松"
+        ],
+        "emotionConfidence": 0.95,
+        "emotionSource": "deep",
+        "emotion": "调侃",
+        "id": "e16",
+        "groupId": "g11",
+        "parentEventId": "e15",
+        "relatedEventIds": [
+          "e15"
+        ],
+        "personIds": [
+          "P2",
+          "P1"
+        ],
+        "whoConfidence": 0.6,
+        "deep": {
+          "verdict": "refine",
+          "summary": "左侧男子带笑转述昨日酒局冲突，通过调侃对方“个头大心眼小”来展示对第三方的鄙视。",
+          "confidence": 0.9,
+          "start": 200.4,
+          "end": 216.56,
+          "type": "转述冲突",
+          "emotionType": "调侃",
+          "emotionExpression": "带笑夸张吐槽",
+          "emotionEvidence": "纯小人 / 我他妈恨他一辈子 / 个子挺大 人挺小"
+        },
+        "typeChangedByDeep": true,
+        "visualEvidenceInsufficient": false,
+        "arcRole": "冲突",
+        "value": {
+          "completeness": 1.0,
+          "conflict": 0.68,
+          "humor": 0.0,
+          "info": 0.217,
+          "narrative": 0.85,
+          "person": 1.0,
+          "contextDependency": 0.85,
+          "confidence": 0.9,
+          "duration": 16.16,
+          "evidenceSources": [
+            "window",
+            "deep",
+            "visual",
+            "text"
+          ],
+          "arcRole": "冲突"
+        }
+      }
+    },
+    "utterances": [
+      {
+        "i": 0,
+        "start": 0.0,
+        "end": 6.88,
+        "text": "哎呦我兄弟兄弟来了来了来了这个说白了啊现在已经在东东定定待三天了明天也不走后天也不走啊",
+        "gender": "男",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 159.2,
+        "emotion": "开心",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面00:01.25右侧男子手持麦克风，面带微笑，语速快。文本“哎呦我兄弟”表明正在介绍某人。",
+        "emotionEvidenceText": [
+          "哎呦我兄弟兄弟来了来了来了这个说白了啊现在已经在东东定定待三天了明天也不走后天也不走啊"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "开心",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 1,
+        "start": 6.88,
+        "end": 8.84,
+        "text": "还是那句话已经乐不思蜀了",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 131.7,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面00:08.75右侧男子继续说话，左侧男子在00:11.25处出现微笑反应。",
+        "emotionEvidenceText": [
+          "还是那句话已经乐不思蜀了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 2,
+        "start": 8.84,
+        "end": 19.4,
+        "text": "大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 132.6,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面00:11.25-00:16.25右侧男子说话，左侧男子在00:13.75处被逗笑。",
+        "emotionEvidenceText": [
+          "大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 3,
+        "start": 19.4,
+        "end": 21.0,
+        "text": "已经不走了啊",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P2",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 108.8,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面00:16.25右侧男子停止说话（或停顿），左侧男子开口。",
+        "emotionEvidenceText": [
+          "已经不走了啊"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "画面",
+        "emotionEvidenceBasis": "画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 4,
+        "start": 21.0,
+        "end": 23.0,
+        "text": "他已经走不了了兄弟",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P2",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 144.3,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面00:18.75左侧男子在说话，随后在00:21.25出现抱头动作。",
+        "emotionEvidenceText": [
+          "他已经走不了了兄弟"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionSource": "text-only",
+        "emotionEvidenceVisualUnsupported": [
+          "画面00:18.75左侧男子在说话，随后在00:21.25出现抱头动作。"
+        ],
+        "emotionCandidate": "调侃",
+        "emotionEvidenceNote": "画面证据不支持原情绪判断（例如笑容不能证明平静），情绪类型降为 unknown"
+      },
+      {
+        "i": 5,
+        "start": 23.0,
+        "end": 25.2,
+        "text": "没毛病吧",
+        "gender": "男",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 151.0,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面00:21.25左侧男子抱头时，右侧男子在低头看手机。",
+        "emotionEvidenceText": [
+          "没毛病吧"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "画面",
+        "emotionEvidenceBasis": "画面",
+        "visualEvidenceInsufficient": true,
+        "emotionSource": "text-only",
+        "emotionEvidenceVisualUnsupported": [
+          "画面00:21.25左侧男子抱头时，右侧男子在低头看手机。"
+        ],
+        "emotionCandidate": "平静",
+        "emotionEvidenceNote": "画面证据不支持原情绪判断（例如笑容不能证明平静），情绪类型降为 unknown"
+      },
+      {
+        "i": 6,
+        "start": 25.2,
+        "end": 28.2,
+        "text": "啊乐不思蜀了已经",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 108.3,
+        "emotion": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "语气与表情综合表达",
+        "emotionEvidence": "画面00:23.75右侧男子放下手机，抬头看向左侧男子并微笑。",
+        "emotionEvidenceText": [
+          "啊乐不思蜀了已经"
+        ],
+        "emotionEvidenceVisual": [
+          "画面00:23.75右侧男子放下手机，抬头看向左侧男子并微笑。"
+        ],
+        "emotionConfidence": 0.7,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": false,
+        "emotionSource": "window"
+      },
+      {
+        "i": 7,
+        "start": 29.6,
+        "end": 30.6,
+        "text": "嘿嘿嘿嘿嘿",
+        "gender": "女",
+        "speaker": "S1",
+        "personId": null,
+        "personConfidence": 0.0,
+        "personBasis": "画面说话人无法对应到座位",
+        "f0": 237.4,
+        "emotion": "开心",
+        "emotionType": "开心",
+        "emotionIntensity": 0.7,
+        "emotionExpression": "带笑回应",
+        "emotionEvidence": "语音内容‘嘿嘿嘿嘿嘿’，画面中两人均有笑意",
+        "emotionEvidenceText": [
+          "嘿嘿嘿嘿嘿"
+        ],
+        "emotionEvidenceVisual": [
+          "语音内容‘嘿嘿嘿嘿嘿’，画面中两人均有笑意"
+        ],
+        "emotionConfidence": 0.6,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": false,
+        "emotionSource": "window"
+      },
+      {
+        "i": 8,
+        "start": 30.6,
+        "end": 35.48,
+        "text": "感谢感谢感谢感谢悠悠xii送的抖音号啊感谢感谢感谢",
+        "gender": "男",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 156.7,
+        "emotion": "开心",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面中右侧男子嘴巴张开正在说话，语气轻松（推测），左侧男子在旁配合",
+        "emotionEvidenceText": [
+          "感谢感谢感谢感谢悠悠xii送的抖音号啊感谢感谢感谢"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "画面动作推断",
+        "emotionEvidenceBasis": "画面动作推断",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "开心",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 9,
+        "start": 35.48,
+        "end": 43.08,
+        "text": "没毛病没毛病啊感谢哥哎没办法兄弟们主要是主要是人家来了东东定定发现东东定定确实好",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 127.5,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "台词内容涉及‘东东定定’，画面中左侧男子在00:43左右有扶额的无奈表情，与‘没办法’的语境吻合",
+        "emotionEvidenceText": [
+          "没毛病没毛病啊感谢哥哎没办法兄弟们主要是主要是人家来了东东定定发现东东定定确实好"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 10,
+        "start": 43.08,
+        "end": 52.44,
+        "text": "不想走了感谢感谢悠悠xii送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢嘛你我",
+        "gender": "混",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 162.6,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "内容提到‘羡慕吗’，画面中左侧男子在00:53左右抚摸胸口，配合‘羡慕死了’的情绪",
+        "emotionEvidenceText": [
+          "不想走了感谢感谢悠悠xii送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢嘛你我"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 11,
+        "start": 52.44,
+        "end": 57.68,
+        "text": "哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了",
+        "gender": "混",
+        "speaker": "S1",
+        "personId": "P2",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 149.0,
+        "emotion": "开心",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "台词‘哈哈哈哈’，画面左侧男子在00:48双手合十，在00:53抚摸胸口，动作带有表演性质的开心/羡慕感",
+        "emotionEvidenceText": [
+          "哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "开心",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 12,
+        "start": 58.6,
+        "end": 61.96,
+        "text": "人过来学习了一直大将就来的第一天就跟我说",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 146.9,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "男子正在叙述，右手做手势辅助说明，语气连贯",
+        "emotionEvidenceText": [
+          "人过来学习了一直大将就来的第一天就跟我说"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 13,
+        "start": 61.96,
+        "end": 67.44,
+        "text": "哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 117.3,
+        "emotion": "调侃",
+        "emotionType": "调侃",
+        "emotionIntensity": 0.6,
+        "emotionExpression": "语气与表情综合表达",
+        "emotionEvidence": "男子叙述对方让他'赶紧走'，画面中男子嘴角上扬，带有笑意",
+        "emotionEvidenceText": [
+          "哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了"
+        ],
+        "emotionEvidenceVisual": [
+          "男子叙述对方让他'赶紧走'，画面中男子嘴角上扬，带有笑意"
+        ],
+        "emotionConfidence": 0.8,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": false,
+        "emotionSource": "window"
+      },
+      {
+        "i": 14,
+        "start": 67.44,
+        "end": 73.92,
+        "text": "结果来一句明天也行反正就是他他必须得他必须得看他必须得看",
+        "gender": "混",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 163.3,
+        "emotion": "惊讶",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "男子说到'结果来一句明天也行'，表情有些难以置信，强调'必须得看'",
+        "emotionEvidenceText": [
+          "结果来一句明天也行反正就是他他必须得他必须得看他必须得看"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "惊讶",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 15,
+        "start": 73.92,
+        "end": 78.04,
+        "text": "他必须得看全程观摩一下哎呀兄弟",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 120.6,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "男子说'全程观摩'，并称呼对方'兄弟'，语气带有戏谑和无奈",
+        "emotionEvidenceText": [
+          "他必须得看全程观摩一下哎呀兄弟"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 16,
+        "start": 78.04,
+        "end": 81.56,
+        "text": "可以吗没毛病来好吧",
+        "gender": "混",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 126.4,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "男子表示'没毛病来好吧'，表情恢复平静，接受了这一安排",
+        "emotionEvidenceText": [
+          "可以吗没毛病来好吧"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本",
+        "emotionEvidenceBasis": "文本",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 17,
+        "start": 81.56,
+        "end": 85.48,
+        "text": "收编也不收编嘛兄弟只要咱说白了",
+        "gender": "男",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 138.7,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "男子继续阐述'收编也不收编'的话题，语气平稳",
+        "emotionEvidenceText": [
+          "收编也不收编嘛兄弟只要咱说白了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本",
+        "emotionEvidenceBasis": "文本",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 18,
+        "start": 86.4,
+        "end": 92.0,
+        "text": "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 130.8,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "台词内容在开玩笑（回不去/软禁），表情自然，画面中01:38.75时右侧男子有明显笑容",
+        "emotionEvidenceText": [
+          "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 19,
+        "start": 92.0,
+        "end": 99.2,
+        "text": "搞搞了对吧其实软禁了这差不多了也就等于收编了啊明天就回西安了嘿嘿嘿嘿嘿",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 134.8,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "提到收编/软禁，属于夸张的幽默说法，画面中01:33.75-01:38.75两人均在笑",
+        "emotionEvidenceText": [
+          "搞搞了对吧其实软禁了这差不多了也就等于收编了啊明天就回西安了嘿嘿嘿嘿嘿"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 20,
+        "start": 99.2,
+        "end": 109.44,
+        "text": "明天就回西安了兄弟哎呀我去感谢悠悠xii送的那个礼物啊感谢感谢感谢哎呦我感谢悠悠哥",
+        "gender": "混",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 167.2,
+        "emotion": "开心",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面里出现‘感谢悠悠xii送礼’，语气上扬，属于直播互动时的兴奋状态",
+        "emotionEvidenceText": [
+          "明天就回西安了兄弟哎呀我去感谢悠悠xii送的那个礼物啊感谢感谢感谢哎呦我感谢悠悠哥"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "开心",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 21,
+        "start": 109.44,
+        "end": 113.0,
+        "text": "是悠悠哥吗哎呦我感谢悠悠姐啊感悠悠姐",
+        "gender": "混",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 180.1,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "纠正称呼‘是悠悠哥吗...感谢悠悠姐’，属于典型的直播间梗",
+        "emotionEvidenceText": [
+          "是悠悠哥吗哎呦我感谢悠悠姐啊感悠悠姐"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本",
+        "emotionEvidenceBasis": "文本",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 22,
+        "start": 114.0,
+        "end": 124.12,
+        "text": "悠悠姐干啥呀我也没有说非法拘禁 只是说他来这玩的好 对吧 又有聊天的 又能喝 又能吃 要啥给他啥 反正就是让他乐不思蜀就行了",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 131.2,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "在02:01画面中，右侧男子正在说话，手势自然；左侧男子此时在低头看手机。内容描述将人留在直播间。",
+        "emotionEvidenceText": [
+          "悠悠姐干啥呀我也没有说非法拘禁 只是说他来这玩的好 对吧 又有聊天的 又能喝 又能吃 要啥给他啥 反正就是让他乐不思蜀就行了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 23,
+        "start": 124.12,
+        "end": 130.48,
+        "text": "现在也是坐在我旁边了 非常开心 现在就是还哪 即便有飘柔 咱也不用管飘柔了 对不对 将军",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 123.8,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "在02:08画面中，右侧男子继续说话并看向对方，语速较快。左侧男子抬头露出笑容。",
+        "emotionEvidenceText": [
+          "现在也是坐在我旁边了 非常开心 现在就是还哪 即便有飘柔 咱也不用管飘柔了 对不对 将军"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 24,
+        "start": 130.48,
+        "end": 137.64,
+        "text": "管啥飘柔啊 在这天天陪我直播不停吗 我直播完了礼物给你分一半可以啊没毛病吧 行 兄弟",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 134.0,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "在02:13画面中，右侧男子说话，左侧男子手持红色手机。台词内容提到分礼物，是互动的延续。",
+        "emotionEvidenceText": [
+          "管啥飘柔啊 在这天天陪我直播不停吗 我直播完了礼物给你分一半可以啊没毛病吧 行 兄弟"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 25,
+        "start": 137.64,
+        "end": 138.8,
+        "text": "真不想喝啊",
+        "gender": "女",
+        "speaker": "S1",
+        "personId": "P2",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 162.9,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "在02:16画面中，左侧男子抬头看着右侧，似乎是在回应对方关于喝酒的话题。",
+        "emotionEvidenceText": [
+          "真不想喝啊"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 26,
+        "start": 138.8,
+        "end": 143.76,
+        "text": "ok 兄弟来通电通电全网啊飘柔一倒闭",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 133.0,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "在02:18画面中，右侧男子说话，左侧男子低头看手机。台词是“通电全网”，属于直播间的夸张互动话术。",
+        "emotionEvidenceText": [
+          "ok 兄弟来通电通电全网啊飘柔一倒闭"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 27,
+        "start": 144.16,
+        "end": 149.92,
+        "text": "没什么好说的 哈哈哈哈哈哈 老大已经老大已经在这个怀南留下了",
+        "gender": "混",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 155.8,
+        "emotion": "开心",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "在02:23画面中，左侧男子开怀大笑，右侧男子也面带微笑。台词中有“哈哈哈哈”。",
+        "emotionEvidenceText": [
+          "没什么好说的 哈哈哈哈哈哈 老大已经老大已经在这个怀南留下了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "开心",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 28,
+        "start": 149.92,
+        "end": 152.76,
+        "text": "不让他走了 不让他走了",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 113.6,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "文本显示他试图叫住某人（不让他走了），画面中02:31.25他面带笑容，神态轻松",
+        "emotionEvidenceText": [
+          "不让他走了 不让他走了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 29,
+        "start": 152.76,
+        "end": 156.68,
+        "text": "来来来来来来",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": null,
+        "personConfidence": 0.0,
+        "personBasis": "没有画面说话人信息",
+        "f0": 125.7,
+        "emotion": "",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "",
+        "emotionEvidenceText": [],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0,
+        "basis": ""
+      },
+      {
+        "i": 30,
+        "start": 156.68,
+        "end": 162.8,
+        "text": "榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+        "gender": "男",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 152.4,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "文本提到榜一和开庭，画面中右侧男子开始变得专注，似乎在处理直播间事务",
+        "emotionEvidenceText": [
+          "榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 31,
+        "start": 162.8,
+        "end": 166.6,
+        "text": "少少电竞那个事是吧 我去跟少少电竞打个电话",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 125.9,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "文本表示要打电话，画面中02:48.75左右他正在做接电话或准备动作的准备",
+        "emotionEvidenceText": [
+          "少少电竞那个事是吧 我去跟少少电竞打个电话"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 32,
+        "start": 168.36,
+        "end": 174.0,
+        "text": "少少电竞开庭明星 哎呀我兄弟哪个明星吧 你就说吧",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 123.0,
+        "emotion": "开心",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "画面02:51.25时，他对着手机说话并笑，文本显示他在联系明星，语气兴奋",
+        "emotionEvidenceText": [
+          "少少电竞开庭明星 哎呀我兄弟哪个明星吧 你就说吧"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "开心",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 33,
+        "start": 174.0,
+        "end": 184.4,
+        "text": "少少电竞是吧 我联系一下啊 喂 喂 哥 来来直播间 感谢王子 感谢这些电竞负责人 感谢感谢感谢 感谢哦 感谢",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 140.8,
+        "emotion": "开心",
+        "emotionType": "开心",
+        "emotionIntensity": 0.7,
+        "emotionExpression": "带笑回应",
+        "emotionEvidence": "画面显示右侧男子笑容满面，左侧男子在03:03.75左右也露出笑容，文字内容包含连声感谢",
+        "emotionEvidenceText": [
+          "少少电竞是吧 我联系一下啊 喂 喂 哥 来来直播间 感谢王子 感谢这些电竞负责人 感谢感谢感谢 感谢哦 感谢"
+        ],
+        "emotionEvidenceVisual": [
+          "画面显示右侧男子笑容满面，左侧男子在03:03.75左右也露出笑容，文字内容包含连声感谢"
+        ],
+        "emotionConfidence": 0.9,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": false,
+        "emotionSource": "window"
+      },
+      {
+        "i": 34,
+        "start": 184.4,
+        "end": 191.88,
+        "text": "小小田还来开庭吗 小小田小小田已经找不到这个人了 这大聪明是谁啊 哎 这大聪明谁啊 应该是本人",
+        "gender": "男",
+        "speaker": "S1",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 149.5,
+        "emotion": "惊讶",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "右侧男子表情生动，反复念叨“找不到这个人了”并询问大聪明是谁，左侧男子表情专注",
+        "emotionEvidenceText": [
+          "小小田还来开庭吗 小小田小小田已经找不到这个人了 这大聪明是谁啊 哎 这大聪明谁啊 应该是本人"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "惊讶",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 35,
+        "start": 193.04,
+        "end": 200.4,
+        "text": "这大聪明干啥呀 这大聪明 还来吗 大聪明 干啥呀 大聪明 是他吗 我跟他发个消息啊 对了 我俩闹白了 没微信啊 兄弟没微信了",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P1",
+        "personConfidence": 0.82,
+        "personBasis": "画面座位+特征",
+        "f0": 136.5,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "文字中提到“闹掰了 没微信”，右侧男子在讲述时面带笑意，左侧男子在03:16.25时看着镜头",
+        "emotionEvidenceText": [
+          "这大聪明干啥呀 这大聪明 还来吗 大聪明 干啥呀 大聪明 是他吗 我跟他发个消息啊 对了 我俩闹白了 没微信啊 兄弟没微信了"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 36,
+        "start": 200.4,
+        "end": 212.24,
+        "text": "那关系好啦 昨天喝酒都说了 别扯肚子了 我喝酒了 我他妈恨他一辈子 纯小人 你知道吗 找的脑脑子挺大一个大挺大个儿",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P2",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 130.7,
+        "emotion": "嘲讽",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "台词中出现‘纯小人’、‘恨他一辈子’等激烈词汇；画面中右侧男子（03:30.44）用手抵住嘴唇做出无奈/忍笑的表情。",
+        "emotionEvidenceText": [
+          "那关系好啦 昨天喝酒都说了 别扯肚子了 我喝酒了 我他妈恨他一辈子 纯小人 你知道吗 找的脑脑子挺大一个大挺大个儿"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "嘲讽",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 37,
+        "start": 212.24,
+        "end": 216.56,
+        "text": "知道吗 个子挺大 人挺小 不不认识啊",
+        "gender": "男",
+        "speaker": "S2",
+        "personId": "P2",
+        "personConfidence": 0.62,
+        "personBasis": "画面座位+特征",
+        "f0": 132.2,
+        "emotion": "调侃",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "台词‘不不认识啊’；画面中（03:34.79-03:36.56）右侧男子继续用手遮嘴，神态似笑非笑。",
+        "emotionEvidenceText": [
+          "知道吗 个子挺大 人挺小 不不认识啊"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "调侃",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 38,
+        "start": 216.64,
+        "end": 216.96,
+        "text": "哦",
+        "gender": "",
+        "speaker": "",
+        "personId": null,
+        "personConfidence": 0.0,
+        "personBasis": "画面说话人无法对应到座位",
+        "f0": 0,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "短促语气词；画面（03:37.40）中左侧男子（推测为说话者）嘴巴微张，右侧男子恢复面无表情。",
+        "emotionEvidenceText": [
+          "哦"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本+画面",
+        "emotionEvidenceBasis": "文本+画面",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      },
+      {
+        "i": 39,
+        "start": 217.84,
+        "end": 218.16,
+        "text": "嗯",
+        "gender": "",
+        "speaker": "S1",
+        "personId": null,
+        "personConfidence": 0.0,
+        "personBasis": "画面说话人无法对应到座位",
+        "f0": 0.0,
+        "emotion": "平静",
+        "emotionType": "unknown",
+        "emotionIntensity": 0.0,
+        "emotionExpression": "",
+        "emotionEvidence": "短促应答音，无法在画面口型中精确对应到特定人物。",
+        "emotionEvidenceText": [
+          "嗯"
+        ],
+        "emotionEvidenceVisual": [],
+        "emotionConfidence": 0.2,
+        "basis": "文本",
+        "emotionEvidenceBasis": "文本",
+        "visualEvidenceInsufficient": true,
+        "emotionCandidate": "平静",
+        "emotionSource": "text-only",
+        "emotionEvidenceNote": "缺少可靠画面证据：没有可直接观察的表情或情绪性肢体动作，情绪类型降为 unknown"
+      }
+    ],
+    "project": {
+      "version": 2,
+      "name": "未命名项目",
+      "fps": 50.0,
+      "width": 3840,
+      "height": 2160,
+      "assets": {
+        "a1": {
+          "duration": 220.45,
+          "width": 3840,
+          "height": 2160,
+          "fps": 50.0,
+          "hasAudio": true,
+          "id": "a1",
+          "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "name": "1.飘柔直接宣告倒闭？.mp4",
+          "kind": "video"
+        }
+      },
+      "tracks": [
+        {
+          "id": "V1",
+          "kind": "video",
+          "name": "V1",
+          "muted": false,
+          "hidden": false,
+          "locked": false,
+          "volume": 1.0
+        },
+        {
+          "id": "V2",
+          "kind": "video",
+          "name": "V2 · AI推拉",
+          "muted": false,
+          "hidden": false,
+          "locked": false,
+          "volume": 1.0
+        },
+        {
+          "id": "A1",
+          "kind": "audio",
+          "name": "A1",
+          "muted": false,
+          "hidden": false,
+          "locked": false,
+          "volume": 1.0
+        },
+        {
+          "id": "T1",
+          "kind": "text",
+          "name": "T1",
+          "muted": false,
+          "hidden": false,
+          "locked": false,
+          "volume": 1.0
+        }
+      ],
+      "clips": [
+        {
+          "id": "c2",
+          "track": "V1",
+          "assetId": "a1",
+          "start": 0.0,
+          "srcStart": 0.0,
+          "srcEnd": 30.6,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "奠定轻松基调，引入'乐不思蜀'主题",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_c247f0f2669a",
+          "sourceId": "8044e44e50e0",
+          "eventId": "e1",
+          "role": "开场",
+          "decision": "keep",
+          "importance": 0.685,
+          "eventIds": [
+            "e1"
+          ],
+          "duration": 30.6,
+          "end": 30.6,
+          "assetName": "1.飘柔直接宣告倒闭？.mp4",
+          "assetPath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "assetDuration": 220.45
+        },
+        {
+          "id": "c3",
+          "track": "V1",
+          "assetId": "a1",
+          "start": 30.6,
+          "srcStart": 52.44,
+          "srcEnd": 78.04,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "引出'新学员强行观摩'的故事 / 核心冲突，学员拒绝离开的强硬态度",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_c247f0f2669a",
+          "sourceId": "8044e44e50e0",
+          "eventId": "e3",
+          "role": "铺垫",
+          "decision": "keep",
+          "importance": 0.68,
+          "eventIds": [
+            "e3",
+            "e4"
+          ],
+          "duration": 25.6,
+          "end": 56.2,
+          "assetName": "1.飘柔直接宣告倒闭？.mp4",
+          "assetPath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "assetDuration": 220.45
+        },
+        {
+          "id": "c4",
+          "track": "V1",
+          "assetId": "a1",
+          "start": 56.2,
+          "srcStart": 86.4,
+          "srcEnd": 99.2,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "'软禁'梗的强化，趣味度高",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_c247f0f2669a",
+          "sourceId": "8044e44e50e0",
+          "eventId": "e7",
+          "role": "笑点",
+          "decision": "split",
+          "importance": 0.713,
+          "eventIds": [
+            "e7",
+            "e8",
+            "e10",
+            "e9",
+            "e11"
+          ],
+          "duration": 12.8,
+          "end": 69.0,
+          "assetName": "1.飘柔直接宣告倒闭？.mp4",
+          "assetPath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "assetDuration": 220.45
+        },
+        {
+          "id": "c5",
+          "track": "V1",
+          "assetId": "a1",
+          "start": 69.0,
+          "srcStart": 149.92,
+          "srcEnd": 162.8,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "'榜一'事件的冲突，阻止离开 / 解释'榜一'开庭的由来，信息完整",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_c247f0f2669a",
+          "sourceId": "8044e44e50e0",
+          "eventId": "e12",
+          "role": "冲突",
+          "decision": "keep",
+          "importance": 0.495,
+          "eventIds": [
+            "e12",
+            "e13"
+          ],
+          "duration": 12.88,
+          "end": 81.88,
+          "assetName": "1.飘柔直接宣告倒闭？.mp4",
+          "assetPath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "assetDuration": 220.45
+        },
+        {
+          "id": "c6",
+          "track": "V2",
+          "assetId": "a1",
+          "start": 69.0,
+          "srcStart": 149.92,
+          "srcEnd": 162.8,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.12,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "",
+          "page": "",
+          "pageParams": {},
+          "style": "",
+          "reason": "AI 推拉",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_c247f0f2669a",
+          "sourceId": "8044e44e50e0",
+          "eventId": "e12",
+          "duration": 12.88,
+          "end": 81.88,
+          "assetName": "1.飘柔直接宣告倒闭？.mp4",
+          "assetPath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "assetDuration": 220.45
+        },
+        {
+          "id": "c7",
+          "track": "T1",
+          "assetId": "a1",
+          "start": 0.0,
+          "srcStart": 0.0,
+          "srcEnd": 4.0,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "已经乐不思蜀了",
+          "page": "",
+          "pageParams": {},
+          "style": "huazi",
+          "reason": "AI 重点字幕",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_c247f0f2669a",
+          "eventId": "e1",
+          "duration": 4.0,
+          "end": 4.0,
+          "assetName": "1.飘柔直接宣告倒闭？.mp4",
+          "assetPath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "assetDuration": 220.45
+        },
+        {
+          "id": "c8",
+          "track": "T1",
+          "assetId": "a1",
+          "start": 30.6,
+          "srcStart": 0.0,
+          "srcEnd": 4.0,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "羡慕死了兄弟",
+          "page": "",
+          "pageParams": {},
+          "style": "huazi",
+          "reason": "AI 重点字幕",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_c247f0f2669a",
+          "eventId": "e3",
+          "duration": 4.0,
+          "end": 34.6,
+          "assetName": "1.飘柔直接宣告倒闭？.mp4",
+          "assetPath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "assetDuration": 220.45
+        },
+        {
+          "id": "c9",
+          "track": "T1",
+          "assetId": "a1",
+          "start": 56.2,
+          "srcStart": 0.0,
+          "srcEnd": 4.0,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "个核心人物留在淮南也回不去了",
+          "page": "",
+          "pageParams": {},
+          "style": "huazi",
+          "reason": "AI 重点字幕",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_c247f0f2669a",
+          "eventId": "e7",
+          "duration": 4.0,
+          "end": 60.2,
+          "assetName": "1.飘柔直接宣告倒闭？.mp4",
+          "assetPath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "assetDuration": 220.45
+        },
+        {
+          "id": "c10",
+          "track": "T1",
+          "assetId": "a1",
+          "start": 69.0,
+          "srcStart": 0.0,
+          "srcEnd": 4.0,
+          "speed": 1.0,
+          "volume": 1.0,
+          "opacity": 1.0,
+          "scale": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "text": "不让他走了不让他走了",
+          "page": "",
+          "pageParams": {},
+          "style": "huazi",
+          "reason": "AI 重点字幕",
+          "transitionIn": "cut",
+          "transitionDuration": 0.0,
+          "filter": "none",
+          "filterAmount": 1.0,
+          "effect": "none",
+          "effectAmount": 1.0,
+          "rotate": 0.0,
+          "fadeIn": 0.0,
+          "fadeOut": 0.0,
+          "planId": "p_c247f0f2669a",
+          "eventId": "e12",
+          "duration": 4.0,
+          "end": 73.0,
+          "assetName": "1.飘柔直接宣告倒闭？.mp4",
+          "assetPath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "assetDuration": 220.45
+        }
+      ],
+      "markers": [
+        {
+          "id": "m11",
+          "t": 0.0,
+          "label": "plan:p_c247f0f2669a e1 开场"
+        },
+        {
+          "id": "m15",
+          "t": 0.0,
+          "label": "plan:p_c247f0f2669a:applied"
+        },
+        {
+          "id": "m12",
+          "t": 30.6,
+          "label": "plan:p_c247f0f2669a e3 铺垫"
+        },
+        {
+          "id": "m13",
+          "t": 56.2,
+          "label": "plan:p_c247f0f2669a e7 笑点"
+        },
+        {
+          "id": "m14",
+          "t": 69.0,
+          "label": "plan:p_c247f0f2669a e12 冲突"
+        }
+      ],
+      "revision": 11,
+      "seq": 15,
+      "duration": 81.88
+    },
+    "sourcePath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+    "threads": [
+      {
+        "topic": "直播间互动与‘乐不思蜀’梗的延续",
+        "events": [
+          1,
+          9
+        ],
+        "arc": [
+          "铺垫",
+          "反转"
+        ],
+        "eventTypes": [
+          "调侃",
+          "调侃"
+        ],
+        "timeOrderFixed": false,
+        "note": "e1中右侧男子调侃左侧男子‘乐不思蜀’、走不了，左侧配合无奈状；e9中该梗被再次强化并反转，戏称‘要啥给他啥’，从最初的玩笑调侃升级为一种直播互动策略，最终两人开怀大笑，完成情绪上的闭环。",
+        "confidence": 0.85
+      },
+      {
+        "topic": "新学员强行观摩的冲突故事",
+        "events": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "arc": [
+          "提出问题",
+          "冲突",
+          "回应",
+          "结果"
+        ],
+        "eventTypes": [
+          "转述冲突",
+          "转述冲突",
+          "调侃",
+          "解释"
+        ],
+        "timeOrderFixed": false,
+        "note": "e3中右侧男子以调侃语气转述新学员首日误以为有诉讼引发的趣事，作为铺垫；e4中具体展开冲突，第三人态度强硬、拒绝离开且要求全程观摩；e5中右侧男子对‘强制围观’表示无奈接受，体现回应；e6进一步解释核心人物‘回不去’的僵局，作为结果，说明该冲突尚未解决，形成完整叙事线。",
+        "confidence": 0.9
+      },
+      {
+        "topic": "直播间人员流动与‘榜一’开庭事件",
+        "events": [
+          12,
+          13
+        ],
+        "arc": [
+          "冲突",
+          "回应"
+        ],
+        "eventTypes": [
+          "回应",
+          "解释"
+        ],
+        "timeOrderFixed": false,
+        "note": "e12中右侧男子试图阻拦某人离开，制造现场小冲突；e13紧接着解释‘榜一’又来开庭，暗示该人因法律事务需在场，从而回应了为何要阻拦其离开，将行为动机合理化，完成从冲突到解释的闭环。",
+        "confidence": 0.75
+      }
+    ]
+  },
+  "issues": [
+    {
+      "issueId": "Q001",
+      "code": "humor_high_value_deleted",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "dimensionCn": "笑点与冲突",
+      "title": "高价值笑点被删除",
+      "description": "事件 e2 的 humor=0.92，但以 broadcast_ops 删除：礼物感谢与'人气好'的吐槽，属于直播运营且非核心冲突",
+      "evidence": {
+        "unitId": "u12e6e50e26",
+        "eventId": "e2",
+        "kind": "broadcast_ops",
+        "status": "llm_cut",
+        "reason": "礼物感谢与'人气好'的吐槽，属于直播运营且非核心冲突",
+        "importance": 0.6775,
+        "humor": 0.92,
+        "conflict": 0.0,
+        "summary": "右侧男子感谢直播间礼物并调侃另一位主播（东东定定）人气好到不想走，左侧男子配合演出羡慕的表情",
+        "replaceWith": "",
+        "replacementKept": null
+      },
+      "cause": "笑点价值没有进入删除决策，或被“时长/主线”单一规则压过",
+      "fixSuggestion": "改善笑点价值保护，避免高 humor 事件被误删",
+      "fixDirection": "改善笑点价值保护，避免高 humor 事件被误删",
+      "confidence": 0.8,
+      "source": "rule",
+      "eventIds": [
+        "e2"
+      ],
+      "unitIds": [
+        "u12e6e50e26"
+      ],
+      "sourceStart": 29.6,
+      "sourceEnd": 52.44,
+      "outputStart": null,
+      "outputEnd": null,
+      "status": "open"
+    },
+    {
+      "issueId": "Q002",
+      "code": "humor_high_value_deleted",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "dimensionCn": "笑点与冲突",
+      "title": "高价值笑点被删除",
+      "description": "事件 e7 的 humor=0.92，但以 duplicate 删除：同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+      "evidence": {
+        "unitId": "u0a6259d8c0",
+        "eventId": "e7",
+        "kind": "duplicate",
+        "status": "llm_cut",
+        "reason": "同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+        "importance": 0.5564,
+        "humor": 0.92,
+        "conflict": 0.0,
+        "summary": "右侧男子调侃一位未出镜的朋友（或嘉宾）被‘收编’或‘软禁’在淮南/西安，形容其在这里吃喝玩乐乐不思蜀。",
+        "replaceWith": "ua7741e8bfc",
+        "replacementKept": true
+      },
+      "cause": "笑点价值没有进入删除决策，或被“时长/主线”单一规则压过",
+      "fixSuggestion": "改善笑点价值保护，避免高 humor 事件被误删",
+      "fixDirection": "改善笑点价值保护，避免高 humor 事件被误删",
+      "confidence": 0.8,
+      "source": "rule",
+      "eventIds": [
+        "e7"
+      ],
+      "unitIds": [
+        "u0a6259d8c0"
+      ],
+      "sourceStart": 114.0,
+      "sourceEnd": 144.16,
+      "outputStart": null,
+      "outputEnd": null,
+      "status": "open"
+    },
+    {
+      "issueId": "Q003",
+      "code": "humor_high_value_deleted",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "dimensionCn": "笑点与冲突",
+      "title": "高价值笑点被删除",
+      "description": "事件 e7 的 humor=0.92，但以 duplicate 删除：同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+      "evidence": {
+        "unitId": "u7168a7448e",
+        "eventId": "e7",
+        "kind": "duplicate",
+        "status": "llm_cut",
+        "reason": "同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+        "importance": 0.5564,
+        "humor": 0.92,
+        "conflict": 0.0,
+        "summary": "右侧男子调侃一位未出镜的朋友（或嘉宾）被‘收编’或‘软禁’在淮南/西安，形容其在这里吃喝玩乐乐不思蜀。",
+        "replaceWith": "ua7741e8bfc",
+        "replacementKept": true
+      },
+      "cause": "笑点价值没有进入删除决策，或被“时长/主线”单一规则压过",
+      "fixSuggestion": "改善笑点价值保护，避免高 humor 事件被误删",
+      "fixDirection": "改善笑点价值保护，避免高 humor 事件被误删",
+      "confidence": 0.8,
+      "source": "rule",
+      "eventIds": [
+        "e7"
+      ],
+      "unitIds": [
+        "u7168a7448e"
+      ],
+      "sourceStart": 144.16,
+      "sourceEnd": 152.76,
+      "outputStart": null,
+      "outputEnd": null,
+      "status": "open"
+    },
+    {
+      "issueId": "Q004",
+      "code": "narrative_event_truncated",
+      "level": "P2",
+      "dimension": "narrative",
+      "dimensionCn": "叙事完整性",
+      "title": "事件只保留了一部分",
+      "description": "事件 e7 原长 37.72s，片段只覆盖 12.80s（34%）。可能截断关键表达或结果。",
+      "evidence": {
+        "segment": "s3",
+        "eventDuration": 37.72,
+        "segmentDuration": 12.8,
+        "coverageRatio": 0.3393,
+        "eventSummary": "右侧男子调侃一位未出镜的朋友（或嘉宾）被‘收编’或‘软禁’在淮南/西安，形容其在这里吃喝玩乐乐不思蜀。"
+      },
+      "cause": "片段边界按预算/清理裁剪，未校验事件完整性",
+      "fixSuggestion": "改善事件级边界，避免截断关键表达",
+      "fixDirection": "改善事件级边界，避免截断关键表达",
+      "confidence": 0.7,
+      "source": "rule",
+      "eventIds": [
+        "e7"
+      ],
+      "unitIds": [],
+      "sourceStart": 86.4,
+      "sourceEnd": 99.2,
+      "outputStart": 56.2,
+      "outputEnd": 69.0,
+      "status": "open"
+    },
+    {
+      "issueId": "Q005",
+      "code": "narrative_thread_unclosed",
+      "level": "P2",
+      "dimension": "narrative",
+      "dimensionCn": "叙事完整性",
+      "title": "叙事线索有始无终",
+      "description": "线索“新学员强行观摩的冲突故事”保留了 2 个事件（e3, e4），但结果事件 e6 未保留。",
+      "evidence": {
+        "thread": "新学员强行观摩的冲突故事",
+        "kept": [
+          "e3",
+          "e4"
+        ],
+        "resultEvents": [
+          "e6"
+        ],
+        "note": "e3中右侧男子以调侃语气转述新学员首日误以为有诉讼引发的趣事，作为铺垫；e4中具体展开冲突，第三人态度强硬、拒绝离开且要求全程观摩；e5中右侧男子对‘强制围观’表示无奈接受，体现回应；e6进一步解释核心人物‘回不去’的僵局，作为结果，说明该冲突尚未解决，形成完整叙事线。"
+      },
+      "cause": "按片段价值取舍，没有按线索闭环检查",
+      "fixSuggestion": "改善线索级收束，保留必要结果事件",
+      "fixDirection": "改善线索级收束，保留必要结果事件",
+      "confidence": 0.55,
+      "source": "rule",
+      "eventIds": [
+        "e3",
+        "e4",
+        "e6"
+      ],
+      "unitIds": [],
+      "sourceStart": 52.44,
+      "sourceEnd": 78.04,
+      "outputStart": 30.6,
+      "outputEnd": 56.2,
+      "status": "UNVERIFIED"
+    }
+  ],
+  "summary": {
+    "counts": {
+      "P0": 0,
+      "P1": 3,
+      "P2": 2,
+      "P3": 0
+    },
+    "total": 5,
+    "byDimension": {
+      "narrative": {
+        "issues": 2,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 2,
+          "P3": 0
+        },
+        "status": "PARTIAL"
+      },
+      "humor_conflict": {
+        "issues": 3,
+        "levels": {
+          "P0": 0,
+          "P1": 3,
+          "P2": 0,
+          "P3": 0
+        },
+        "status": "PARTIAL"
+      },
+      "pacing": {
+        "issues": 0,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "status": "PASS"
+      },
+      "deletion": {
+        "issues": 0,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "status": "PASS"
+      },
+      "av": {
+        "issues": 0,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "status": "PASS"
+      }
+    },
+    "mapping": {
+      "segments": 4,
+      "mappedSegments": 4,
+      "v1Clips": 4,
+      "mappedV1Clips": 4,
+      "t1Clips": 4,
+      "v2Clips": 1,
+      "cutUnits": 7,
+      "cutEvents": 6,
+      "keptEvents": 4,
+      "understandingEvents": 16,
+      "mappingOk": true,
+      "roundTripOk": true
+    },
+    "av": {
+      "checked": true,
+      "duration": 81.88,
+      "width": 3840,
+      "height": 2160,
+      "fps": 50.0,
+      "hasAudio": true,
+      "segmentsChecked": 4,
+      "captions": 4,
+      "v2Layers": 1
+    }
+  },
+  "review": [
+    {
+      "reviewId": "R001",
+      "issueId": "Q001",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "title": "高价值笑点被删除",
+      "systemJudgment": "事件 e2 的 humor=0.92，但以 broadcast_ops 删除：礼物感谢与'人气好'的吐槽，属于直播运营且非核心冲突",
+      "whyReview": "笑点价值没有进入删除决策，或被“时长/主线”单一规则压过",
+      "question": "请确认：高价值笑点被删除 是否确实影响观看？",
+      "sourceEventIds": [
+        "e2"
+      ],
+      "sourceStart": 29.6,
+      "sourceEnd": 52.44,
+      "outputStart": null,
+      "outputEnd": null,
+      "contextBefore": "已经不走了啊 他已经走不了了兄弟 没毛病吧 啊乐不思蜀了已经",
+      "contextAfter": "哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了 人过来学习了一直大将就来的第一天就跟我说 哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了",
+      "confidence": 0.8,
+      "status": "open",
+      "playback": {
+        "source": {
+          "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "t": 29.6
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.mp4",
+          "t": null
+        }
+      }
+    },
+    {
+      "reviewId": "R002",
+      "issueId": "Q002",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "title": "高价值笑点被删除",
+      "systemJudgment": "事件 e7 的 humor=0.92，但以 duplicate 删除：同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+      "whyReview": "笑点价值没有进入删除决策，或被“时长/主线”单一规则压过",
+      "question": "请确认：高价值笑点被删除 是否确实影响观看？",
+      "sourceEventIds": [
+        "e7"
+      ],
+      "sourceStart": 114.0,
+      "sourceEnd": 144.16,
+      "outputStart": null,
+      "outputEnd": null,
+      "contextBefore": "明天就回西安了兄弟哎呀我去感谢悠悠xii送的那个礼物啊感谢感谢感谢哎呦我感谢悠悠哥 是悠悠哥吗哎呦我感谢悠悠姐啊感悠悠姐",
+      "contextAfter": "没什么好说的 哈哈哈哈哈哈 老大已经老大已经在这个怀南留下了 不让他走了 不让他走了 来来来来来来",
+      "confidence": 0.8,
+      "status": "open",
+      "playback": {
+        "source": {
+          "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "t": 114.0
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.mp4",
+          "t": null
+        }
+      }
+    },
+    {
+      "reviewId": "R003",
+      "issueId": "Q003",
+      "level": "P1",
+      "dimension": "humor_conflict",
+      "title": "高价值笑点被删除",
+      "systemJudgment": "事件 e7 的 humor=0.92，但以 duplicate 删除：同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+      "whyReview": "笑点价值没有进入删除决策，或被“时长/主线”单一规则压过",
+      "question": "请确认：高价值笑点被删除 是否确实影响观看？",
+      "sourceEventIds": [
+        "e7"
+      ],
+      "sourceStart": 144.16,
+      "sourceEnd": 152.76,
+      "outputStart": null,
+      "outputEnd": null,
+      "contextBefore": "管啥飘柔啊 在这天天陪我直播不停吗 我直播完了礼物给你分一半可以啊没毛病吧 行 兄弟 真不想喝啊 ok 兄弟来通电通电全网啊飘柔一倒闭",
+      "contextAfter": "来来来来来来 榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+      "confidence": 0.8,
+      "status": "open",
+      "playback": {
+        "source": {
+          "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "t": 144.16
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.mp4",
+          "t": null
+        }
+      }
+    },
+    {
+      "reviewId": "R004",
+      "issueId": "Q004",
+      "level": "P2",
+      "dimension": "narrative",
+      "title": "事件只保留了一部分",
+      "systemJudgment": "事件 e7 原长 37.72s，片段只覆盖 12.80s（34%）。可能截断关键表达或结果。",
+      "whyReview": "片段边界按预算/清理裁剪，未校验事件完整性",
+      "question": "请确认：事件只保留了一部分 是否确实影响观看？",
+      "sourceEventIds": [
+        "e7"
+      ],
+      "sourceStart": 86.4,
+      "sourceEnd": 99.2,
+      "outputStart": 56.2,
+      "outputEnd": 69.0,
+      "contextBefore": "他必须得看全程观摩一下哎呀兄弟 可以吗没毛病来好吧 收编也不收编嘛兄弟只要咱说白了",
+      "contextAfter": "明天就回西安了兄弟哎呀我去感谢悠悠xii送的那个礼物啊感谢感谢感谢哎呦我感谢悠悠哥",
+      "confidence": 0.7,
+      "status": "open",
+      "playback": {
+        "source": {
+          "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "t": 86.4
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.mp4",
+          "t": 56.2
+        }
+      }
+    },
+    {
+      "reviewId": "R005",
+      "issueId": "Q005",
+      "level": "P2",
+      "dimension": "narrative",
+      "title": "叙事线索有始无终",
+      "systemJudgment": "线索“新学员强行观摩的冲突故事”保留了 2 个事件（e3, e4），但结果事件 e6 未保留。",
+      "whyReview": "按片段价值取舍，没有按线索闭环检查",
+      "question": "请确认：叙事线索有始无终 是否确实影响观看？",
+      "sourceEventIds": [
+        "e3",
+        "e4",
+        "e6"
+      ],
+      "sourceStart": 52.44,
+      "sourceEnd": 78.04,
+      "outputStart": 30.6,
+      "outputEnd": 56.2,
+      "contextBefore": "没毛病没毛病啊感谢哥哎没办法兄弟们主要是主要是人家来了东东定定发现东东定定确实好 不想走了感谢感谢悠悠xii送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢嘛你我",
+      "contextAfter": "可以吗没毛病来好吧 收编也不收编嘛兄弟只要咱说白了 把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了",
+      "confidence": 0.55,
+      "status": "UNVERIFIED",
+      "playback": {
+        "source": {
+          "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+          "t": 52.44
+        },
+        "output": {
+          "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.mp4",
+          "t": 30.6
+        }
+      }
+    }
+  ],
+  "fixMap": [
+    {
+      "code": "humor_high_value_deleted",
+      "dimension": "humor_conflict",
+      "dimensionCn": "笑点与冲突",
+      "direction": "改善笑点价值保护，避免高 humor 事件被误删",
+      "count": 3,
+      "levels": {
+        "P1": 3
+      },
+      "examples": [
+        {
+          "issueId": "Q001",
+          "level": "P1",
+          "eventIds": [
+            "e2"
+          ],
+          "title": "高价值笑点被删除"
+        },
+        {
+          "issueId": "Q002",
+          "level": "P1",
+          "eventIds": [
+            "e7"
+          ],
+          "title": "高价值笑点被删除"
+        },
+        {
+          "issueId": "Q003",
+          "level": "P1",
+          "eventIds": [
+            "e7"
+          ],
+          "title": "高价值笑点被删除"
+        }
+      ]
+    },
+    {
+      "code": "narrative_event_truncated",
+      "dimension": "narrative",
+      "dimensionCn": "叙事完整性",
+      "direction": "改善事件级边界，避免截断关键表达",
+      "count": 1,
+      "levels": {
+        "P2": 1
+      },
+      "examples": [
+        {
+          "issueId": "Q004",
+          "level": "P2",
+          "eventIds": [
+            "e7"
+          ],
+          "title": "事件只保留了一部分"
+        }
+      ]
+    },
+    {
+      "code": "narrative_thread_unclosed",
+      "dimension": "narrative",
+      "dimensionCn": "叙事完整性",
+      "direction": "改善线索级收束，保留必要结果事件",
+      "count": 1,
+      "levels": {
+        "P2": 1
+      },
+      "examples": [
+        {
+          "issueId": "Q005",
+          "level": "P2",
+          "eventIds": [
+            "e3",
+            "e4",
+            "e6"
+          ],
+          "title": "叙事线索有始无终"
+        }
+      ]
+    }
+  ],
+  "av": {
+    "checked": true,
+    "video": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.mp4",
+    "source": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+    "metadata": {
+      "ok": true,
+      "duration": 81.88,
+      "width": 3840,
+      "height": 2160,
+      "fps": 50.0,
+      "videoCodec": "h264",
+      "hasVideo": true,
+      "hasAudio": true,
+      "audioCodec": "aac",
+      "audioDuration": 81.88
+    },
+    "segments": [
+      {
+        "segmentId": "s1",
+        "outputStart": 0.0,
+        "outputEnd": 30.6,
+        "firstFrame": {
+          "ok": true,
+          "mean": 108.4,
+          "blackRatio": 0.0551,
+          "min": 0,
+          "max": 253
+        },
+        "lastFrame": {
+          "ok": true,
+          "mean": 110.77,
+          "blackRatio": 0.0478,
+          "min": 0,
+          "max": 254
+        },
+        "audio": {
+          "ok": true,
+          "hop": 0.25,
+          "windows": 122,
+          "silenceRatio": 0.1967,
+          "mean": 0.0448,
+          "max": 0.2158,
+          "startRms": 0.1624,
+          "endRms": 0.1684
+        }
+      },
+      {
+        "segmentId": "s2",
+        "outputStart": 30.6,
+        "outputEnd": 56.2,
+        "firstFrame": {
+          "ok": true,
+          "mean": 114.33,
+          "blackRatio": 0.0386,
+          "min": 2,
+          "max": 253
+        },
+        "lastFrame": {
+          "ok": true,
+          "mean": 110.28,
+          "blackRatio": 0.0722,
+          "min": 0,
+          "max": 253
+        },
+        "audio": {
+          "ok": true,
+          "hop": 0.25,
+          "windows": 102,
+          "silenceRatio": 0.1667,
+          "mean": 0.0324,
+          "max": 0.2004,
+          "startRms": 0.0231,
+          "endRms": 0.0074
+        }
+      },
+      {
+        "segmentId": "s3",
+        "outputStart": 56.2,
+        "outputEnd": 69.0,
+        "firstFrame": {
+          "ok": true,
+          "mean": 109.25,
+          "blackRatio": 0.0658,
+          "min": 0,
+          "max": 253
+        },
+        "lastFrame": {
+          "ok": true,
+          "mean": 113.18,
+          "blackRatio": 0.0504,
+          "min": 1,
+          "max": 254
+        },
+        "audio": {
+          "ok": true,
+          "hop": 0.25,
+          "windows": 51,
+          "silenceRatio": 0.098,
+          "mean": 0.0366,
+          "max": 0.1761,
+          "startRms": 0.0477,
+          "endRms": 0.1193
+        }
+      },
+      {
+        "segmentId": "s4",
+        "outputStart": 69.0,
+        "outputEnd": 81.88,
+        "firstFrame": {
+          "ok": true,
+          "mean": 116.9,
+          "blackRatio": 0.0617,
+          "min": 0,
+          "max": 253
+        },
+        "lastFrame": {
+          "ok": true,
+          "mean": 118.11,
+          "blackRatio": 0.0578,
+          "min": 0,
+          "max": 253
+        },
+        "audio": {
+          "ok": true,
+          "hop": 0.25,
+          "windows": 51,
+          "silenceRatio": 0.3529,
+          "mean": 0.075,
+          "max": 0.3512,
+          "startRms": 0.0427,
+          "endRms": 0.1407
+        }
+      }
+    ],
+    "captions": [
+      {
+        "clipId": "c7",
+        "start": 0.0,
+        "end": 4.0,
+        "text": "已经乐不思蜀了",
+        "host": "s1",
+        "ok": true
+      },
+      {
+        "clipId": "c8",
+        "start": 30.6,
+        "end": 34.6,
+        "text": "羡慕死了兄弟",
+        "host": "s2",
+        "ok": true
+      },
+      {
+        "clipId": "c9",
+        "start": 56.2,
+        "end": 60.2,
+        "text": "个核心人物留在淮南也回不去了",
+        "host": "s3",
+        "ok": true
+      },
+      {
+        "clipId": "c10",
+        "start": 69.0,
+        "end": 73.0,
+        "text": "不让他走了不让他走了",
+        "host": "s4",
+        "ok": true
+      }
+    ],
+    "v2": [
+      {
+        "clipId": "c6",
+        "eventId": "e12",
+        "start": 69.0,
+        "matched": true,
+        "segment": "s4"
+      }
+    ],
+    "limitations": []
+  },
+  "snapshot": {
+    "schema": "refcut.quality-audit.snapshot/1",
+    "version": "refcut.quality-audit/1",
+    "inputs": {
+      "plan": {
+        "path": "C:\\CLuda\\RefCut\\docs\\verification\\round112\\real-piaorou\\plan.json",
+        "sha256": "2c1e4cfcb739b2711f9e50f37cb66715fe01109de7361e970dff6379413db672"
+      },
+      "decision": {
+        "path": "C:\\CLuda\\RefCut\\docs\\verification\\round112\\real-piaorou\\decision.json",
+        "sha256": "caf053343d62738c3f29033c9ea25fa8cfc065341c7e54431cba3ee71ee2ff28"
+      },
+      "understanding": {
+        "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\8044e44e50e0\\understanding.json",
+        "sha256": "89a14f950a0691d1eb389878ef3e9ce1af6fa55bea6c7c62dfa6d17ec323f254"
+      },
+      "project": {
+        "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.refcut",
+        "sha256": "6c25766dc2f451d94c3f6c12000ae7b05d8fcb28af0c1acdcf5f21ce5f6692b4"
+      },
+      "video": {
+        "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.mp4",
+        "sha256": "c1529758de36f9971b63662cce9f04724bf47a183200956068e12b473a96d41d"
+      },
+      "source": {
+        "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+        "sha256": "9f57e62e018c0ec5d80131789ad8627f22658024ef9a143ebd3eea142ba38bfc"
+      }
+    },
+    "options": {
+      "maxReview": 24,
+      "label": "第112轮飘柔修复后"
+    },
+    "mappingStats": {
+      "segments": 4,
+      "mappedSegments": 4,
+      "v1Clips": 4,
+      "mappedV1Clips": 4,
+      "t1Clips": 4,
+      "v2Clips": 1,
+      "cutUnits": 7,
+      "cutEvents": 6,
+      "keptEvents": 4,
+      "understandingEvents": 16,
+      "mappingOk": true,
+      "roundTripOk": true
+    },
+    "resultFingerprint": "d4e3256148f19877887694f612fd06132e255510d3d8f1b8be68878e1d02d0fc"
+  },
+  "resultFingerprint": "d4e3256148f19877887694f612fd06132e255510d3d8f1b8be68878e1d02d0fc",
+  "modelCalls": 0,
+  "semanticEngine": "event-evidence-rules"
+}

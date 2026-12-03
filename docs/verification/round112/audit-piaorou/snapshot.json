@@ -1,0 +1,49 @@
+{
+  "schema": "refcut.quality-audit.snapshot/1",
+  "version": "refcut.quality-audit/1",
+  "inputs": {
+    "plan": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round112\\real-piaorou\\plan.json",
+      "sha256": "2c1e4cfcb739b2711f9e50f37cb66715fe01109de7361e970dff6379413db672"
+    },
+    "decision": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round112\\real-piaorou\\decision.json",
+      "sha256": "caf053343d62738c3f29033c9ea25fa8cfc065341c7e54431cba3ee71ee2ff28"
+    },
+    "understanding": {
+      "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\8044e44e50e0\\understanding.json",
+      "sha256": "89a14f950a0691d1eb389878ef3e9ce1af6fa55bea6c7c62dfa6d17ec323f254"
+    },
+    "project": {
+      "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.refcut",
+      "sha256": "6c25766dc2f451d94c3f6c12000ae7b05d8fcb28af0c1acdcf5f21ce5f6692b4"
+    },
+    "video": {
+      "path": "C:\\RefCutTest\\refcut112-piaorou\\round105-r112-piaorou.mp4",
+      "sha256": "c1529758de36f9971b63662cce9f04724bf47a183200956068e12b473a96d41d"
+    },
+    "source": {
+      "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+      "sha256": "9f57e62e018c0ec5d80131789ad8627f22658024ef9a143ebd3eea142ba38bfc"
+    }
+  },
+  "options": {
+    "maxReview": 24,
+    "label": "第112轮飘柔修复后"
+  },
+  "mappingStats": {
+    "segments": 4,
+    "mappedSegments": 4,
+    "v1Clips": 4,
+    "mappedV1Clips": 4,
+    "t1Clips": 4,
+    "v2Clips": 1,
+    "cutUnits": 7,
+    "cutEvents": 6,
+    "keptEvents": 4,
+    "understandingEvents": 16,
+    "mappingOk": true,
+    "roundTripOk": true
+  },
+  "resultFingerprint": "d4e3256148f19877887694f612fd06132e255510d3d8f1b8be68878e1d02d0fc"
+}

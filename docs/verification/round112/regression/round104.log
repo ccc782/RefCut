@@ -1,0 +1,32 @@
+PASS 合法全量决定 → 0 错误
+PASS 漏一个候选 → uncovered  | ['uncovered:1:u4']
+PASS 同一 id 同时 keep/cut → dup  | ['dup_id:u3']
+PASS 非法 id → keep_invalid_id  | ['keep_invalid_id:u99']
+PASS 未知 kind → bad_kind  | ['bad_kind:不重要', 'uncovered:1:u2']
+PASS repeat 缺替代 → replacement_missing  | ['replacement_missing:u4']
+PASS 替代指向被删 id → replacement_not_kept  | ['replacement_not_kept:u4']
+PASS 非 repeat 带替代 → replacement_unexpected  | ['replacement_unexpected:u2']
+PASS ending 被删 → ending_not_kept  | ['ending_not_kept']
+PASS keep 为空 → keep_empty
+PASS 宽松模式允许漏项（旧记录重放）
+PASS normalize 统计 keep/cut  | {'version': 'refcut.cut-contract.v1', 'strict': True, 'candidates': 5, 'decided': 5, 'explicitKept': 3, 'explicitCut': 2, 'keepSeconds': 24.0, 'uncovered': [], 
+PASS normalize 统计 cutKinds  | {'low_value': 1, 'repeat': 1}
+PASS normalize 保留替代关系  | {'id': 'u4', 'kind': 'repeat', 'reason': 'repeat of u3', 'replacementUnits': ['u3']}
+PASS 未验证的 repeat 降为 other（不伪造重复）  | {'id': 'u4', 'kind': 'other', 'reason': 'repeat of u3'}
+PASS index id 解析 + 全量契约  | {'version': 'refcut.cut-contract.v1', 'strict': True, 'candidates': 5, 'decided': 5, 'explicitKept': 3, 'explicitCut': 2, 'keepSeconds': 24.0, 'uncovered': [], 
+PASS index 映射留档  | index0
+PASS autoFilled 不补回显式 cut  | ['u3']
+PASS cut 归一保留 id + eventId（build 不再 KeyError）  | [{'id': 'u2', 'eventId': 'e2', 'start': 10.0, 'end': 18.0, 'kind': 'low_value', 'replaceWith': '', 'reason': 'x'}, {'id': 'u4', 'eventId': 'e4', 'start': 30.0, 
+PASS cut 归一保留 kind / replaceWith  | {'id': 'u4', 'eventId': 'e4', 'start': 30.0, 'end': 38.0, 'kind': 'repeat', 'replaceWith': 'u3', 'reason': 'y'}
+PASS 严格契约漏项：仍返回取舍结果（不整块丢弃）  | [{'id': 'u1', 'role': '开场', 'reason': ''}, {'id': 'u2', 'role': '冲突', 'reason': ''}]
+PASS 严格契约漏项：uncovered 如实进 contract.errors  | ['uncovered:3:u3,u4,u5']
+PASS 严格契约漏项：未覆盖候选没有被当成 cut
+PASS 提示词带上真实目标时长（不是 %d 占位）  | 你是直播/综艺切片剪辑师。目标成片 30 秒，风格：variety。
+下面是已经理解过的事件候选（id | 类型 | 原片时间 | 重要度 | 多维分 | 人物
+PASS 提示词带上风格和预算硬上限  | 你是直播/综艺切片剪辑师。目标成片 30 秒，风格：variety。
+下面是已经理解过的事件候选（id | 类型 | 原片时间 | 重要度 | 多维分 | 人物/情绪/叙事/前后文/层级 | 摘要 | 原话）。
+请只从候选里选，输出 JSO
+PASS keep/cut 冲突：keep 优先，cut 里不留同一个 id  | [{'id': 'u3', 'kind': 'other', 'reason': 'bad kind'}]
+PASS keep/cut 冲突：dup_id 如实留档  | ['dup_id:u2', 'bad_kind:不重要', 'uncovered:3:u3,u4,u5']
+PASS 未知 kind：降级 other 并留 bad_kind  | ([{'id': 'u3', 'kind': 'other', 'reason': 'bad kind'}], ['dup_id:u2', 'bad_kind:不重要', 'uncovered:3:u3,u4,u5'])
+28/28 PASS

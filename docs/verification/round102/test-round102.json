@@ -180,7 +180,7 @@
   {
    "name": "复用命中写进方案 decision.cacheHit",
    "ok": true,
-   "detail": "{'snapshotVersion': 'r107.1', 'promptVersion': 'r107.1', 'inputSha256': '48743af43952306f2c34669b3c5ac9ffe5170e99207f2bade48502773aeefe2a', 'reuseEnabled': True, 'cacheHit': True, 'cacheGeneration': 2, 'cacheSaved': '', 'callKeys': ['single'], 'promptSha1': {'single': '5d13c2a7fbab76d6'}, 'rawSha1': {'single': 'f32782c7ce679910'}}"
+   "detail": "{'snapshotVersion': 'r112.1', 'promptVersion': 'r112.1', 'inputSha256': 'e198c49e723703a92cbfece12732a1199e1c59ce1e129546251cc49b7e8237af', 'reuseEnabled': True, 'cacheHit': True, 'cacheGeneration': 2, 'cacheSaved': '', 'callKeys': ['single'], 'promptSha1': {'single': 'ba1118b182f9c432'}, 'rawSha1': {'single': 'f32782c7ce679910'}}"
   },
   {
    "name": "成片时长不低于目标 85%",
@@ -230,7 +230,7 @@
   {
    "name": "重新生成不覆盖输入指纹",
    "ok": true,
-   "detail": "('48743af43952306f2c34669b3c5ac9ffe5170e99207f2bade48502773aeefe2a', '48743af43952306f2c34669b3c5ac9ffe5170e99207f2bade48502773aeefe2a')"
+   "detail": "('e198c49e723703a92cbfece12732a1199e1c59ce1e129546251cc49b7e8237af', 'e198c49e723703a92cbfece12732a1199e1c59ce1e129546251cc49b7e8237af')"
   },
   {
    "name": "对照能识别时间线差异",

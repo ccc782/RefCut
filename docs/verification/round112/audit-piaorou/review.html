@@ -1,0 +1,14 @@
+<!doctype html><meta charset='utf-8'><title>第112轮飘柔修复后 · 人工重点观看</title>
+<style>body{font-family:system-ui,'Microsoft YaHei',sans-serif;margin:24px;background:#111;color:#eee}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #333;padding:8px;vertical-align:top}button{background:#2d7;border:0;padding:6px 10px;border-radius:4px;cursor:pointer;margin:2px}video{width:48%;background:#000;margin:8px 1%}.muted{color:#999;font-size:12px}tr:hover{background:#1b1b1b}</style>
+<h1>第112轮飘柔修复后 · 人工重点观看</h1>
+<p class='muted'>点击“看原素材/看成片”跳转对应时间。审计结果只读，不改工程。</p>
+<video id='vsrc' controls src='file:///D:/BaiduNetdiskDownload/1.%E9%A3%98%E6%9F%94%E7%9B%B4%E6%8E%A5%E5%AE%A3%E5%91%8A%E5%80%92%E9%97%AD%EF%BC%9F.mp4'></video>
+<video id='vout' controls src='file:///C:/RefCutTest/refcut112-piaorou/round105-r112-piaorou.mp4'></video>
+<table><tr><th>编号</th><th>等级</th><th>问题</th><th>位置</th><th>系统判断</th><th>需要确认</th><th>播放</th></tr>
+<tr><td>R001</td><td>P1</td><td>高价值笑点被删除</td><td>原 29.60–52.44s<br>成 —</td><td>事件 e2 的 humor=0.92，但以 broadcast_ops 删除：礼物感谢与'人气好'的吐槽，属于直播运营且非核心冲突</td><td>请确认：高价值笑点被删除 是否确实影响观看？</td><td><button onclick="seek('vsrc',29.6)">看原素材</button><button onclick="seek('vout',null)">看成片</button></td></tr>
+<tr><td>R002</td><td>P1</td><td>高价值笑点被删除</td><td>原 114.00–144.16s<br>成 —</td><td>事件 e7 的 humor=0.92，但以 duplicate 删除：同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）</td><td>请确认：高价值笑点被删除 是否确实影响观看？</td><td><button onclick="seek('vsrc',114.0)">看原素材</button><button onclick="seek('vout',null)">看成片</button></td></tr>
+<tr><td>R003</td><td>P1</td><td>高价值笑点被删除</td><td>原 144.16–152.76s<br>成 —</td><td>事件 e7 的 humor=0.92，但以 duplicate 删除：同主题重复，ua7741e8bfc已覆盖核心梗；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）</td><td>请确认：高价值笑点被删除 是否确实影响观看？</td><td><button onclick="seek('vsrc',144.16)">看原素材</button><button onclick="seek('vout',null)">看成片</button></td></tr>
+<tr><td>R004</td><td>P2</td><td>事件只保留了一部分</td><td>原 86.40–99.20s<br>成 56.20–69.00s</td><td>事件 e7 原长 37.72s，片段只覆盖 12.80s（34%）。可能截断关键表达或结果。</td><td>请确认：事件只保留了一部分 是否确实影响观看？</td><td><button onclick="seek('vsrc',86.4)">看原素材</button><button onclick="seek('vout',56.2)">看成片</button></td></tr>
+<tr><td>R005</td><td>P2</td><td>叙事线索有始无终</td><td>原 52.44–78.04s<br>成 30.60–56.20s</td><td>线索“新学员强行观摩的冲突故事”保留了 2 个事件（e3, e4），但结果事件 e6 未保留。</td><td>请确认：叙事线索有始无终 是否确实影响观看？</td><td><button onclick="seek('vsrc',52.44)">看原素材</button><button onclick="seek('vout',30.6)">看成片</button></td></tr>
+</table>
+<script>function seek(id,t){if(t===null)return;var v=document.getElementById(id);if(!v)return;v.currentTime=Math.max(0,t);v.play();}</script>

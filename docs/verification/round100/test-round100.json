@@ -1,7 +1,7 @@
 {
  "pass": 43,
  "total": 43,
- "at": "2026-12-03 12:01:23",
+ "at": "2026-12-03 13:24:51",
  "results": [
   {
    "name": "规则: 非法事件被剔除",
@@ -36,7 +36,7 @@
   {
    "name": "决策: 同一输入 planId 稳定",
    "ok": true,
-   "detail": "p_75135b4a3602"
+   "detail": "p_f25046c875d9"
   },
   {
    "name": "决策: 时间线从 0 起、连续不重叠",
@@ -76,7 +76,7 @@
   {
    "name": "失败1b: 素材不存在就报错",
    "ok": true,
-   "detail": "找不到素材文件：C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut100-dll87hp2\\nope.mp4"
+   "detail": "找不到素材文件：C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut100-jval2xn8\\nope.mp4"
   },
   {
    "name": "落地: 正常方案通过校验",
@@ -96,7 +96,7 @@
   {
    "name": "失败3: 找不到源素材被拒",
    "ok": true,
-   "detail": "['工程里找不到源素材：C:\\\\Users\\\\xinwang\\\\AppData\\\\Local\\\\Temp\\\\refcut100-dll87hp2\\\\synth_240.mp4']"
+   "detail": "['工程里找不到源素材：C:\\\\Users\\\\xinwang\\\\AppData\\\\Local\\\\Temp\\\\refcut100-jval2xn8\\\\synth_240.mp4']"
   },
   {
    "name": "失败4: 时间越界被拒",
@@ -116,7 +116,7 @@
   {
    "name": "落地: 应用成功",
    "ok": true,
-   "detail": "{'ok': True, 'planId': 'p_75135b4a3602', 'applied': 3, 'punchIns': 2, 'captions': 2, 'tracks': ['T1', 'V1', 'V2'], 'duration': 93.4, 'warnings': ['2 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+   "detail": "{'ok': True, 'planId': 'p_f25046c875d9', 'applied': 3, 'punchIns': 2, 'captions': 2, 'tracks': ['T1', 'V1', 'V2'], 'duration': 93.4, 'warnings': ['2 段带音效提示，但本轮没有音效素材，未写入 A2']}"
   },
   {
    "name": "落地: V1 段数等于方案段数",
@@ -161,7 +161,7 @@
   {
    "name": "失败7: 重复应用幂等",
    "ok": true,
-   "detail": "{'ok': True, 'alreadyApplied': True, 'applied': 0, 'planId': 'p_75135b4a3602', 'message': '这个方案已经应用过；要重来请 overwrite=true。'}"
+   "detail": "{'ok': True, 'alreadyApplied': True, 'applied': 0, 'planId': 'p_f25046c875d9', 'message': '这个方案已经应用过；要重来请 overwrite=true。'}"
   },
   {
    "name": "失败7: 重复应用不新增片段",
@@ -176,7 +176,7 @@
   {
    "name": "落地: overwrite 重放成功",
    "ok": true,
-   "detail": "{'ok': True, 'planId': 'p_75135b4a3602', 'applied': 3, 'punchIns': 2, 'captions': 2, 'tracks': ['T2', 'V1', 'V2'], 'duration': 303.0, 'warnings': ['2 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+   "detail": "{'ok': True, 'planId': 'p_f25046c875d9', 'applied': 3, 'punchIns': 2, 'captions': 2, 'tracks': ['T2', 'V1', 'V2'], 'duration': 303.0, 'warnings': ['2 段带音效提示，但本轮没有音效素材，未写入 A2']}"
   },
   {
    "name": "落地: overwrite 不碰手工片段",
@@ -201,7 +201,7 @@
   {
    "name": "失败9: 保存到不可写路径会抛错（由桥接层兜住）",
    "ok": true,
-   "detail": "[WinError 183] 当文件已存在时，无法创建该文件。: 'C:\\\\Users\\\\xinwang\\\\AppData\\\\Local\\\\Temp\\\\refcut100-dll87hp2\\\\blocker.txt'"
+   "detail": "[WinError 183] 当文件已存在时，无法创建该文件。: 'C:\\\\Users\\\\xinwang\\\\AppData\\\\Local\\\\Temp\\\\refcut100-jval2xn8\\\\blocker.txt'"
   },
   {
    "name": "失败9: 保存失败不影响内存工程",

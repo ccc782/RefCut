@@ -1,0 +1,65 @@
+PASS parse 空回复 → empty
+PASS parse 纯文本 → not_json
+PASS parse 正常对象  | ({'a': 1}, '')
+PASS parse 剥 markdown 围栏  | {'a': 2}
+PASS parse 容忍尾逗号  | {'a': [1, 2], 'b': 3}
+PASS parse 缺右括号 → bad_json  | bad_json
+PASS pick 合法 → 无错
+PASS pick 非对象
+PASS pick keep 非列表
+PASS pick keep 为空
+PASS pick 数量超候选  | ['keep_too_many', 'dup_id:u1', 'dup_id:u1', 'dup_id:u1', 'dup_id:u1']
+PASS pick 非法 id 只报错不替换  | ['invalid_id:u9']
+PASS pick 重复 id 报错  | ['dup_id:u1']
+PASS pick 角色白名单  | ['bad_role:主角']
+PASS pick hook 越界  | ['hook_invalid']
+PASS pick ending 越界  | ['ending_invalid']
+PASS window 合法
+PASS window 缺 events
+PASS window events 非列表
+PASS window 事件数上限  | ['events_too_many']
+PASS window 事件不是对象  | ['event_not_object#1']
+PASS window 摘要大面积为空  | ['summary_empty_ratio']
+PASS warning 时间不可解析  | ['bad_t#0']
+PASS warning 时间倒序  | ['t_order#0']
+PASS warning 时间越界  | ['t_out#0']
+PASS warning 置信度越界  | ['conf_out#0']
+PASS warning 置信度非数值  | ['conf_bad#0']
+PASS warning 事件类型不在白名单  | ['type_unknown#0']
+PASS warning 不影响结构校验
+PASS recall 合法
+PASS recall 缺 moments
+PASS recall moments 非列表
+PASS recall 块外引用不判错（由调用方过滤）
+PASS recall 数量上限
+PASS ensure 一次成功 → ok  | ok
+PASS ensure 坏 JSON → 修复成功  | {'obj': {'keep': [{'id': 'u1'}], 'hook': 'u1'}, 'status': 'repaired', 'errors': [], 'repairAttempts': 1, 'repairedText': '{"keep":[{"id":"u1"}],"hook":"u1"}', '
+PASS ensure 修复只请求一次  | {'n': 1}
+PASS ensure 修复仍失败 → failed  | failed
+PASS ensure 不无限重试  | {'n': 1}
+PASS ensure 异常留档含 sha256  | 259482f2dd53c63ceb9d5d30665709c33b0d8e201fc44dc966de6b45698e9462
+PASS ensure 异常留档含 raw/status/finalUsed  | 8
+PASS ensure 空回复 → empty 且不修复  | empty
+PASS ensure allow_repair=False 不调模型  | {'n': 0}
+PASS ensure 修复请求异常被吞  | ['bad_json', 'repair_call_failed']
+PASS ensure 结构非法触发修复  | repaired
+PASS fit_budget 1.08 边界内不动  | (3, [])
+PASS fit_budget 超 1.08 丢弃  | (700, [{'unitId': 'uX', 'eventId': 'e-uX', 'eventIds': ['e-uX'], 'groupId': 'g-uX', 'types': ['调侃'], 'type': '调侃', 'start': 300, 'end': 600, 'summary': 'suX', '
+PASS fit_budget hook/ending 不动  | ['uH', 'uE']
+PASS fit_budget 只剩受保护段时不硬删  | ['uH', 'uE']
+PASS fit_budget 1.08 计算口径  | 972.0000000000001
+PASS build 返回 ok
+PASS budget 报告字段齐全  | ['afterCleanup', 'beforeCleanup', 'cleanupRemovedSeconds', 'compressed', 'compressibleSeconds', 'deviationPct', 'dropped', 'final', 'hardLimit', 'mustKeepSecond
+PASS budget hardLimit 用 1.08  | 129.6
+PASS budget final = 片段总时长  | (113.4, 3)
+PASS 单飞锁：同素材两次提交被串行化（不并发重复跑）  | [(1796275494.0964358, 1796275495.2968054), (1796275495.2968054, 1796275496.4971466)]
+PASS 单飞锁：第二条标记 deduped  | [False, True]
+PASS 单飞锁：第二条等了第一条一整轮  | [1.27, 2.47]
+PASS 单飞锁：排队时长写进 performance  | [0.0, 1.2]
+PASS _merge_people 忽略字符串项  | [{'desc': 'a', 'seat': '', 'count': 1, 'confidence': 0.5}]
+PASS recall 接入 llmjson（正常）
+PASS recall 坏 JSON 不崩、记错误  | [{'block': 1, 'start': 0.0, 'end': 6.0, 'error': '解析失败（failed）', 'repairAttempts': 1}]
+PASS recall 坏 JSON 落 llm_incidents.jsonl  | C:\Users\xinwang\AppData\Local\Temp\r103-ipvuzan6\r-bad\llm_incidents.jsonl
+PASS recall 留档含 kind=understand.recall  | failed
+
+63/63 PASS

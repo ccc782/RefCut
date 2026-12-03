@@ -18,6 +18,7 @@ import urllib.request
 from pathlib import Path
 
 from core import cut_contract as CC
+from core import content_function as CF
 from core import take_groups as TG
 
 APP_DIR = Path(__file__).resolve().parent.parent
@@ -26,8 +27,10 @@ MODEL = os.environ.get("REFCUT_DECIDE_MODEL", "ag/agnes-3.0-flash")
 
 SCHEMA = "refcut.edit-decision/1"
 PICK_SCHEMA = ('{"keep":[{"id":"u1a2b3c4d5e","role":"开场|铺垫|冲突|笑点|反转|收尾|信息",'
-               '"reason":"为什么留"}],"cut":[{"id":"u..","kind":"low_value|duplicate|'
-               'context_only|filler|repeat|retake|misspeak|abandoned|other",'
+               '"function":"mainline|conflict|humor|reaction|setup|broadcast_ops|'
+               'gift_thanks|mixed","trim":[12.3,20.5],"reason":"为什么留"}],'
+               '"cut":[{"id":"u..","kind":"low_value|duplicate|'
+               'context_only|filler|repeat|retake|misspeak|abandoned|broadcast_ops|other",'
                '"reason":"为什么删","replaceWith":"u.."}],'
                '"hook":"u..","ending":"u..","notes":"整体节奏说明"}')
 # 第102轮：决策确定性。云端模型不保证逐字可复现（实测同一 prompt 会返回
@@ -42,8 +45,8 @@ ORDER_POLICY = "chronological; variety/punchy: hook-first+ending-last"
 # 云端模型不保证两次请求得到同一答案；能固定的是“同一输入 → 同一候选、
 # 同一提示词、同一条模型响应”。所以把生成结果按输入指纹缓存：默认复用，
 # 需要新想法时显式 refresh=True。重放仍然只读记录里的原始响应，不联网。
-PROMPT_VERSION = "r107.1"
-SNAPSHOT_VERSION = "r107.1"
+PROMPT_VERSION = "r112.1"
+SNAPSHOT_VERSION = "r112.1"
 CACHE_SCHEMA = "refcut.decision-cache/2"
 
 # 这些类型/角色是叙事核心：预算与清理都不能先动它们。
@@ -398,7 +401,7 @@ def _units(u, duration):
         if key in seen:
             continue
         seen.add(key)
-        units.append({
+        row = {
             # 稳定 ID：由 (groupId, start, end) 决定，不随扫描顺序变化。
             # 以前用 "u%d" % len(units)，并发/重跑时同一条事件可能拿到不同编号，
             # 模型输出就无法和上一次对齐，重放也无从比对。
@@ -430,7 +433,11 @@ def _units(u, duration):
             "recallConfirmed": any(bool(e.get("recallConfirmed")) for e in evs),
             "crossWindowMerged": any(bool(e.get("crossWindowMerged")) for e in evs),
             "lowConfidence": max(_num(e.get("confidence"), 0) for e in evs) < 0.5,
-        })
+        }
+        # 第112轮：内容功能（直播运营 / 主线）与候选一起生成，
+        # 让模型在取舍时看得到「这段在直播里干什么」，而不是只看情绪分。
+        row["ops"] = CF.classify(row, utterances)
+        units.append(row)
 
     # 超长事件按句界拆开，保留同一 eventId（后续 segment 标 split）
     out = []
@@ -461,6 +468,9 @@ def _units(u, duration):
             d.update({"unitId": _unit_id(unit["groupId"], a, b),
                       "start": round(a, 3), "end": round(b, 3),
                       "splitIndex": i, "splitCount": len(cuts) - 1})
+            # 拆分后的每一段必须按自己的区间重新统计运营占比，
+            # 否则 66 秒整段的统计会被 27 秒的碎片继承。
+            d["ops"] = CF.classify(d, utterances)
             out.append(d)
     # 第102轮：候选顺序不能取决于 events[] 的排列或 group 的插入顺序。
     # 一律按原片时序排，同一时刻用 unitId（内容派生）兜底，保证任何一次
@@ -566,6 +576,10 @@ def _parse_json(text):
 ROLE_SET = ("开场", "铺垫", "冲突", "笑点", "反转", "收尾", "信息", "高潮",
             "结果", "其他")
 
+# 第112轮：模型对每个保留候选必须说明的内容功能。
+CONTENT_FUNCTIONS = ("mainline", "conflict", "humor", "reaction", "setup",
+                     "broadcast_ops", "gift_thanks", "mixed")
+
 
 def _resolve_id(raw, units):
     """把模型给的 id 归一成真实 unitId。
@@ -608,6 +622,9 @@ def _canonicalize_pick(data, units):
             continue
         keep.append({"id": uid,
                      "role": role if role in ROLE_SET else "",
+                     "function": (str(row.get("function") or "").strip()[:20]
+                                  if isinstance(row, dict) else ""),
+                     "trim": (row.get("trim") if isinstance(row, dict) else None),
                      "reason": reason})
     cuts = []
     for row in (data.get("cut") or data.get("drop") or []):
@@ -770,6 +787,16 @@ def _candidate_line(u):
         bits.append("层级=" + str(u["contextTier"]))
     if u.get("prevRelation"):
         bits.append("承接=" + str(u["prevRelation"]))
+    ops = u.get("ops") or {}
+    if ops.get("function"):
+        bits.append("功能=%s(%.0f%%)" % (
+            ops["function"], 100 * float(ops.get("opsRatio") or 0)))
+    if ops.get("storyLinkBasis"):
+        bits.append("主线证据=" + ",".join(
+            str(x) for x in (ops.get("storyLinkBasis") or [])[:2]))
+    if ops.get("suggestedTrim"):
+        trim = ops["suggestedTrim"]
+        bits.append("可裁到=%.1f-%.1fs" % (float(trim[0]), float(trim[1])))
     bits.append((u.get("summary") or "")[:110])
     if quotes:
         bits.append(quotes)
@@ -796,7 +823,22 @@ def _pick_prompt(units, target, style, extra, label="", ctx_before="",
         "禁止遗漏、重复，或把同一个 id 同时写进两边。\n"
         "- 每条 cut 必须带 kind：low_value（低价值）/ duplicate（同义重复）/ "
         "context_only（只作上下文）/ filler（水词废话）/ repeat（重复录制）/ "
-        "retake（重录）/ misspeak（口误）/ abandoned（说到一半放弃）/ other。\n"
+        "retake（重录）/ misspeak（口误）/ abandoned（说到一半放弃）/ "
+        "broadcast_ops（直播运营互动）/ other。\n"
+        "- 取舍前先判断这段在直播里承担什么功能，而不是只看它精不精彩：\n"
+        "  推进主线 / 制造冲突 / 产生笑点 / 人物反应 / 必要铺垫 = 内容；\n"
+        "  感谢礼物、念送礼昵称、重复谢谢、欢迎问候、求关注、机械互动 = 直播运营。\n"
+        "- 直播运营默认不剪进成片。只有满足下面任一条才可保留，并在 reason 里"
+        "写清楚它改变了什么：礼物引发冲突/笑点/反转；围绕礼物发生有内容的讨论；"
+        "互动改变了主线走向。\n"
+        "- 候选里的「功能=」是程序按整段话统计的运营信号（百分比），只是证据，"
+        "不是判决。你可以推翻它，但必须在 reason 里给出剧情理由；"
+        "没有剧情理由的「氛围好、互动自然」不算理由。\n"
+        "- keep 每行必须带 function：mainline / conflict / humor / reaction / "
+        "setup / broadcast_ops / gift_thanks / mixed。\n"
+        "- 混合内容（前半句感谢、后半句讲正事）不要整段删：用 "
+        "trim:[开始秒,结束秒] 只保留有效子区间，边界必须在候选时间范围内；"
+        "没有把握给出安全边界时保留整段，并在 reason 里说明。\n"
         "- kind 为 repeat/retake/misspeak 时，cut 必须带 replaceWith，"
         "指向同一批候选中已经保留的 id；替代版本不能是另一个被删的 id。\n"
         "- 删除的理由要写具体，不能只写“不重要”。\n"
@@ -1319,7 +1361,9 @@ def _topup(chosen, pool, target, hook_id="", ending_id="", exclude=None):
     cands = [u for u in pool
              if u["unitId"] not in used and u["unitId"] not in used_bases
              and u["unitId"] not in blocked
-             and float(u.get("importance") or 0) >= 0.35]
+             and float(u.get("importance") or 0) >= 0.35
+             # 第112轮：补时长不许把感谢礼物、念昵称补回来。
+             and not CF.ops_only(u)]
 
     def _fill_score(u):
         # 补足不是按分数随便塞：优先补“和已选段同一话题 / 是它的前置 /
@@ -1436,7 +1480,107 @@ def _value_score(u):
         v += 0.04
     if float(u.get("confidence") or 0) >= 0.8:
         v += 0.03
+    # 第112轮：纯直播运营互动在预算里先被牺牲，不靠“情绪积极”占时长。
+    if CF.ops_only(u):
+        v -= 0.30
     return round(v, 3)
+
+
+def _apply_trim(unit, trim, utterances, ev=None):
+    """把模型给的 trim 贴到句界。返回新的 start/end，不合法就放弃。
+
+    没有逐字时间戳时，句内硬切会切坏音频；所以只允许在 utterance 边界上
+    裁切。边界对不上就保留整段，并在方案里记录原因。
+    """
+    if not isinstance(trim, (list, tuple)) or len(trim) != 2:
+        return None
+    a, b = _num(trim[0], -1), _num(trim[1], -1)
+    if a < 0 or b <= a:
+        return None
+    a = max(float(unit["start"]), min(a, float(unit["end"])))
+    b = min(float(unit["end"]), max(b, float(unit["start"])))
+
+    def _snap(t, key):
+        best, dist = None, 0.6
+        for w in utterances or []:
+            v = _num(w.get(key))
+            d = abs(v - t)
+            if d < dist:
+                best, dist = v, d
+        return best if best is not None else t
+
+    a2, b2 = _snap(a, "start"), _snap(b, "end")
+    if b2 - a2 < 1.5:
+        if ev:
+            ev("trim %.2f-%.2fs 贴句界后不足 1.5s，保留整段" % (a, b))
+        return None
+    # 模型经常把整段原样回填成 trim；没有实际收窄就不算裁切，
+    # 否则审计里全是 0 秒变化的噪声。
+    if (abs(a2 - float(unit["start"])) <= 0.05
+            and abs(b2 - float(unit["end"])) <= 0.05):
+        return None
+    if ev:
+        ev("按语义裁切 %s：%.2f-%.2fs（请求 %.2f-%.2fs）"
+           % (unit.get("unitId"), a2, b2, a, b))
+    return {"start": round(a2, 3), "end": round(b2, 3),
+            "trimmedFrom": [round(float(unit["start"]), 3),
+                            round(float(unit["end"]), 3)],
+            "trimRequested": [round(a, 3), round(b, 3)]}
+
+
+def _guard_content_function(chosen, cut_rows, hook_id, ending_id, ev=None):
+    """拦下「纯直播运营 + 无主线证据」的保留段。
+
+    只处理模型自己标成运营、或运营占比 >=75% 的候选；有 thread /
+    arcRole(冲突/反转/结果/高潮) / relatedEventIds 的运营互动不受影响，
+    因为那可能是礼物引发的冲突或笑点。
+    """
+    rows = [dict(r) for r in (cut_rows or [])]
+    kept, actions = [], []
+    for u in chosen:
+        fn = str(u.get("modelFunction") or "")
+        if not CF.should_demote(u, fn):
+            kept.append(u)
+            continue
+        info = u.get("ops") or {}
+        reason = ("直播运营互动（%s，运营占比 %.0f%%）没有推进主线的证据；"
+                  "模型给出的保留理由：%s"
+                  % (info.get("function") or "broadcast_ops",
+                     100 * float(info.get("opsRatio") or 0),
+                     (u.get("modelReason") or "未说明")[:80]))
+        rows.append({
+            "id": u["unitId"],
+            "eventId": u.get("eventId") or "",
+            "start": u.get("start"),
+            "end": u.get("end"),
+            "kind": "broadcast_ops",
+            "replaceWith": "",
+            "reason": reason,
+            "contentFunction": info.get("function") or "broadcast_ops",
+            "opsRatio": info.get("opsRatio") or 0.0,
+            "guard": "content_function",
+        })
+        actions.append({
+            "unitId": u["unitId"],
+            "eventId": u.get("eventId") or "",
+            "function": info.get("function") or "broadcast_ops",
+            "opsRatio": info.get("opsRatio") or 0.0,
+            "modelFunction": fn,
+            "modelReason": u.get("modelReason") or "",
+            "seconds": round(_dur(u), 3),
+            "decision": "cut_broadcast_ops",
+            "reason": reason,
+        })
+        if ev:
+            ev("拦截直播运营互动 %s（%s %.0f%%）"
+               % (u.get("eventId") or u["unitId"],
+                  info.get("function") or "broadcast_ops",
+                  100 * float(info.get("opsRatio") or 0)))
+    if kept and hook_id and hook_id not in {x["unitId"] for x in kept}:
+        hook_id = min(kept, key=lambda x: float(x["start"]))["unitId"]
+    if kept and ending_id and ending_id not in {x["unitId"] for x in kept}:
+        ending_id = max(kept, key=lambda x: float(x["end"]))["unitId"]
+    return kept, rows, actions, hook_id, ending_id
 
 
 def _snap_trim(u, desired, from_start, utterances):
@@ -1889,6 +2033,10 @@ def _substitute_for(unit, chosen, reason=""):
 
 
 def _high_value_kind(u):
+    # 第112轮：直播运营互动即使 humor 很高，也不是“高价值笑点”。
+    # 没有主线证据的感谢/念昵称，不能走高价值恢复通道。
+    if CF.ops_only(u):
+        return ""
     value = u.get("value") or {}
     humor = _num(value.get("humor"))
     conflict = _num(value.get("conflict"))
@@ -2310,6 +2458,120 @@ _FILLER = ("那我觉得", "我觉得", "就是说", "然后", "其实", "这个
            "那", "嗯", "啊")
 
 
+def _trim_source_overlaps(chosen, utterances, ev=None, max_rounds=24):
+    """同一段原片不能被两个片段重复使用。
+
+    第112轮实测：e3/e4 与 e5、e6 与 e7 的源区间重叠 4.1s / 5.6s，
+    成片会出现同一句话播两遍。这里按价值分牺牲较低的一段：
+    能贴句界裁掉重叠就裁，裁完不足原长 60% 就整段放弃，并写入审计。
+    """
+    items = [dict(u) for u in chosen]
+    # 第112轮回归：这里只负责消除源区间重叠，不能顺手把叙事顺序改成
+    # 纯时间顺序。_order_narrative 可能已经把“回应”放到父事件之后，
+    # 排序只用于扫描重叠，最终必须按进入函数时的顺序返回。
+    for i, item in enumerate(items):
+        item["_overlapOrder"] = i
+    actions = []
+
+    def _snap_up(t, lo, hi):
+        best = None
+        for w in utterances or []:
+            s = _num(w.get("start"))
+            if lo - 0.01 <= s <= hi + 0.01 and s >= t - 0.01:
+                if best is None or s < best:
+                    best = s
+        return best
+
+    def _snap_down(t, lo, hi):
+        best = None
+        for w in utterances or []:
+            e = _num(w.get("end"))
+            if lo - 0.01 <= e <= hi + 0.01 and e <= t + 0.01:
+                if best is None or e > best:
+                    best = e
+        return best
+
+    for _ in range(max_rounds):
+        items.sort(key=lambda x: (float(x["start"]), float(x["end"]),
+                                  x["unitId"]))
+        idx = next((i for i in range(len(items) - 1)
+                    if float(items[i + 1]["start"])
+                    < float(items[i]["end"]) - 0.001), None)
+        if idx is None:
+            break
+        a, b = items[idx], items[idx + 1]
+        va, vb = _value_score(a), _value_score(b)
+        if va < vb - 0.02:
+            victim, other, side = a, b, "end"
+        elif vb < va - 0.02:
+            victim, other, side = b, a, "start"
+        else:
+            victim, other, side = b, a, "start"
+        orig = _dur(victim)
+        if side == "start":
+            ns = _snap_up(float(other["end"]), float(victim["start"]),
+                          float(victim["end"]))
+            nd = (float(victim["end"]) - ns) if ns is not None else 0.0
+            if ns is not None and nd >= max(2.5, 0.6 * orig):
+                victim["start"] = round(ns, 3)
+                victim["overlapTrimmed"] = True
+                actions.append({
+                    "unitId": victim["unitId"], "eventId": victim.get("eventId"),
+                    "decision": "trimmed_overlap",
+                    "side": "start", "from": round(float(other["end"]), 3),
+                    "to": round(ns, 3),
+                    "seconds": round(nd, 3),
+                    "reason": "与 %s 源区间重叠，按句界收窄" % other["unitId"],
+                })
+            else:
+                items.remove(victim)
+                actions.append({
+                    "unitId": victim["unitId"], "eventId": victim.get("eventId"),
+                    "decision": "dropped_overlap",
+                    "seconds": round(orig, 3),
+                    "overlapSeconds": round(
+                        float(other["end"]) - float(victim["start"]), 3),
+                    "reason": "与 %s 源区间重叠，裁完不足原长 60%%，整段放弃"
+                              % other["unitId"],
+                })
+        else:
+            ne = _snap_down(float(other["start"]), float(victim["start"]),
+                            float(victim["end"]))
+            nd = (ne - float(victim["start"])) if ne is not None else 0.0
+            if ne is not None and nd >= max(2.5, 0.6 * orig):
+                victim["end"] = round(ne, 3)
+                victim["overlapTrimmed"] = True
+                actions.append({
+                    "unitId": victim["unitId"], "eventId": victim.get("eventId"),
+                    "decision": "trimmed_overlap",
+                    "side": "end", "from": round(float(other["start"]), 3),
+                    "to": round(ne, 3),
+                    "seconds": round(nd, 3),
+                    "reason": "与 %s 源区间重叠，按句界收窄" % other["unitId"],
+                })
+            else:
+                items.remove(victim)
+                actions.append({
+                    "unitId": victim["unitId"], "eventId": victim.get("eventId"),
+                    "decision": "dropped_overlap",
+                    "seconds": round(orig, 3),
+                    "overlapSeconds": round(
+                        float(victim["end"]) - float(other["start"]), 3),
+                    "reason": "与 %s 源区间重叠，裁完不足原长 60%%，整段放弃"
+                              % other["unitId"],
+                })
+        if ev and actions:
+            last = actions[-1]
+            ev("源区间重叠：%s %s（%.2fs）"
+               % (last.get("eventId") or last.get("unitId"),
+                  "收窄" if last["decision"] == "trimmed_overlap" else "放弃",
+                  last.get("seconds") or 0))
+    items.sort(key=lambda x: x.get("_overlapOrder", 0))
+    for item in items:
+        item.pop("_overlapOrder", None)
+    return items, actions
+
+
 def _caption(unit):
     """花字取句子里最有信息量的一小段，不取开头的语气词。
 
@@ -2573,13 +2835,24 @@ def _cut_rows(picked, by_id):
         u = by_id.get(uid)
         if not u:
             continue
-        rows.append({"id": uid,
-                     "eventId": next((e for e in u.get("eventIds") or []), ""),
-                     "start": u.get("start"),
-                     "end": u.get("end"),
-                     "kind": c.get("kind") or "other",
-                     "replaceWith": (c.get("replacementUnits") or [""])[0],
-                     "reason": c.get("reason") or ""})
+        kind = c.get("kind") or "other"
+        original = ""
+        # 第112轮：模型常把「感谢礼物」写成 low_value/filler。内容功能
+        # 已经证明是 gift_thanks 时统一归到 broadcast_ops，统计才可信；
+        # 只改分类标签，不改删除决定。
+        if (u.get("ops") or {}).get("function") == "gift_thanks" \
+                and kind in ("low_value", "filler"):
+            original, kind = kind, "broadcast_ops"
+        row = {"id": uid,
+               "eventId": next((e for e in u.get("eventIds") or []), ""),
+               "start": u.get("start"),
+               "end": u.get("end"),
+               "kind": kind,
+               "replaceWith": (c.get("replacementUnits") or [""])[0],
+               "reason": c.get("reason") or ""}
+        if original:
+            row["kindOriginal"] = original
+        rows.append(row)
     return rows
 
 
@@ -3125,6 +3398,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     # 避免口播清理场景被“每个候选都必须二选一”绑死。
     strict_contract = style in ("variety", "punchy")
     contract_audit = {}
+    content_audit = []
     try:
         inc_log = str(U.store_dir(m) / "llm_incidents.jsonl")
     except Exception:  # noqa: BLE001
@@ -3144,6 +3418,48 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
             ordered = [by_id[row["id"]] for row in picked["keep"] if row["id"] in by_id]
             per = {row["id"]: {"role": row.get("role"), "reason": row.get("reason")}
                    for row in picked["keep"]}
+            # 第112轮：内容功能与语义裁切在进入排序前落到候选上，
+            # 后面的预算、清理、时间线都按裁切后的真实区间走。
+            for row in picked["keep"]:
+                unit = by_id.get(row["id"])
+                if not unit:
+                    continue
+                unit["modelFunction"] = str(row.get("function") or "")
+                unit["modelReason"] = str(row.get("reason") or "")
+                trimmed = _apply_trim(unit, row.get("trim"),
+                                      u.get("utterances") or [], ev)
+                if trimmed:
+                    unit.update(trimmed)
+                    content_audit.append({
+                        "unitId": unit["unitId"],
+                        "eventId": unit.get("eventId") or "",
+                        "decision": "trimmed_mixed_content",
+                        "requested": trimmed["trimRequested"],
+                        "applied": [trimmed["start"], trimmed["end"]],
+                        "from": trimmed["trimmedFrom"],
+                        "reason": "模型判定为混合内容，只保留有效子区间",
+                    })
+                    continue
+                # 模型没给 trim、但这段本来就是「大半在谢礼物、中间夹一句正事」，
+                # 程序按内容句边界收窄，避免运营部分整段占时长。
+                ops = unit.get("ops") or {}
+                if (ops.get("function") == "mixed"
+                        and float(ops.get("opsRatio") or 0) >= 0.5
+                        and str(row.get("function") or "")
+                        not in ("mainline", "conflict")):
+                    auto = _apply_trim(unit, ops.get("suggestedTrim"),
+                                       u.get("utterances") or [], ev)
+                    if auto:
+                        unit.update(auto)
+                        content_audit.append({
+                            "unitId": unit["unitId"],
+                            "eventId": unit.get("eventId") or "",
+                            "decision": "auto_trimmed_mixed_content",
+                            "applied": [auto["start"], auto["end"]],
+                            "from": auto["trimmedFrom"],
+                            "opsRatio": ops.get("opsRatio"),
+                            "reason": "运营占比过半且模型未给裁切，按内容句边界收窄",
+                        })
             hook_id = picked.get("hook") if picked.get("hook") in by_id else ""
             ending_id = picked.get("ending") if picked.get("ending") in by_id else ""
             cut_rows = _cut_rows(picked, by_id)
@@ -3258,6 +3574,11 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         chosen, kept, u, cut_rows, ev)
     chosen, cut_rows, high_actions, high_protected = _protect_high_value(
         chosen, kept, cut_rows, ev, target=target)
+    # 第112轮：高价值保护可能把「感谢礼物」按 humor=0.92 捞回来。
+    # 内容功能守卫放在它后面，确保运营互动不会借高价值通道进成片。
+    chosen, cut_rows, content_actions, hook_id, ending_id = (
+        _guard_content_function(chosen, cut_rows, hook_id, ending_id, ev))
+    content_audit.extend(content_actions)
     protected_ids = set(narrative_protect)
     for action in list(take_repair):
         if action.get("action") in ("revived_take_representative",
@@ -3413,6 +3734,19 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
                        + "；替代版本未进入最终集合").strip("；")
     chosen, orphan_antecedents = _prune_orphan_antecedents(chosen)
     chosen = _order_narrative(chosen, hook_id, ending_id, style)
+    # 第112轮：同一段原片不能被两个片段重复使用。
+    chosen, overlap_actions = _trim_source_overlaps(
+        chosen, u.get("utterances") or [], ev)
+    for act in overlap_actions:
+        if act.get("decision") == "dropped_overlap":
+            cut_rows.append({
+                "id": act["unitId"],
+                "eventId": act.get("eventId") or "",
+                "kind": "other",
+                "replaceWith": "",
+                "reason": act.get("reason") or "源区间重叠",
+                "overlapTrim": act,
+            })
     cut_ids = {r["id"] for r in cut_rows}
     if not chosen:
         return {"ok": False, "error": "预算过滤后没有可保留片段"}
@@ -3620,6 +3954,13 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     contract_audit["cutRespected"] = all(
         (x.get("baseUnitId") or x["unitId"]) not in cut_ids for x in chosen)
     contract_audit["finalSegments"] = len(segments)
+    # 删除分类以最终 cut 行为准（含内容功能归一与重叠放弃），
+    # 不能用模型原始输出的快照，否则报告里的 broadcast_ops 统计对不上。
+    final_kinds = {}
+    for r in cut_rows:
+        k = str(r.get("kind") or "other")
+        final_kinds[k] = final_kinds.get(k, 0) + 1
+    contract_audit["cutKinds"] = final_kinds
     contract_audit["narrativeEvents"] = narrative_metrics.get("narrativeEvents")
     contract_audit["avgSegmentSeconds"] = narrative_metrics.get(
         "avgSegmentSeconds")
@@ -3629,6 +3970,11 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     contract_audit["cleanupRemovedSeconds"] = cleanup_audit.get("removedSeconds")
     contract_audit["coveragePct"] = coverage_audit.get("coveragePct")
     contract_audit["validationOk"] = validation.get("ok")
+    contract_audit["contentFunctionAudit"] = content_audit
+    contract_audit["broadcastOpsCut"] = sum(
+        1 for a in content_audit if a.get("decision") == "cut_broadcast_ops")
+    contract_audit["mixedTrimmed"] = sum(
+        1 for a in content_audit if a.get("decision") == "trimmed_mixed_content")
 
     plan = {
         "schema": SCHEMA,
@@ -3641,6 +3987,8 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         "style": style,
         "engine": ("rules+llm" if per else "rules"),
         "createdAt": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "contentFunctionAudit": content_audit,
+        "overlapAudit": overlap_actions,
         "summary": {
             "segments": len(segments),
             "duration": total,
@@ -3673,6 +4021,14 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
                                  for x in take_folded),
             "takeRepaired": contract_audit.get("takeRepaired"),
             "highValueProtected": contract_audit.get("highValueProtected"),
+            "broadcastOpsCut": contract_audit.get("broadcastOpsCut"),
+            "mixedTrimmed": contract_audit.get("mixedTrimmed"),
+            "overlapDropped": sum(
+                1 for a in overlap_actions
+                if a.get("decision") == "dropped_overlap"),
+            "overlapTrimmed": sum(
+                1 for a in overlap_actions
+                if a.get("decision") == "trimmed_overlap"),
             "narrativeClosures": len(contract_audit.get("narrativeClosure") or []),
             "eventCoverageRepairs": len(contract_audit.get("eventCoverageRepair") or []),
             "cacheHit": cache_used,

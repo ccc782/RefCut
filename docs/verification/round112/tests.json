@@ -1,0 +1,174 @@
+{
+ "total": 33,
+ "passed": 33,
+ "failed": 0,
+ "skipped": 0,
+ "results": [
+  {
+   "name": "功能: 纯感谢礼物判 gift_thanks",
+   "ok": true,
+   "detail": "{'schema': 'refcut.content-function/1', 'function': 'gift_thanks', 'opsRatio': 1.0, 'giftSeen': True, 'followSeen': False, 'evidence': [{'i': 0, 'start': 0.0, 'end': 10.0, 'kind': 'ops', 'hits': ['thanks_x3', 'gift:送的', 'gift:礼物', 'addr:老板'], 'text': '感谢感谢感谢老板送的礼物'}, {'i': 1, 'start': 10.0, 'end': 20.0, 'kind': 'ops', 'hits': ['thanks_x2', 'gift:送的', 'gift:抖音号', 'gift_nick:xii'], 'text': '谢谢谢谢悠悠xii送的抖音号'}], 'contentSpans': [], 'suggestedTrim': None, 'storyLinkBasis': [], 'reason': '运营占比 100%（gif"
+  },
+  {
+   "name": "功能: 运营占比 >=0.9",
+   "ok": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "功能: 纯运营被判 ops_only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "功能: 正常冲突不误判",
+   "ok": true,
+   "detail": "{'schema': 'refcut.content-function/1', 'function': '', 'opsRatio': 0.0, 'giftSeen': False, 'followSeen': False, 'evidence': [{'i': 0, 'start': 0.0, 'end': 10.0, 'kind': 'content', 'hits': [], 'text': '你这话说得完全不对'}, {'i': 1, 'start': 10.0, 'end': 20.0, 'kind': 'content', 'hits': [], 'text': '我凭什么要听你的'}], 'contentSpans': [[0.0, 20.0]], 'suggestedTrim': None, 'storyLinkBasis': ['thread:争吵'], 'reason': '运营占比 0%（内容）；主线证据：thread:争吵'}"
+  },
+  {
+   "name": "混合: 感谢+正事判 mixed",
+   "ok": true,
+   "detail": "{'schema': 'refcut.content-function/1', 'function': 'mixed', 'opsRatio': 0.348, 'giftSeen': True, 'followSeen': False, 'evidence': [{'i': 0, 'start': 0.0, 'end': 10.0, 'kind': 'ops', 'hits': ['gift:送的', 'gift:礼物', 'addr:老板'], 'text': '谢谢老板送的礼物'}, {'i': 1, 'start': 10.0, 'end': 20.0, 'kind': 'content', 'hits': [], 'text': '不过你刚才说的那个事情我不同意'}], 'contentSpans': [[10.0, 20.0]], 'suggestedTrim': [10.0, 20.0], 'storyLinkBasis': [], 'reason': '运营占比 35%（mixed）'}"
+  },
+  {
+   "name": "混合: 给出可保留的内容子区间",
+   "ok": true,
+   "detail": "[10.0, 20.0]"
+  },
+  {
+   "name": "混合: 不按纯运营删除",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "混合: 单句夹感谢+反驳判 mixed",
+   "ok": true,
+   "detail": "{'schema': 'refcut.content-function/1', 'function': 'mixed', 'opsRatio': 0.5, 'giftSeen': True, 'followSeen': False, 'evidence': [{'i': 0, 'start': 0.0, 'end': 10.0, 'kind': 'mixed', 'hits': ['gift:送的', 'gift:礼物', 'addr:老板', 'content:不同意'], 'text': '谢谢老板送的礼物不过你这话我不同意'}], 'contentSpans': [], 'suggestedTrim': None, 'storyLinkBasis': [], 'reason': '运营占比 50%（mixed）'}"
+  },
+  {
+   "name": "混合: 单句不会整段当运营删",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "主线: 礼物引发冲突不算纯运营",
+   "ok": true,
+   "detail": "['thread:礼物引发的冲突', 'arcRole:冲突']"
+  },
+  {
+   "name": "高价值: 运营互动 humor 0.92 不算高价值笑点",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "高价值: 不把感谢礼物恢复进成片",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "高价值: 不进入预算保护",
+   "ok": true,
+   "detail": "set()"
+  },
+  {
+   "name": "补足: 不拿感谢礼物凑时长",
+   "ok": true,
+   "detail": "{'n1'}"
+  },
+  {
+   "name": "补足: 正常内容仍可补",
+   "ok": true,
+   "detail": "{'n1'}"
+  },
+  {
+   "name": "守卫: 模型保留的感谢礼物被拦下",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "守卫: 生成 broadcast_ops 删除记录",
+   "ok": true,
+   "detail": "[{'id': 'u8', 'eventId': 'e8', 'start': 0.0, 'end': 20.0, 'kind': 'broadcast_ops', 'replaceWith': '', 'reason': '直播运营互动（gift_thanks，运营占比 100%）没有推进主线的证据；模型给出的保留理由：测试用保留理由', 'contentFunction': 'gift_thanks', 'opsRatio': 1.0, 'guard': 'content_function'}]"
+  },
+  {
+   "name": "守卫: 审计记录模型理由",
+   "ok": true,
+   "detail": "[{'unitId': 'u8', 'eventId': 'e8', 'function': 'gift_thanks', 'opsRatio': 1.0, 'modelFunction': 'humor', 'modelReason': '测试用保留理由', 'seconds': 20.0, 'decision': 'cut_broadcast_ops', 'reason': '直播运营互动（gift_thanks，运营占比 100%）没有推进主线的证据；模型给出的保留理由：测试用保留理由'}]"
+  },
+  {
+   "name": "守卫: 有主线证据的礼物互动保留",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "守卫: 保留时不写删除记录",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "预算: 运营互动价值分更低",
+   "ok": true,
+   "detail": "(0.43, 0.73)"
+  },
+  {
+   "name": "裁切: 贴到句界",
+   "ok": true,
+   "detail": "{'start': 5.0, 'end': 15.0, 'trimmedFrom': [0.0, 20.0], 'trimRequested': [5.2, 14.8]}"
+  },
+  {
+   "name": "裁切: 不足 1.5s 拒绝",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "契约: broadcast_ops 是合法删除类型",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "契约: keep 保留 function",
+   "ok": true,
+   "detail": "{'id': 'u12', 'role': '收尾', 'reason': 'x', 'function': 'gift_thanks', 'trim': [1, 5]}"
+  },
+  {
+   "name": "契约: keep 保留 trim",
+   "ok": true,
+   "detail": "{'id': 'u12', 'role': '收尾', 'reason': 'x', 'function': 'gift_thanks', 'trim': [1, 5]}"
+  },
+  {
+   "name": "真实: 飘柔 e2 判 gift_thanks",
+   "ok": true,
+   "detail": "{'schema': 'refcut.content-function/1', 'function': 'gift_thanks', 'opsRatio': 0.956, 'giftSeen': True, 'followSeen': False, 'evidence': [{'i': 7, 'start': 29.6, 'end': 30.6, 'kind': 'content', 'hits': [], 'text': '嘿嘿嘿嘿嘿'}, {'i': 8, 'start': 30.6, 'end': 35.48, 'kind': 'ops', 'hits': ['thanks_x7', 'gift:送的', 'gift:抖音号', 'gift_nick:xii'], 'text': '感谢感谢感谢感谢悠悠xii送的抖音号啊感谢感谢感谢'}, {'i': 9, 'start': 35.48, 'end': 43.08, 'kind': 'ops', 'hits': ['addr:兄弟', 'addr:哥'], 'text': '没毛病没毛病啊感谢哥哎没办法兄弟们主要是主要是人家来了东"
+  },
+  {
+   "name": "真实: 飘柔 e2 运营占比 >=0.9",
+   "ok": true,
+   "detail": "0.956"
+  },
+  {
+   "name": "真实: 飘柔 e2 无主线证据",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "真实: 第110轮保留的感谢段被拦下",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "真实: 删除记录带原模型理由",
+   "ok": true,
+   "detail": "[{'id': 'u12e6e50e26', 'eventId': 'e2', 'start': 29.6, 'end': 52.44, 'kind': 'broadcast_ops', 'replaceWith': '', 'reason': '直播运营互动（gift_thanks，运营占比 96%）没有推进主线的证据；模型给出的保留理由：互动环节：感谢礼物并调侃人气，平衡直播氛围', 'contentFunction': 'gift_thanks', 'opsRatio': 0.956, 'guard': 'content_function'}]"
+  },
+  {
+   "name": "回归: 4分钟 无运营误判（7 候选）",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "回归: 60分钟 无运营误判（153 候选）",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "skips": []
+}

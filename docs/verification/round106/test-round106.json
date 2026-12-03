@@ -140,7 +140,7 @@
   {
    "name": "同输入快照指纹一致",
    "ok": true,
-   "detail": "('fe3a13943fd0db23fb886e1644ae3683b1760037127ac0c23ab21fe61eabbd32', 'fe3a13943fd0db23fb886e1644ae3683b1760037127ac0c23ab21fe61eabbd32')"
+   "detail": "('1b6161a8a204cc942b28648a460ccbaaf69e66eca75dc37477a90664c518e3b8', '1b6161a8a204cc942b28648a460ccbaaf69e66eca75dc37477a90664c518e3b8')"
   },
   {
    "name": "重要度变化 → 指纹变化",
@@ -165,7 +165,7 @@
   {
    "name": "缓存 history 落盘",
    "ok": true,
-   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut-r106-cache-1uqivm10\\decisions\\history\\aaaaaaaaaaaa-g001-5573e39b66.json"
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut-r106-cache-nckecqgf\\decisions\\history\\aaaaaaaaaaaa-g001-5573e39b66.json"
   },
   {
    "name": "缓存可按输入指纹读回",
@@ -350,7 +350,7 @@
   {
    "name": "方案带决策输入指纹",
    "ok": true,
-   "detail": "81a0f2d51fcfdc952426b992f70c3d48c046fa623d029f44da4a3340b23e23d4"
+   "detail": "35da27a72cde39e52e5507e9ec91464bc0075dc715e50fbdcecb017eb330e0ea"
   },
   {
    "name": "方案带决策快照版本",

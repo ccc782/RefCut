@@ -1,0 +1,64 @@
+{
+ "total": 11,
+ "passed": 11,
+ "failed": 0,
+ "seconds": 41.3,
+ "planId": "p_c247f0f2669a",
+ "checks": [
+  {
+   "name": "方案落地",
+   "ok": true,
+   "detail": "{'ok': True, 'planId': 'p_c247f0f2669a', 'applied': 4, 'punchIns': 1, 'captions': 4, 'tracks': ['T1', 'V1', 'V2'], 'duration': 81.88, 'warnings': ['2 段带音效提示，但本轮没有音效素材，未写入 A2']}"
+  },
+  {
+   "name": "V1 片段数=方案段数",
+   "ok": true,
+   "detail": "(4, 4)"
+  },
+  {
+   "name": "多轨结构保留",
+   "ok": true,
+   "detail": "['V1', 'V2', 'A1', 'T1']"
+  },
+  {
+   "name": "时间线时长=方案时长",
+   "ok": true,
+   "detail": "(81.88, 81.88)"
+  },
+  {
+   "name": "保存重开片段数一致",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "重开 planId/eventId 仍在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "重开时长一致",
+   "ok": true,
+   "detail": "(81.88, 81.88)"
+  },
+  {
+   "name": "导出成片",
+   "ok": true,
+   "detail": "224.9 MB"
+  },
+  {
+   "name": "成片时长=时间线",
+   "ok": true,
+   "detail": "(81.88, 81.88)"
+  },
+  {
+   "name": "成片保持 1080p",
+   "ok": true,
+   "detail": "(3840, 2160)"
+  },
+  {
+   "name": "成片画面非黑屏",
+   "ok": true,
+   "detail": "384097"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+PASS take: 整组无人保留时恢复代表  | {'u1'}
+PASS take: 代表不再留在 cut 表
+PASS take: 重复成员指向恢复代表
+PASS take: 记录恢复动作
+PASS take: 没有独立价值代表时不强行恢复
+PASS take: 撤销无效 duplicate 分类  | {'id': 'u2', 'eventId': 'e1', 'kind': 'low_value', 'replaceWith': '', 'reason': '重复声明缺少有独立价值的代表，撤销 duplicate 分类，按低价值删除', 'start': 0, 'end': 10, 'originalKind': 'duplicate', 'originalReplaceWith': 'u1', 'repairAction': 'r
+PASS take: 记录撤销原因
+PASS duplicate: 高价值短候选在代表失效时恢复  | [{'unitId': 'u2', 'eventId': 'e2', 'eventIds': ['e2'], 'baseUnitId': '', 'groupId': 'e2', 'start': 0.0, 'end': 20.0, 'type': '冲突', 'arcRole': '', 'thread': '', 'parentEventId': '', 'importance': 0.82, 'confidence': 0.8, 
+PASS duplicate: 恢复后撤销 cut 行
+PASS duplicate: 低价值候选不因修代表而保留
+PASS duplicate: 低价值候选撤销 duplicate 分类  | {'id': 'u2', 'eventId': 'e2', 'kind': 'low_value', 'replaceWith': '', 'reason': '重复声明缺少可验证代表，撤销 duplicate 分类，按低价值删除', 'start': 0, 'end': 10, 'originalKind': 'duplicate', 'originalReplaceWith': 'uX', 'repairAction': 'revo
+PASS duplicate: 代表已在最终集合时保留删除  | {'id': 'u2', 'eventId': 'e1', 'kind': 'duplicate', 'replaceWith': 'u1', 'reason': '', 'start': 0, 'end': 10, 'repairAction': 'validated', 'representativeBasis': 'replacement_in_final_selection'}
+PASS validate: 代表未进入最终集合时报错  | ['duplicate_representative_missing:u2']
+PASS validate: 代表已保留时通过  | {'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'precedenceComplete': True, 'overHardLimit': False, 'underTarg
+PASS order: 回应被移到父事件之后  | ['u1', 'u2']
+PASS coverage: 恢复同一事件的完整区间  | [{'unitId': 'ubase', 'eventId': 'e1', 'eventIds': ['e1'], 'baseUnitId': 'ubase', 'groupId': 'e1', 'start': 0.0, 'end': 19.9, 'type': '冲突', 'arcRole': '', 'thread': '', 'parentEventId': '', 'importance': 0.7, 'confidence'
+PASS coverage: 不再留下被截断的碎片
+PASS coverage: 记录事件完整性修复
+PASS high: 短笑点无替代时恢复  | {'u00000000', 'u1'}
+PASS high: 超长笑点记录预算权衡而不是硬塞  | [{'unitId': 'u1', 'eventId': 'e1', 'type': '调侃', 'kind': 'humor', 'humor': 0.92, 'conflict': 0.0, 'importance': 0.65, 'cutKind': 'filler', 'reason': 'APP 名称调侃，与主线无关', 'independent': True, 'meaningfulChars': 11, 'substitu
+PASS high: 删除理由点名的保留替代被认可  | [{'unitId': 'u1', 'eventId': 'e1', 'type': '调侃', 'kind': 'humor', 'humor': 0.92, 'conflict': 0.0, 'importance': 0.65, 'cutKind': 'filler', 'reason': 'APP 名称调侃，与主线无关', 'independent': True, 'meaningfulChars': 11, 'substitu
+PASS high: 恢复项进入预算保护  | {'u1'}
+PASS response: 单方质疑补明确回应  | {'ur', 'uq'}
+PASS response: 结果事件不被误当成直接回应  | {'ur', 'uq'}
+PASS response: 记录回应来源  | [{'action': 'restored_thread_response', 'thread': '售后争议', 'unitId': 'ur', 'eventId': 'e12', 'responseFor': 'e11', 'gapSeconds': 1.0, 'seconds': 14.0, 'reason': '单方质疑 e11 缺少回应，补同线程明确回应（间隔 1.0s）'}]
+PASS replay 4min: 成功
+PASS replay 4min: 时长在硬上限内  | 127.699
+PASS replay 4min: e11 高价值笑点恢复  | ['e1', 'e5', 'e3', 'e11', 'e15']
+PASS replay 4min: e3 回应排在 e2/e5 父事件之后  | ['e1', 'e5', 'e3', 'e11', 'e15']
+PASS replay 4min: take 代表不变量通过
+PASS replay 4min: 同一记录重放指纹一致  | p_f40634f5d76b
+PASS replay 60min: 成功
+PASS replay 60min: 时长在硬上限内  | 310.36
+PASS replay 60min: take 代表不变量通过
+PASS replay 60min: t1 代表 e17 保留  | ['e4', 'e11', 'e12', 'e17', 'e33', 'e40', 'e48', 'e51', 'e83', 'e114', 'e178', 'e188', 'e219']
+PASS replay 60min: t5 代表 e188 保留  | ['e4', 'e11', 'e12', 'e17', 'e33', 'e40', 'e48', 'e51', 'e83', 'e114', 'e178', 'e188', 'e219']
+PASS replay 60min: e12 质疑回应保留  | ['e4', 'e11', 'e12', 'e17', 'e33', 'e40', 'e48', 'e51', 'e83', 'e114', 'e178', 'e188', 'e219']
+PASS replay 60min: e33 线索结果保留  | ['e4', 'e11', 'e12', 'e17', 'e33', 'e40', 'e48', 'e51', 'e83', 'e114', 'e178', 'e188', 'e219']
+PASS replay 60min: e42 由合并片段覆盖  | [['e5', 'e4'], ['e11'], ['e12'], ['e16', 'e17', 'e18'], ['e33'], ['e40', 'e42', 'e43', 'e44', 'e45', 'e46', 'e47'], ['e48', 'e49'], ['e51'], ['e83', 'e84'], ['e112', 'e113', 'e114', 'e115', 'e116'], ['e179', 'e178'], ['e
+PASS replay 60min: 高价值审计记录完整  | 13
+PASS replay 60min: 无 duplicate 代表缺失错误
+
+41/41 PASS

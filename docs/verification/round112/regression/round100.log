@@ -1,0 +1,46 @@
+素材 240.0s  C:\Users\xinwang\AppData\Local\Temp\refcut100-jval2xn8\synth_240.mp4
+PASS 规则: 非法事件被剔除  | [{'eventId': 'e4', 'why': '时间越界或非法', 'start': 500.0, 'end': 520.0}, {'eventId': 'e5', 'why': '时间越界或非法', 'start': 60.0, 'end': 55.0}]
+PASS 规则: 长事件拆分不越出事件边界（回归）  | [(21.0, 48.8), (48.8, 78.6), (78.6, 93.8)]
+PASS 规则: 拆分时间递增且不重叠
+PASS 规则: 同一 groupId 合并成一个实际事件  | ['g1', 'g2', 'g2', 'g2', 'g6']
+PASS 决策: 规则模式出方案
+PASS 决策: 片段全部带 eventId  | ['e1', 'e2', 'e6']
+PASS 决策: 同一输入 planId 稳定  | p_f25046c875d9
+PASS 决策: 时间线从 0 起、连续不重叠
+PASS 决策: 时长接近目标  | 93.4
+PASS 决策: 证据链带原话/人物
+PASS 决策: 小预算不会超太多  | 27.8
+PASS 决策: 超预算丢弃有记录  | ['超出目标：28 秒（目标 25，硬上限 29）', '有 2 个事件时间非法，已跳过']
+PASS 决策: 花字不带语气词开头  | 也可以说你们水谷电竞全是剧本
+PASS 失败1: 没有理解结果就报错  | 这条素材还没有理解结果。先跑 understand_material。
+PASS 失败1b: 素材不存在就报错  | 找不到素材文件：C:\Users\xinwang\AppData\Local\Temp\refcut100-jval2xn8\nope.mp4
+PASS 落地: 正常方案通过校验
+PASS 落地: 找到源素材且时长正确  | a1
+PASS 失败2: 缺 eventId 被拒  | ['s1 缺 eventId，无法追溯']
+PASS 失败3: 找不到源素材被拒  | ['工程里找不到源素材：C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut100-jval2xn8\\synth_240.mp4']
+PASS 失败4: 时间越界被拒  | ['s1 超出素材时长 240.000']
+PASS 落地: 时间线重叠被拒  | ['s2 与上一段时间线重叠（0.000 < 20.600）']
+PASS 落地: schema 不对被拒  | ['方案 schema 不对：x/0']
+PASS 落地: 应用成功  | {'ok': True, 'planId': 'p_f25046c875d9', 'applied': 3, 'punchIns': 2, 'captions': 2, 'tracks': ['T1', 'V1', 'V2'], 'duration': 93.4, 'warnings': ['2 段带音效提示，但本轮没
+PASS 落地: V1 段数等于方案段数  | 3
+PASS 落地: 片段带 planId/eventId 可追溯
+PASS 落地: 有推拉轨  | 2
+PASS 落地: 有花字  | 2
+PASS 落地: 写入幂等标记
+PASS 落地: 只产生一步撤销  | 1
+PASS 落地: 撤销一次整回退
+PASS 落地: 重开工程后片段/标记仍在
+PASS 失败7: 重复应用幂等  | {'ok': True, 'alreadyApplied': True, 'applied': 0, 'planId': 'p_f25046c875d9', 'message': '这个方案已经应用过；要重来请 overwrite=true。'}
+PASS 失败7: 重复应用不新增片段
+PASS 落地: V1 有手工内容时拒绝覆盖  | 时间线 V1 已有内容。先清空，或传 overwrite=true 替换 AI 方案。
+PASS 落地: overwrite 重放成功  | {'ok': True, 'planId': 'p_f25046c875d9', 'applied': 3, 'punchIns': 2, 'captions': 2, 'tracks': ['T2', 'V1', 'V2'], 'duration': 303.0, 'warnings': ['2 段带音效提示，但本轮
+PASS 落地: overwrite 不碰手工片段  | c13
+PASS 落地: overwrite 不重复堆 AI 片段  | 3
+PASS 失败8: 中途取消返回失败  | KeyboardInterrupt: 用户取消
+PASS 失败8: 中途取消工程原样
+PASS 失败9: 保存到不可写路径会抛错（由桥接层兜住）  | [WinError 183] 当文件已存在时，无法创建该文件。: 'C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut100-jval2xn8\\blocker.txt'
+PASS 失败9: 保存失败不影响内存工程
+PASS 失败5: 模型返回垃圾自动回退规则  | rules
+PASS 失败6: 内容不足仍出方案并给出警告  | ['内容不足：可用片段只有 93 秒，目标 1800 秒（素材已完整理解）', '有 2 个事件时间非法，已跳过', 'take 组折叠 2 段重复内容（只留代表段，见 contract.takeGroupDetails）']
+
+43/43 PASS  2.4s
