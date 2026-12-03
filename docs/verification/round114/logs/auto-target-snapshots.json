@@ -1,0 +1,68 @@
+[
+ {
+  "dir": "f930bc06548f",
+  "name": "飘柔直接宣告倒闭？大将军扎根东东电竞！ 大将军来到东东电竞观摩开庭，吃住招待齐全乐不思蜀，扬言不回西安，主播调侃近乎收编，还爆出和大聪明彻底闹掰。@东东电竞.mp4",
+  "duration": 203.3,
+  "candidates": 11,
+  "pool": 183.55,
+  "target": 41.49,
+  "used": 3,
+  "cap": 101.633,
+  "bar": 0.259
+ },
+ {
+  "dir": "8044e44e50e0",
+  "name": "1.飘柔直接宣告倒闭？.mp4",
+  "duration": 220.4,
+  "candidates": 13,
+  "pool": 191.28,
+  "target": 110.225,
+  "used": 6,
+  "cap": 110.225,
+  "bar": 0.546
+ },
+ {
+  "dir": "b78cbdde15fa",
+  "name": "clip_talk_4min.mp4",
+  "duration": 245.7,
+  "candidates": 7,
+  "pool": 193.499,
+  "target": 120.819,
+  "used": 3,
+  "cap": 122.829,
+  "bar": 0.769
+ },
+ {
+  "dir": "b88668a2418c",
+  "name": "v20.mp4",
+  "duration": 1200.2,
+  "candidates": 48,
+  "pool": 1216.34,
+  "target": 300.0,
+  "used": 10,
+  "cap": 300.0,
+  "bar": 0.706
+ },
+ {
+  "dir": "e9a776aa2c0f",
+  "name": "v30.mp4",
+  "duration": 1800.2,
+  "candidates": 68,
+  "pool": 1839.16,
+  "target": 300.0,
+  "used": 11,
+  "cap": 300.0,
+  "bar": 0.687
+ },
+ {
+  "dir": "69f95224cf47",
+  "name": "v60.mp4",
+  "duration": 3600.0,
+  "candidates": 153,
+  "pool": 3469.64,
+  "target": 300.0,
+  "used": 10,
+  "cap": 300.0,
+  "bar": 0.757
+ }
+]

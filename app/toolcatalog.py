@@ -2175,7 +2175,8 @@ def _find_moments(doc, args):
     _obj({
         "source": _prop("string", "素材路径，默认取工程素材"),
         "assetId": _prop("string", "可选，指定素材 id"),
-        "targetSeconds": _prop("number", "目标成片时长（秒），默认 180"),
+        "targetSeconds": _prop("number", "目标成片时长（秒）。留空或 0 = 不预设，"
+                                         "由素材里真正有分量的内容自动定"),
         "style": _prop("string", "variety / talk / punchy / calm，默认 variety"),
         "extra": _prop("string", "用户额外要求，例如「开头三秒就要有冲突」"),
         "useLlm": _prop("boolean", "是否让模型做取舍，默认 true；关掉走纯规则"),
@@ -2190,7 +2191,7 @@ def _plan_edit(doc, args):
         return {"ok": False, "error": err}
     r = decide.build(
         path,
-        target=args.get("targetSeconds") or 180.0,
+        target=args.get("targetSeconds") or 0.0,
         style=args.get("style") or "variety",
         extra=args.get("extra") or "",
         use_llm=bool(args.get("useLlm", True)),

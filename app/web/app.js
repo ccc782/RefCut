@@ -202,6 +202,7 @@ const bridge = {
   async newProject()     { return this.call('new_project'); },
   async listProjects()   { return this.call('list_projects'); },
   async projectThumb(p)  { return this.call('project_thumb', p); },
+  async deleteProject(p) { return this.call('delete_project', p); },
   async pickReferenceTemplate() { return this.call('pick_reference_template'); },
   async saveReferenceTemplate(a) { return this.call('save_reference_template', a); },
   async listAgents()     { return this.call('list_agents'); },
@@ -275,7 +276,12 @@ function toast(text, ms = 2200) {
   el.textContent = text;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+  /* 淡出后把文字也清掉：以前只摘 show，文本还留在 DOM 里，
+     无障碍树/自动化一直读得到「正在导出……」，看起来像任务没结束。 */
+  toastTimer = setTimeout(() => {
+    el.classList.remove('show');
+    el.textContent = '';
+  }, ms);
 }
 
 function progress(pct) {
@@ -6940,10 +6946,16 @@ function bindTop() {
     if (!bridge.ready) { toast('还在启动，稍等一下'); return; }
     const aid = firstVideoAsset();
     if (!aid) { toast('先导入视频'); return; }
-    const target = Number(($('ai-edit-target') || {}).value || 90);
+    /* 时长留空 = 0 = 不预设，由 decide.build 按素材内容自动定。
+       以前这里写死 90，是第 100 轮凭空加的默认值，用户从没要求过。 */
+    const rawTarget = (($('ai-edit-target') || {}).value || '').trim();
+    const target = rawTarget === '' ? 0 : Number(rawTarget);
+    if (!Number.isFinite(target) || target < 0) { toast('时长要填正数，或留空自动'); return; }
     const style = ($('ai-edit-style') || {}).value || 'variety';
     aiPlanBtn.disabled = true;
-    $('ai-edit-hint').textContent = '读理解结果…';
+    $('ai-edit-hint').textContent = target > 0
+      ? `读理解结果…（目标 ${target} 秒）`
+      : '读理解结果…（时长自动：按素材里真正有分量的内容定）';
     const r = await bridge.api.plan_edit(aid, target, style, '', true);
     if (!r || !r.ok) {
       aiPlanBtn.disabled = false;
@@ -6956,12 +6968,14 @@ function bindTop() {
     if (!bridge.ready) return;
     const planId = aiApplyBtn.dataset.planId || '';
     if (!planId) { toast('先生成方案'); return; }
+    const replace = aiApplyBtn.dataset.confirmReplace === '1';
     aiApplyBtn.disabled = true;
     $('ai-edit-hint').textContent = '落时间线…';
-    const r = await bridge.api.apply_ai_plan(planId, false);
+    const r = await bridge.api.apply_ai_plan(planId, replace, replace);
     if (!r || !r.ok) {
       aiApplyBtn.disabled = false;
-      if (r && r.error) toast(r.error);
+      const err = (r && r.error) || '';
+      if (err) toast(err);
     }
   };
   // 「智能剪口播」只有一个入口：有文字稿就直接开勾选弹窗，没有就先转写
@@ -7920,9 +7934,16 @@ window.RefCutUI = {
     }
     const sm = r.summary || {};
     if (hint) {
-      const warn = (r.warnings || [])[0];
-      hint.textContent = `${sm.segments || 0} 段 · ${Math.round(sm.duration || 0)} 秒`
-        + (warn ? ' · ' + warn : '');
+      /* 时长来源要看得见：自动定的就把「按素材定 N 秒」写出来，
+         用户才知道这个数字是怎么来的，而不是又一个凭空默认值。 */
+      const auto = sm.targetSource === 'content';
+      let line = `${sm.segments || 0} 段 · ${Math.round(sm.duration || 0)} 秒`;
+      if (auto) line += ` · 目标 ${Math.round(sm.target || 0)} 秒（按素材定）`;
+      // 「低于目标」的完整句子和上面重复，只留一个短标记；
+      // 其它警告（超出目标、覆盖不足等）原样显示。
+      const warn = (r.warnings || [])[0] || '';
+      const short = warn.startsWith('低于目标') ? '低于目标' : warn;
+      hint.textContent = line + (short ? ' · ' + short : '');
     }
     if (box) {
       const rows = (r.segments || []).map((s) => {
@@ -7941,18 +7962,32 @@ window.RefCutUI = {
     if (apply) {
       apply.disabled = !(r.segments && r.segments.length);
       apply.dataset.planId = r.planId || '';
+      delete apply.dataset.confirmReplace;
     }
-    toast(`方案好了：${sm.segments || 0} 段 / ${Math.round(sm.duration || 0)} 秒`);
+    toast(`方案好了：${sm.segments || 0} 段 / ${Math.round(sm.duration || 0)} 秒`
+      + (sm.targetSource === 'content'
+        ? `（按素材定 ${Math.round(sm.target || 0)} 秒）` : ''));
   },
   aiEditApplyDone(r) {
     const hint = $('ai-edit-hint');
     const apply = $('btn-ai-apply');
     if (apply) apply.disabled = false;
     if (!r || !r.ok) {
-      if (hint) hint.textContent = '没落上：' + ((r && r.error) || '');
-      if (r && r.error) toast('应用失败：' + r.error);
+      const err = (r && r.error) || '';
+      // 导入的素材默认就躺在 V1 上，第一次落方案会撞「V1 已有内容」。
+      // 这时不报死：把按钮切到「再点一次=替换」，第二次点走 replace_manual，
+      // 替换和应用合成一步撤销，Ctrl+Z 能回到应用前。
+      if (apply && apply.dataset.confirmReplace !== '1' && /V1 已有内容/.test(err)) {
+        apply.dataset.confirmReplace = '1';
+        if (hint) hint.textContent = '时间线已有内容：再点一次「应用」= 替换（可 Ctrl+Z 撤销）';
+        toast('时间线已有内容，再点一次「应用」将替换（可撤销）');
+        return;
+      }
+      if (hint) hint.textContent = '没落上：' + err;
+      if (err) toast('应用失败：' + err);
       return;
     }
+    if (apply) delete apply.dataset.confirmReplace;
     if (r.alreadyApplied) {
       if (hint) hint.textContent = '这个方案已经应用过';
       toast('这个方案已经应用过');

@@ -1,0 +1,52 @@
+PASS 定位: 精确包含命中  | {'status': 'exact', 'matchScore': 1.0, 'utteranceId': 'asr:0', 'segmentIndex': 0, 'segmentStart': 5.0, 'segmentEnd': 9.0, 'sourceStart': 7.0, 'sourceEnd': 9.0, 'charStart': 5, 'charEnd': 10, 'text': '
+PASS 定位: 精确命中时间在句内  | {'status': 'exact', 'matchScore': 1.0, 'utteranceId': 'asr:0', 'segmentIndex': 0, 'segmentStart': 5.0, 'segmentEnd': 9.0, 'sourceStart': 7.0, 'sourceEnd': 9.0, 'charStart': 5, 'charEnd': 10, 'text': '
+PASS 定位: 给出稳定 utteranceId  | asr:0
+PASS 定位: 同音字可模糊命中  | {'status': 'fuzzy', 'matchScore': 0.714, 'utteranceId': 'asr:0', 'segmentIndex': 0, 'segmentStart': 6.9, 'segmentEnd': 10.0, 'sourceStart': 8.192, 'sourceEnd': 10.0, 'charStart': 5, 'charEnd': 12, 'te
+PASS 定位: 模糊命中锚在源句内  | {'status': 'fuzzy', 'matchScore': 0.714, 'utteranceId': 'asr:0', 'segmentIndex': 0, 'segmentStart': 6.9, 'segmentEnd': 10.0, 'sourceStart': 8.192, 'sourceEnd': 10.0, 'charStart': 5, 'charEnd': 12, 'te
+PASS 定位: 找不到返回 None（不硬塞起点）
+PASS ID: 同素材同时间同文本稳定  | sub_5eb3d13b5c70
+PASS ID: 时间变化 ID 变化  | ('sub_5eb3d13b5c70', 'sub_354f193fa49c')
+PASS ID: 带前缀便于追溯  | sub_5eb3d13b5c70
+PASS 时间: 花字按真实句位而不是片段起点  | (7.7, 1.08)
+PASS 时间: 不会平移到 0  | (7.7, 1.08)
+PASS 时间: 变速片段按速度换算  | (3.85, 0.8)
+PASS 时间: unresolved 不显示
+PASS 时间: 锚点落在片段外返回 None
+PASS 时间: 句尾 clamp 不越过片段  | (9.6, 0.4)
+PASS 字幕: 空轨 create=True 也能生成  | {'ok': True, 'count': 3, 'track': 'T1'}
+PASS 字幕: 首条文本对应真实语音  | 哎呦我兄弟兄
+PASS 字幕: 每条都有 subtitleId  | ['sub_4ec1c6cabd26', 'sub_44f1fb73977d', 'sub_b33682ea1880']
+PASS 字幕: 每条都有 utteranceId  | ['asr:0', 'asr:0', 'asr:0']
+PASS 字幕: 源时间/时间线时间成对写入
+PASS 字幕: 不把工程时长撑长  | 6.9
+PASS 字幕: 花字不被重排冲掉  | [{'id': 'c3', 'track': 'T2', 'assetId': 'a1', 'start': 1.0, 'srcStart': 1.0, 'srcEnd': 2.0, 'speed': 1.0, 'volume': 1.0, 'opacity': 1.0, 'scale': 1.0, 'x': 0.5, 'y': 0.5, 'text': '花字不许动', 'page': '', 
+PASS 字幕: 手工字幕保留  | [(True, '手改字幕'), (None, '了')]
+PASS 重排: 删除片段后字幕不再出现被删内容  | 第一段内容第三段内容
+PASS 重排: 删除后剩余内容按新时间线接上  | (8.0, 2.0)
+PASS 重排: 跨剪接点字幕断行不串句  | ['前一句在甲', '处', '后一句在乙', '处']
+PASS 重排: 2 倍速片段字幕落在 0-4s  | [(0.0, 1.75), (3.5, 0.25)]
+PASS 应用: 方案成功落地  | {'ok': True, 'planId': 'p_test113', 'applied': 1, 'punchIns': 0, 'captions': 1, 'subtitles': 4, 'subtitleTrack': 'T1', 'huaziTrack': 'T2', 'tracks': ['T2', 'V1'], 'duration': 10.042, 'warnings': []}
+PASS 应用: 花字落在真实句位 7.7s  | 7.7
+PASS 应用: 花字不再从 0 秒开始  | 7.7
+PASS 应用: 花字带 utteranceId/源时间  | {'id': 'c3', 'track': 'T2', 'assetId': 'a1', 'start': 7.7, 'srcStart': 7.7, 'srcEnd': 8.78, 'speed': 1.0, 'volume': 1.0, 'opacity': 1.0, 'scale': 1.0, 'x': 0.5, 'y': 0.5, 'text': '已经乐不思蜀了', 'page': ''
+PASS 应用: 逐句字幕自动生成  | {'ok': True, 'planId': 'p_test113', 'applied': 1, 'punchIns': 0, 'captions': 1, 'subtitles': 4, 'subtitleTrack': 'T1', 'huaziTrack': 'T2', 'tracks': ['T2', 'V1'], 'duration': 10.042, 'warnings': []}
+PASS 应用: 0 秒处字幕是兄弟们不是乐不思蜀  | (0.0, '哎呦我兄弟兄')
+PASS 应用: 花字与字幕分轨  | ('T1', 'T2')
+PASS 应用: 定位失败的花字不写入  | (True, 0)
+PASS 应用: 定位失败有可读告警  | ['s1 花字找不到原句位置，未写入：素材里没有这句']
+PASS 保存: 花字 ID/源时间/锚点都在  | {'status': 'fuzzy', 'matchScore': 0.8, 'segmentIndex': 1, 'charStart': None, 'charEnd': None}
+PASS 保存: 字幕 ID/时间映射都在  | {'id': 'c4', 'track': 'T1', 'assetId': '', 'start': 0.0, 'srcStart': 0.0, 'srcEnd': 3.185, 'speed': 1.0, 'volume': 1.0, 'opacity': 1.0, 'scale': 1.0, 'x': 0.5, 'y': 0.5, 'text': '哎呦我兄弟兄', 'page': '', 
+PASS 保存: 重开时长不变  | (10.042, 10.042)
+PASS 真实: 4 条花字全部锚定到原句  | [{'segmentId': 's1', 'eventId': 'e1', 'caption': '已经乐不思蜀了', 'status': 'fuzzy', 'utteranceId': 'asr:1', 'sourceStart': 7.7, 'sourceEnd': 8.78}, {'segmentId': 's2', 'eventId': 'e3', 'caption': '羡慕死了兄弟',
+PASS 真实: 乐不思蜀锚在 7.7s 而不是 0s  | {'segmentId': 's1', 'eventId': 'e1', 'caption': '已经乐不思蜀了', 'status': 'fuzzy', 'utteranceId': 'asr:1', 'sourceStart': 7.7, 'sourceEnd': 8.78}
+PASS 真实: 花字第一条 7.7s  | 7.7
+PASS 真实: 字幕首条是兄弟们  | (0.0, '哎呦我兄弟兄弟来了来了来了这个说')
+PASS 真实: 0-4s 没有乐不思蜀花字  | [(7.7, '已经乐不思蜀了'), (32.58, '羡慕死了兄弟'), (57.48, '个核心人物留在淮南也回不去了'), (70.04, '不让他走了不让他走了')]
+PASS 真实: 工程时长=方案时长  | (81.88, 81.88)
+PASS 真实: 字幕数 > 20  | 29
+PASS 真实: 决策层写入 captionMeta  | {'status': 'fuzzy', 'matchScore': 0.714, 'utteranceId': 'asr:1', 'segmentIndex': 1, 'segmentStart': 6.9, 'segmentEnd': 8.78, 'sourceStart': 7.7, 'sourceEnd': 8.78, 'charStart': 5, 'charEnd': 12, 'text
+PASS 真实: 决策层锚点 7.7s  | {'status': 'fuzzy', 'matchScore': 0.714, 'utteranceId': 'asr:1', 'segmentIndex': 1, 'segmentStart': 6.9, 'segmentEnd': 8.78, 'sourceStart': 7.7, 'sourceEnd': 8.78, 'charStart': 5, 'charEnd': 12, 'text
+PASS 同音: 字幕被花字校正为乐不思蜀  | 还是那句话已经乐不思蜀了
+PASS 同音: 校正有计数与来源  | 1
+
+50/50 PASS, 0 SKIP

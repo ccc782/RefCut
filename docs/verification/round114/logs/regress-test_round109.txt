@@ -1,0 +1,36 @@
+PASS 映射：2 段全部对齐 V1  | {'segments': 2, 'mappedSegments': 2, 'v1Clips': 2, 'mappedV1Clips': 2, 't1Clips': 0, 'v2Clips': 0, 'cutUnits': 1, 'cutEvents': 1, 'keptEvents': 2, 'understandingEvents': 4, 'mappingOk': True, 'roundTr
+PASS 映射：mappingOk / roundTripOk
+PASS 映射：成片片段反查原素材
+PASS 映射：原素材事件定位到成片
+PASS 映射：删除单元含原因与分类
+PASS 映射：归属不一致被识别  | ['e2', 'e3']
+PASS 删减：归属不一致聚合为一条 P3  | 1
+PASS 叙事：缺前置判 P0  | 1
+PASS 叙事：回应先于铺垫判 P2  | 1
+PASS 叙事：线索未收束判 P2  | 1
+PASS 叙事：覆盖不足判 P2  | 1
+PASS 笑点：humor=0.92 被删判 P1  | 1
+PASS 冲突：conflict=0.8 被删判 P1  | 1
+PASS 笑点：重复删除代表未保留判 P1  | 1
+PASS 删减：契约违规 P0 + 未决定 P1  | ['P0', 'P1']
+PASS 删减：model_omitted 判 P1  | 1
+PASS 删减：预算删除高价值判 P1  | 1
+PASS 节奏：单段 >45s 判 P2  | 1
+PASS 节奏：单段 <6s 判 P2  | 1
+PASS 重放：同输入指纹一致  | 1
+PASS 重放：输入被篡改时拒绝  | input_changed
+PASS 输出：Markdown 报告含问题编号
+PASS 输出：复核页含原片/成片定位
+PASS 汇总：问题分级统计完整
+PASS 复核队列：只收 P0-P2 且带播放位置
+PASS 修复映射：问题代码有对应方向
+PASS 画面：ffprobe 读取成功且无 AV 问题  | {'issues': [], 'meta': {'ok': True, 'duration': 4.0, 'width': 320, 'height': 180, 'fps': 30.0, 'videoCodec': 'h264', 'hasVideo': True, 'hasAudio': True, 'audioCodec': 'aac', 'audioDuration': 4.0}}
+PASS 画面：音轨/花字/推拉层证据齐全  | {'captions': [{'clipId': 't1', 'start': 0.5, 'end': 1.5, 'text': '测试花字', 'host': 's1', 'ok': True}], 'v2': [{'clipId': 'v2', 'eventId': 'e1', 'start': 0.0, 'matched': True, 'segment': 's1'}]}
+PASS 画面：分辨率不一致判 P1  | 1
+PASS 画面：花字越界判 P3  | 1
+PASS 画面：推拉层失配判 P2  | 1
+PASS 画面：片段首末帧全黑判 P2  | ['P2', 'P2']
+PASS 画面：成片缺失标记 UNVERIFIED  | ['成片不存在，画面/声音维度标记 UNVERIFIED']
+PASS 降级：缺失输入不崩溃且 AV 未验证  | 1
+
+34/34 PASS

@@ -1,0 +1,2 @@
+target 120.819 content | dur 113.4 | segs 3 | hardLimit 130.485 | dev -6.1
+warns ['超预算丢弃 1 段']

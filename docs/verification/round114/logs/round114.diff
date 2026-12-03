@@ -1,0 +1,647 @@
+diff --git a/app/core/decide.py b/app/core/decide.py
+index a7fb769..a0ad564 100644
+--- a/app/core/decide.py
++++ b/app/core/decide.py
+@@ -41,6 +41,25 @@ DECISION_TEMPERATURE = float(os.environ.get("REFCUT_DECIDE_TEMPERATURE", "0"))
+ DECISION_TOP_P = float(os.environ.get("REFCUT_DECIDE_TOP_P", "1"))
+ ORDER_POLICY = "chronological; variety/punchy: hook-first+ending-last"
+ 
++# 第114轮：目标时长不再由界面凭空预设（以前 UI 写死 90 秒，没有任何一轮
++# 需求要求过）。留空 = 由素材里真正有分量的内容决定：
++#   · 只取价值分不低于最高分 AUTO_TARGET_REL 的候选；
++#   · 累计时长最多占素材时长的 AUTO_TARGET_SHARE；
++#   · 再夹到 [AUTO_TARGET_MIN, AUTO_TARGET_MAX]。
++# 这是「按素材定」而不是「按 90 秒凑」，用户显式填了数字就完全按用户的。
++#
++# 上限取 5 分钟：长素材按比例涨会涨出十几分钟的「合集」，那不是切片。
++# 这个数只当封顶用（第106/107轮真实跑 v60 时用的就是 300 秒），不是默认值；
++# 内容不够就按内容走，不补。要更长直接在界面填秒数。
++# 0.60：0.70 时 4 分钟素材只取到 88 秒目标，而真正够格的内容有 122 秒，
++# 目标定得比内容少，成片必然超硬上限；0.60 让目标落在内容实际长度上。
++AUTO_TARGET_REL = 0.60
++AUTO_TARGET_SHARE = 0.50
++AUTO_TARGET_MIN = 45.0
++# 单片上限。这是产品约束（一个切片不是合集），不是默认值；想更长就在界面
++# 里直接填秒数。可用 REFCUT_AUTO_TARGET_MAX 改，改完界面上会写清楚。
++AUTO_TARGET_MAX = float(os.environ.get("REFCUT_AUTO_TARGET_MAX", "300"))
++
+ # 第106轮：决策输入快照 + 生成缓存。
+ # 云端模型不保证两次请求得到同一答案；能固定的是“同一输入 → 同一候选、
+ # 同一提示词、同一条模型响应”。所以把生成结果按输入指纹缓存：默认复用，
+@@ -1486,6 +1505,51 @@ def _value_score(u):
+     return round(v, 3)
+ 
+ 
++def auto_target(kept, duration):
++    """不预设时长时，按素材里真正有分量的内容算出目标秒数。
++
++    只算「够格的内容」：价值分不低于最高分 AUTO_TARGET_REL 的候选，按
++    价值从高到低累计，最多占素材时长的 AUTO_TARGET_SHARE，再夹到
++    [AUTO_TARGET_MIN, AUTO_TARGET_MAX]。运营互动（ops_only）不计入。
++
++    下限只用于「别剪得太碎」，绝不允许把目标抬到比够格内容还多——
++    那等于又凭空多要时长，成片必然交不出来。所以下限本身也要被
++    够格内容的总量夹住。
++
++    返回值带来源说明，写进方案的 budgetReport，用户能看到「这个时长是
++    怎么来的」，而不是被一个来路不明的 90 秒牵着走。
++    """
++    pool = [u for u in (kept or []) if not CF.ops_only(u)]
++    if not pool:
++        return {"target": 0.0, "source": "no_content",
++                "poolSeconds": 0.0, "usedUnits": 0}
++    ranked = sorted(pool, key=lambda u: (-_value_score(u),
++                                         round(float(u["start"]), 3),
++                                         u["unitId"]))
++    best = _value_score(ranked[0])
++    bar = best * AUTO_TARGET_REL
++    cap = max(AUTO_TARGET_MIN,
++              min(AUTO_TARGET_MAX, float(duration or 0) * AUTO_TARGET_SHARE))
++    # 够格内容的总量：下限不能超过它，否则目标就是凭空要的
++    qualifying = sum(_dur(u) for u in ranked if _value_score(u) >= bar)
++    floor = min(AUTO_TARGET_MIN, qualifying)
++    acc, used = 0.0, 0
++    for u in ranked:
++        if _value_score(u) < bar:
++            break
++        acc += _dur(u)
++        used += 1
++        if acc >= cap:
++            break
++    target = min(cap, max(floor, acc))
++    return {"target": round(target, 3), "source": "content",
++            "bestValue": round(best, 3), "valueBar": round(bar, 3),
++            "capSeconds": round(cap, 3), "rankedSeconds": round(acc, 3),
++            "qualifyingSeconds": round(qualifying, 3),
++            "floorSeconds": round(floor, 3),
++            "usedUnits": used, "poolSeconds": round(sum(_dur(x) for x in pool), 3)}
++
++
+ def _apply_trim(unit, trim, utterances, ev=None):
+     """把模型给的 trim 贴到句界。返回新的 start/end，不合法就放弃。
+ 
+@@ -3370,11 +3434,13 @@ def _final_validate(segments, chosen, cut_ids, kept, hook_id, ending_id,
+             "hardLimit": round(hard, 3), "total": round(total, 3)}
+ 
+ 
+-def build(source, transcript=None, target=180.0, style="variety", extra="",
++def build(source, transcript=None, target=0.0, style="variety", extra="",
+           use_llm=True, on_event=None, record=True, replay=None,
+           reuse=True, refresh=False):
+     """读 understanding → 产出 edit_decision。失败返回 {ok:False,error}。
+ 
++    target: 目标成片秒数。<=0 或留空 = 不预设，按素材里真正有分量的内容
++            自动定（见 auto_target）。显式填了数字就完全按用户的。
+     replay: 决策记录里的 llm.calls（{key: call}）。给了就按记录里的原始响应
+             重算，不再请求模型——用来证明“同样的模型响应 → 同样的方案”。
+     record: 是否落一份 <planId>.decision.json（模型原始输出、候选顺序、
+@@ -3382,7 +3448,9 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+     """
+     t_begin = time.time()
+     ev = on_event or (lambda m: None)
+-    target = max(10.0, min(3600.0, _num(target, 180.0)))
++    # target<=0 表示「不预设」：等候选算完，由 auto_target() 按素材定。
++    auto_t = bool(_num(target, 0) <= 0)
++    target = (0.0 if auto_t else max(10.0, min(3600.0, _num(target, 180.0))))
+     style = str(style or "variety").strip().lower()
+     if style not in ("variety", "talk", "punchy", "calm"):
+         style = "variety"
+@@ -3431,6 +3499,19 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+     take_groups_found = TG.build(kept)
+     _annotate_tiers(kept)
+ 
++    # 不预设时长：按素材里够格的内容算目标秒数（可追溯，写进 budgetReport）
++    auto_target_info = {}
++    if auto_t:
++        auto_target_info = auto_target(kept, duration)
++        target = float(auto_target_info["target"] or 0.0)
++        if target <= 0:
++            return {"ok": False, "error": "素材里没有可用的内容事件"}
++        ev("未指定时长：按素材内容定 %.0f 秒（价值分 ≥ %.2f 的 %d 段，"
++           "上限素材的 %d%%）"
++           % (target, auto_target_info.get("valueBar") or 0,
++              auto_target_info.get("usedUnits") or 0,
++              int(AUTO_TARGET_SHARE * 100)))
++
+     store = U.store_dir(m)
+     understanding_path = store / "understanding.json"
+     understanding_sha = _sha256_file(understanding_path)
+@@ -3815,6 +3896,8 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+                     if x["unitId"] in (hook_id, ending_id))
+     budget_report = {
+         "target": round(target, 3),
++        "targetSource": ("content" if auto_t else "user"),
++        "autoTarget": (auto_target_info if auto_t else {}),
+         "hardLimit": round(max(target * 1.08, target + 4), 3),
+         "predicted": pre_fit_seconds,
+         "beforeCleanup": before_cleanup_seconds,
+@@ -4047,6 +4130,8 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+         "sourceName": m.get("name") or "",
+         "sourceDuration": round(duration, 3),
+         "targetDuration": round(target, 3),
++        "targetSource": ("content" if auto_t else "user"),
++        "autoTarget": (auto_target_info if auto_t else {}),
+         "style": style,
+         "engine": ("rules+llm" if per else "rules"),
+         "createdAt": time.strftime("%Y-%m-%d %H:%M:%S"),
+@@ -4057,6 +4142,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+             "segments": len(segments),
+             "duration": total,
+             "target": round(target, 3),
++            "targetSource": ("content" if auto_t else "user"),
+             "eventCount": len(u.get("events") or []),
+             "candidateCount": len(kept),
+             "unitsTotal": len(units),
+@@ -4169,7 +4255,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
+             auto_filled=auto_filled, llm_calls=llm_calls, llm_used=llm_used,
+             target=target, style=style, extra=extra, use_llm=use_llm,
+             elapsed=round(time.time() - t_begin, 2), fingerprint=fp,
+-            out_dir=out_dir, snapshot=snapshot)
++            out_dir=out_dir, snapshot=snapshot, target_auto=auto_t)
+         rec_path.write_text(json.dumps(rec, ensure_ascii=False, indent=1),
+                             encoding="utf-8")
+     ev("方案完成：%d 段 / %.0f 秒 / %s" % (len(segments), total, plan_id))
+@@ -4197,7 +4283,7 @@ def _sha256_file(path):
+ def _decision_record(plan, material, resolved, understanding, kept, chosen,
+                      dropped, auto_filled, llm_calls, llm_used, target, style,
+                      extra, use_llm, elapsed, fingerprint, out_dir,
+-                     snapshot=None):
++                     snapshot=None, target_auto=False):
+     """完整决策记录：输入指纹 + 候选顺序 + 原始响应 + 取舍理由 + 时间线。"""
+     src = Path(resolved)
+     try:
+@@ -4260,7 +4346,13 @@ def _decision_record(plan, material, resolved, understanding, kept, chosen,
+         },
+         "understanding": umeta,
+         "params": {
+-            "target": round(float(target), 3), "style": style,
++            # requestedTarget 保留用户原话（0 = 没指定）；target 是本次真正
++            # 用上的秒数（auto 时是 auto_target 算出来的）。重放必须按
++            # requestedTarget 走，否则自动方案一重放就变成固定秒数。
++            "target": round(float(target), 3),
++            "requestedTarget": (0.0 if target_auto else round(float(target), 3)),
++            "targetSource": ("content" if target_auto else "user"),
++            "style": style,
+             "extra": str(extra or ""), "use_llm": bool(use_llm),
+             "model": MODEL, "seed": DECISION_SEED,
+             "temperature": DECISION_TEMPERATURE, "top_p": DECISION_TOP_P,
+@@ -4431,8 +4523,14 @@ def replay(record_path, on_event=None):
+         return {"ok": False, "error": "不是决策记录：%s" % rec.get("schema")}
+     params = rec.get("params") or {}
+     calls = (rec.get("llm") or {}).get("calls") or {}
++    # 重放要按「用户当初要的」走：requestedTarget=0 表示当时是自动时长，
++    # 不能被 or 180 吃掉，否则自动方案一重放就变成 180 秒。
++    # 老记录没有 requestedTarget 字段，退回 target（那时都是用户显式填的）。
++    rec_target = params.get("requestedTarget")
++    if rec_target is None:
++        rec_target = params.get("target")
+     r = build(rec["source"]["path"],
+-              target=params.get("target") or 180,
++              target=(0.0 if rec_target is None else rec_target),
+               style=params.get("style") or "variety",
+               extra=params.get("extra") or "",
+               use_llm=bool(params.get("use_llm", True)),
+diff --git a/app/selftest_core.py b/app/selftest_core.py
+index f62c479..216f710 100644
+--- a/app/selftest_core.py
++++ b/app/selftest_core.py
+@@ -164,8 +164,132 @@ def main():
+         check("无阻塞问题", not issues or all("空" in str(i) for i in issues),
+               str(issues))
+ 
++        print("\n[12] AI 方案落轨（替换手工 + 一步撤销）")
++        try:
++            import types
++            import webapp as _webapp
++            from core import decide as _decide, decide_apply as _da
++
++            src = str(Path(tempfile.gettempdir()) / "refcut-selftest-src.mp4")
++
++            def _fresh_doc():
++                doc = Doc()
++                doc.add_asset({"id": "a1", "path": src, "duration": 60.0,
++                               "width": 1920, "height": 1080, "fps": 25})
++                doc.add_clips([{"assetId": "a1", "srcStart": 0.0,
++                                "srcEnd": 10.0, "start": 0.0}], track="V1")
++                return doc
++
++            plan = {
++                "schema": _da.SCHEMA, "planId": "p_selftest", "sourceId": "a1",
++                "sourcePath": src, "sourceDuration": 60.0,
++                "segments": [
++                    {"segmentId": "s1", "eventId": "e1", "role": "开场",
++                     "sourceStart": 2.0, "sourceEnd": 8.0,
++                     "timelineStart": 0.0, "timelineEnd": 6.0},
++                    {"segmentId": "s2", "eventId": "e2", "role": "收尾",
++                     "sourceStart": 20.0, "sourceEnd": 25.0,
++                     "timelineStart": 6.0, "timelineEnd": 11.0},
++                ],
++            }
++
++            def _run_apply(doc, the_plan):
++                calls = []
++                fake = types.SimpleNamespace(
++                    doc=doc,
++                    _js=lambda s: calls.append(s),
++                    _push=lambda: None,
++                    _autosave_now=lambda: None,
++                    _err=lambda *a: calls.append("ERR" + str(a)),
++                )
++                orig = _decide.load
++                _decide.load = lambda pid, path="": (
++                    the_plan if str(pid) == str(the_plan.get("planId")) else None)
++                try:
++                    out = _webapp.Bridge.apply_ai_plan(
++                        fake, the_plan["planId"], overwrite=False,
++                        replace_manual=True)
++                    deadline = time.time() + 5
++                    while not calls and time.time() < deadline:
++                        time.sleep(0.02)
++                finally:
++                    _decide.load = orig
++                return out, calls
++
++            ad = _fresh_doc()
++            check("V1 有手工片段时拒绝覆盖",
++                  _da.apply(ad, plan, overwrite=False).get("ok") is False)
++            out, calls = _run_apply(ad, plan)
++            v1 = ad.clips_on("V1")
++            check("替换后 V1 为方案片段",
++                  out.get("pending") and len(v1) == 2, f"{len(v1)} 段")
++            check("手工片段已移除",
++                  all(c.get("planId") == "p_selftest" for c in v1))
++            check("方案回调返回 ok",
++                  bool(calls) and '"ok": true' in calls[0],
++                  calls[0][:80] if calls else "无回调")
++            ad.undo()
++            v1b = ad.clips_on("V1")
++            check("一步撤销回到手工片段",
++                  len(v1b) == 1 and not v1b[0].get("planId"), f"{len(v1b)} 段")
++
++            bad = dict(plan, planId="p_selftest_bad",
++                       segments=[{"segmentId": "s1", "eventId": "e1",
++                                  "sourceStart": 9.0, "sourceEnd": 3.0,
++                                  "timelineStart": 0.0, "timelineEnd": 6.0}])
++            bd = _fresh_doc()
++            out2, calls2 = _run_apply(bd, bad)
++            bv1 = bd.clips_on("V1")
++            check("方案非法时不动时间线",
++                  '"ok": false' in (calls2[0] if calls2 else "")
++                  and len(bv1) == 1 and not bv1[0].get("planId"),
++                  (calls2[0][:80] if calls2 else "无回调"))
++        except Exception as exc:
++            check("AI 方案落轨", False, f"{type(exc).__name__}: {exc}"[:120])
++
++        # 第114轮：界面上原来写死 90 秒，用户从没要求过。留空 = 不预设，
++        # 由素材里真正有分量的内容算。这里锁住「0 不被悄悄换成 180/90」。
++        print("\n[13] 时长不预设")
++        try:
++            from core import decide as _decide
++            from core import content_function as _cf
++
++            def _u(uid, start, dur, imp, ops=False):
++                u = {"unitId": uid, "eventId": uid, "start": start,
++                     "end": start + dur, "importance": imp, "type": "对话",
++                     "quotes": ["x"]}
++                if ops:
++                    u["ops"] = {"function": "gift_thanks", "opsRatio": 0.9}
++                return u
++
++            pool = [_u("a", 0, 40, 0.90), _u("b", 40, 30, 0.80),
++                    _u("c", 70, 20, 0.20),
++                    _u("g", 90, 60, 0.95, ops=True)]
++            info = _decide.auto_target(pool, 120)
++            check("自动时长有值", info.get("target", 0) > 0, str(info))
++            check("来源标成 content", info.get("source") == "content")
++            check("运营互动不计入", info.get("usedUnits") == 2, str(info))
++            check("时长夹在素材一半以内",
++                  info["target"] <= 120 * _decide.AUTO_TARGET_SHARE + 0.01,
++                  str(info))
++            big = _decide.auto_target([_u("h", 0, 5000, 0.9)], 5000)
++            check("超长素材有上限",
++                  big["target"] <= _decide.AUTO_TARGET_MAX + 0.01, str(big))
++            none = _decide.auto_target(
++                [_u("z", 0, 60, 0.9, ops=True)], 300)
++            check("全是运营互动时不硬凑", none.get("target") == 0.0, str(none))
++            check("0 不会被缓存键换成 180",
++                  _decide._cache_params(0, "variety", "")["target"] == 0.0)
++            # 下限不能超过「够格内容」总量：否则目标又是凭空多要的
++            thin = [_u("t1", 0, 12, 0.90), _u("t2", 12, 8, 0.20)]
++            ti = _decide.auto_target(thin, 600)
++            check("下限不越过够格内容",
++                  ti["target"] <= ti["qualifyingSeconds"] + 0.01, str(ti))
++        except Exception as exc:
++            check("时长不预设", False, f"{type(exc).__name__}: {exc}"[:120])
++
+         if args.render:
+-            print("\n[12] 真实渲染")
++            print("\n[14] 真实渲染")
+             out = Path(tempfile.mkdtemp()) / "selftest.mp4"
+             small = {"width": 640, "height": 360}
+             try:
+diff --git a/app/toolcatalog.py b/app/toolcatalog.py
+index 1ed596e..1c9ea1a 100644
+--- a/app/toolcatalog.py
++++ b/app/toolcatalog.py
+@@ -2175,7 +2175,8 @@ def _find_moments(doc, args):
+     _obj({
+         "source": _prop("string", "素材路径，默认取工程素材"),
+         "assetId": _prop("string", "可选，指定素材 id"),
+-        "targetSeconds": _prop("number", "目标成片时长（秒），默认 180"),
++        "targetSeconds": _prop("number", "目标成片时长（秒）。留空或 0 = 不预设，"
++                                         "由素材里真正有分量的内容自动定"),
+         "style": _prop("string", "variety / talk / punchy / calm，默认 variety"),
+         "extra": _prop("string", "用户额外要求，例如「开头三秒就要有冲突」"),
+         "useLlm": _prop("boolean", "是否让模型做取舍，默认 true；关掉走纯规则"),
+@@ -2190,7 +2191,7 @@ def _plan_edit(doc, args):
+         return {"ok": False, "error": err}
+     r = decide.build(
+         path,
+-        target=args.get("targetSeconds") or 180.0,
++        target=args.get("targetSeconds") or 0.0,
+         style=args.get("style") or "variety",
+         extra=args.get("extra") or "",
+         use_llm=bool(args.get("useLlm", True)),
+diff --git a/app/web/app.js b/app/web/app.js
+index 48fe427..56d314b 100644
+--- a/app/web/app.js
++++ b/app/web/app.js
+@@ -202,6 +202,7 @@ const bridge = {
+   async newProject()     { return this.call('new_project'); },
+   async listProjects()   { return this.call('list_projects'); },
+   async projectThumb(p)  { return this.call('project_thumb', p); },
++  async deleteProject(p) { return this.call('delete_project', p); },
+   async pickReferenceTemplate() { return this.call('pick_reference_template'); },
+   async saveReferenceTemplate(a) { return this.call('save_reference_template', a); },
+   async listAgents()     { return this.call('list_agents'); },
+@@ -275,7 +276,12 @@ function toast(text, ms = 2200) {
+   el.textContent = text;
+   el.classList.add('show');
+   clearTimeout(toastTimer);
+-  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
++  /* 淡出后把文字也清掉：以前只摘 show，文本还留在 DOM 里，
++     无障碍树/自动化一直读得到「正在导出……」，看起来像任务没结束。 */
++  toastTimer = setTimeout(() => {
++    el.classList.remove('show');
++    el.textContent = '';
++  }, ms);
+ }
+ 
+ function progress(pct) {
+@@ -6940,10 +6946,16 @@ function bindTop() {
+     if (!bridge.ready) { toast('还在启动，稍等一下'); return; }
+     const aid = firstVideoAsset();
+     if (!aid) { toast('先导入视频'); return; }
+-    const target = Number(($('ai-edit-target') || {}).value || 90);
++    /* 时长留空 = 0 = 不预设，由 decide.build 按素材内容自动定。
++       以前这里写死 90，是第 100 轮凭空加的默认值，用户从没要求过。 */
++    const rawTarget = (($('ai-edit-target') || {}).value || '').trim();
++    const target = rawTarget === '' ? 0 : Number(rawTarget);
++    if (!Number.isFinite(target) || target < 0) { toast('时长要填正数，或留空自动'); return; }
+     const style = ($('ai-edit-style') || {}).value || 'variety';
+     aiPlanBtn.disabled = true;
+-    $('ai-edit-hint').textContent = '读理解结果…';
++    $('ai-edit-hint').textContent = target > 0
++      ? `读理解结果…（目标 ${target} 秒）`
++      : '读理解结果…（时长自动：按素材里真正有分量的内容定）';
+     const r = await bridge.api.plan_edit(aid, target, style, '', true);
+     if (!r || !r.ok) {
+       aiPlanBtn.disabled = false;
+@@ -6956,12 +6968,14 @@ function bindTop() {
+     if (!bridge.ready) return;
+     const planId = aiApplyBtn.dataset.planId || '';
+     if (!planId) { toast('先生成方案'); return; }
++    const replace = aiApplyBtn.dataset.confirmReplace === '1';
+     aiApplyBtn.disabled = true;
+     $('ai-edit-hint').textContent = '落时间线…';
+-    const r = await bridge.api.apply_ai_plan(planId, false);
++    const r = await bridge.api.apply_ai_plan(planId, replace, replace);
+     if (!r || !r.ok) {
+       aiApplyBtn.disabled = false;
+-      if (r && r.error) toast(r.error);
++      const err = (r && r.error) || '';
++      if (err) toast(err);
+     }
+   };
+   // 「智能剪口播」只有一个入口：有文字稿就直接开勾选弹窗，没有就先转写
+@@ -7920,9 +7934,16 @@ window.RefCutUI = {
+     }
+     const sm = r.summary || {};
+     if (hint) {
+-      const warn = (r.warnings || [])[0];
+-      hint.textContent = `${sm.segments || 0} 段 · ${Math.round(sm.duration || 0)} 秒`
+-        + (warn ? ' · ' + warn : '');
++      /* 时长来源要看得见：自动定的就把「按素材定 N 秒」写出来，
++         用户才知道这个数字是怎么来的，而不是又一个凭空默认值。 */
++      const auto = sm.targetSource === 'content';
++      let line = `${sm.segments || 0} 段 · ${Math.round(sm.duration || 0)} 秒`;
++      if (auto) line += ` · 目标 ${Math.round(sm.target || 0)} 秒（按素材定）`;
++      // 「低于目标」的完整句子和上面重复，只留一个短标记；
++      // 其它警告（超出目标、覆盖不足等）原样显示。
++      const warn = (r.warnings || [])[0] || '';
++      const short = warn.startsWith('低于目标') ? '低于目标' : warn;
++      hint.textContent = line + (short ? ' · ' + short : '');
+     }
+     if (box) {
+       const rows = (r.segments || []).map((s) => {
+@@ -7941,18 +7962,32 @@ window.RefCutUI = {
+     if (apply) {
+       apply.disabled = !(r.segments && r.segments.length);
+       apply.dataset.planId = r.planId || '';
++      delete apply.dataset.confirmReplace;
+     }
+-    toast(`方案好了：${sm.segments || 0} 段 / ${Math.round(sm.duration || 0)} 秒`);
++    toast(`方案好了：${sm.segments || 0} 段 / ${Math.round(sm.duration || 0)} 秒`
++      + (sm.targetSource === 'content'
++        ? `（按素材定 ${Math.round(sm.target || 0)} 秒）` : ''));
+   },
+   aiEditApplyDone(r) {
+     const hint = $('ai-edit-hint');
+     const apply = $('btn-ai-apply');
+     if (apply) apply.disabled = false;
+     if (!r || !r.ok) {
+-      if (hint) hint.textContent = '没落上：' + ((r && r.error) || '');
+-      if (r && r.error) toast('应用失败：' + r.error);
++      const err = (r && r.error) || '';
++      // 导入的素材默认就躺在 V1 上，第一次落方案会撞「V1 已有内容」。
++      // 这时不报死：把按钮切到「再点一次=替换」，第二次点走 replace_manual，
++      // 替换和应用合成一步撤销，Ctrl+Z 能回到应用前。
++      if (apply && apply.dataset.confirmReplace !== '1' && /V1 已有内容/.test(err)) {
++        apply.dataset.confirmReplace = '1';
++        if (hint) hint.textContent = '时间线已有内容：再点一次「应用」= 替换（可 Ctrl+Z 撤销）';
++        toast('时间线已有内容，再点一次「应用」将替换（可撤销）');
++        return;
++      }
++      if (hint) hint.textContent = '没落上：' + err;
++      if (err) toast('应用失败：' + err);
+       return;
+     }
++    if (apply) delete apply.dataset.confirmReplace;
+     if (r.alreadyApplied) {
+       if (hint) hint.textContent = '这个方案已经应用过';
+       toast('这个方案已经应用过');
+diff --git a/app/web/index.html b/app/web/index.html
+index fa95e31..e7117fc 100644
+--- a/app/web/index.html
++++ b/app/web/index.html
+@@ -5,7 +5,7 @@
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>RefCut</title>
+-<link rel="stylesheet" href="style.css?v=20261127a05">
++<link rel="stylesheet" href="style.css?v=20261203r114g">
+ </head>
+ <body>
+ 
+@@ -710,8 +710,10 @@
+            就在右侧 Agent 这一栏里，不另开面板。 -->
+       <div id="ai-edit-bar">
+         <button class="btn ghost sm" id="btn-ai-plan" title="按素材理解结果生成剪辑方案">AI 剪辑</button>
+-        <input id="ai-edit-target" type="number" min="15" max="1800" step="5" value="90"
+-               title="目标成片秒数">
++        <!-- 留空 = 不预设时长，由素材里真正有分量的内容自动定。
++             以前这里写死 90，是第 100 轮凭空加的默认值，用户从没要求过。 -->
++        <input id="ai-edit-target" type="number" min="0" max="1800" step="5" value=""
++               placeholder="自动" title="目标成片秒数；留空=按素材自动定">
+         <select id="ai-edit-style" title="成片风格">
+           <option value="variety">综艺</option>
+           <option value="talk">口播</option>
+@@ -811,7 +813,7 @@
+ 
+ <script src="agent-icons.js?v=20261127a05"></script>
+   <script src="cursorfx.js?v=20261128a01"></script>
+-  <script src="app.js?v=20261128a01"></script>
++  <script src="app.js?v=20261203r114g"></script>
+ <div id="agent-menu" class="agent-menu" hidden role="listbox" aria-label="本机 Agent">
+   <div class="agent-menu-head">
+     <span>本机 Agent</span>
+diff --git a/app/web/style.css b/app/web/style.css
+index c54135a..1dbc055 100644
+--- a/app/web/style.css
++++ b/app/web/style.css
+@@ -4384,7 +4384,7 @@ body.screen-pages .tb-right { display: none; }
+ 
+ /* ── AI 剪辑（右侧 Agent 栏内的一条操作带） ── */
+ #ai-edit-bar {
+-  display: flex; align-items: center; gap: 6px;
++  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+   padding: 0 12px 6px; flex-shrink: 0;
+ }
+ #ai-edit-bar input[type="number"] {
+@@ -4400,8 +4400,12 @@ body.screen-pages .tb-right { display: none; }
+   font-size: 12px;
+ }
+ #ai-edit-hint {
+-  flex: 1; min-width: 0; font-size: 11px; color: var(--muted);
+-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
++  /* 时长来源必须看得见（「按素材定 N 秒」），所以让它独占一行，
++     不再和按钮挤在同一行被省略号吃掉；警告较长时允许折到第二行。
++     颜色用 muted-foreground：--muted 是 96.7% 白，铺在白底上等于隐形。 */
++  flex: 1 0 100%; order: 9; min-width: 0;
++  font-size: 11px; color: var(--muted-foreground, #8a8a8a);
++  line-height: 1.4; white-space: normal; word-break: break-word;
+ }
+ #ai-edit-plan {
+   max-height: 180px; overflow-y: auto;
+diff --git a/app/webapp.py b/app/webapp.py
+index 34e464e..335c4ae 100644
+--- a/app/webapp.py
++++ b/app/webapp.py
+@@ -1229,12 +1229,15 @@ class Bridge:
+ 
+     # ------------------------------------------------------------ AI 剪辑决策
+ 
+-    def plan_edit(self, asset_id="", target=180, style="variety",
++    def plan_edit(self, asset_id="", target=0, style="variety",
+                   extra="", use_llm=True):
+         """AI 剪辑：理解结果 → 剪辑方案。只出方案，不动时间线。
+ 
+         和 Agent 手里的 plan_edit 工具走同一个 core.decide.build，
+         界面这一步只是多了进度回显。
++
++        target<=0 表示「不预设时长」：由 decide.auto_target 按素材里真正
++        有分量的内容算。界面上留空就是这个值。
+         """
+         from core import decide
+ 
+@@ -1285,7 +1288,7 @@ class Bridge:
+                     prog("素材理解完成，开始做剪辑决策…")
+ 
+                 r = decide.build(a["path"],
+-                                 target=float(target or 180),
++                                 target=float(target or 0),
+                                  style=str(style or "variety"),
+                                  extra=str(extra or ""),
+                                  use_llm=bool(use_llm),
+@@ -1320,8 +1323,14 @@ class Bridge:
+         threading.Thread(target=job, daemon=True).start()
+         return {"ok": True, "pending": True}
+ 
+-    def apply_ai_plan(self, plan_id="", overwrite=False):
+-        """把方案落到真实时间线。成功后推文档 + 立刻写盘。"""
++    def apply_ai_plan(self, plan_id="", overwrite=False, replace_manual=False):
++        """把方案落到真实时间线。成功后推文档 + 立刻写盘。
++
++        replace_manual=True 表示用户在界面上确认过「用 AI 方案替换当前
++        时间线」：先把 V1 上的手工片段删掉再按 overwrite 应用。删除和
++        应用合并成一步撤销，Ctrl+Z 能回到应用前；应用失败则把手片段
++        原样还回去，不留半条时间线。
++        """
+         from core import decide, decide_apply
+ 
+         def job():
+@@ -1338,7 +1347,29 @@ class Bridge:
+                         {"ok": False, "error": "找不到这个方案，先点生成"},
+                         ensure_ascii=False) + ")")
+                     return
+-                r = decide_apply.apply(self.doc, plan, overwrite=bool(overwrite))
++                pre = None
++                ow = bool(overwrite)
++                if replace_manual:
++                    manual = [c["id"] for c in self.doc.clips_on("V1")
++                              if not c.get("planId")]
++                    if manual:
++                        pre = {"state": self.doc._state(),
++                               "undo": len(self.doc._undo),
++                               "revision": self.doc.revision}
++                        self.doc.remove_clips(manual)
++                    ow = True
++                r = decide_apply.apply(self.doc, plan, overwrite=ow)
++                if pre is not None:
++                    if r.get("ok") and not r.get("alreadyApplied"):
++                        if self.doc._undo:
++                            # 删手工片段 + 落方案 = 一步撤销
++                            self.doc._undo[-1] = pre["state"]
++                    elif not r.get("ok"):
++                        # 落方案失败：手工片段原样还回去
++                        self.doc._restore(pre["state"])
++                        self.doc._undo = self.doc._undo[:pre["undo"]]
++                        self.doc._redo = []
++                        self.doc.revision = pre["revision"]
+                 if r.get("ok") and not r.get("alreadyApplied"):
+                     self._push()
+                     self._autosave_now()
+@@ -3376,6 +3407,7 @@ def main():
+         bridge.export, bridge.frame, bridge.seek,
+         bridge.new_project, bridge.save_project, bridge.open_project,
+         bridge.list_projects,
++        bridge.delete_project,
+         bridge.open_project_path, bridge.export_project, bridge.film_preview,
+         bridge.workspace,
+         bridge.project_thumb, bridge.pick_reference_template, bridge.save_reference_template,
+diff --git a/scripts/round110/regen_real.py b/scripts/round110/regen_real.py
+index 9da764f..d403a6d 100644
+--- a/scripts/round110/regen_real.py
++++ b/scripts/round110/regen_real.py
+@@ -29,7 +29,10 @@ def main():
+ 
+         result = decide.build(
+             rec["source"]["path"],
+-            target=params.get("target") or 180.0,
++            # requestedTarget 才是「用户当初要的」；0 = 当时是自动时长。
++            target=(params.get("requestedTarget")
++                    if params.get("requestedTarget") is not None
++                    else (params.get("target") or 0.0)),
+             style=params.get("style") or "variety",
+             extra=params.get("extra") or "",
+             use_llm=bool(params.get("use_llm", True)),

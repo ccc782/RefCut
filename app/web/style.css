@@ -4384,7 +4384,7 @@ body.screen-pages .tb-right { display: none; }
 
 /* ── AI 剪辑（右侧 Agent 栏内的一条操作带） ── */
 #ai-edit-bar {
-  display: flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   padding: 0 12px 6px; flex-shrink: 0;
 }
 #ai-edit-bar input[type="number"] {
@@ -4400,8 +4400,12 @@ body.screen-pages .tb-right { display: none; }
   font-size: 12px;
 }
 #ai-edit-hint {
-  flex: 1; min-width: 0; font-size: 11px; color: var(--muted);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  /* 时长来源必须看得见（「按素材定 N 秒」），所以让它独占一行，
+     不再和按钮挤在同一行被省略号吃掉；警告较长时允许折到第二行。
+     颜色用 muted-foreground：--muted 是 96.7% 白，铺在白底上等于隐形。 */
+  flex: 1 0 100%; order: 9; min-width: 0;
+  font-size: 11px; color: var(--muted-foreground, #8a8a8a);
+  line-height: 1.4; white-space: normal; word-break: break-word;
 }
 #ai-edit-plan {
   max-height: 180px; overflow-y: auto;

@@ -1,0 +1,9 @@
+ M app/core/decide.py
+ M app/selftest_core.py
+ M app/toolcatalog.py
+ M app/web/app.js
+ M app/web/index.html
+ M app/web/style.css
+ M app/webapp.py
+ M scripts/round110/regen_real.py
+?? docs/verification/round114/

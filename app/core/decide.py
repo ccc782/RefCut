@@ -41,6 +41,25 @@ DECISION_TEMPERATURE = float(os.environ.get("REFCUT_DECIDE_TEMPERATURE", "0"))
 DECISION_TOP_P = float(os.environ.get("REFCUT_DECIDE_TOP_P", "1"))
 ORDER_POLICY = "chronological; variety/punchy: hook-first+ending-last"
 
+# 第114轮：目标时长不再由界面凭空预设（以前 UI 写死 90 秒，没有任何一轮
+# 需求要求过）。留空 = 由素材里真正有分量的内容决定：
+#   · 只取价值分不低于最高分 AUTO_TARGET_REL 的候选；
+#   · 累计时长最多占素材时长的 AUTO_TARGET_SHARE；
+#   · 再夹到 [AUTO_TARGET_MIN, AUTO_TARGET_MAX]。
+# 这是「按素材定」而不是「按 90 秒凑」，用户显式填了数字就完全按用户的。
+#
+# 上限取 5 分钟：长素材按比例涨会涨出十几分钟的「合集」，那不是切片。
+# 这个数只当封顶用（第106/107轮真实跑 v60 时用的就是 300 秒），不是默认值；
+# 内容不够就按内容走，不补。要更长直接在界面填秒数。
+# 0.60：0.70 时 4 分钟素材只取到 88 秒目标，而真正够格的内容有 122 秒，
+# 目标定得比内容少，成片必然超硬上限；0.60 让目标落在内容实际长度上。
+AUTO_TARGET_REL = 0.60
+AUTO_TARGET_SHARE = 0.50
+AUTO_TARGET_MIN = 45.0
+# 单片上限。这是产品约束（一个切片不是合集），不是默认值；想更长就在界面
+# 里直接填秒数。可用 REFCUT_AUTO_TARGET_MAX 改，改完界面上会写清楚。
+AUTO_TARGET_MAX = float(os.environ.get("REFCUT_AUTO_TARGET_MAX", "300"))
+
 # 第106轮：决策输入快照 + 生成缓存。
 # 云端模型不保证两次请求得到同一答案；能固定的是“同一输入 → 同一候选、
 # 同一提示词、同一条模型响应”。所以把生成结果按输入指纹缓存：默认复用，
@@ -1484,6 +1503,51 @@ def _value_score(u):
     if CF.ops_only(u):
         v -= 0.30
     return round(v, 3)
+
+
+def auto_target(kept, duration):
+    """不预设时长时，按素材里真正有分量的内容算出目标秒数。
+
+    只算「够格的内容」：价值分不低于最高分 AUTO_TARGET_REL 的候选，按
+    价值从高到低累计，最多占素材时长的 AUTO_TARGET_SHARE，再夹到
+    [AUTO_TARGET_MIN, AUTO_TARGET_MAX]。运营互动（ops_only）不计入。
+
+    下限只用于「别剪得太碎」，绝不允许把目标抬到比够格内容还多——
+    那等于又凭空多要时长，成片必然交不出来。所以下限本身也要被
+    够格内容的总量夹住。
+
+    返回值带来源说明，写进方案的 budgetReport，用户能看到「这个时长是
+    怎么来的」，而不是被一个来路不明的 90 秒牵着走。
+    """
+    pool = [u for u in (kept or []) if not CF.ops_only(u)]
+    if not pool:
+        return {"target": 0.0, "source": "no_content",
+                "poolSeconds": 0.0, "usedUnits": 0}
+    ranked = sorted(pool, key=lambda u: (-_value_score(u),
+                                         round(float(u["start"]), 3),
+                                         u["unitId"]))
+    best = _value_score(ranked[0])
+    bar = best * AUTO_TARGET_REL
+    cap = max(AUTO_TARGET_MIN,
+              min(AUTO_TARGET_MAX, float(duration or 0) * AUTO_TARGET_SHARE))
+    # 够格内容的总量：下限不能超过它，否则目标就是凭空要的
+    qualifying = sum(_dur(u) for u in ranked if _value_score(u) >= bar)
+    floor = min(AUTO_TARGET_MIN, qualifying)
+    acc, used = 0.0, 0
+    for u in ranked:
+        if _value_score(u) < bar:
+            break
+        acc += _dur(u)
+        used += 1
+        if acc >= cap:
+            break
+    target = min(cap, max(floor, acc))
+    return {"target": round(target, 3), "source": "content",
+            "bestValue": round(best, 3), "valueBar": round(bar, 3),
+            "capSeconds": round(cap, 3), "rankedSeconds": round(acc, 3),
+            "qualifyingSeconds": round(qualifying, 3),
+            "floorSeconds": round(floor, 3),
+            "usedUnits": used, "poolSeconds": round(sum(_dur(x) for x in pool), 3)}
 
 
 def _apply_trim(unit, trim, utterances, ev=None):
@@ -3370,11 +3434,13 @@ def _final_validate(segments, chosen, cut_ids, kept, hook_id, ending_id,
             "hardLimit": round(hard, 3), "total": round(total, 3)}
 
 
-def build(source, transcript=None, target=180.0, style="variety", extra="",
+def build(source, transcript=None, target=0.0, style="variety", extra="",
           use_llm=True, on_event=None, record=True, replay=None,
           reuse=True, refresh=False):
     """读 understanding → 产出 edit_decision。失败返回 {ok:False,error}。
 
+    target: 目标成片秒数。<=0 或留空 = 不预设，按素材里真正有分量的内容
+            自动定（见 auto_target）。显式填了数字就完全按用户的。
     replay: 决策记录里的 llm.calls（{key: call}）。给了就按记录里的原始响应
             重算，不再请求模型——用来证明“同样的模型响应 → 同样的方案”。
     record: 是否落一份 <planId>.decision.json（模型原始输出、候选顺序、
@@ -3382,7 +3448,9 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     """
     t_begin = time.time()
     ev = on_event or (lambda m: None)
-    target = max(10.0, min(3600.0, _num(target, 180.0)))
+    # target<=0 表示「不预设」：等候选算完，由 auto_target() 按素材定。
+    auto_t = bool(_num(target, 0) <= 0)
+    target = (0.0 if auto_t else max(10.0, min(3600.0, _num(target, 180.0))))
     style = str(style or "variety").strip().lower()
     if style not in ("variety", "talk", "punchy", "calm"):
         style = "variety"
@@ -3430,6 +3498,19 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         return {"ok": False, "error": "事件价值都过低，无法形成方案"}
     take_groups_found = TG.build(kept)
     _annotate_tiers(kept)
+
+    # 不预设时长：按素材里够格的内容算目标秒数（可追溯，写进 budgetReport）
+    auto_target_info = {}
+    if auto_t:
+        auto_target_info = auto_target(kept, duration)
+        target = float(auto_target_info["target"] or 0.0)
+        if target <= 0:
+            return {"ok": False, "error": "素材里没有可用的内容事件"}
+        ev("未指定时长：按素材内容定 %.0f 秒（价值分 ≥ %.2f 的 %d 段，"
+           "上限素材的 %d%%）"
+           % (target, auto_target_info.get("valueBar") or 0,
+              auto_target_info.get("usedUnits") or 0,
+              int(AUTO_TARGET_SHARE * 100)))
 
     store = U.store_dir(m)
     understanding_path = store / "understanding.json"
@@ -3815,6 +3896,8 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
                     if x["unitId"] in (hook_id, ending_id))
     budget_report = {
         "target": round(target, 3),
+        "targetSource": ("content" if auto_t else "user"),
+        "autoTarget": (auto_target_info if auto_t else {}),
         "hardLimit": round(max(target * 1.08, target + 4), 3),
         "predicted": pre_fit_seconds,
         "beforeCleanup": before_cleanup_seconds,
@@ -4047,6 +4130,8 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         "sourceName": m.get("name") or "",
         "sourceDuration": round(duration, 3),
         "targetDuration": round(target, 3),
+        "targetSource": ("content" if auto_t else "user"),
+        "autoTarget": (auto_target_info if auto_t else {}),
         "style": style,
         "engine": ("rules+llm" if per else "rules"),
         "createdAt": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -4057,6 +4142,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
             "segments": len(segments),
             "duration": total,
             "target": round(target, 3),
+            "targetSource": ("content" if auto_t else "user"),
             "eventCount": len(u.get("events") or []),
             "candidateCount": len(kept),
             "unitsTotal": len(units),
@@ -4169,7 +4255,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
             auto_filled=auto_filled, llm_calls=llm_calls, llm_used=llm_used,
             target=target, style=style, extra=extra, use_llm=use_llm,
             elapsed=round(time.time() - t_begin, 2), fingerprint=fp,
-            out_dir=out_dir, snapshot=snapshot)
+            out_dir=out_dir, snapshot=snapshot, target_auto=auto_t)
         rec_path.write_text(json.dumps(rec, ensure_ascii=False, indent=1),
                             encoding="utf-8")
     ev("方案完成：%d 段 / %.0f 秒 / %s" % (len(segments), total, plan_id))
@@ -4197,7 +4283,7 @@ def _sha256_file(path):
 def _decision_record(plan, material, resolved, understanding, kept, chosen,
                      dropped, auto_filled, llm_calls, llm_used, target, style,
                      extra, use_llm, elapsed, fingerprint, out_dir,
-                     snapshot=None):
+                     snapshot=None, target_auto=False):
     """完整决策记录：输入指纹 + 候选顺序 + 原始响应 + 取舍理由 + 时间线。"""
     src = Path(resolved)
     try:
@@ -4260,7 +4346,13 @@ def _decision_record(plan, material, resolved, understanding, kept, chosen,
         },
         "understanding": umeta,
         "params": {
-            "target": round(float(target), 3), "style": style,
+            # requestedTarget 保留用户原话（0 = 没指定）；target 是本次真正
+            # 用上的秒数（auto 时是 auto_target 算出来的）。重放必须按
+            # requestedTarget 走，否则自动方案一重放就变成固定秒数。
+            "target": round(float(target), 3),
+            "requestedTarget": (0.0 if target_auto else round(float(target), 3)),
+            "targetSource": ("content" if target_auto else "user"),
+            "style": style,
             "extra": str(extra or ""), "use_llm": bool(use_llm),
             "model": MODEL, "seed": DECISION_SEED,
             "temperature": DECISION_TEMPERATURE, "top_p": DECISION_TOP_P,
@@ -4431,8 +4523,14 @@ def replay(record_path, on_event=None):
         return {"ok": False, "error": "不是决策记录：%s" % rec.get("schema")}
     params = rec.get("params") or {}
     calls = (rec.get("llm") or {}).get("calls") or {}
+    # 重放要按「用户当初要的」走：requestedTarget=0 表示当时是自动时长，
+    # 不能被 or 180 吃掉，否则自动方案一重放就变成 180 秒。
+    # 老记录没有 requestedTarget 字段，退回 target（那时都是用户显式填的）。
+    rec_target = params.get("requestedTarget")
+    if rec_target is None:
+        rec_target = params.get("target")
     r = build(rec["source"]["path"],
-              target=params.get("target") or 180,
+              target=(0.0 if rec_target is None else rec_target),
               style=params.get("style") or "variety",
               extra=params.get("extra") or "",
               use_llm=bool(params.get("use_llm", True)),

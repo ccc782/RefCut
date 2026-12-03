@@ -1,0 +1,21 @@
+PASS  codex argv 顺序
+PASS  codex cwd 落到项目根
+PASS  codex stdin=DEVNULL
+PASS  codex shell=False
+PASS  codex 成功返回
+PASS  显式 cwd 优先
+PASS  claude argv 不变
+PASS  claude stdin=DEVNULL
+PASS  claude shell=True(.cmd)
+PASS  非零退出判失败
+PASS  保留 stderr 最后 800 字符
+PASS  上层 out[-120:] 仍含原始错误
+PASS  probe codex 带 --skip-git-repo-check
+PASS  probe codex 带 -C
+FAIL  probe codex 超时<=20  :: 25
+PASS  probe stdin=DEVNULL
+PASS  真实子进程非零退出判失败
+PASS  真实 stderr 尾部在返回文本里
+PASS  真实错误通过 out[-120:] 仍可见
+
+1 failed

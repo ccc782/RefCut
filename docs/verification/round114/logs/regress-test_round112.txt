@@ -1,0 +1,35 @@
+PASS 功能: 纯感谢礼物判 gift_thanks  | {'schema': 'refcut.content-function/1', 'function': 'gift_thanks', 'opsRatio': 1.0, 'giftSeen': True, 'followSeen': False, 'evidence': [{'i': 0, 'start': 0.0, 'end': 10.0, 'kind': 'ops', 'hits': ['thanks_x3', 'gift:送的', 
+PASS 功能: 运营占比 >=0.9  | 1.0
+PASS 功能: 纯运营被判 ops_only
+PASS 功能: 正常冲突不误判  | {'schema': 'refcut.content-function/1', 'function': '', 'opsRatio': 0.0, 'giftSeen': False, 'followSeen': False, 'evidence': [{'i': 0, 'start': 0.0, 'end': 10.0, 'kind': 'content', 'hits': [], 'text': '你这话说得完全不对'}, {'i':
+PASS 混合: 感谢+正事判 mixed  | {'schema': 'refcut.content-function/1', 'function': 'mixed', 'opsRatio': 0.348, 'giftSeen': True, 'followSeen': False, 'evidence': [{'i': 0, 'start': 0.0, 'end': 10.0, 'kind': 'ops', 'hits': ['gift:送的', 'gift:礼物', 'addr:
+PASS 混合: 给出可保留的内容子区间  | [10.0, 20.0]
+PASS 混合: 不按纯运营删除
+PASS 混合: 单句夹感谢+反驳判 mixed  | {'schema': 'refcut.content-function/1', 'function': 'mixed', 'opsRatio': 0.5, 'giftSeen': True, 'followSeen': False, 'evidence': [{'i': 0, 'start': 0.0, 'end': 10.0, 'kind': 'mixed', 'hits': ['gift:送的', 'gift:礼物', 'addr:
+PASS 混合: 单句不会整段当运营删
+PASS 主线: 礼物引发冲突不算纯运营  | ['thread:礼物引发的冲突', 'arcRole:冲突']
+PASS 高价值: 运营互动 humor 0.92 不算高价值笑点
+PASS 高价值: 不把感谢礼物恢复进成片
+PASS 高价值: 不进入预算保护
+PASS 补足: 不拿感谢礼物凑时长  | {'n1'}
+PASS 补足: 正常内容仍可补  | {'n1'}
+PASS 守卫: 模型保留的感谢礼物被拦下
+PASS 守卫: 生成 broadcast_ops 删除记录  | [{'id': 'u8', 'eventId': 'e8', 'start': 0.0, 'end': 20.0, 'kind': 'broadcast_ops', 'replaceWith': '', 'reason': '直播运营互动（gift_thanks，运营占比 100%）没有推进主线的证据；模型给出的保留理由：测试用保留理由', 'contentFunction': 'gift_thanks', 'opsRatio': 1.
+PASS 守卫: 审计记录模型理由  | [{'unitId': 'u8', 'eventId': 'e8', 'function': 'gift_thanks', 'opsRatio': 1.0, 'modelFunction': 'humor', 'modelReason': '测试用保留理由', 'seconds': 20.0, 'decision': 'cut_broadcast_ops', 'reason': '直播运营互动（gift_thanks，运营占比 100%
+PASS 守卫: 有主线证据的礼物互动保留
+PASS 守卫: 保留时不写删除记录
+PASS 预算: 运营互动价值分更低  | (0.43, 0.73)
+PASS 裁切: 贴到句界  | {'start': 5.0, 'end': 15.0, 'trimmedFrom': [0.0, 20.0], 'trimRequested': [5.2, 14.8]}
+PASS 裁切: 不足 1.5s 拒绝
+PASS 契约: broadcast_ops 是合法删除类型
+PASS 契约: keep 保留 function  | {'id': 'u12', 'role': '收尾', 'reason': 'x', 'function': 'gift_thanks', 'trim': [1, 5]}
+PASS 契约: keep 保留 trim  | {'id': 'u12', 'role': '收尾', 'reason': 'x', 'function': 'gift_thanks', 'trim': [1, 5]}
+PASS 真实: 飘柔 e2 判 gift_thanks  | {'schema': 'refcut.content-function/1', 'function': 'gift_thanks', 'opsRatio': 0.956, 'giftSeen': True, 'followSeen': False, 'evidence': [{'i': 7, 'start': 29.6, 'end': 30.6, 'kind': 'content', 'hits': [], 'text': '嘿嘿嘿嘿嘿
+PASS 真实: 飘柔 e2 运营占比 >=0.9  | 0.956
+PASS 真实: 飘柔 e2 无主线证据
+PASS 真实: 第110轮保留的感谢段被拦下
+PASS 真实: 删除记录带原模型理由  | [{'id': 'u12e6e50e26', 'eventId': 'e2', 'start': 29.6, 'end': 52.44, 'kind': 'broadcast_ops', 'replaceWith': '', 'reason': '直播运营互动（gift_thanks，运营占比 96%）没有推进主线的证据；模型给出的保留理由：互动环节：感谢礼物并调侃人气，平衡直播氛围', 'contentFunction': 'gift
+PASS 回归: 4分钟 无运营误判（7 候选）
+PASS 回归: 60分钟 无运营误判（153 候选）
+
+33/33 PASS, 0 SKIP

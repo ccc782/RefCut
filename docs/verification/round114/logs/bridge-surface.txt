@@ -1,0 +1,6 @@
+# 第114轮 Bridge 暴露面 vs 前端实际调用
+exposed 98 | used-by-ui 84
+NOT-USED: ['apply_edit','ask_agent','asr_models','backups','compose_at','compose_plan',
+ 'film_preview','frame','frame_at','pick_source','render_preview','seek',
+ 'timeline_changed','workspace']
+# 说明：这 14 个是 Agent/MCP 侧或旧接口，界面不再直接调用，但保留兼容

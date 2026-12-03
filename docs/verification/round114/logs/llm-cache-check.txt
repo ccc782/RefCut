@@ -1,0 +1,5 @@
+engine rules+llm
+llmUsed True cacheHit True fillCalls 0 modelOmitted 0
+decision {'llmUsed': None, 'cacheHit': True, 'cacheSaved': '', 'fillCalls': None, 'modelOmitted': None}
+record llm.used True | calls ['single']
+  call single | model ag/agnes-3.0-flash | replayed True | err  | secs 7.96

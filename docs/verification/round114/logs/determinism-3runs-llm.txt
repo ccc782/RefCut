@@ -1,0 +1,7 @@
+# 第114轮 3 次重复决策（真实模型走缓存，非规则模式）
+# 素材：D:\BaiduNetdiskDownload\1.飘柔直接宣告倒闭？.mp4
+1 target 110.225 dur 69.0 segs 4 plan p_51a71ab4e5b0
+2 target 110.225 dur 69.0 segs 4 plan p_51a71ab4e5b0
+3 target 110.225 dur 69.0 segs 4 plan p_51a71ab4e5b0
+LLM 3 次完全一致: True
+ids: (('e4', 61.96, 78.04), ('e1', 0.0, 30.6), ('e3', 52.44, 61.96), ('e7', 86.4, 99.2))

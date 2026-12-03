@@ -1229,12 +1229,15 @@ class Bridge:
 
     # ------------------------------------------------------------ AI 剪辑决策
 
-    def plan_edit(self, asset_id="", target=180, style="variety",
+    def plan_edit(self, asset_id="", target=0, style="variety",
                   extra="", use_llm=True):
         """AI 剪辑：理解结果 → 剪辑方案。只出方案，不动时间线。
 
         和 Agent 手里的 plan_edit 工具走同一个 core.decide.build，
         界面这一步只是多了进度回显。
+
+        target<=0 表示「不预设时长」：由 decide.auto_target 按素材里真正
+        有分量的内容算。界面上留空就是这个值。
         """
         from core import decide
 
@@ -1285,7 +1288,7 @@ class Bridge:
                     prog("素材理解完成，开始做剪辑决策…")
 
                 r = decide.build(a["path"],
-                                 target=float(target or 180),
+                                 target=float(target or 0),
                                  style=str(style or "variety"),
                                  extra=str(extra or ""),
                                  use_llm=bool(use_llm),
@@ -1320,8 +1323,14 @@ class Bridge:
         threading.Thread(target=job, daemon=True).start()
         return {"ok": True, "pending": True}
 
-    def apply_ai_plan(self, plan_id="", overwrite=False):
-        """把方案落到真实时间线。成功后推文档 + 立刻写盘。"""
+    def apply_ai_plan(self, plan_id="", overwrite=False, replace_manual=False):
+        """把方案落到真实时间线。成功后推文档 + 立刻写盘。
+
+        replace_manual=True 表示用户在界面上确认过「用 AI 方案替换当前
+        时间线」：先把 V1 上的手工片段删掉再按 overwrite 应用。删除和
+        应用合并成一步撤销，Ctrl+Z 能回到应用前；应用失败则把手片段
+        原样还回去，不留半条时间线。
+        """
         from core import decide, decide_apply
 
         def job():
@@ -1338,7 +1347,29 @@ class Bridge:
                         {"ok": False, "error": "找不到这个方案，先点生成"},
                         ensure_ascii=False) + ")")
                     return
-                r = decide_apply.apply(self.doc, plan, overwrite=bool(overwrite))
+                pre = None
+                ow = bool(overwrite)
+                if replace_manual:
+                    manual = [c["id"] for c in self.doc.clips_on("V1")
+                              if not c.get("planId")]
+                    if manual:
+                        pre = {"state": self.doc._state(),
+                               "undo": len(self.doc._undo),
+                               "revision": self.doc.revision}
+                        self.doc.remove_clips(manual)
+                    ow = True
+                r = decide_apply.apply(self.doc, plan, overwrite=ow)
+                if pre is not None:
+                    if r.get("ok") and not r.get("alreadyApplied"):
+                        if self.doc._undo:
+                            # 删手工片段 + 落方案 = 一步撤销
+                            self.doc._undo[-1] = pre["state"]
+                    elif not r.get("ok"):
+                        # 落方案失败：手工片段原样还回去
+                        self.doc._restore(pre["state"])
+                        self.doc._undo = self.doc._undo[:pre["undo"]]
+                        self.doc._redo = []
+                        self.doc.revision = pre["revision"]
                 if r.get("ok") and not r.get("alreadyApplied"):
                     self._push()
                     self._autosave_now()
@@ -3376,6 +3407,7 @@ def main():
         bridge.export, bridge.frame, bridge.seek,
         bridge.new_project, bridge.save_project, bridge.open_project,
         bridge.list_projects,
+        bridge.delete_project,
         bridge.open_project_path, bridge.export_project, bridge.film_preview,
         bridge.workspace,
         bridge.project_thumb, bridge.pick_reference_template, bridge.save_reference_template,

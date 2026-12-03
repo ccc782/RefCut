@@ -164,8 +164,169 @@ def main():
         check("无阻塞问题", not issues or all("空" in str(i) for i in issues),
               str(issues))
 
+        print("\n[12] AI 方案落轨（替换手工 + 一步撤销）")
+        try:
+            import types
+            import webapp as _webapp
+            from core import decide as _decide, decide_apply as _da
+
+            src = str(Path(tempfile.gettempdir()) / "refcut-selftest-src.mp4")
+
+            def _fresh_doc():
+                doc = Doc()
+                doc.add_asset({"id": "a1", "path": src, "duration": 60.0,
+                               "width": 1920, "height": 1080, "fps": 25})
+                doc.add_clips([{"assetId": "a1", "srcStart": 0.0,
+                                "srcEnd": 10.0, "start": 0.0}], track="V1")
+                return doc
+
+            plan = {
+                "schema": _da.SCHEMA, "planId": "p_selftest", "sourceId": "a1",
+                "sourcePath": src, "sourceDuration": 60.0,
+                "segments": [
+                    {"segmentId": "s1", "eventId": "e1", "role": "开场",
+                     "sourceStart": 2.0, "sourceEnd": 8.0,
+                     "timelineStart": 0.0, "timelineEnd": 6.0},
+                    {"segmentId": "s2", "eventId": "e2", "role": "收尾",
+                     "sourceStart": 20.0, "sourceEnd": 25.0,
+                     "timelineStart": 6.0, "timelineEnd": 11.0},
+                ],
+            }
+
+            def _run_apply(doc, the_plan):
+                calls = []
+                fake = types.SimpleNamespace(
+                    doc=doc,
+                    _js=lambda s: calls.append(s),
+                    _push=lambda: None,
+                    _autosave_now=lambda: None,
+                    _err=lambda *a: calls.append("ERR" + str(a)),
+                )
+                orig = _decide.load
+                _decide.load = lambda pid, path="": (
+                    the_plan if str(pid) == str(the_plan.get("planId")) else None)
+                try:
+                    out = _webapp.Bridge.apply_ai_plan(
+                        fake, the_plan["planId"], overwrite=False,
+                        replace_manual=True)
+                    deadline = time.time() + 5
+                    while not calls and time.time() < deadline:
+                        time.sleep(0.02)
+                finally:
+                    _decide.load = orig
+                return out, calls
+
+            ad = _fresh_doc()
+            check("V1 有手工片段时拒绝覆盖",
+                  _da.apply(ad, plan, overwrite=False).get("ok") is False)
+            out, calls = _run_apply(ad, plan)
+            v1 = ad.clips_on("V1")
+            check("替换后 V1 为方案片段",
+                  out.get("pending") and len(v1) == 2, f"{len(v1)} 段")
+            check("手工片段已移除",
+                  all(c.get("planId") == "p_selftest" for c in v1))
+            check("方案回调返回 ok",
+                  bool(calls) and '"ok": true' in calls[0],
+                  calls[0][:80] if calls else "无回调")
+            ad.undo()
+            v1b = ad.clips_on("V1")
+            check("一步撤销回到手工片段",
+                  len(v1b) == 1 and not v1b[0].get("planId"), f"{len(v1b)} 段")
+
+            bad = dict(plan, planId="p_selftest_bad",
+                       segments=[{"segmentId": "s1", "eventId": "e1",
+                                  "sourceStart": 9.0, "sourceEnd": 3.0,
+                                  "timelineStart": 0.0, "timelineEnd": 6.0}])
+            bd = _fresh_doc()
+            out2, calls2 = _run_apply(bd, bad)
+            bv1 = bd.clips_on("V1")
+            check("方案非法时不动时间线",
+                  '"ok": false' in (calls2[0] if calls2 else "")
+                  and len(bv1) == 1 and not bv1[0].get("planId"),
+                  (calls2[0][:80] if calls2 else "无回调"))
+
+            # 第114轮实测缺陷：对已有方案的时间线再点「应用」（覆盖），
+            # Ctrl+Z 会回到一条被清空的 V1——因为旧片段在快照之前就被删了。
+            # 这里锁住两件事：撤销回到上一版方案；拒绝覆盖时旧方案不丢。
+            def _seg(i, a, b, t0):
+                return {"segmentId": f"s{i}", "eventId": f"e{i}", "role": "r",
+                        "sourceStart": float(a), "sourceEnd": float(b),
+                        "timelineStart": float(t0), "timelineEnd": float(t0 + b - a)}
+
+            def _mk_plan(pid, segs):
+                return dict(plan, planId=pid, segments=segs)
+
+            od = _fresh_doc()
+            od.remove_clips([c["id"] for c in od.clips_on("V1")])
+            r1 = _da.apply(od, _mk_plan("p_ovr1", [_seg(1, 0, 10, 0),
+                                                    _seg(2, 20, 30, 10)]),
+                           overwrite=True)
+            r2 = _da.apply(od, _mk_plan("p_ovr2", [_seg(3, 50, 60, 0)]),
+                           overwrite=True)
+            od.undo()
+            back = od.clips_on("V1")
+            check("覆盖后撤销回到上一版方案",
+                  r1.get("ok") and r2.get("ok") and len(back) == 2
+                  and all(c.get("planId") == "p_ovr1" for c in back),
+                  f"{len(back)} 段 / {sorted({str(c.get('planId')) for c in back})}")
+
+            od.add_clips([{"assetId": "a1", "srcStart": 100.0,
+                           "srcEnd": 110.0, "start": 20.0}], track="V1")
+            n_before = len(od.clips_on("V1"))
+            r3 = _da.apply(od, _mk_plan("p_ovr3", [_seg(4, 60, 70, 0)]),
+                           overwrite=True)
+            n_after = len(od.clips_on("V1"))
+            kept = sorted({str(c.get("planId")) for c in od.clips_on("V1")})
+            check("拒绝覆盖时旧方案原样保留",
+                  r3.get("ok") is False and n_after == n_before
+                  and "p_ovr1" in kept,
+                  f"{n_before}→{n_after} / {kept}")
+        except Exception as exc:
+            check("AI 方案落轨", False, f"{type(exc).__name__}: {exc}"[:120])
+
+        # 第114轮：界面上原来写死 90 秒，用户从没要求过。留空 = 不预设，
+        # 由素材里真正有分量的内容算。这里锁住「0 不被悄悄换成 180/90」。
+        print("\n[13] 时长不预设")
+        try:
+            from core import decide as _decide
+            from core import content_function as _cf
+
+            def _u(uid, start, dur, imp, ops=False):
+                u = {"unitId": uid, "eventId": uid, "start": start,
+                     "end": start + dur, "importance": imp, "type": "对话",
+                     "quotes": ["x"]}
+                if ops:
+                    u["ops"] = {"function": "gift_thanks", "opsRatio": 0.9}
+                return u
+
+            pool = [_u("a", 0, 40, 0.90), _u("b", 40, 30, 0.80),
+                    _u("c", 70, 20, 0.20),
+                    _u("g", 90, 60, 0.95, ops=True)]
+            info = _decide.auto_target(pool, 120)
+            check("自动时长有值", info.get("target", 0) > 0, str(info))
+            check("来源标成 content", info.get("source") == "content")
+            check("运营互动不计入", info.get("usedUnits") == 2, str(info))
+            check("时长夹在素材一半以内",
+                  info["target"] <= 120 * _decide.AUTO_TARGET_SHARE + 0.01,
+                  str(info))
+            big = _decide.auto_target([_u("h", 0, 5000, 0.9)], 5000)
+            check("超长素材有上限",
+                  big["target"] <= _decide.AUTO_TARGET_MAX + 0.01, str(big))
+            none = _decide.auto_target(
+                [_u("z", 0, 60, 0.9, ops=True)], 300)
+            check("全是运营互动时不硬凑", none.get("target") == 0.0, str(none))
+            check("0 不会被缓存键换成 180",
+                  _decide._cache_params(0, "variety", "")["target"] == 0.0)
+            # 下限不能超过「够格内容」总量：否则目标又是凭空多要的
+            thin = [_u("t1", 0, 12, 0.90), _u("t2", 12, 8, 0.20)]
+            ti = _decide.auto_target(thin, 600)
+            check("下限不越过够格内容",
+                  ti["target"] <= ti["qualifyingSeconds"] + 0.01, str(ti))
+        except Exception as exc:
+            check("时长不预设", False, f"{type(exc).__name__}: {exc}"[:120])
+
         if args.render:
-            print("\n[12] 真实渲染")
+            print("\n[14] 真实渲染")
             out = Path(tempfile.mkdtemp()) / "selftest.mp4"
             small = {"width": 640, "height": 360}
             try:

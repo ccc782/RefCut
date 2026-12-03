@@ -1,0 +1,9 @@
+# 第114轮 90 秒 vs 按素材定：同一份理解快照、同一个模型缓存
+# 命令：python r114_before_after.py（decide.build(reuse=True)）
+# 素材：clip_talk_4min.mp4（245.7s）/ 1.飘柔直接宣告倒闭？.mp4（220.4s）
+== clip_talk_4min.mp4 dur 245.7
+   requested 90  -> target 90.0     src user    segs 4  dur 81.539  warn ['超预算丢弃 3 段']
+   requested 0   -> target 120.819  src content segs 5  dur 127.699 warn ['超预算丢弃 1 段']
+== 1.飘柔直接宣告倒闭？.mp4 dur 220.4
+   requested 90  -> target 90.0     src user    segs 5  dur 81.36   warn ['超预算丢弃 1 段']
+   requested 0   -> target 110.225  src content segs 4  dur 69.0    warn ['低于目标：成片 69 秒，目标 110 秒（候选池 183 秒，取舍后只留 69 秒）']

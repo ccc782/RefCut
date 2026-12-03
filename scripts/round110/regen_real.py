@@ -29,7 +29,10 @@ def main():
 
         result = decide.build(
             rec["source"]["path"],
-            target=params.get("target") or 180.0,
+            # requestedTarget 才是「用户当初要的」；0 = 当时是自动时长。
+            target=(params.get("requestedTarget")
+                    if params.get("requestedTarget") is not None
+                    else (params.get("target") or 0.0)),
             style=params.get("style") or "variety",
             extra=params.get("extra") or "",
             use_llm=bool(params.get("use_llm", True)),

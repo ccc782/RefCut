@@ -1,0 +1,7 @@
+apply1 True 2 V1 2 undo 1
+apply2 True 3 V1 3 undo 2 ids ['p_two', 'p_two', 'p_two']
+undo -> 2 clips, planIds ['p_one']
+PASS 撤销回到上一版 AI 方案
+ok False | err V1 还有 1 个手工片段，拒绝自动覆盖。请新建工程或先清空 V1。
+V1 before 3 after 3 | planIds ['None', 'p_one']
+PASS 拒绝覆盖时旧方案原样保留

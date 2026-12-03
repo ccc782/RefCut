@@ -1,0 +1,5 @@
+build ok True
+record params: {"target": 110.225, "requestedTarget": 0.0, "targetSource": "content"}
+replay ok True | planSame True | newPlanId p_860691fe8035 | recPlanId p_860691fe8035
+replay targetDuration 110.225 targetSource content
+record path: C:\Users\xinwang\AppData\Local\RefCut\understanding\8044e44e50e0\plans\p_860691fe8035.decision.json

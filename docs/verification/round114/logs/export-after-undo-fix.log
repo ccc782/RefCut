@@ -1,0 +1,6 @@
+plan p_51a71ab4e5b0 target 110.225 content dur 69.0 segs 4
+apply {'ok': True, 'applied': 4, 'punchIns': 1, 'captions': 4, 'subtitles': 26}
+re-apply(same plan, overwrite) True 4
+undo -> V1 4 planIds ['p_51a71ab4e5b0']
+render C:\RefCutTest\refcut114\round114-auto-target-fix.mp4 89139189 27.2s
+doc duration 69.0

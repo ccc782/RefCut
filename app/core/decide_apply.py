@@ -261,20 +261,28 @@ def apply(doc, plan, overwrite=False, on_event=None):
     if v1 and not overwrite:
         return _err("时间线 V1 已有内容。先清空，或传 overwrite=true 替换 AI 方案。",
                     existing=len(v1))
+    # 覆盖前先确认 V1 上没有手工片段。这一步必须在删旧方案之前判断：
+    # 删完再查就查不出「拒绝覆盖」的原因了，还会把旧方案白删掉。
     if overwrite:
-        old = [c["id"] for c in doc.clips if c.get("planId")]
-        if old:
-            ev("移除上一版 AI 片段 %d 个" % len(old))
-            doc.remove_clips(old)
-        left = doc.clips_on("V1")
-        if left:
+        manual = [c["id"] for c in v1 if not c.get("planId")]
+        if manual:
             return _err("V1 还有 %d 个手工片段，拒绝自动覆盖。请新建工程或先清空 V1。"
-                        % len(left), existing=len(left))
+                        % len(manual), existing=len(manual))
 
+    # 第114轮修复：快照必须在删旧片段之前采。
+    # 以前 overwrite=True 先 remove_clips(old) 再 _state()，撤销栈里存的是
+    # 「旧方案已经删掉」的状态——用户点应用→Ctrl+Z，回到的是一条空 V1，
+    # 字幕还留着（字幕没有 planId），看起来就像「撤销把方案剪没了」。
+    # 现在的顺序：先快照 → 再删旧片段 → 落新方案；任何一步失败都整体回滚。
     before = doc._state()
     n_undo = len(doc._undo)
     rev = doc.revision
     try:
+        if overwrite:
+            old = [c["id"] for c in doc.clips if c.get("planId")]
+            if old:
+                ev("移除上一版 AI 片段 %d 个" % len(old))
+                doc.remove_clips(old)
         # 花字固定走独立文字轨；T1 留给逐句字幕，避免两条文字在同一轨上
         # 互相顶位置（第 113 轮错配的另一半原因就是这里混用）。
         huazi_track = None

@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RefCut</title>
-<link rel="stylesheet" href="style.css?v=20261127a05">
+<link rel="stylesheet" href="style.css?v=20261203r114g">
 </head>
 <body>
 
@@ -710,8 +710,10 @@
            就在右侧 Agent 这一栏里，不另开面板。 -->
       <div id="ai-edit-bar">
         <button class="btn ghost sm" id="btn-ai-plan" title="按素材理解结果生成剪辑方案">AI 剪辑</button>
-        <input id="ai-edit-target" type="number" min="15" max="1800" step="5" value="90"
-               title="目标成片秒数">
+        <!-- 留空 = 不预设时长，由素材里真正有分量的内容自动定。
+             以前这里写死 90，是第 100 轮凭空加的默认值，用户从没要求过。 -->
+        <input id="ai-edit-target" type="number" min="0" max="1800" step="5" value=""
+               placeholder="自动" title="目标成片秒数；留空=按素材自动定">
         <select id="ai-edit-style" title="成片风格">
           <option value="variety">综艺</option>
           <option value="talk">口播</option>
@@ -811,7 +813,7 @@
 
 <script src="agent-icons.js?v=20261127a05"></script>
   <script src="cursorfx.js?v=20261128a01"></script>
-  <script src="app.js?v=20261128a01"></script>
+  <script src="app.js?v=20261203r114g"></script>
 <div id="agent-menu" class="agent-menu" hidden role="listbox" aria-label="本机 Agent">
   <div class="agent-menu-head">
     <span>本机 Agent</span>
