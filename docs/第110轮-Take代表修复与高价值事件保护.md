@@ -253,6 +253,7 @@ duplicate_removed => valid_representative_in_final_selection
 ## 十、Git
 
 - 分支：`master`
-- 本轮代码与证据提交：待回填
-- 推送：待回填
-- 工作区：提交后回填
+- 本轮代码与证据提交：`bd6c382`（feat(round110): 修复take代表丢失并保护高价值事件）
+- 推送：`origin/master`，`62f0898..bd6c382`
+- 本报告 SHA 回填提交：见 `git log --oneline -1`
+- 工作区：提交前仅包含本轮代码、round110 证据与测试生成文件；未覆盖用户其他未提交改动
