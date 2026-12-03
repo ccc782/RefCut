@@ -1,0 +1,97 @@
+{
+ "schema": "refcut.round110-tests/1",
+ "date": "2026-12-03",
+ "total": 473,
+ "passed": 473,
+ "failed": 0,
+ "suites": [
+  {
+   "round": "round100",
+   "script": "scripts/round100/test_round100.py",
+   "total": 43,
+   "passed": 43,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round101",
+   "script": "scripts/round101/test_round101.py",
+   "total": 37,
+   "passed": 37,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round102",
+   "script": "scripts/round102/test_round102.py",
+   "total": 47,
+   "passed": 47,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round103",
+   "script": "scripts/round103/test_round103.py",
+   "total": 63,
+   "passed": 63,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round104",
+   "script": "scripts/round104/test_cut_contract.py",
+   "total": 28,
+   "passed": 28,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round105",
+   "script": "scripts/round105/test_round105.py",
+   "total": 32,
+   "passed": 32,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round106",
+   "script": "scripts/round106/test_round106.py",
+   "total": 76,
+   "passed": 76,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round107",
+   "script": "scripts/round107/test_round107.py",
+   "total": 29,
+   "passed": 29,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round108",
+   "script": "scripts/round108/test_round108.py",
+   "total": 43,
+   "passed": 43,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round109",
+   "script": "scripts/round109/test_round109.py",
+   "total": 34,
+   "passed": 34,
+   "failed": 0,
+   "exitCode": 0
+  },
+  {
+   "round": "round110",
+   "script": "scripts/round110/test_round110.py",
+   "total": 41,
+   "passed": 41,
+   "failed": 0,
+   "exitCode": 0
+  }
+ ]
+}

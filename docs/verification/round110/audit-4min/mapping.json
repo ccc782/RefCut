@@ -1,0 +1,806 @@
+{
+  "stats": {
+    "segments": 5,
+    "mappedSegments": 5,
+    "v1Clips": 5,
+    "mappedV1Clips": 5,
+    "t1Clips": 4,
+    "v2Clips": 1,
+    "cutUnits": 2,
+    "cutEvents": 2,
+    "keptEvents": 5,
+    "understandingEvents": 15,
+    "mappingOk": true,
+    "roundTripOk": true
+  },
+  "segments": [
+    {
+      "segmentId": "s1",
+      "clipId": "c2",
+      "unitId": "u492ddfa26c",
+      "sourceEventId": "e1",
+      "sourceEventIds": [
+        "e1"
+      ],
+      "sourceStart": 0.0,
+      "sourceEnd": 25.08,
+      "sourceDuration": 25.08,
+      "outputStart": 0.0,
+      "outputEnd": 25.08,
+      "outputDuration": 25.08,
+      "decision": "keep",
+      "decisionReason": "核心澄清与事实陈述，确立冲突背景，必须保留作为前置",
+      "importance": 0.5,
+      "narrativeRole": "提出问题",
+      "eventType": "解释",
+      "eventForm": "单方",
+      "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g1",
+      "eventDuration": 25.08,
+      "coverageRatio": 1.0,
+      "sourceText": "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以 认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说",
+      "utteranceIds": [
+        0,
+        1
+      ],
+      "auditStatus": "mapped",
+      "hasT1": false,
+      "hasV2": false
+    },
+    {
+      "segmentId": "s2",
+      "clipId": "c3",
+      "unitId": "u528931bc8f",
+      "sourceEventId": "e5",
+      "sourceEventIds": [
+        "e4",
+        "e2",
+        "e5",
+        "e7"
+      ],
+      "sourceStart": 50.0,
+      "sourceEnd": 96.16,
+      "sourceDuration": 46.16,
+      "outputStart": 25.08,
+      "outputEnd": 71.24,
+      "outputDuration": 46.16,
+      "decision": "keep",
+      "decisionReason": "高重要度互怼，推进冲突核心，保留",
+      "importance": 0.932,
+      "narrativeRole": "冲突",
+      "eventType": "互怼",
+      "eventForm": "现场",
+      "thread": "",
+      "relatedEventIds": [
+        "e10",
+        "e2",
+        "e3",
+        "e4",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+      ],
+      "parentEventId": "e2",
+      "groupId": "g2",
+      "eventDuration": 22.12,
+      "coverageRatio": 1.0,
+      "sourceText": "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 平台售后给我的方案就是只是把这个500块钱变成了600块钱 然后到最后是给变成了650块钱 就是6500个钻石吗 但是我我一直讲的是 我的重点是要飞升这个打手 为什么这种毒瘤还要留在要死保这个打手啊 难道是这个水虎电竞 啊算了 我换句话说吧 难道是刘旭东真的有剧本吗 这还要保 好 我讲完了 ok 行 那我回答你一个问题 你是剧本吗 我应该不是吧 不是怎么还能是应该不是啊 你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下",
+      "utteranceIds": [
+        5,
+        6,
+        7
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": true
+    },
+    {
+      "segmentId": "s3",
+      "clipId": "c4",
+      "unitId": "uc7969f2e8c",
+      "sourceEventId": "e3",
+      "sourceEventIds": [
+        "e3"
+      ],
+      "sourceStart": 25.36,
+      "sourceEnd": 31.12,
+      "sourceDuration": 5.76,
+      "outputStart": 71.24,
+      "outputEnd": 77.0,
+      "outputDuration": 5.76,
+      "decision": "keep",
+      "decisionReason": "高趣味度笑点（花两块钱），调节节奏，保留",
+      "importance": 0.64,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [
+        "e10",
+        "e2",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+      ],
+      "parentEventId": "e2",
+      "groupId": "g2",
+      "eventDuration": 5.76,
+      "coverageRatio": 1.0,
+      "sourceText": "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对 然后最后的话打完这个单",
+      "utteranceIds": [
+        2
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    {
+      "segmentId": "s4",
+      "clipId": "c5",
+      "unitId": "ub1683a89d3",
+      "sourceEventId": "e11",
+      "sourceEventIds": [
+        "e11"
+      ],
+      "sourceStart": 170.56,
+      "sourceEnd": 188.76,
+      "sourceDuration": 18.2,
+      "outputStart": 77.0,
+      "outputEnd": 95.2,
+      "outputDuration": 18.2,
+      "decision": "keep",
+      "decisionReason": "左侧男子解释自己改名是因为“狗都不去”，带有自嘲或调侃老板的意味，引起右侧男子大笑。",
+      "importance": 0.681,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g3",
+      "eventDuration": 18.2,
+      "coverageRatio": 1.0,
+      "sourceText": "没事 他呢 他名字有符号 我就是你的名字里面有一些符号 咱们去掉符号 你的名字叫狗都不去飘柔 是吗 不是 我原本原本不叫这个名字 然后我收后了 我才改了个名字 不必的 知道我今天来了 老板 狗都不去",
+      "utteranceIds": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    {
+      "segmentId": "s5",
+      "clipId": "c6",
+      "unitId": "u7f6a97c78a",
+      "sourceEventId": "e15",
+      "sourceEventIds": [
+        "e14",
+        "e15"
+      ],
+      "sourceStart": 213.16,
+      "sourceEnd": 245.659,
+      "sourceDuration": 32.499,
+      "outputStart": 95.2,
+      "outputEnd": 127.699,
+      "outputDuration": 32.499,
+      "decision": "keep",
+      "decisionReason": "情绪转折点（紧张/道歉），作为叙事收尾，保留",
+      "importance": 0.698,
+      "narrativeRole": "冲突",
+      "eventType": "转述冲突",
+      "eventForm": "转述",
+      "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+      "relatedEventIds": [
+        "e14"
+      ],
+      "parentEventId": "",
+      "groupId": "g5",
+      "eventDuration": 13.48,
+      "coverageRatio": 1.0,
+      "sourceText": "不好意思啊 老板 那以前有不好的体验给你道个歉啊 不好意思 以后再来啊 没毛病 今天没处理好 我就去飘柔充卡了 没毛病 没毛病 行 ok ok 行 来水虎店就你这边说什么情况 我这边简单说一下 首先不好意思 跟老板先说就不好意思 因为我那个 我是店长 然后第一时间对接到我下来的时候 就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前 因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明",
+      "utteranceIds": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    }
+  ],
+  "cuts": [
+    {
+      "unitId": "u4f423341d7",
+      "eventId": "e6",
+      "sourceStart": 119.68,
+      "sourceEnd": 161.84,
+      "type": "互怼",
+      "importance": 0.7641,
+      "contextTier": "core",
+      "kind": "context_only",
+      "status": "llm_cut",
+      "reason": "重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长；已由保留的 u528931bc8f 覆盖（reason_named_substitute）",
+      "detail": "重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长；已由保留的 u528931bc8f 覆盖（reason_named_substitute）",
+      "replaceWith": "u528931bc8f",
+      "takeGroupId": "",
+      "takeGroupRole": "",
+      "attributionMismatch": true,
+      "eventIds": [
+        "e6",
+        "e9"
+      ],
+      "eventType": "争论",
+      "eventForm": "现场",
+      "arcRole": "冲突",
+      "summary": "左侧男子抓住右侧男子用词上的模糊性，就“剧本”问题与其进行持续的严肃争论，双方各执一词，缺乏笑声或调侃氛围。",
+      "value": {
+        "completeness": 0.9,
+        "conflict": 0.88,
+        "humor": 0.0,
+        "info": 0.25,
+        "narrative": 0.85,
+        "person": 1.0,
+        "contextDependency": 0.85,
+        "confidence": 0.85,
+        "duration": 23.2,
+        "evidenceSources": [
+          "window",
+          "recall",
+          "deep",
+          "visual",
+          "text"
+        ],
+        "arcRole": "冲突"
+      },
+      "replacementKept": true
+    },
+    {
+      "unitId": "ue903e0f501",
+      "eventId": "e12",
+      "sourceStart": 189.52,
+      "sourceEnd": 213.16,
+      "type": "调侃",
+      "importance": 0.6693,
+      "contextTier": "context",
+      "kind": "low_value",
+      "status": "llm_cut",
+      "reason": "过渡性调侃，无新增信息，且时长限制下需删除",
+      "detail": "过渡性调侃，无新增信息，且时长限制下需删除",
+      "replaceWith": "",
+      "takeGroupId": "",
+      "takeGroupRole": "",
+      "attributionMismatch": true,
+      "eventIds": [
+        "e12",
+        "e13"
+      ],
+      "eventType": "解释",
+      "eventForm": "单方",
+      "arcRole": "回应",
+      "summary": "右侧男子详细列举了针对消费者和俱乐部的赔偿要求，包括退一赔三、赔偿320元、停业30天及开除涉事人员等。",
+      "value": {
+        "completeness": 1.0,
+        "conflict": 0.0,
+        "humor": 0.0,
+        "info": 0.867,
+        "narrative": 0.7,
+        "person": 1.0,
+        "contextDependency": 0.45,
+        "confidence": 0.9,
+        "duration": 23.64,
+        "evidenceSources": [
+          "window",
+          "recall",
+          "visual",
+          "text"
+        ],
+        "arcRole": "回应"
+      },
+      "replacementKept": null
+    }
+  ],
+  "bySourceEvent": {
+    "e1": [
+      {
+        "type": "segment",
+        "segmentId": "s1"
+      }
+    ],
+    "e4": [
+      {
+        "type": "segment",
+        "segmentId": "s2"
+      }
+    ],
+    "e2": [
+      {
+        "type": "segment",
+        "segmentId": "s2"
+      }
+    ],
+    "e5": [
+      {
+        "type": "segment",
+        "segmentId": "s2"
+      }
+    ],
+    "e7": [
+      {
+        "type": "segment",
+        "segmentId": "s2"
+      }
+    ],
+    "e3": [
+      {
+        "type": "segment",
+        "segmentId": "s3"
+      }
+    ],
+    "e11": [
+      {
+        "type": "segment",
+        "segmentId": "s4"
+      }
+    ],
+    "e14": [
+      {
+        "type": "segment",
+        "segmentId": "s5"
+      }
+    ],
+    "e15": [
+      {
+        "type": "segment",
+        "segmentId": "s5"
+      }
+    ],
+    "e6": [
+      {
+        "type": "cut",
+        "unitId": "u4f423341d7"
+      }
+    ],
+    "e9": [
+      {
+        "type": "cut",
+        "unitId": "u4f423341d7"
+      }
+    ],
+    "e12": [
+      {
+        "type": "cut",
+        "unitId": "ue903e0f501"
+      }
+    ],
+    "e13": [
+      {
+        "type": "cut",
+        "unitId": "ue903e0f501"
+      }
+    ]
+  },
+  "byOutput": {
+    "c2": {
+      "segmentId": "s1",
+      "clipId": "c2",
+      "unitId": "u492ddfa26c",
+      "sourceEventId": "e1",
+      "sourceEventIds": [
+        "e1"
+      ],
+      "sourceStart": 0.0,
+      "sourceEnd": 25.08,
+      "sourceDuration": 25.08,
+      "outputStart": 0.0,
+      "outputEnd": 25.08,
+      "outputDuration": 25.08,
+      "decision": "keep",
+      "decisionReason": "核心澄清与事实陈述，确立冲突背景，必须保留作为前置",
+      "importance": 0.5,
+      "narrativeRole": "提出问题",
+      "eventType": "解释",
+      "eventForm": "单方",
+      "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g1",
+      "eventDuration": 25.08,
+      "coverageRatio": 1.0,
+      "sourceText": "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以 认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说",
+      "utteranceIds": [
+        0,
+        1
+      ],
+      "auditStatus": "mapped",
+      "hasT1": false,
+      "hasV2": false
+    },
+    "c3": {
+      "segmentId": "s2",
+      "clipId": "c3",
+      "unitId": "u528931bc8f",
+      "sourceEventId": "e5",
+      "sourceEventIds": [
+        "e4",
+        "e2",
+        "e5",
+        "e7"
+      ],
+      "sourceStart": 50.0,
+      "sourceEnd": 96.16,
+      "sourceDuration": 46.16,
+      "outputStart": 25.08,
+      "outputEnd": 71.24,
+      "outputDuration": 46.16,
+      "decision": "keep",
+      "decisionReason": "高重要度互怼，推进冲突核心，保留",
+      "importance": 0.932,
+      "narrativeRole": "冲突",
+      "eventType": "互怼",
+      "eventForm": "现场",
+      "thread": "",
+      "relatedEventIds": [
+        "e10",
+        "e2",
+        "e3",
+        "e4",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+      ],
+      "parentEventId": "e2",
+      "groupId": "g2",
+      "eventDuration": 22.12,
+      "coverageRatio": 1.0,
+      "sourceText": "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 平台售后给我的方案就是只是把这个500块钱变成了600块钱 然后到最后是给变成了650块钱 就是6500个钻石吗 但是我我一直讲的是 我的重点是要飞升这个打手 为什么这种毒瘤还要留在要死保这个打手啊 难道是这个水虎电竞 啊算了 我换句话说吧 难道是刘旭东真的有剧本吗 这还要保 好 我讲完了 ok 行 那我回答你一个问题 你是剧本吗 我应该不是吧 不是怎么还能是应该不是啊 你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下",
+      "utteranceIds": [
+        5,
+        6,
+        7
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": true
+    },
+    "c4": {
+      "segmentId": "s3",
+      "clipId": "c4",
+      "unitId": "uc7969f2e8c",
+      "sourceEventId": "e3",
+      "sourceEventIds": [
+        "e3"
+      ],
+      "sourceStart": 25.36,
+      "sourceEnd": 31.12,
+      "sourceDuration": 5.76,
+      "outputStart": 71.24,
+      "outputEnd": 77.0,
+      "outputDuration": 5.76,
+      "decision": "keep",
+      "decisionReason": "高趣味度笑点（花两块钱），调节节奏，保留",
+      "importance": 0.64,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [
+        "e10",
+        "e2",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+      ],
+      "parentEventId": "e2",
+      "groupId": "g2",
+      "eventDuration": 5.76,
+      "coverageRatio": 1.0,
+      "sourceText": "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对 然后最后的话打完这个单",
+      "utteranceIds": [
+        2
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "c5": {
+      "segmentId": "s4",
+      "clipId": "c5",
+      "unitId": "ub1683a89d3",
+      "sourceEventId": "e11",
+      "sourceEventIds": [
+        "e11"
+      ],
+      "sourceStart": 170.56,
+      "sourceEnd": 188.76,
+      "sourceDuration": 18.2,
+      "outputStart": 77.0,
+      "outputEnd": 95.2,
+      "outputDuration": 18.2,
+      "decision": "keep",
+      "decisionReason": "左侧男子解释自己改名是因为“狗都不去”，带有自嘲或调侃老板的意味，引起右侧男子大笑。",
+      "importance": 0.681,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g3",
+      "eventDuration": 18.2,
+      "coverageRatio": 1.0,
+      "sourceText": "没事 他呢 他名字有符号 我就是你的名字里面有一些符号 咱们去掉符号 你的名字叫狗都不去飘柔 是吗 不是 我原本原本不叫这个名字 然后我收后了 我才改了个名字 不必的 知道我今天来了 老板 狗都不去",
+      "utteranceIds": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "c6": {
+      "segmentId": "s5",
+      "clipId": "c6",
+      "unitId": "u7f6a97c78a",
+      "sourceEventId": "e15",
+      "sourceEventIds": [
+        "e14",
+        "e15"
+      ],
+      "sourceStart": 213.16,
+      "sourceEnd": 245.659,
+      "sourceDuration": 32.499,
+      "outputStart": 95.2,
+      "outputEnd": 127.699,
+      "outputDuration": 32.499,
+      "decision": "keep",
+      "decisionReason": "情绪转折点（紧张/道歉），作为叙事收尾，保留",
+      "importance": 0.698,
+      "narrativeRole": "冲突",
+      "eventType": "转述冲突",
+      "eventForm": "转述",
+      "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+      "relatedEventIds": [
+        "e14"
+      ],
+      "parentEventId": "",
+      "groupId": "g5",
+      "eventDuration": 13.48,
+      "coverageRatio": 1.0,
+      "sourceText": "不好意思啊 老板 那以前有不好的体验给你道个歉啊 不好意思 以后再来啊 没毛病 今天没处理好 我就去飘柔充卡了 没毛病 没毛病 行 ok ok 行 来水虎店就你这边说什么情况 我这边简单说一下 首先不好意思 跟老板先说就不好意思 因为我那个 我是店长 然后第一时间对接到我下来的时候 就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前 因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明",
+      "utteranceIds": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    }
+  },
+  "byUnit": {
+    "u492ddfa26c": {
+      "segmentId": "s1",
+      "clipId": "c2",
+      "unitId": "u492ddfa26c",
+      "sourceEventId": "e1",
+      "sourceEventIds": [
+        "e1"
+      ],
+      "sourceStart": 0.0,
+      "sourceEnd": 25.08,
+      "sourceDuration": 25.08,
+      "outputStart": 0.0,
+      "outputEnd": 25.08,
+      "outputDuration": 25.08,
+      "decision": "keep",
+      "decisionReason": "核心澄清与事实陈述，确立冲突背景，必须保留作为前置",
+      "importance": 0.5,
+      "narrativeRole": "提出问题",
+      "eventType": "解释",
+      "eventForm": "单方",
+      "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g1",
+      "eventDuration": 25.08,
+      "coverageRatio": 1.0,
+      "sourceText": "嗯 那我觉得的话就是那其他店经是不是也可以说你们水谷电竞全是剧本 让我不要去下达 只是说刚好我这个老板碰到了 那其他的咱们水谷电竞消费的老板是不是都可以 认为避雷这个俱乐部 然后我要讲一下就是东哥咱们这个售后并不是需要刷礼物才能上卖 我总共售后了不到七天 前面三天是在平台处理 然后给我拉了这个开庭的群之后 三天之内我就上卖了 我也没刷一分钱 就是这个抢家里卖我花两块钱 所以说我要帮东哥澄清一下确确实实不用刷钱也可以上卖了 两块钱其实也不用说",
+      "utteranceIds": [
+        0,
+        1
+      ],
+      "auditStatus": "mapped",
+      "hasT1": false,
+      "hasV2": false
+    },
+    "u528931bc8f": {
+      "segmentId": "s2",
+      "clipId": "c3",
+      "unitId": "u528931bc8f",
+      "sourceEventId": "e5",
+      "sourceEventIds": [
+        "e4",
+        "e2",
+        "e5",
+        "e7"
+      ],
+      "sourceStart": 50.0,
+      "sourceEnd": 96.16,
+      "sourceDuration": 46.16,
+      "outputStart": 25.08,
+      "outputEnd": 71.24,
+      "outputDuration": 46.16,
+      "decision": "keep",
+      "decisionReason": "高重要度互怼，推进冲突核心，保留",
+      "importance": 0.932,
+      "narrativeRole": "冲突",
+      "eventType": "互怼",
+      "eventForm": "现场",
+      "thread": "",
+      "relatedEventIds": [
+        "e10",
+        "e2",
+        "e3",
+        "e4",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+      ],
+      "parentEventId": "e2",
+      "groupId": "g2",
+      "eventDuration": 22.12,
+      "coverageRatio": 1.0,
+      "sourceText": "我订单了 所以这才是导致我来售后的原因 他们水虎电器给了我一把方案 就是说赔偿我500块钱 然后加打手的道歉信 我的诉求是打手必须飞升 然后道歉信不要给我道歉 去给刘旭东还有利民电竞道歉 因为他我觉得这是算侮辱他们了 又说他们搞剧本啊 又说他们这个利民电竞和这个刘旭东的关系怎么怎么样啊 懂得多懂 我就联系了平台售后嘛 平台售后给我的方案就是只是把这个500块钱变成了600块钱 然后到最后是给变成了650块钱 就是6500个钻石吗 但是我我一直讲的是 我的重点是要飞升这个打手 为什么这种毒瘤还要留在要死保这个打手啊 难道是这个水虎电竞 啊算了 我换句话说吧 难道是刘旭东真的有剧本吗 这还要保 好 我讲完了 ok 行 那我回答你一个问题 你是剧本吗 我应该不是吧 不是怎么还能是应该不是啊 你问你到底是不是剧本 我目前来说不是 我目前来说不是啥意思啊 万一水虎电竞他这个私底下给我塞钱了 等一下",
+      "utteranceIds": [
+        5,
+        6,
+        7
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": true
+    },
+    "uc7969f2e8c": {
+      "segmentId": "s3",
+      "clipId": "c4",
+      "unitId": "uc7969f2e8c",
+      "sourceEventId": "e3",
+      "sourceEventIds": [
+        "e3"
+      ],
+      "sourceStart": 25.36,
+      "sourceEnd": 31.12,
+      "sourceDuration": 5.76,
+      "outputStart": 71.24,
+      "outputEnd": 77.0,
+      "outputDuration": 5.76,
+      "decision": "keep",
+      "decisionReason": "高趣味度笑点（花两块钱），调节节奏，保留",
+      "importance": 0.64,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [
+        "e10",
+        "e2",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+      ],
+      "parentEventId": "e2",
+      "groupId": "g2",
+      "eventDuration": 5.76,
+      "coverageRatio": 1.0,
+      "sourceText": "要不然又说刷刷两块也要刷了 其实也没没刷钱 对不对 两块也没刷 对不对 对对对 然后最后的话打完这个单",
+      "utteranceIds": [
+        2
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "ub1683a89d3": {
+      "segmentId": "s4",
+      "clipId": "c5",
+      "unitId": "ub1683a89d3",
+      "sourceEventId": "e11",
+      "sourceEventIds": [
+        "e11"
+      ],
+      "sourceStart": 170.56,
+      "sourceEnd": 188.76,
+      "sourceDuration": 18.2,
+      "outputStart": 77.0,
+      "outputEnd": 95.2,
+      "outputDuration": 18.2,
+      "decision": "keep",
+      "decisionReason": "左侧男子解释自己改名是因为“狗都不去”，带有自嘲或调侃老板的意味，引起右侧男子大笑。",
+      "importance": 0.681,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g3",
+      "eventDuration": 18.2,
+      "coverageRatio": 1.0,
+      "sourceText": "没事 他呢 他名字有符号 我就是你的名字里面有一些符号 咱们去掉符号 你的名字叫狗都不去飘柔 是吗 不是 我原本原本不叫这个名字 然后我收后了 我才改了个名字 不必的 知道我今天来了 老板 狗都不去",
+      "utteranceIds": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "u7f6a97c78a": {
+      "segmentId": "s5",
+      "clipId": "c6",
+      "unitId": "u7f6a97c78a",
+      "sourceEventId": "e15",
+      "sourceEventIds": [
+        "e14",
+        "e15"
+      ],
+      "sourceStart": 213.16,
+      "sourceEnd": 245.659,
+      "sourceDuration": 32.499,
+      "outputStart": 95.2,
+      "outputEnd": 127.699,
+      "outputDuration": 32.499,
+      "decision": "keep",
+      "decisionReason": "情绪转折点（紧张/道歉），作为叙事收尾，保留",
+      "importance": 0.698,
+      "narrativeRole": "冲突",
+      "eventType": "转述冲突",
+      "eventForm": "转述",
+      "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+      "relatedEventIds": [
+        "e14"
+      ],
+      "parentEventId": "",
+      "groupId": "g5",
+      "eventDuration": 13.48,
+      "coverageRatio": 1.0,
+      "sourceText": "不好意思啊 老板 那以前有不好的体验给你道个歉啊 不好意思 以后再来啊 没毛病 今天没处理好 我就去飘柔充卡了 没毛病 没毛病 行 ok ok 行 来水虎店就你这边说什么情况 我这边简单说一下 首先不好意思 跟老板先说就不好意思 因为我那个 我是店长 然后第一时间对接到我下来的时候 就是咱们已经拉群的那个时候 就是我们家说后就跟我说 这个是可能可能要到您这来要麻烦您了 我简单先说一下 前面版本提出的我们前面的打手炸弹 然后到了打手是后面一前 因为当时他们是打到凌晨已经凌晨四五点了 然后他们已经打了个八车一 这边呢 打手说明",
+      "utteranceIds": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    }
+  },
+  "sourcePath": "C:\\RefCutTest\\clip_talk_4min.mp4"
+}

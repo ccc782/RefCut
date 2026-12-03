@@ -1,0 +1,49 @@
+{
+  "schema": "refcut.quality-audit.snapshot/1",
+  "version": "refcut.quality-audit/1",
+  "inputs": {
+    "plan": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round110\\real-60min\\after110-60min-plan.json",
+      "sha256": "b7ad548b17334065c1acfb77f8835255278ff3da8384fd8c059157641398009d"
+    },
+    "decision": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round110\\real-60min\\after110-60min-decision.json",
+      "sha256": "4b7c67ccd35a41a21c57866415824f478d82025eec1ad0aa691d06fb2d109a10"
+    },
+    "understanding": {
+      "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\69f95224cf47\\understanding.json",
+      "sha256": "340979cda7d62b5ab8e40724ed29e780e68d4ae5a6f72bb6c84c13af3569c2c7"
+    },
+    "project": {
+      "path": "C:\\RefCutTest\\refcut110-60min\\round105-r110-60min.refcut",
+      "sha256": "a1e534ea0f7f0aab99bcbb133df83448e279cf1e477204c64a46da3989aaaa1b"
+    },
+    "video": {
+      "path": "C:\\RefCutTest\\refcut110-60min\\round105-r110-60min.mp4",
+      "sha256": "07e0d7c1fdbff5c2b4813d4480049cd1d9cdbb71a0e1f45c4f04c266f8730a4d"
+    },
+    "source": {
+      "path": "C:\\RefCutTest\\v60.mp4",
+      "sha256": "1d0d4f1665e18c06f2804b9de249160520ac9cc6a152875e3d55d5956b6f8ce8"
+    }
+  },
+  "options": {
+    "maxReview": 24,
+    "label": "60min"
+  },
+  "mappingStats": {
+    "segments": 13,
+    "mappedSegments": 13,
+    "v1Clips": 13,
+    "mappedV1Clips": 13,
+    "t1Clips": 11,
+    "v2Clips": 3,
+    "cutUnits": 139,
+    "cutEvents": 134,
+    "keptEvents": 13,
+    "understandingEvents": 224,
+    "mappingOk": true,
+    "roundTripOk": true
+  },
+  "resultFingerprint": "d7177fbabe744affc05c18d8ba94d7096bd90b7db4f618973ecc61e1d3824e74"
+}

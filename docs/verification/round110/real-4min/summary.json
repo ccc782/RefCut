@@ -1,0 +1,25 @@
+{
+ "label": "4min",
+ "sourceRecord": "docs/verification/round105/real-4min/after105-run1-decision.json",
+ "sourcePlanId": "p_25f5275c6795",
+ "planId": "p_f40634f5d76b",
+ "segments": 5,
+ "durationSeconds": 127.699,
+ "target": 120.0,
+ "eventIds": [
+  "e1",
+  "e5",
+  "e3",
+  "e11",
+  "e15"
+ ],
+ "validationOk": true,
+ "takeRepaired": 0,
+ "highValueProtected": 1,
+ "narrativeClosures": 0,
+ "eventCoverageRepairs": 0,
+ "takeRepairActions": 0,
+ "highValueAudit": 2,
+ "fingerprint": "99541a2f1da2e9579d591b9f735df9329786bbbf",
+ "offlineReplay": true
+}

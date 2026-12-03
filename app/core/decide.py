@@ -424,6 +424,7 @@ def _units(u, duration):
             "typeRaw": primary.get("typeRaw") or primary.get("type") or "",
             "value": value,
             "arcRole": primary.get("arcRole") or "",
+            "parentEventId": str(primary.get("parentEventId") or ""),
             "threadTopic": primary.get("threadTopic") or "",
             "stage": stage,
             "recallConfirmed": any(bool(e.get("recallConfirmed")) for e in evs),
@@ -1714,6 +1715,545 @@ def _prune_orphan_antecedents(chosen):
     return kept, pruned
 
 
+def _base_id(u):
+    return str(u.get("baseUnitId") or u.get("unitId") or "")
+
+
+def _restore_thread_results(chosen, pool, understanding, cut_rows,
+                            ev=None, max_results=3):
+    """给“有始无终”的线索补结果事件（第110轮）。
+
+    只处理已经有 >=2 个事件进入成片、且线索里存在明确结果事件、但结果
+    事件没有保留的线索。不把所有关联事件都拉进来，也不按相邻关系硬造
+    因果；没有结果事件或结果没有独立价值时只记录，不恢复。
+    """
+    by_id = {u["unitId"]: u for u in pool}
+    by_event = {}
+    for u in pool:
+        for eid in (u.get("eventIds") or [u.get("eventId")]):
+            if eid:
+                by_event.setdefault(str(eid), u)
+    chosen = list(chosen)
+    cut_rows = [dict(r) for r in (cut_rows or [])]
+    actions = []
+    chosen_events = set()
+    for u in chosen:
+        chosen_events.update(str(x) for x in (u.get("eventIds") or [u.get("eventId")]) if x)
+    for seq in _thread_sequences(understanding):
+        if len(actions) >= int(max_results):
+            break
+        ids = [str(x) for x in (seq.get("eventIds") or [])]
+        kept = [x for x in ids if x in chosen_events]
+        if len(kept) < 2:
+            continue
+        result_ids = []
+        for eid in ids:
+            e = next((x for x in (understanding.get("events") or [])
+                      if str(x.get("id")) == eid), None)
+            if not e:
+                continue
+            if (str(e.get("type")) in ("结果", "收尾")
+                    or str(e.get("arcRole")) in ("结果", "收尾")):
+                result_ids.append(eid)
+        if not result_ids:
+            continue
+        if any(x in chosen_events for x in result_ids):
+            continue
+        cands = []
+        for eid in result_ids:
+            u = by_event.get(eid)
+            if not u or _base_id(u) in {_base_id(x) for x in chosen}:
+                continue
+            info = TG.independent_value(u)
+            if not info["independent"]:
+                continue
+            if _dur(u) > 60:
+                continue
+            cands.append((u, info, eid))
+        if not cands:
+            actions.append({
+                "action": "thread_result_not_restored",
+                "thread": seq.get("topic") or "",
+                "eventIds": result_ids,
+                "reason": "结果事件没有独立价值或时长过长，保留未收束标记",
+            })
+            continue
+        cands.sort(key=lambda row: (
+            -row[1]["score"], float(row[0].get("start") or 0),
+            row[0]["unitId"]))
+        unit, info, eid = cands[0]
+        piece = dict(unit)
+        piece["narrativeClosure"] = True
+        piece["closureThread"] = seq.get("topic") or ""
+        piece["closureForEvents"] = kept[:8]
+        piece["closureReason"] = "线索已有 %d 个事件进入成片，补必要结果事件" % len(kept)
+        chosen.append(piece)
+        chosen_events.add(eid)
+        cut_rows = [
+            r for r in cut_rows
+            if str(r.get("id") or "").split("~", 1)[0] != _base_id(unit)
+        ]
+        actions.append({
+            "action": "restored_thread_result",
+            "thread": seq.get("topic") or "",
+            "unitId": _base_id(unit),
+            "eventId": eid,
+            "keptEvents": kept,
+            "seconds": round(_dur(unit), 3),
+            "importance": info["importance"],
+            "reason": piece["closureReason"],
+        })
+        if ev:
+            ev("补线索结果 %s（%s，保留 %d 个前置事件）"
+               % (eid, (seq.get("topic") or "")[:24], len(kept)))
+    return chosen, cut_rows, actions
+
+
+def _text_similarity(a, b):
+    """粗粒度文本相似度：只用于“重复转述”的替代证据，不判断语义价值。"""
+    def _clean(x):
+        x = str(x or "")
+        x = re.sub(r"[\s，。！？、,.!?;；:：\"'“”‘’（）()\[\]【】]", "", x)
+        return x
+
+    def _text(u):
+        return _clean((u.get("summary") or "") + " " + " ".join(u.get("quotes") or []))
+
+    def _grams(s):
+        return {s[i:i + 2] for i in range(max(0, len(s) - 1))}
+
+    A, B = _grams(_text(a)), _grams(_text(b))
+    if not A or not B:
+        return 0.0
+    inter = len(A & B)
+    return max(inter / len(A | B), inter / max(1, min(len(A), len(B))))
+
+
+def _substitute_for(unit, chosen, reason=""):
+    """找已保留的有效替代，返回 (unit, basis) 或 (None, "")。
+
+    只认可验证的关系：同 take 组、同线程的明确结果、事件集合重叠、
+    文本高度相似、删除理由点名的已保留候选，或时间上真实重叠。
+    父事件本身不算替代——它只是上下文，不能证明被删掉的冲突/笑点已经保留。
+    """
+    if not unit:
+        return None, ""
+    base = _base_id(unit)
+    gid = str(unit.get("takeGroupId") or "")
+    event_ids = {str(x) for x in (unit.get("eventIds") or [unit.get("eventId")]) if x}
+    thread = str(unit.get("thread") or "")
+    start, end = float(unit.get("start") or 0), float(unit.get("end") or 0)
+    best = []
+    chosen_by_id = {}
+    for u in chosen or []:
+        chosen_by_id[_base_id(u)] = u
+        chosen_by_id[str(u.get("unitId") or "")] = u
+    # 删除理由里点名的已保留候选，是模型自己给出的替代证据；
+    # 4 分钟 e6/e9 的 reason 明确写了“已被保留的 u528931bc8f 涵盖核心冲突”。
+    for rid in TG._uid_in_text(reason):
+        ru = chosen_by_id.get(str(rid)) or chosen_by_id.get(str(rid).split("~", 1)[0])
+        if ru and _base_id(ru) != base:
+            best.append((ru, "reason_named_substitute"))
+    for u in chosen or []:
+        if _base_id(u) == base:
+            continue
+        if gid and str(u.get("takeGroupId") or "") == gid:
+            best.append((u, "same_take_group"))
+            continue
+        other_events = {str(x) for x in (u.get("eventIds") or [u.get("eventId")]) if x}
+        if event_ids & other_events:
+            best.append((u, "same_event"))
+            continue
+        if (thread and str(u.get("thread") or "") == thread
+                and (str(u.get("arcRole") or "") in ("结果", "收尾")
+                     or str(u.get("type") or "") in ("结果", "收尾"))):
+            best.append((u, "same_thread_result"))
+            continue
+        overlap = min(end, float(u.get("end") or 0)) - max(
+            start, float(u.get("start") or 0))
+        if overlap >= 0.5:
+            best.append((u, "time_overlap"))
+            continue
+        if _text_similarity(unit, u) >= 0.35:
+            best.append((u, "text_similarity"))
+    if not best:
+        return None, ""
+    best.sort(key=lambda row: (
+        {"reason_named_substitute": 0, "same_take_group": 1,
+         "same_event": 2, "same_thread_result": 3,
+         "text_similarity": 4, "time_overlap": 5}.get(row[1], 9),
+        -float(row[0].get("importance") or 0),
+        float(row[0].get("start") or 0),
+        row[0]["unitId"]))
+    return best[0]
+
+
+def _high_value_kind(u):
+    value = u.get("value") or {}
+    humor = _num(value.get("humor"))
+    conflict = _num(value.get("conflict"))
+    importance = _num(u.get("importance"))
+    typ = str(u.get("type") or "")
+    if humor >= 0.8:
+        return "humor"
+    if conflict >= 0.75:
+        return "conflict"
+    if typ in HIGH_VALUE_TYPES and importance >= 0.70:
+        return "narrative"
+    if importance >= 0.75:
+        return "importance"
+    return ""
+
+
+def _protect_high_value(chosen, pool, cut_rows, ev=None, target=300.0):
+    """高价值笑点/冲突/反转的删除复核（第110轮）。
+
+    不是“高分必留”。只有同时满足以下条件才恢复：
+      * 属于 humor>=0.8 / conflict>=0.75 / 高价值类型且 importance>=0.7；
+      * 有有效台词或明确人物互动，不是空“嗯”声；
+      * 没有同 take 组、同事件、同线程结果或真实时间重叠的已保留替代；
+      * 删除原因只是 filler / low_value / context_only / not_selected 等
+        单标签，没有可验证的替代证据。
+    每次判断都写入 highValueAudit，包括未恢复时的替代证据和原因。
+    """
+    by_id = {u["unitId"]: u for u in pool}
+    chosen = list(chosen)
+    cut_rows = [dict(r) for r in (cut_rows or [])]
+    actions = []
+    protected = set()
+    for r in list(cut_rows):
+        uid = str(r.get("id") or "")
+        unit = by_id.get(uid) or by_id.get(uid.split("~", 1)[0])
+        if not unit:
+            continue
+        if _base_id(unit) in {_base_id(x) for x in chosen}:
+            continue
+        kind = _high_value_kind(unit)
+        if not kind:
+            continue
+        info = TG.independent_value(unit)
+        sub, basis = _substitute_for(unit, chosen, r.get("reason") or "")
+        # 有效替代必须本身有分量；低价值邻居不能给高价值内容“陪绑”。
+        sub_ok = False
+        if sub is not None:
+            sub_info = TG.independent_value(sub)
+            sub_ok = (basis in ("same_take_group", "reason_named_substitute")
+                      or sub_info["high"]
+                      or sub_info["importance"] >= 0.6
+                      or basis == "same_thread_result")
+        row = {
+            "unitId": uid,
+            "eventId": unit.get("eventId") or "",
+            "type": unit.get("type") or "",
+            "kind": kind,
+            "humor": info["humor"],
+            "conflict": info["conflict"],
+            "importance": info["importance"],
+            "cutKind": r.get("kind") or "",
+            "reason": r.get("reason") or "",
+            "independent": info["independent"],
+            "meaningfulChars": info["meaningfulChars"],
+            "substituteUnitId": _base_id(sub) if sub else "",
+            "substituteBasis": basis,
+            "substituteAccepted": bool(sub_ok),
+        }
+        if sub_ok:
+            row["decision"] = "covered_by_retained_substitute"
+            r["replaceWith"] = _base_id(sub)
+            r["replacementKept"] = True
+            r["repairAction"] = "covered_by_retained_substitute"
+            r["representativeBasis"] = basis
+            r["reason"] = ((r.get("reason") or "")
+                           + "；已由保留的 %s 覆盖（%s）"
+                           % (_base_id(sub), basis)).strip("；")
+            actions.append(row)
+            continue
+        if not info["independent"]:
+            row["decision"] = "not_independent_value"
+            actions.append(row)
+            continue
+        # 高价值不等于必须整段塞进成片。笑点/冲突优先保留短事件；
+        # 超过 25 秒的笑点、超过 20 秒的普通高重要度事件，如果硬保会
+        # 把整条 300 秒成片挤垮，就记录为预算权衡，而不是假装它低价值。
+        dur = _dur(unit)
+        keep_ok = ((kind in ("humor", "conflict") and dur <= 25.0)
+                   or (kind in ("narrative", "importance") and dur <= 20.0))
+        if not keep_ok:
+            row["decision"] = "deferred_budget_tradeoff"
+            row["seconds"] = round(dur, 3)
+            row["reason"] = (
+                "高价值%s时长 %.1fs，目标 %.0fs 无法完整保留；"
+                "记录为预算权衡，不伪装成 filler/low_value 删除"
+                % ({"humor": "笑点", "conflict": "冲突",
+                    "narrative": "叙事事件", "importance": "重要事件"}[kind],
+                   dur, target))
+            # Round110: the plan cut row must carry the real deferred reason
+            # instead of the old filler/low_value label.
+            r["kind"] = "other"
+            r["reason"] = row["reason"]
+            r["repairAction"] = "deferred_budget_tradeoff"
+            actions.append(row)
+            continue
+        piece = dict(unit)
+        piece["highValueProtected"] = True
+        piece["highValueKind"] = kind
+        piece["highValueReason"] = (
+            "高价值%s被单标签删除且没有有效替代，恢复并纳入预算保护"
+            % {"humor": "笑点", "conflict": "冲突",
+               "narrative": "叙事事件", "importance": "重要事件"}[kind])
+        chosen.append(piece)
+        protected.add(_base_id(unit))
+        cut_rows = [
+            x for x in cut_rows
+            if str(x.get("id") or "").split("~", 1)[0] != _base_id(unit)
+        ]
+        row["decision"] = "restored"
+        actions.append(row)
+        if ev:
+            ev("保护高价值事件 %s（%s，%s）"
+               % (unit.get("eventId") or uid, unit.get("type") or "",
+                  kind))
+    return chosen, cut_rows, actions, protected
+
+
+def _restore_thread_responses(chosen, pool, understanding, cut_rows,
+                              ev=None, max_results=3):
+    """给单方质疑/提问补一个明确的回应事件（第110轮）。
+
+    只处理已经进入成片、且在 120 秒内存在明确回应的事件。不把相邻
+    事件硬当因果，也不恢复低价值或过长的回应。
+    """
+    by_event = {}
+    for u in pool:
+        for eid in (u.get("eventIds") or [u.get("eventId")]):
+            if eid:
+                by_event.setdefault(str(eid), u)
+    event_by_id = {str(e.get("id")): e for e in (understanding.get("events") or [])}
+    chosen = list(chosen)
+    cut_rows = [dict(r) for r in (cut_rows or [])]
+    actions = []
+    chosen_events = set()
+    for u in chosen:
+        chosen_events.update(str(x) for x in (u.get("eventIds") or [u.get("eventId")]) if x)
+    response_types = {"回应", "解释", "否认", "反问", "澄清", "道歉", "承认"}
+    question_types = {"质疑", "提问"}
+    for seq in _thread_sequences(understanding):
+        if len(actions) >= int(max_results):
+            break
+        ids = [str(x) for x in (seq.get("eventIds") or [])]
+        for qidx, qid in enumerate(ids):
+            if qid not in chosen_events:
+                continue
+            q_unit = by_event.get(qid)
+            q_event = event_by_id.get(qid) or {}
+            if not q_unit:
+                continue
+            if not (str(q_event.get("type")) in question_types
+                    or str(q_event.get("arcRole")) == "提出问题"
+                    or str(q_unit.get("type")) in question_types):
+                continue
+            later = ids[qidx + 1:]
+            if not later:
+                continue
+            already = []
+            for x in later:
+                if x not in chosen_events:
+                    continue
+                e = event_by_id.get(x) or {}
+                if (str(e.get("type")) in response_types
+                        or str(e.get("arcRole")) in response_types):
+                    gap = float(e.get("start") or 0) - float(
+                        q_unit.get("end") or 0)
+                    if -1.0 <= gap <= 120:
+                        already.append(x)
+            if already:
+                continue
+            cands = []
+            for rid in later:
+                e = event_by_id.get(rid) or {}
+                if not (str(e.get("type")) in response_types
+                        or str(e.get("arcRole")) in response_types):
+                    continue
+                u = by_event.get(rid)
+                if not u or _base_id(u) in {_base_id(x) for x in chosen}:
+                    continue
+                gap = float(e.get("start") or u.get("start") or 0) - float(
+                    q_unit.get("end") or 0)
+                if gap < -1.0 or gap > 120:
+                    continue
+                info = TG.independent_value(u)
+                if not info["independent"] or _dur(u) > 60:
+                    continue
+                cands.append((u, info, rid, gap))
+            if not cands:
+                continue
+            cands.sort(key=lambda row: (row[3], -row[1]["score"],
+                                        row[0]["unitId"]))
+            unit, info, rid, gap = cands[0]
+            piece = dict(unit)
+            piece["narrativeResponse"] = True
+            piece["responseFor"] = qid
+            piece["responseReason"] = (
+                "单方质疑 %s 缺少回应，补同线程明确回应（间隔 %.1fs）"
+                % (qid, max(0.0, gap)))
+            piece["requires"] = [q_unit["unitId"]]
+            piece["requiresReason"] = "叙事前置：被回应的质疑/提问"
+            chosen.append(piece)
+            chosen_events.add(rid)
+            cut_rows = [
+                r for r in cut_rows
+                if str(r.get("id") or "").split("~", 1)[0] != _base_id(unit)
+            ]
+            actions.append({
+                "action": "restored_thread_response",
+                "thread": seq.get("topic") or "",
+                "unitId": _base_id(unit),
+                "eventId": rid,
+                "responseFor": qid,
+                "gapSeconds": round(gap, 3),
+                "seconds": round(_dur(unit), 3),
+                "reason": piece["responseReason"],
+            })
+            if ev:
+                ev("补质疑回应 %s（回应 %s）" % (rid, qid))
+            break
+    return chosen, cut_rows, actions
+
+
+def _collapse_event_pieces(pieces, base):
+    """把同一事件的清理碎片合成一个完整区间，避免成片只留事件的一小段。"""
+    rows = sorted([u for u in pieces if u], key=lambda x: (
+        float(x.get("start") or 0), float(x.get("end") or 0), x["unitId"]))
+    if not rows:
+        return None
+    merged = dict(rows[0])
+    merged["unitId"] = base
+    merged["baseUnitId"] = base
+    merged["start"] = round(min(float(x["start"]) for x in rows), 3)
+    merged["end"] = round(max(float(x["end"]) for x in rows), 3)
+    merged["cleanupApplied"] = False
+    merged["cleanupRemovedSeconds"] = 0
+    merged["cleanupCuts"] = []
+    merged["eventCoverageRepaired"] = True
+    merged["extensionReason"] = (
+        "清理把同一事件切成多段，最终只保留了一部分；恢复事件完整区间，"
+        "避免关键表达被截断")
+    merged["eventIds"] = list(dict.fromkeys(
+        [str(x) for u in rows for x in (u.get("eventIds") or [u.get("eventId")]) if x]))
+    merged["quotes"] = list(dict.fromkeys(
+        [str(q) for u in rows for q in (u.get("quotes") or []) if q]))[:6]
+    merged["importance"] = max(float(u.get("importance") or 0) for u in rows)
+    return merged
+
+
+def _repair_event_coverage(chosen, dropped, pre_fit, target, hook_id="",
+                           ending_id="", protect=None, utterances=None):
+    """预算把同一事件的清理碎片只留一部分时，恢复完整事件（第110轮）。
+
+    只处理 cleanup 产生的同 base 碎片、事件原长 <=60s、缺失 <=15s 且
+    覆盖率 <70% 的情况。恢复后把该事件作为整体保护，再让预算去牺牲
+    其他低价值内容，而不是继续截断同一个事件。
+    """
+    def base_of(u):
+        return str(u.get("baseUnitId") or u.get("unitId") or "")
+
+    pre_by_base = {}
+    for u in pre_fit or []:
+        b = base_of(u)
+        if b:
+            pre_by_base.setdefault(b, []).append(u)
+    chosen = list(chosen or [])
+    dropped = [dict(x) for x in (dropped or [])]
+    actions = []
+    repaired = set()
+    for base, pieces in pre_by_base.items():
+        if len(pieces) < 2:
+            continue
+        kept = [u for u in chosen if base_of(u) == base]
+        if not kept:
+            continue  # 整个事件都没保留，不属于“只留一部分”
+        missing = [u for u in dropped if base_of(u) == base]
+        if not missing:
+            continue
+        orig = max(float(x["end"]) for x in pieces) - min(
+            float(x["start"]) for x in pieces)
+        if orig > 60:
+            continue
+        coverage = sum(_dur(u) for u in kept) / max(0.001, sum(_dur(u) for u in pieces))
+        if coverage >= 0.70:
+            continue
+        missing_seconds = sum(_dur(u) for u in missing)
+        if missing_seconds > 15:
+            continue
+        merged = _collapse_event_pieces(pieces, base)
+        if not merged:
+            continue
+        chosen = [u for u in chosen if base_of(u) != base]
+        chosen.append(merged)
+        dropped = [u for u in dropped if base_of(u) != base]
+        repaired.add(base)
+        actions.append({
+            "action": "restored_event_coverage",
+            "unitId": base,
+            "eventId": merged.get("eventId") or "",
+            "originalSpan": [round(min(float(x["start"]) for x in pieces), 3),
+                             round(max(float(x["end"]) for x in pieces), 3)],
+            "keptBefore": round(sum(_dur(u) for u in kept), 3),
+            "coverageBefore": round(coverage, 3),
+            "missingSeconds": round(missing_seconds, 3),
+            "reason": merged["extensionReason"],
+        })
+    if not repaired:
+        return chosen, dropped, actions
+    chosen, dropped2 = _fit_budget(
+        chosen, target, hook_id, ending_id,
+        protect=set(protect or ()) | repaired, utterances=utterances or [])
+    return chosen, dropped2, actions
+
+
+def _order_narrative(chosen, hook_id, ending_id, style="variety"):
+    """在规范排序之后修正明确的“回应先于铺垫”关系（第110轮）。
+
+    只处理事件自带 parentEventId、且父子都已保留的情况；不按时间相邻
+    或话题相似度硬造关系。hook 不移动。
+    """
+    ordered = _order_canonical(chosen, hook_id, ending_id, style)
+    if not any(u.get("parentEventId") for u in ordered):
+        return ordered
+    for _ in range(6):
+        index = {}
+        for i, u in enumerate(ordered):
+            for eid in (u.get("eventIds") or [u.get("eventId")]):
+                if eid:
+                    index.setdefault(str(eid), i)
+        moved = False
+        for i, u in enumerate(list(ordered)):
+            parent = str(u.get("parentEventId") or "")
+            if not parent:
+                continue
+            if str(u.get("unitId")) == str(hook_id) or _base_id(u) == str(hook_id):
+                continue
+            child_event = str(u.get("eventId") or "")
+            pi = index.get(parent)
+            ci = index.get(child_event)
+            if pi is None or ci is None or ci > pi:
+                continue
+            item = ordered.pop(ci)
+            pi2 = next(
+                (j for j, x in enumerate(ordered)
+                 if parent in [str(e) for e in (x.get("eventIds") or [x.get("eventId")])]),
+                None)
+            if pi2 is None:
+                ordered.insert(ci, item)
+                continue
+            ordered.insert(pi2 + 1, item)
+            moved = True
+            break
+        if not moved:
+            break
+    return ordered
+
+
 def _order(chosen, hook_id, ending_id, style):
     return _order_impl(chosen, hook_id, ending_id, style, respect_order=False)
 
@@ -2405,7 +2945,7 @@ def _coverage_audit(kept, chosen, cut_rows, take_folded, dropped, contract):
 
 
 def _final_validate(segments, chosen, cut_ids, kept, hook_id, ending_id,
-                    protect, target, total):
+                    protect, target, total, cut_rows=None, groups=None):
     """最终约束校验：结构、precedence、预算、引用合法性。"""
     errors, checks = [], {}
     ids = {u["unitId"] for u in chosen}
@@ -2455,8 +2995,45 @@ def _final_validate(segments, chosen, cut_ids, kept, hook_id, ending_id,
         {x["unitId"] for x in kept} for u in chosen)
     if not checks["candidateIdsValid"]:
         errors.append("unknown_candidate_id")
+    # 第110轮硬性不变量：duplicate_removed => valid_representative_in_final_selection
+    pool_bases = {u.get("baseUnitId") or u["unitId"] for u in kept}
+    group_by_uid = {}
+    for g in (groups or []):
+        gid = str(g.get("takeGroupId") or "")
+        for uid in (g.get("unitIds") or []):
+            group_by_uid[str(uid).split("~", 1)[0]] = gid
+    take_errors = []
+    for r in (cut_rows or []):
+        kind = str(r.get("kind") or "").lower()
+        rep = str(r.get("replaceWith") or "")
+        if not rep and kind == "duplicate":
+            named = re.findall(r"(?<![0-9A-Za-z])u[0-9a-f]{8,}",
+                               str(r.get("reason") or ""))
+            rep = named[0] if named else ""
+        if kind != "duplicate" and not rep:
+            continue
+        uid = str(r.get("id") or "")
+        rep_base = rep.split("~", 1)[0]
+        if not rep or rep_base not in pool_bases:
+            take_errors.append("duplicate_representative_missing:%s" % uid)
+            continue
+        if rep_base not in bases:
+            take_errors.append("duplicate_representative_not_chosen:%s" % uid)
+            continue
+        if rep_base in set(cut_ids or ()) or rep in set(cut_ids or ()):
+            take_errors.append("duplicate_representative_cut:%s" % uid)
+            continue
+        uid_base = uid.split("~", 1)[0]
+        gid_a = group_by_uid.get(uid_base)
+        gid_b = group_by_uid.get(rep_base)
+        if gid_a and gid_b and gid_a != gid_b:
+            take_errors.append("duplicate_representative_not_same_group:%s" % uid)
+    checks["takeRepresentativesValid"] = not take_errors
+    if take_errors:
+        errors.extend(take_errors[:10])
     return {"ok": not errors, "errors": errors[:20],
             "checks": checks, "precedenceMissing": missing[:20],
+            "takeErrors": take_errors[:20],
             "hardLimit": round(hard, 3), "total": round(total, 3)}
 
 
@@ -2602,6 +3179,11 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     chosen, cut_rows, take_folded = TG.collapse(
         chosen, take_groups_found, cut_rows, protect=antecedent_ids)
     _annotate_tiers(chosen, hook_id, ending_id, per)
+    # 第110轮：collapse 只处理“组内已有 >=2 个成员”的情况；整组无人保留、
+    # 或代表被后续预算删掉时，必须由 reconcile 补代表或撤销重复声明。
+    chosen, cut_rows, take_repair = TG.reconcile(
+        chosen, take_groups_found, cut_rows, kept, protect=antecedent_ids)
+    _annotate_tiers(chosen, hook_id, ending_id, per)
     chosen_bases_now = {x.get("baseUnitId") or x["unitId"] for x in chosen}
     core_required = set()
     for x in chosen:
@@ -2668,16 +3250,170 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
                 cleanup_audit, keep_whole={hook_id, ending_id})
         ev("模型少选，按时长补 %d 段（autoFilled，可审计）" % len(auto_filled))
     cleanup_after_chosen = round(sum(_dur(x) for x in chosen), 3)
+    # 第110轮：线索闭环、质疑回应、高价值笑点/冲突保护。顺序在预算之前，
+    # 这样恢复的内容能进入预算保护，而不是被预算再次当低价值删掉。
+    chosen, cut_rows, closure_actions = _restore_thread_results(
+        chosen, kept, u, cut_rows, ev)
+    chosen, cut_rows, response_actions = _restore_thread_responses(
+        chosen, kept, u, cut_rows, ev)
+    chosen, cut_rows, high_actions, high_protected = _protect_high_value(
+        chosen, kept, cut_rows, ev, target=target)
+    protected_ids = set(narrative_protect)
+    for action in list(take_repair):
+        if action.get("action") in ("revived_take_representative",
+                                    "restored_duplicate_without_rep"):
+            if action.get("unitId"):
+                protected_ids.add(str(action["unitId"]))
+    for action in list(closure_actions) + list(response_actions):
+        if action.get("unitId"):
+            protected_ids.add(str(action["unitId"]))
+    protected_ids |= set(high_protected or ())
+    for x in chosen:
+        if x.get("narrativeResponse"):
+            for rid in (x.get("requires") or []):
+                protected_ids.add(str(rid))
+    chosen, cut_rows, take_repair2 = TG.reconcile(
+        chosen, take_groups_found, cut_rows, kept, protect=protected_ids)
+    for action in list(take_repair2):
+        if action.get("action") in ("revived_take_representative",
+                                    "restored_duplicate_without_rep"):
+            if action.get("unitId"):
+                protected_ids.add(str(action["unitId"]))
+    _annotate_tiers(chosen, hook_id, ending_id, per)
     # 补前置可能撤销模型的 cut（override），这里以最终 cut_rows 为准，
     # 否则校验会把“已撤销的删除”误报成 cut_id_still_selected。
     cut_ids = {r["id"] for r in cut_rows}
     pre_fit = list(chosen)
     pre_fit_seconds = round(sum(_dur(x) for x in pre_fit), 3)
     chosen, dropped = _fit_budget(chosen, target, hook_id, ending_id,
-                                  protect=narrative_protect,
+                                  protect=protected_ids,
                                   utterances=u.get("utterances") or [])
+    # 第110轮：预算不能把同一事件的清理碎片只留一小段。先恢复完整事件，
+    # 再让预算牺牲其他低价值内容。
+    chosen, dropped, coverage_actions = _repair_event_coverage(
+        chosen, dropped, pre_fit, target, hook_id, ending_id,
+        protected_ids, u.get("utterances") or [])
+    # Round110: budget may drop the only representative of a take group.
+    # Before revoking the whole group, revive a short high-value member that
+    # fits the hard limit; reconcile will repoint the duplicates to it.
+    _hard = max(float(target) * 1.08, float(target) + 4.0)
+    _total = sum(_dur(x) for x in chosen)
+    _chosen_bases = {_base_id(x) for x in chosen}
+    budget_take_actions = []
+    for g in take_groups_found:
+        gids = {str(x) for x in (g.get("unitIds") or []) if x}
+        if not gids or (_chosen_bases & gids):
+            continue
+        cands = []
+        for unit in kept:
+            if _base_id(unit) not in gids:
+                continue
+            if _base_id(unit) in _chosen_bases:
+                continue
+            info = TG.independent_value(unit)
+            if not info.get("independent"):
+                continue
+            kind = _high_value_kind(unit)
+            if not kind:
+                continue
+            dur = _dur(unit)
+            keep_ok = ((kind in ("humor", "conflict") and dur <= 25.0)
+                       or (kind in ("narrative", "importance") and dur <= 20.0))
+            if not keep_ok:
+                continue
+            cands.append((round(dur, 3),
+                          -float(unit.get("importance") or 0),
+                          str(unit.get("unitId") or ""), unit))
+        if not cands:
+            continue
+        cands.sort()
+        dur, _neg, _uid, cand = cands[0]
+        if _total + dur > _hard + 1e-6:
+            continue
+        piece = dict(cand)
+        piece["takeRevived"] = True
+        piece["takeRepairReason"] = (
+            "预算删除原代表后，同组仍有短高价值成员可作有效代表")
+        piece.setdefault("takeGroupRole", "representative")
+        chosen.append(piece)
+        _total += dur
+        _chosen_bases.add(_base_id(piece))
+        dropped = [x for x in dropped
+                   if _base_id(x) != _base_id(piece)]
+        cut_rows = [r for r in cut_rows
+                    if str(r.get("id") or "").split("~", 1)[0]
+                    != _base_id(piece)]
+        budget_take_actions.append({
+            "takeGroupId": g.get("takeGroupId") or "",
+            "action": "revived_take_representative_after_budget",
+            "unitId": _base_id(piece),
+            "eventId": piece.get("eventId") or "",
+            "reason": "预算删除原代表后，同组仍有短高价值成员可作有效代表",
+        })
+    # Round110: budget-dropped high-value units must be auditable too, not
+    # silently missing from contract.highValueAudit.
+    audited_high = {str(a.get("unitId") or "") for a in high_actions}
+    for x in dropped:
+        uid = str(x.get("unitId") or "")
+        if uid in audited_high:
+            continue
+        kind = _high_value_kind(x)
+        if not kind:
+            continue
+        info = TG.independent_value(x)
+        if not info.get("independent"):
+            continue
+        high_actions.append({
+            "unitId": uid,
+            "eventId": x.get("eventId") or "",
+            "type": x.get("type") or "",
+            "kind": kind,
+            "humor": info["humor"],
+            "conflict": info["conflict"],
+            "importance": info["importance"],
+            "cutKind": "budget",
+            "reason": x.get("dropReason") or "预算裁剪",
+            "independent": True,
+            "seconds": round(_dur(x), 3),
+            "decision": "deferred_budget_tradeoff",
+        })
+    # 预算丢弃的候选如果还挂着 duplicate/replaceWith，最终复核必须撤销
+    # 重复声明，避免“代表未保留却仍按重复删除”的不变量破坏。
+    no_revive = {str(x.get("baseUnitId") or x["unitId"]) for x in dropped}
+    chosen, cut_rows, take_repair3 = TG.reconcile(
+        chosen, take_groups_found, cut_rows, kept,
+        protect=protected_ids, no_revive=no_revive)
+    if budget_take_actions:
+        take_repair3 = list(take_repair3) + budget_take_actions
+    # Round110: refresh substitute evidence against the final live set so a
+    # covered-by entry never points at a unit the budget later dropped.
+    _live = {_base_id(x) for x in chosen}
+    _rep_by_unit = {}
+    for r in cut_rows:
+        _rep_by_unit[str(r.get("id") or "").split("~", 1)[0]] = str(
+            r.get("replaceWith") or "")
+    for a in high_actions:
+        if a.get("decision") != "covered_by_retained_substitute":
+            continue
+        uid = str(a.get("unitId") or "").split("~", 1)[0]
+        if uid in _live:
+            a["decision"] = "restored_after_budget"
+            a["substituteUnitId"] = uid
+            a["substituteBasis"] = "self_retained"
+            a["substituteAccepted"] = True
+            continue
+        rep = _rep_by_unit.get(uid, "")
+        if rep and rep in _live:
+            a["substituteUnitId"] = rep
+            a["substituteBasis"] = "same_take_group"
+            continue
+        a["decision"] = "substitute_dropped_budget"
+        a["substituteAccepted"] = False
+        a["reason"] = ((a.get("reason") or "")
+                       + "；替代版本未进入最终集合").strip("；")
     chosen, orphan_antecedents = _prune_orphan_antecedents(chosen)
-    chosen = _order_canonical(chosen, hook_id, ending_id, style)
+    chosen = _order_narrative(chosen, hook_id, ending_id, style)
+    cut_ids = {r["id"] for r in cut_rows}
     if not chosen:
         return {"ok": False, "error": "预算过滤后没有可保留片段"}
     total = round(sum(_dur(x) for x in chosen), 3)
@@ -2748,7 +3484,8 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         kept, chosen, cut_rows, take_folded, dropped, contract_audit)
     validation = _final_validate(
         segments, chosen, cut_ids, kept, hook_id, ending_id,
-        narrative_protect, target, total)
+        narrative_protect, target, total,
+        cut_rows=cut_rows, groups=take_groups_found)
 
     warnings = []
     cov = u.get("coverage") or {}
@@ -2800,6 +3537,32 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     if take_folded:
         warnings.append("take 组折叠 %d 段重复内容（只留代表段，见 contract.takeGroupDetails）"
                         % sum(len(x.get("removed") or []) for x in take_folded))
+    _take_repair_count = sum(
+        1 for a in (list(take_repair) + list(take_repair2) + list(take_repair3))
+        if str(a.get("action") or "") in (
+            "revived_take_representative", "restored_duplicate_without_rep",
+            "repointed_to_chosen_member", "repointed_to_revived_representative",
+            "revoked_duplicate_no_rep"))
+    if _take_repair_count:
+        warnings.append(
+            "take 代表复核修复 %d 项（恢复代表/重指/撤销无效重复，"
+            "见 contract.takeRepair）" % _take_repair_count)
+    if high_actions:
+        restored = sum(1 for a in high_actions if a.get("decision") == "restored")
+        covered = sum(1 for a in high_actions
+                      if a.get("decision") == "covered_by_retained_substitute")
+        warnings.append(
+            "高价值事件复核 %d 项：恢复 %d、有保留替代 %d（见 contract.highValueAudit）"
+            % (len(high_actions), restored, covered))
+    if closure_actions or response_actions:
+        warnings.append(
+            "叙事闭环：补线索结果 %d、补质疑回应 %d（见 contract.narrativeClosure）"
+            % (len(closure_actions), len(response_actions)))
+    if coverage_actions:
+        warnings.append(
+            "事件完整性修复 %d 项：预算曾只保留同一事件的一部分，"
+            "已恢复完整区间（见 contract.eventCoverageRepair）"
+            % len(coverage_actions))
     if antecedent_overrides:
         warnings.append("模型删掉了后文需要的前置，已恢复 %d 段（%s）"
                         % (len(antecedent_overrides),
@@ -2841,6 +3604,19 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     contract_audit["takeGroups"] = len(take_groups_found)
     contract_audit["takeCollapsed"] = len(take_folded)
     contract_audit["takeGroupDetails"] = take_groups_found[:12]
+    all_take_repair = list(take_repair) + list(take_repair2) + list(take_repair3)
+    contract_audit["takeRepair"] = all_take_repair
+    contract_audit["takeRepaired"] = sum(
+        1 for a in all_take_repair
+        if str(a.get("action") or "") in (
+            "revived_take_representative", "restored_duplicate_without_rep",
+            "repointed_to_chosen_member", "repointed_to_revived_representative",
+            "revoked_duplicate_no_rep"))
+    contract_audit["highValueAudit"] = high_actions
+    contract_audit["highValueProtected"] = len(high_protected or ())
+    contract_audit["narrativeClosure"] = (
+        list(closure_actions) + list(response_actions))
+    contract_audit["eventCoverageRepair"] = coverage_actions
     contract_audit["cutRespected"] = all(
         (x.get("baseUnitId") or x["unitId"]) not in cut_ids for x in chosen)
     contract_audit["finalSegments"] = len(segments)
@@ -2895,6 +3671,10 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
             "takeGroups": len(take_groups_found),
             "takeCollapsed": sum(len(x.get("removed") or [])
                                  for x in take_folded),
+            "takeRepaired": contract_audit.get("takeRepaired"),
+            "highValueProtected": contract_audit.get("highValueProtected"),
+            "narrativeClosures": len(contract_audit.get("narrativeClosure") or []),
+            "eventCoverageRepairs": len(contract_audit.get("eventCoverageRepair") or []),
             "cacheHit": cache_used,
             "cleanupRemovedSeconds": cleanup_audit.get("removedSeconds"),
             "coveragePct": coverage_audit.get("coveragePct"),
@@ -3016,11 +3796,22 @@ def _decision_record(plan, material, resolved, understanding, kept, chosen,
     }
     chosen_ids = {u["unitId"] for u in chosen}
     drop_ids = {u["unitId"] for u in (dropped or [])}
+    cut_map = {}
+    for r in (plan.get("cut") or []):
+        rid = str(r.get("id") or "")
+        cut_map[rid] = r
+        cut_map[rid.split("~", 1)[0]] = r
     not_chosen = []
     for u in kept:
         if u["unitId"] in chosen_ids:
             continue
-        if u["unitId"] in drop_ids:
+        cut = cut_map.get(u["unitId"]) or cut_map.get(
+            str(u.get("baseUnitId") or ""))
+        if cut:
+            why = (cut.get("reason") or cut.get("kind") or "已删除")
+            if cut.get("repairAction"):
+                why = "%s（repair=%s）" % (why, cut.get("repairAction"))
+        elif u["unitId"] in drop_ids:
             why = "超预算丢弃（重要度 %.3f）" % float(u.get("importance") or 0)
         elif u.get("lowConfidence"):
             why = "模型未选（低置信候选）"
@@ -3030,7 +3821,10 @@ def _decision_record(plan, material, resolved, understanding, kept, chosen,
                            "start": u["start"], "end": u["end"],
                            "type": u["type"],
                            "importance": round(float(u.get("importance") or 0), 4),
-                           "reason": why})
+                           "reason": why,
+                           "cutKind": (cut or {}).get("kind") or "",
+                           "replaceWith": (cut or {}).get("replaceWith") or "",
+                           "repairAction": (cut or {}).get("repairAction") or ""})
     calls = {}
     for c in (llm_calls or []):
         calls[c.get("key") or "single"] = c

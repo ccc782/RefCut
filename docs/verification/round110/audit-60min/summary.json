@@ -1,0 +1,91 @@
+{
+  "label": "60min",
+  "fingerprint": "d7177fbabe744affc05c18d8ba94d7096bd90b7db4f618973ecc61e1d3824e74",
+  "counts": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 13,
+    "P3": 2
+  },
+  "total": 17,
+  "dimensions": {
+    "narrative": {
+      "issues": 3,
+      "levels": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 3,
+        "P3": 0
+      },
+      "status": "PARTIAL"
+    },
+    "humor_conflict": {
+      "issues": 4,
+      "levels": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 3,
+        "P3": 0
+      },
+      "status": "PARTIAL"
+    },
+    "pacing": {
+      "issues": 4,
+      "levels": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 3,
+        "P3": 1
+      },
+      "status": "PARTIAL"
+    },
+    "deletion": {
+      "issues": 6,
+      "levels": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 4,
+        "P3": 1
+      },
+      "status": "PARTIAL"
+    },
+    "av": {
+      "issues": 0,
+      "levels": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "mapping": {
+    "segments": 13,
+    "mappedSegments": 13,
+    "v1Clips": 13,
+    "mappedV1Clips": 13,
+    "t1Clips": 11,
+    "v2Clips": 3,
+    "cutUnits": 139,
+    "cutEvents": 134,
+    "keptEvents": 13,
+    "understandingEvents": 224,
+    "mappingOk": true,
+    "roundTripOk": true
+  },
+  "av": {
+    "checked": true,
+    "duration": 310.36,
+    "width": 1920,
+    "height": 1080,
+    "fps": 50.0,
+    "hasAudio": true,
+    "segmentsChecked": 13,
+    "captions": 11,
+    "v2Layers": 3
+  },
+  "modelCalls": 0,
+  "semanticEngine": "event-evidence-rules",
+  "outdir": "docs\\verification\\round110\\audit-60min"
+}

@@ -1,0 +1,12 @@
+<!doctype html><meta charset='utf-8'><title>4min · 人工重点观看</title>
+<style>body{font-family:system-ui,'Microsoft YaHei',sans-serif;margin:24px;background:#111;color:#eee}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #333;padding:8px;vertical-align:top}button{background:#2d7;border:0;padding:6px 10px;border-radius:4px;cursor:pointer;margin:2px}video{width:48%;background:#000;margin:8px 1%}.muted{color:#999;font-size:12px}tr:hover{background:#1b1b1b}</style>
+<h1>4min · 人工重点观看</h1>
+<p class='muted'>点击“看原素材/看成片”跳转对应时间。审计结果只读，不改工程。</p>
+<video id='vsrc' controls src='file:///C:/RefCutTest/clip_talk_4min.mp4'></video>
+<video id='vout' controls src='file:///C:/RefCutTest/refcut110-4min/round105-r110-4min.mp4'></video>
+<table><tr><th>编号</th><th>等级</th><th>问题</th><th>位置</th><th>系统判断</th><th>需要确认</th><th>播放</th></tr>
+<tr><td>R001</td><td>P1</td><td>高价值冲突被删除</td><td>原 119.68–161.84s<br>成 —</td><td>事件 e6 的 conflict=0.88，但以 context_only 删除：重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长；已由保留的 u528931bc8f 覆盖（reason_named_substitute）</td><td>请确认：高价值冲突被删除 是否确实影响观看？</td><td><button onclick="seek('vsrc',119.68)">看原素材</button><button onclick="seek('vout',null)">看成片</button></td></tr>
+<tr><td>R002</td><td>P2</td><td>单段时长偏长</td><td>原 50.00–96.16s<br>成 25.08–71.24s</td><td>片段 s2 时长 46.16s，超过 45s。需要确认内部是否有可压缩停顿或重复表达。</td><td>请确认：单段时长偏长 是否确实影响观看？</td><td><button onclick="seek('vsrc',50.0)">看原素材</button><button onclick="seek('vout',25.08)">看成片</button></td></tr>
+<tr><td>R003</td><td>P2</td><td>单段时长偏短</td><td>原 25.36–31.12s<br>成 71.24–77.00s</td><td>片段 s3 只有 5.76s，可能不足以建立铺垫或反应。</td><td>请确认：单段时长偏短 是否确实影响观看？</td><td><button onclick="seek('vsrc',25.36)">看原素材</button><button onclick="seek('vout',71.24)">看成片</button></td></tr>
+</table>
+<script>function seek(id,t){if(t===null)return;var v=document.getElementById(id);if(!v)return;v.currentTime=Math.max(0,t);v.play();}</script>

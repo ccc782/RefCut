@@ -1,0 +1,33 @@
+{
+ "label": "60min",
+ "sourceRecord": "docs/verification/round107/real-60min/run3-decision.json",
+ "sourcePlanId": "p_3adad8f403a4",
+ "planId": "p_c14c5ccc49c8",
+ "segments": 13,
+ "durationSeconds": 310.36,
+ "target": 300.0,
+ "eventIds": [
+  "e4",
+  "e11",
+  "e12",
+  "e17",
+  "e33",
+  "e40",
+  "e48",
+  "e51",
+  "e83",
+  "e114",
+  "e178",
+  "e188",
+  "e219"
+ ],
+ "validationOk": true,
+ "takeRepaired": 11,
+ "highValueProtected": 4,
+ "narrativeClosures": 2,
+ "eventCoverageRepairs": 0,
+ "takeRepairActions": 15,
+ "highValueAudit": 13,
+ "fingerprint": "1d7e49b5bcafaddefd945d1772e7a85d2c058392",
+ "offlineReplay": true
+}

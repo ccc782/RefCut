@@ -1,0 +1,647 @@
+{
+ "schema": "refcut.decision-record/1",
+ "planId": "p_f40634f5d76b",
+ "createdAt": "2026-12-03 11:59:09",
+ "source": {
+  "id": "b78cbdde15fa",
+  "path": "C:\\RefCutTest\\clip_talk_4min.mp4",
+  "name": "clip_talk_4min.mp4",
+  "duration": 245.659,
+  "size": 58219005,
+  "mtime": 1796097350.982
+ },
+ "understanding": {
+  "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\b78cbdde15fa\\understanding.json",
+  "sha256": "7ba21e5772cd7df048ad3ca3b5425c2544832646442f32a5a278e7bcdd06c58e",
+  "events": 15,
+  "windows": 9,
+  "analysisComplete": true,
+  "coverageRatio": 1.0
+ },
+ "params": {
+  "target": 120.0,
+  "style": "variety",
+  "extra": "",
+  "use_llm": true,
+  "model": "ag/agnes-3.0-flash",
+  "seed": 102,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "orderPolicy": "chronological; variety/punchy: hook-first+ending-last",
+  "promptVersion": "r107.1",
+  "snapshotVersion": "r107.1"
+ },
+ "input": {
+  "sha256": "81a0f2d51fcfdc952426b992f70c3d48c046fa623d029f44da4a3340b23e23d4",
+  "snapshot": {
+   "schema": "r107.1",
+   "understandingSha256": "7ba21e5772cd7df048ad3ca3b5425c2544832646442f32a5a278e7bcdd06c58e",
+   "target": 120.0,
+   "style": "variety",
+   "extra": "",
+   "model": "ag/agnes-3.0-flash",
+   "temperature": 0.0,
+   "topP": 1.0,
+   "seed": 102,
+   "promptVersion": "r107.1",
+   "candidateCount": 7,
+   "candidates": [
+    {
+     "order": 1,
+     "unitId": "u492ddfa26c",
+     "eventId": "e1",
+     "eventIds": [
+      "e1"
+     ],
+     "groupId": "g1",
+     "start": 0.0,
+     "end": 25.08,
+     "type": "解释",
+     "importance": 0.5,
+     "confidence": 0.9,
+     "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+     "arcRole": "提出问题",
+     "prevUnitId": "",
+     "nextUnitId": "u528931bc8f",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "setup",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "2a194d256777bc10"
+    },
+    {
+     "order": 2,
+     "unitId": "uc7969f2e8c",
+     "eventId": "e3",
+     "eventIds": [
+      "e3"
+     ],
+     "groupId": "g2",
+     "start": 25.36,
+     "end": 31.12,
+     "type": "调侃",
+     "importance": 0.6399,
+     "confidence": 0.8,
+     "thread": "",
+     "arcRole": "回应",
+     "prevUnitId": "",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "optional",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "7d59d4b5454a6612"
+    },
+    {
+     "order": 3,
+     "unitId": "u528931bc8f",
+     "eventId": "e5",
+     "eventIds": [
+      "e4",
+      "e2",
+      "e5",
+      "e7"
+     ],
+     "groupId": "g2",
+     "start": 50.0,
+     "end": 96.16,
+     "type": "互怼",
+     "importance": 0.9317,
+     "confidence": 0.95,
+     "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+     "arcRole": "冲突",
+     "prevUnitId": "u492ddfa26c",
+     "nextUnitId": "ue903e0f501",
+     "requires": [
+      "u492ddfa26c"
+     ],
+     "prevRelation": "question_answer",
+     "contextTier": "core",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "0988af54f5310669"
+    },
+    {
+     "order": 4,
+     "unitId": "u4f423341d7",
+     "eventId": "e9",
+     "eventIds": [
+      "e6",
+      "e8",
+      "e9",
+      "e10"
+     ],
+     "groupId": "g2",
+     "start": 119.68,
+     "end": 161.84,
+     "type": "互怼",
+     "importance": 0.7641,
+     "confidence": 0.95,
+     "thread": "",
+     "arcRole": "冲突",
+     "prevUnitId": "",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "core",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "7dd0728e0b0a45e3"
+    },
+    {
+     "order": 5,
+     "unitId": "ub1683a89d3",
+     "eventId": "e11",
+     "eventIds": [
+      "e11"
+     ],
+     "groupId": "g3",
+     "start": 170.56,
+     "end": 188.76,
+     "type": "调侃",
+     "importance": 0.6808,
+     "confidence": 0.95,
+     "thread": "",
+     "arcRole": "回应",
+     "prevUnitId": "",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "optional",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "b81f85bd4adac729"
+    },
+    {
+     "order": 6,
+     "unitId": "ue903e0f501",
+     "eventId": "e13",
+     "eventIds": [
+      "e12",
+      "e13"
+     ],
+     "groupId": "g4",
+     "start": 189.52,
+     "end": 213.16,
+     "type": "调侃",
+     "importance": 0.6693,
+     "confidence": 0.9,
+     "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+     "arcRole": "回应",
+     "prevUnitId": "u528931bc8f",
+     "nextUnitId": "u7f6a97c78a",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "context",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "1a51b30e3f57e954"
+    },
+    {
+     "order": 7,
+     "unitId": "u7f6a97c78a",
+     "eventId": "e15",
+     "eventIds": [
+      "e14",
+      "e15"
+     ],
+     "groupId": "g5",
+     "start": 213.16,
+     "end": 245.659,
+     "type": "转述冲突",
+     "importance": 0.6979,
+     "confidence": 0.95,
+     "thread": "针对“水谷电竞”被控使用打手及售后纠纷的澄清与反驳",
+     "arcRole": "冲突",
+     "prevUnitId": "ue903e0f501",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "core",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "dae3e66afe50f283"
+    }
+   ]
+  }
+ },
+ "candidates": [
+  {
+   "order": 1,
+   "unitId": "u492ddfa26c",
+   "eventId": "e1",
+   "start": 0.0,
+   "end": 25.08,
+   "type": "解释",
+   "importance": 0.5,
+   "stage": "window"
+  },
+  {
+   "order": 2,
+   "unitId": "uc7969f2e8c",
+   "eventId": "e3",
+   "start": 25.36,
+   "end": 31.12,
+   "type": "调侃",
+   "importance": 0.6399,
+   "stage": "window"
+  },
+  {
+   "order": 3,
+   "unitId": "u528931bc8f",
+   "eventId": "e5",
+   "start": 50.0,
+   "end": 96.16,
+   "type": "互怼",
+   "importance": 0.9317,
+   "stage": "window"
+  },
+  {
+   "order": 4,
+   "unitId": "u4f423341d7",
+   "eventId": "e9",
+   "start": 119.68,
+   "end": 161.84,
+   "type": "互怼",
+   "importance": 0.7641,
+   "stage": "window"
+  },
+  {
+   "order": 5,
+   "unitId": "ub1683a89d3",
+   "eventId": "e11",
+   "start": 170.56,
+   "end": 188.76,
+   "type": "调侃",
+   "importance": 0.6808,
+   "stage": "window"
+  },
+  {
+   "order": 6,
+   "unitId": "ue903e0f501",
+   "eventId": "e13",
+   "start": 189.52,
+   "end": 213.16,
+   "type": "调侃",
+   "importance": 0.6693,
+   "stage": "window"
+  },
+  {
+   "order": 7,
+   "unitId": "u7f6a97c78a",
+   "eventId": "e15",
+   "start": 213.16,
+   "end": 245.659,
+   "type": "转述冲突",
+   "importance": 0.6979,
+   "stage": "window"
+  }
+ ],
+ "llm": {
+  "used": true,
+  "model": "ag/agnes-3.0-flash",
+  "params": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "seed": 102
+  },
+  "calls": {
+   "single": {
+    "key": "single",
+    "label": "",
+    "candidates": 7,
+    "target": 120,
+    "promptSha1": "cf4eba1e5b44e7a0",
+    "promptChars": 3222,
+    "replayed": true,
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 548,
+     "prompt_tokens": 1981,
+     "total_tokens": 2529,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "params": {
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "seed": 102,
+     "max_tokens": 4000,
+     "model": "ag/agnes-3.0-flash"
+    },
+    "seconds": 14.26,
+    "raw": "```json\n{\n  \"keep\": [\n    {\n      \"id\": \"u492ddfa26c\",\n      \"role\": \"开场\",\n      \"reason\": \"核心澄清与事实陈述，确立冲突背景，必须保留作为前置\"\n    },\n    {\n      \"id\": \"u528931bc8f\",\n      \"role\": \"冲突\",\n      \"reason\": \"高重要度互怼，推进冲突核心，保留\"\n    },\n    {\n      \"id\": \"u7f6a97c78a\",\n      \"role\": \"收尾\",\n      \"reason\": \"情绪转折点（紧张/道歉），作为叙事收尾，保留\"\n    },\n    {\n      \"id\": \"uc7969f2e8c\",\n      \"role\": \"笑点\",\n      \"reason\": \"高趣味度笑点（花两块钱），调节节奏，保留\"\n    }\n  ],\n  \"cut\": [\n    {\n      \"id\": \"u4f423341d7\",\n      \"kind\": \"context_only\",\n      \"reason\": \"重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长\"\n    },\n    {\n      \"id\": \"ub1683a89d3\",\n      \"kind\": \"other\",\n      \"reason\": \"偏离主线话题（改名/狗都不去），重要性较低，删除\"\n    },\n    {\n      \"id\": \"ue903e0f501\",\n      \"kind\": \"low_value\",\n      \"reason\": \"过渡性调侃，无新增信息，且时长限制下需删除\"\n    }\n  ],\n  \"hook\": \"u492ddfa26c\",\n  \"ending\": \"u7f6a97c78a\",\n  \"notes\": \"全片时长约 25.1 + 46.2 + 32.5 + 5.7 = 109.5秒。节奏设计：开场清晰陈述(信息) -> 笑点调节(趣味) -> 冲突高潮(情绪) -> 情绪反转收尾(收束)。删减了重复互怼和无关话题，保证叙事紧凑且时长达标(≥85% of 120s)\"\n}\n```",
+    "rawSha1": "b7a2c1e25230c359",
+    "parsed": true,
+    "repair": {
+     "status": "ok",
+     "errors": [],
+     "attempts": 0
+    },
+    "normalized": {
+     "keep": [
+      {
+       "id": "u492ddfa26c",
+       "role": "开场",
+       "reason": "核心澄清与事实陈述，确立冲突背景，必须保留作为前置"
+      },
+      {
+       "id": "u528931bc8f",
+       "role": "冲突",
+       "reason": "高重要度互怼，推进冲突核心，保留"
+      },
+      {
+       "id": "u7f6a97c78a",
+       "role": "收尾",
+       "reason": "情绪转折点（紧张/道歉），作为叙事收尾，保留"
+      },
+      {
+       "id": "uc7969f2e8c",
+       "role": "笑点",
+       "reason": "高趣味度笑点（花两块钱），调节节奏，保留"
+      }
+     ],
+     "cut": [
+      {
+       "id": "u4f423341d7",
+       "kind": "context_only",
+       "reason": "重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长"
+      },
+      {
+       "id": "ub1683a89d3",
+       "kind": "other",
+       "reason": "偏离主线话题（改名/狗都不去），重要性较低，删除"
+      },
+      {
+       "id": "ue903e0f501",
+       "kind": "low_value",
+       "reason": "过渡性调侃，无新增信息，且时长限制下需删除"
+      }
+     ],
+     "hook": "u492ddfa26c",
+     "ending": "u7f6a97c78a",
+     "notes": "全片时长约 25.1 + 46.2 + 32.5 + 5.7 = 109.5秒。节奏设计：开场清晰陈述(信息) -> 笑点调节(趣味) -> 冲突高潮(情绪) -> 情绪反转收尾(收束)。删减了重复互怼和无关话题，保证叙事紧凑且时长达标(≥85% of 120s)",
+     "contract": {
+      "version": "refcut.cut-contract.v1",
+      "strict": false,
+      "candidates": 7,
+      "decided": 7,
+      "explicitKept": 4,
+      "explicitCut": 3,
+      "keepSeconds": 109.499,
+      "uncovered": [],
+      "uncoveredCount": 0,
+      "duplicateCount": 0,
+      "cutKinds": {
+       "context_only": 1,
+       "other": 1,
+       "low_value": 1
+      },
+      "replacementCuts": 0,
+      "sourceOrder": [
+       "u492ddfa26c",
+       "uc7969f2e8c",
+       "u528931bc8f",
+       "u7f6a97c78a"
+      ],
+      "completion": [
+       {
+        "chunk": 1,
+        "candidates": 7,
+        "initialMissing": 0,
+        "filled": 0,
+        "rounds": [],
+        "finalMissing": 0
+       }
+      ],
+      "initialMissing": 0,
+      "filledByLlm": 0,
+      "modelOmitted": 0,
+      "fillCalls": 0
+     },
+     "idMapping": "exact"
+    }
+   }
+  }
+ },
+ "selection": {
+  "chosen": [
+   "u492ddfa26c",
+   "u528931bc8f",
+   "uc7969f2e8c",
+   "ub1683a89d3",
+   "u7f6a97c78a"
+  ],
+  "chosenBases": [
+   "u492ddfa26c",
+   "u528931bc8f",
+   "u7f6a97c78a",
+   "ub1683a89d3",
+   "uc7969f2e8c"
+  ],
+  "keepRoles": {
+   "u492ddfa26c": "",
+   "u528931bc8f": "",
+   "uc7969f2e8c": "",
+   "ub1683a89d3": "",
+   "u7f6a97c78a": ""
+  },
+  "autoFilled": [],
+  "autoFillReason": "",
+  "dropped": [],
+  "notChosen": [
+   {
+    "unitId": "u4f423341d7",
+    "eventId": "e9",
+    "start": 119.68,
+    "end": 161.84,
+    "type": "互怼",
+    "importance": 0.7641,
+    "reason": "重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长；已由保留的 u528931bc8f 覆盖（reason_named_substitute）（repair=covered_by_retained_substitute）",
+    "cutKind": "context_only",
+    "replaceWith": "u528931bc8f",
+    "repairAction": "covered_by_retained_substitute"
+   },
+   {
+    "unitId": "ue903e0f501",
+    "eventId": "e13",
+    "start": 189.52,
+    "end": 213.16,
+    "type": "调侃",
+    "importance": 0.6693,
+    "reason": "过渡性调侃，无新增信息，且时长限制下需删除",
+    "cutKind": "low_value",
+    "replaceWith": "",
+    "repairAction": ""
+   }
+  ],
+  "cleanup": {
+   "ok": true,
+   "error": "",
+   "stats": {
+    "pages": 2,
+    "semanticUnits": 26,
+    "candidates": 55,
+    "accepted": 47,
+    "rejected": 8,
+    "cuts": 21,
+    "cutSeconds": 24.914,
+    "byReason": {
+     "filler": 24,
+     "stutter": 15,
+     "retake": 7,
+     "pause": 1
+    }
+   },
+   "protectedRanges": 0,
+   "candidateCuts": 21,
+   "appliedCuts": 0,
+   "removedSeconds": 0.0,
+   "skippedCoreSpeech": 4,
+   "skippedUnsafe": 0,
+   "shrunkPauses": 0,
+   "byReason": {},
+   "pieces": 4
+  },
+  "coverageAudit": {
+   "candidates": 7,
+   "selected": 5,
+   "coveragePct": 71.4,
+   "uncoveredCount": 0,
+   "counts": {
+    "llm_cut:context_only": 1,
+    "llm_cut:low_value": 1
+   },
+   "chosenTiers": {
+    "setup": 1,
+    "core": 3,
+    "optional": 1
+   },
+   "rows": [
+    {
+     "unitId": "u4f423341d7",
+     "eventId": "e9",
+     "start": 119.68,
+     "end": 161.84,
+     "type": "互怼",
+     "importance": 0.764,
+     "contextTier": "core",
+     "reason": "llm_cut:context_only",
+     "detail": "重复质疑“是否剧本”，已被保留的u528931bc8f涵盖核心冲突，此段为上下文补充，删除以凑时长；已由保留的 u528931bc8f 覆盖（reason_named_substitute）"
+    },
+    {
+     "unitId": "ue903e0f501",
+     "eventId": "e13",
+     "start": 189.52,
+     "end": 213.16,
+     "type": "调侃",
+     "importance": 0.669,
+     "contextTier": "context",
+     "reason": "llm_cut:low_value",
+     "detail": "过渡性调侃，无新增信息，且时长限制下需删除"
+    }
+   ]
+  },
+  "validation": {
+   "ok": true,
+   "errors": [],
+   "checks": {
+    "segmentsPositive": true,
+    "timelineContinuous": true,
+    "cutRespected": true,
+    "hookPresent": true,
+    "endingPresent": true,
+    "precedenceComplete": true,
+    "overHardLimit": false,
+    "underTarget85": false,
+    "protectedIntact": true,
+    "candidateIdsValid": true,
+    "takeRepresentativesValid": true
+   },
+   "precedenceMissing": [],
+   "takeErrors": [],
+   "hardLimit": 129.6,
+   "total": 127.699
+  }
+ },
+ "decision": {
+  "snapshotVersion": "r107.1",
+  "promptVersion": "r107.1",
+  "inputSha256": "81a0f2d51fcfdc952426b992f70c3d48c046fa623d029f44da4a3340b23e23d4",
+  "reuseEnabled": true,
+  "cacheHit": false,
+  "cacheGeneration": 1,
+  "cacheSaved": "",
+  "callKeys": [
+   "single"
+  ],
+  "promptSha1": {
+   "single": "cf4eba1e5b44e7a0"
+  },
+  "rawSha1": {
+   "single": "b7a2c1e25230c359"
+  }
+ },
+ "timeline": [
+  {
+   "segmentId": "s1",
+   "eventId": "e1",
+   "sourceStart": 0.0,
+   "sourceEnd": 25.08,
+   "timelineStart": 0.0,
+   "timelineEnd": 25.08,
+   "role": "开场"
+  },
+  {
+   "segmentId": "s2",
+   "eventId": "e5",
+   "sourceStart": 50.0,
+   "sourceEnd": 96.16,
+   "timelineStart": 25.08,
+   "timelineEnd": 71.24,
+   "role": "冲突"
+  },
+  {
+   "segmentId": "s3",
+   "eventId": "e3",
+   "sourceStart": 25.36,
+   "sourceEnd": 31.12,
+   "timelineStart": 71.24,
+   "timelineEnd": 77.0,
+   "role": "笑点"
+  },
+  {
+   "segmentId": "s4",
+   "eventId": "e11",
+   "sourceStart": 170.56,
+   "sourceEnd": 188.76,
+   "timelineStart": 77.0,
+   "timelineEnd": 95.2,
+   "role": "互动"
+  },
+  {
+   "segmentId": "s5",
+   "eventId": "e15",
+   "sourceStart": 213.16,
+   "sourceEnd": 245.659,
+   "timelineStart": 95.2,
+   "timelineEnd": 127.699,
+   "role": "收尾"
+  }
+ ],
+ "result": {
+  "fingerprint": "99541a2f1da2e9579d591b9f735df9329786bbbf",
+  "segments": 5,
+  "duration": 127.699
+ },
+ "elapsedSeconds": 0.26,
+ "replay": {
+  "how": "replay(record) 用 llm.calls 里的原始响应重算，不请求模型；指纹一致才算可复现。",
+  "llmKeys": [
+   "single"
+  ]
+ }
+}

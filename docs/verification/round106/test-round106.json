@@ -165,7 +165,7 @@
   {
    "name": "缓存 history 落盘",
    "ok": true,
-   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut-r106-cache-awvbgow6\\decisions\\history\\aaaaaaaaaaaa-g001-5573e39b66.json"
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\refcut-r106-cache-1uqivm10\\decisions\\history\\aaaaaaaaaaaa-g001-5573e39b66.json"
   },
   {
    "name": "缓存可按输入指纹读回",
@@ -250,7 +250,7 @@
   {
    "name": "合法方案校验通过",
    "ok": true,
-   "detail": "{'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'precedenceComplete': True, 'overHardLimit': False, 'underTarget85': False, 'protectedIntact': True, 'candidateIdsValid': True}, 'precedenceMissing': [], 'hardLimit': 14, 'total': 10}"
+   "detail": "{'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'precedenceComplete': True, 'overHardLimit': False, 'underTarget85': False, 'protectedIntact': True, 'candidateIdsValid': True, 'takeRepresentativesValid': True}, 'precedenceMissing': [], 'takeErrors': [], 'hardLimit': 14, 'total': 10}"
   },
   {
    "name": "非法段时长被抓",
@@ -365,7 +365,7 @@
   {
    "name": "方案带最终校验",
    "ok": true,
-   "detail": "{'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'precedenceComplete': True, 'overHardLimit': False, 'underTarget85': False, 'protectedIntact': True, 'candidateIdsValid': True}, 'precedenceMissing': [], 'hardLimit': 129.6, 'total': 127.699}"
+   "detail": "{'ok': True, 'errors': [], 'checks': {'segmentsPositive': True, 'timelineContinuous': True, 'cutRespected': True, 'hookPresent': True, 'endingPresent': True, 'precedenceComplete': True, 'overHardLimit': False, 'underTarget85': False, 'protectedIntact': True, 'candidateIdsValid': True, 'takeRepresentativesValid': True}, 'precedenceMissing': [], 'takeErrors': [], 'hardLimit': 129.6, 'total': 127.699"
   },
   {
    "name": "contract 同步清理与覆盖字段",

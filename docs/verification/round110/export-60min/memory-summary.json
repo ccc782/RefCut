@@ -1,0 +1,10 @@
+﻿{
+    "exitCode":  null,
+    "seconds":  51.78,
+    "peakFfmpegWsMB":  1079.7,
+    "peakFfmpegCpuSec":  241.46875,
+    "peakFfmpegCount":  1,
+    "outputBytes":  412493519,
+    "outputMB":  393.4,
+    "samples":  34
+}
