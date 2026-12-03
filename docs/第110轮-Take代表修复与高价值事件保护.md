@@ -384,6 +384,7 @@ C:\RefCutTest\refcut110-piaorou-repaired\round105-r110-piaorou-repaired.mp4
 
 - 分支：`master`
 - 本轮代码与证据提交：`bd6c382`（feat(round110): 修复take代表丢失并保护高价值事件）
-- 推送：`origin/master`，`62f0898..bd6c382`
+- 用户指定素材补充提交：`03d3a75`（feat(round110): 用户指定飘柔原始素材真实理解与导出）
+- 推送：`origin/master`，`a3cdb77..03d3a75`
 - 本报告 SHA 回填提交：见 `git log --oneline -1`
 - 工作区：提交前仅包含本轮代码、round110 证据与测试生成文件；未覆盖用户其他未提交改动
