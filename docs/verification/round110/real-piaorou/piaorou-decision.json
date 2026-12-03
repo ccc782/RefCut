@@ -1,0 +1,1012 @@
+{
+ "schema": "refcut.decision-record/1",
+ "planId": "p_3464626e7520",
+ "createdAt": "2026-12-03 12:21:46",
+ "source": {
+  "id": "8044e44e50e0",
+  "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+  "name": "1.飘柔直接宣告倒闭？.mp4",
+  "duration": 220.45,
+  "size": 1322607827,
+  "mtime": 1795181689.52
+ },
+ "understanding": {
+  "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\8044e44e50e0\\understanding.json",
+  "sha256": "89a14f950a0691d1eb389878ef3e9ce1af6fa55bea6c7c62dfa6d17ec323f254",
+  "events": 16,
+  "windows": 8,
+  "analysisComplete": true,
+  "coverageRatio": 1.0
+ },
+ "params": {
+  "target": 120.0,
+  "style": "variety",
+  "extra": "",
+  "use_llm": true,
+  "model": "ag/agnes-3.0-flash",
+  "seed": 102,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "orderPolicy": "chronological; variety/punchy: hook-first+ending-last",
+  "promptVersion": "r107.1",
+  "snapshotVersion": "r107.1"
+ },
+ "input": {
+  "sha256": "69fd5678b40a9ec702a459fc1959244df7eb4b173d3c2a6255d2205cc50e59d0",
+  "snapshot": {
+   "schema": "r107.1",
+   "understandingSha256": "89a14f950a0691d1eb389878ef3e9ce1af6fa55bea6c7c62dfa6d17ec323f254",
+   "target": 120.0,
+   "style": "variety",
+   "extra": "",
+   "model": "ag/agnes-3.0-flash",
+   "temperature": 0.0,
+   "topP": 1.0,
+   "seed": 102,
+   "promptVersion": "r107.1",
+   "candidateCount": 13,
+   "candidates": [
+    {
+     "order": 1,
+     "unitId": "u9bf1a06815",
+     "eventId": "e1",
+     "eventIds": [
+      "e1"
+     ],
+     "groupId": "g1",
+     "start": 0.0,
+     "end": 30.6,
+     "type": "调侃",
+     "importance": 0.6846,
+     "confidence": 0.9,
+     "thread": "直播间互动与‘乐不思蜀’梗的延续",
+     "arcRole": "铺垫",
+     "prevUnitId": "",
+     "nextUnitId": "ua7741e8bfc",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "context",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "ae9cbbee2037e3bd"
+    },
+    {
+     "order": 2,
+     "unitId": "u12e6e50e26",
+     "eventId": "e2",
+     "eventIds": [
+      "e2"
+     ],
+     "groupId": "g2",
+     "start": 29.6,
+     "end": 52.44,
+     "type": "调侃",
+     "importance": 0.6775,
+     "confidence": 0.9,
+     "thread": "",
+     "arcRole": "回应",
+     "prevUnitId": "",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "optional",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "b37831148cc4260f"
+    },
+    {
+     "order": 3,
+     "unitId": "ubb7f745237",
+     "eventId": "e3",
+     "eventIds": [
+      "e3"
+     ],
+     "groupId": "g3",
+     "start": 52.44,
+     "end": 61.96,
+     "type": "转述冲突",
+     "importance": 0.6802,
+     "confidence": 0.95,
+     "thread": "新学员强行观摩的冲突故事",
+     "arcRole": "提出问题",
+     "prevUnitId": "",
+     "nextUnitId": "u9fdf79eb43",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "setup",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "a5449948a9d43e0a"
+    },
+    {
+     "order": 4,
+     "unitId": "u9fdf79eb43",
+     "eventId": "e4",
+     "eventIds": [
+      "e4"
+     ],
+     "groupId": "g4",
+     "start": 61.96,
+     "end": 78.04,
+     "type": "转述冲突",
+     "importance": 0.5605,
+     "confidence": 0.98,
+     "thread": "新学员强行观摩的冲突故事",
+     "arcRole": "冲突",
+     "prevUnitId": "ubb7f745237",
+     "nextUnitId": "uc4bc99dcab",
+     "requires": [
+      "ubb7f745237"
+     ],
+     "prevRelation": "question_answer",
+     "contextTier": "core",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "7a07fe903f2f3768"
+    },
+    {
+     "order": 5,
+     "unitId": "uc4bc99dcab",
+     "eventId": "e5",
+     "eventIds": [
+      "e5"
+     ],
+     "groupId": "g5",
+     "start": 73.92,
+     "end": 81.56,
+     "type": "调侃",
+     "importance": 0.5916,
+     "confidence": 0.8,
+     "thread": "新学员强行观摩的冲突故事",
+     "arcRole": "回应",
+     "prevUnitId": "u9fdf79eb43",
+     "nextUnitId": "uc125d21e96",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "context",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "e4cfa8d9c31dacb3"
+    },
+    {
+     "order": 6,
+     "unitId": "uc125d21e96",
+     "eventId": "e6",
+     "eventIds": [
+      "e6"
+     ],
+     "groupId": "g6",
+     "start": 81.56,
+     "end": 92.0,
+     "type": "解释",
+     "importance": 0.5095,
+     "confidence": 0.7,
+     "thread": "新学员强行观摩的冲突故事",
+     "arcRole": "结果",
+     "prevUnitId": "uc4bc99dcab",
+     "nextUnitId": "",
+     "requires": [
+      "ubb7f745237"
+     ],
+     "prevRelation": "",
+     "contextTier": "core",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "18af3a1bed6c9b45"
+    },
+    {
+     "order": 7,
+     "unitId": "ua7741e8bfc",
+     "eventId": "e7",
+     "eventIds": [
+      "e7",
+      "e8",
+      "e10",
+      "e9",
+      "e11"
+     ],
+     "groupId": "g7",
+     "start": 86.4,
+     "end": 114.0,
+     "type": "调侃",
+     "importance": 0.7134,
+     "confidence": 0.9,
+     "thread": "直播间互动与‘乐不思蜀’梗的延续",
+     "arcRole": "回应",
+     "prevUnitId": "u9bf1a06815",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "context",
+     "takeGroupId": "t1",
+     "takeGroupRole": "representative",
+     "quotesSha1": "cf8bdda7e10ed9d5"
+    },
+    {
+     "order": 8,
+     "unitId": "u0a6259d8c0",
+     "eventId": "e7",
+     "eventIds": [
+      "e7",
+      "e8",
+      "e10",
+      "e9",
+      "e11"
+     ],
+     "groupId": "g7",
+     "start": 114.0,
+     "end": 144.16,
+     "type": "调侃",
+     "importance": 0.5564,
+     "confidence": 0.9,
+     "thread": "直播间互动与‘乐不思蜀’梗的延续",
+     "arcRole": "回应",
+     "prevUnitId": "",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "context",
+     "takeGroupId": "t1",
+     "takeGroupRole": "alternative",
+     "quotesSha1": "cf8bdda7e10ed9d5"
+    },
+    {
+     "order": 9,
+     "unitId": "u7168a7448e",
+     "eventId": "e7",
+     "eventIds": [
+      "e7",
+      "e8",
+      "e10",
+      "e9",
+      "e11"
+     ],
+     "groupId": "g7",
+     "start": 144.16,
+     "end": 152.76,
+     "type": "调侃",
+     "importance": 0.5564,
+     "confidence": 0.9,
+     "thread": "直播间互动与‘乐不思蜀’梗的延续",
+     "arcRole": "回应",
+     "prevUnitId": "",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "context",
+     "takeGroupId": "t1",
+     "takeGroupRole": "alternative",
+     "quotesSha1": "cf8bdda7e10ed9d5"
+    },
+    {
+     "order": 10,
+     "unitId": "u669605b65d",
+     "eventId": "e12",
+     "eventIds": [
+      "e12"
+     ],
+     "groupId": "g8",
+     "start": 149.92,
+     "end": 156.68,
+     "type": "回应",
+     "importance": 0.4948,
+     "confidence": 0.7,
+     "thread": "直播间人员流动与‘榜一’开庭事件",
+     "arcRole": "冲突",
+     "prevUnitId": "",
+     "nextUnitId": "u20f78e21da",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "core",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "2752caed89d8b213"
+    },
+    {
+     "order": 11,
+     "unitId": "u20f78e21da",
+     "eventId": "e13",
+     "eventIds": [
+      "e13"
+     ],
+     "groupId": "g9",
+     "start": 156.68,
+     "end": 162.8,
+     "type": "解释",
+     "importance": 0.4541,
+     "confidence": 0.6,
+     "thread": "直播间人员流动与‘榜一’开庭事件",
+     "arcRole": "回应",
+     "prevUnitId": "u669605b65d",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "context",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "6436656358e44007"
+    },
+    {
+     "order": 12,
+     "unitId": "ub24eb417c0",
+     "eventId": "e14",
+     "eventIds": [
+      "e14"
+     ],
+     "groupId": "g10",
+     "start": 162.8,
+     "end": 184.4,
+     "type": "回应",
+     "importance": 0.4389,
+     "confidence": 0.8,
+     "thread": "",
+     "arcRole": "回应",
+     "prevUnitId": "",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "context",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "5713fb3906da999b"
+    },
+    {
+     "order": 13,
+     "unitId": "uf1df96c769",
+     "eventId": "e15",
+     "eventIds": [
+      "e15",
+      "e16"
+     ],
+     "groupId": "g11",
+     "start": 200.4,
+     "end": 216.56,
+     "type": "转述冲突",
+     "importance": 0.6529,
+     "confidence": 0.95,
+     "thread": "",
+     "arcRole": "冲突",
+     "prevUnitId": "",
+     "nextUnitId": "",
+     "requires": [],
+     "prevRelation": "",
+     "contextTier": "core",
+     "takeGroupId": "",
+     "takeGroupRole": "",
+     "quotesSha1": "41cd4f07bdda038b"
+    }
+   ]
+  }
+ },
+ "candidates": [
+  {
+   "order": 1,
+   "unitId": "u9bf1a06815",
+   "eventId": "e1",
+   "start": 0.0,
+   "end": 30.6,
+   "type": "调侃",
+   "importance": 0.6846,
+   "stage": "window"
+  },
+  {
+   "order": 2,
+   "unitId": "u12e6e50e26",
+   "eventId": "e2",
+   "start": 29.6,
+   "end": 52.44,
+   "type": "调侃",
+   "importance": 0.6775,
+   "stage": "window"
+  },
+  {
+   "order": 3,
+   "unitId": "ubb7f745237",
+   "eventId": "e3",
+   "start": 52.44,
+   "end": 61.96,
+   "type": "转述冲突",
+   "importance": 0.6802,
+   "stage": "window"
+  },
+  {
+   "order": 4,
+   "unitId": "u9fdf79eb43",
+   "eventId": "e4",
+   "start": 61.96,
+   "end": 78.04,
+   "type": "转述冲突",
+   "importance": 0.5605,
+   "stage": "window"
+  },
+  {
+   "order": 5,
+   "unitId": "uc4bc99dcab",
+   "eventId": "e5",
+   "start": 73.92,
+   "end": 81.56,
+   "type": "调侃",
+   "importance": 0.5916,
+   "stage": "window"
+  },
+  {
+   "order": 6,
+   "unitId": "uc125d21e96",
+   "eventId": "e6",
+   "start": 81.56,
+   "end": 92.0,
+   "type": "解释",
+   "importance": 0.5095,
+   "stage": "window"
+  },
+  {
+   "order": 7,
+   "unitId": "ua7741e8bfc",
+   "eventId": "e7",
+   "start": 86.4,
+   "end": 114.0,
+   "type": "调侃",
+   "importance": 0.7134,
+   "stage": "window"
+  },
+  {
+   "order": 8,
+   "unitId": "u0a6259d8c0",
+   "eventId": "e7",
+   "start": 114.0,
+   "end": 144.16,
+   "type": "调侃",
+   "importance": 0.5564,
+   "stage": "window"
+  },
+  {
+   "order": 9,
+   "unitId": "u7168a7448e",
+   "eventId": "e7",
+   "start": 144.16,
+   "end": 152.76,
+   "type": "调侃",
+   "importance": 0.5564,
+   "stage": "window"
+  },
+  {
+   "order": 10,
+   "unitId": "u669605b65d",
+   "eventId": "e12",
+   "start": 149.92,
+   "end": 156.68,
+   "type": "回应",
+   "importance": 0.4948,
+   "stage": "window"
+  },
+  {
+   "order": 11,
+   "unitId": "u20f78e21da",
+   "eventId": "e13",
+   "start": 156.68,
+   "end": 162.8,
+   "type": "解释",
+   "importance": 0.4541,
+   "stage": "window"
+  },
+  {
+   "order": 12,
+   "unitId": "ub24eb417c0",
+   "eventId": "e14",
+   "start": 162.8,
+   "end": 184.4,
+   "type": "回应",
+   "importance": 0.4389,
+   "stage": "window"
+  },
+  {
+   "order": 13,
+   "unitId": "uf1df96c769",
+   "eventId": "e15",
+   "start": 200.4,
+   "end": 216.56,
+   "type": "转述冲突",
+   "importance": 0.6529,
+   "stage": "window"
+  }
+ ],
+ "llm": {
+  "used": true,
+  "model": "ag/agnes-3.0-flash",
+  "params": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "seed": 102
+  },
+  "calls": {
+   "single": {
+    "key": "single",
+    "label": "",
+    "candidates": 13,
+    "target": 120,
+    "promptSha1": "7a71d9fd9b6728a0",
+    "promptChars": 4686,
+    "replayed": false,
+    "model": "ag/agnes-3.0-flash",
+    "usage": {
+     "completion_tokens": 804,
+     "prompt_tokens": 3162,
+     "total_tokens": 3966,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     }
+    },
+    "params": {
+     "temperature": 0.0,
+     "top_p": 1.0,
+     "seed": 102,
+     "max_tokens": 4000,
+     "model": "ag/agnes-3.0-flash"
+    },
+    "seconds": 5.71,
+    "error": "",
+    "raw": "{\n \"keep\": [\n  {\n   \"id\": \"ub24eb417c0\",\n   \"role\": \"冲突\",\n   \"reason\": \"核心冲突：新学员强行观摩引发的争执，具有叙事张力和戏剧性\"\n  },\n  {\n   \"id\": \"uc125d21e96\",\n   \"role\": \"反转\",\n   \"reason\": \"故事结果：解释核心人物无法离开的现状，为冲突提供收尾\"\n  },\n  {\n   \"id\": \"u669605b65d\",\n   \"role\": \"铺垫\",\n   \"reason\": \"关键铺垫：'不让他走了'为后续冲突和反转做必要引导\"\n  },\n  {\n   \"id\": \"ua7741e8bfc\",\n   \"role\": \"笑点\",\n   \"reason\": \"高趣味段落：调侃'乐不思蜀'梗，延续话题并提升观看趣味性\"\n  },\n  {\n   \"id\": \"ubb7f745237\",\n   \"role\": \"信息\",\n   \"reason\": \"背景交代：提出新学员观摩的冲突故事，为冲突建立上下文\"\n  },\n  {\n   \"id\": \"u12e6e50e26\",\n   \"role\": \"收尾\",\n   \"reason\": \"互动环节：感谢礼物并调侃人气，平衡直播氛围\"\n  },\n  {\n   \"id\": \"uc4bc99dcab\",\n   \"role\": \"铺垫\",\n   \"reason\": \"过渡段落：调侃'强制围观'，自然连接冲突与结果\"\n  },\n  {\n   \"id\": \"u9bf1a06815\",\n   \"role\": \"开场\",\n   \"reason\": \"引入话题：以'乐不思蜀'调侃开场，快速吸引注意力\"\n  },\n  {\n   \"id\": \"u20f78e21da\",\n   \"role\": \"信息\",\n   \"reason\": \"事件补充：解释'榜一'开庭事件，提供额外信息密度\"\n  }\n ],\n \"cut\": [\n  {\n   \"id\": \"uf1df96c769\",\n   \"reason\": \"低价值重复：与u669605b65d/u20f78e21da主题重叠，仅补充打电话细节，无独立叙事价值\"\n  },\n  {\n   \"id\": \"u0a6259d8c0\",\n   \"reason\": \"同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠\"\n  },\n  {\n   \"id\": \"u7168a7448e\",\n   \"reason\": \"同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠\"\n  },\n  {\n   \"id\": \"u9fdf79eb43\",\n   \"reason\": \"被替代版本：与ub24eb417c0描述同一冲突故事的不同片段，保留更完整的冲突片段\"\n  }\n ],\n \"hook\": \"u9bf1a06815\",\n \"ending\": \"u20f78e21da\",\n \"notes\": \"整体节奏围绕'乐不思蜀'梗引入，以新学员冲突为核心展开，最后以'榜一'事件收尾。删除替代录制和重叠内容，确保叙事紧凑且时长接近目标。\"\n}",
+    "rawSha1": "ba7c45344cf3847a",
+    "parsed": true,
+    "repair": {
+     "status": "ok",
+     "errors": [],
+     "attempts": 0
+    },
+    "contractErrors": [
+     "bad_kind:missing",
+     "bad_kind:missing",
+     "bad_kind:missing",
+     "bad_kind:missing",
+     "uncovered:4:u9fdf79eb43,u0a6259d8c0,u7168a7448e,uf1df96c769"
+    ],
+    "normalized": {
+     "keep": [
+      {
+       "id": "ub24eb417c0",
+       "role": "冲突",
+       "reason": "核心冲突：新学员强行观摩引发的争执，具有叙事张力和戏剧性"
+      },
+      {
+       "id": "uc125d21e96",
+       "role": "反转",
+       "reason": "故事结果：解释核心人物无法离开的现状，为冲突提供收尾"
+      },
+      {
+       "id": "u669605b65d",
+       "role": "铺垫",
+       "reason": "关键铺垫：'不让他走了'为后续冲突和反转做必要引导"
+      },
+      {
+       "id": "ua7741e8bfc",
+       "role": "笑点",
+       "reason": "高趣味段落：调侃'乐不思蜀'梗，延续话题并提升观看趣味性"
+      },
+      {
+       "id": "ubb7f745237",
+       "role": "信息",
+       "reason": "背景交代：提出新学员观摩的冲突故事，为冲突建立上下文"
+      },
+      {
+       "id": "u12e6e50e26",
+       "role": "收尾",
+       "reason": "互动环节：感谢礼物并调侃人气，平衡直播氛围"
+      },
+      {
+       "id": "uc4bc99dcab",
+       "role": "铺垫",
+       "reason": "过渡段落：调侃'强制围观'，自然连接冲突与结果"
+      },
+      {
+       "id": "u9bf1a06815",
+       "role": "开场",
+       "reason": "引入话题：以'乐不思蜀'调侃开场，快速吸引注意力"
+      },
+      {
+       "id": "u20f78e21da",
+       "role": "信息",
+       "reason": "事件补充：解释'榜一'开庭事件，提供额外信息密度"
+      }
+     ],
+     "cut": [
+      {
+       "id": "uf1df96c769",
+       "kind": "other",
+       "reason": "低价值重复：与u669605b65d/u20f78e21da主题重叠，仅补充打电话细节，无独立叙事价值"
+      },
+      {
+       "id": "u0a6259d8c0",
+       "kind": "other",
+       "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠"
+      },
+      {
+       "id": "u7168a7448e",
+       "kind": "other",
+       "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠"
+      },
+      {
+       "id": "u9fdf79eb43",
+       "kind": "other",
+       "reason": "被替代版本：与ub24eb417c0描述同一冲突故事的不同片段，保留更完整的冲突片段"
+      }
+     ],
+     "hook": "u9bf1a06815",
+     "ending": "u20f78e21da",
+     "notes": "整体节奏围绕'乐不思蜀'梗引入，以新学员冲突为核心展开，最后以'榜一'事件收尾。删除替代录制和重叠内容，确保叙事紧凑且时长接近目标。",
+     "contract": {
+      "version": "refcut.cut-contract.v1",
+      "strict": true,
+      "candidates": 13,
+      "decided": 13,
+      "explicitKept": 9,
+      "explicitCut": 4,
+      "keepSeconds": 143.12,
+      "uncovered": [],
+      "uncoveredCount": 0,
+      "duplicateCount": 0,
+      "cutKinds": {
+       "other": 4
+      },
+      "replacementCuts": 0,
+      "sourceOrder": [
+       "u9bf1a06815",
+       "u12e6e50e26",
+       "ubb7f745237",
+       "uc4bc99dcab",
+       "uc125d21e96",
+       "ua7741e8bfc",
+       "u669605b65d",
+       "u20f78e21da",
+       "ub24eb417c0"
+      ],
+      "completion": [
+       {
+        "chunk": 1,
+        "candidates": 13,
+        "initialMissing": 0,
+        "filled": 0,
+        "rounds": [],
+        "finalMissing": 0
+       }
+      ],
+      "initialMissing": 0,
+      "filledByLlm": 0,
+      "modelOmitted": 0,
+      "fillCalls": 0
+     },
+     "idMapping": "exact"
+    }
+   }
+  }
+ },
+ "selection": {
+  "chosen": [
+   "u9bf1a06815",
+   "u12e6e50e26",
+   "ubb7f745237",
+   "uc4bc99dcab~c1",
+   "uc4bc99dcab~c2",
+   "uc125d21e96",
+   "ua7741e8bfc",
+   "u669605b65d",
+   "u20f78e21da"
+  ],
+  "chosenBases": [
+   "u12e6e50e26",
+   "u20f78e21da",
+   "u669605b65d",
+   "u9bf1a06815",
+   "ua7741e8bfc",
+   "ubb7f745237",
+   "uc125d21e96",
+   "uc4bc99dcab"
+  ],
+  "keepRoles": {
+   "u9bf1a06815": "",
+   "u12e6e50e26": "",
+   "ubb7f745237": "",
+   "uc4bc99dcab~c1": "",
+   "uc4bc99dcab~c2": "",
+   "uc125d21e96": "",
+   "ua7741e8bfc": "",
+   "u669605b65d": "",
+   "u20f78e21da": ""
+  },
+  "autoFilled": [],
+  "autoFillReason": "",
+  "dropped": [
+   "ub24eb417c0"
+  ],
+  "notChosen": [
+   {
+    "unitId": "u9fdf79eb43",
+    "eventId": "e4",
+    "start": 61.96,
+    "end": 78.04,
+    "type": "转述冲突",
+    "importance": 0.5605,
+    "reason": "被替代版本：与ub24eb417c0描述同一冲突故事的不同片段，保留更完整的冲突片段",
+    "cutKind": "other",
+    "replaceWith": "",
+    "repairAction": ""
+   },
+   {
+    "unitId": "uc4bc99dcab",
+    "eventId": "e5",
+    "start": 73.92,
+    "end": 81.56,
+    "type": "调侃",
+    "importance": 0.5916,
+    "reason": "模型未选",
+    "cutKind": "",
+    "replaceWith": "",
+    "repairAction": ""
+   },
+   {
+    "unitId": "u0a6259d8c0",
+    "eventId": "e7",
+    "start": 114.0,
+    "end": 144.16,
+    "type": "调侃",
+    "importance": 0.5564,
+    "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）（repair=covered_by_retained_substitute）",
+    "cutKind": "other",
+    "replaceWith": "ua7741e8bfc",
+    "repairAction": "covered_by_retained_substitute"
+   },
+   {
+    "unitId": "u7168a7448e",
+    "eventId": "e7",
+    "start": 144.16,
+    "end": 152.76,
+    "type": "调侃",
+    "importance": 0.5564,
+    "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）（repair=covered_by_retained_substitute）",
+    "cutKind": "other",
+    "replaceWith": "ua7741e8bfc",
+    "repairAction": "covered_by_retained_substitute"
+   },
+   {
+    "unitId": "ub24eb417c0",
+    "eventId": "e14",
+    "start": 162.8,
+    "end": 184.4,
+    "type": "回应",
+    "importance": 0.4389,
+    "reason": "超预算丢弃（重要度 0.439）",
+    "cutKind": "",
+    "replaceWith": "",
+    "repairAction": ""
+   },
+   {
+    "unitId": "uf1df96c769",
+    "eventId": "e15",
+    "start": 200.4,
+    "end": 216.56,
+    "type": "转述冲突",
+    "importance": 0.6529,
+    "reason": "低价值重复：与u669605b65d/u20f78e21da主题重叠，仅补充打电话细节，无独立叙事价值",
+    "cutKind": "other",
+    "replaceWith": "",
+    "repairAction": ""
+   }
+  ],
+  "cleanup": {
+   "ok": true,
+   "error": "",
+   "stats": {
+    "pages": 2,
+    "semanticUnits": 40,
+    "candidates": 78,
+    "accepted": 69,
+    "rejected": 8,
+    "cuts": 40,
+    "cutSeconds": 28.965,
+    "byReason": {
+     "filler": 43,
+     "stutter": 24,
+     "retake": 2
+    }
+   },
+   "protectedRanges": 0,
+   "candidateCuts": 40,
+   "appliedCuts": 1,
+   "removedSeconds": 0.55,
+   "skippedCoreSpeech": 23,
+   "skippedUnsafe": 0,
+   "shrunkPauses": 0,
+   "byReason": {
+    "filler": 1
+   },
+   "pieces": 10
+  },
+  "coverageAudit": {
+   "candidates": 13,
+   "selected": 8,
+   "coveragePct": 61.5,
+   "uncoveredCount": 0,
+   "counts": {
+    "llm_cut:other": 4,
+    "budget_drop": 1
+   },
+   "chosenTiers": {
+    "core": 6,
+    "setup": 1,
+    "context": 2
+   },
+   "rows": [
+    {
+     "unitId": "u9fdf79eb43",
+     "eventId": "e4",
+     "start": 61.96,
+     "end": 78.04,
+     "type": "转述冲突",
+     "importance": 0.56,
+     "contextTier": "core",
+     "reason": "llm_cut:other",
+     "detail": "被替代版本：与ub24eb417c0描述同一冲突故事的不同片段，保留更完整的冲突片段"
+    },
+    {
+     "unitId": "u0a6259d8c0",
+     "eventId": "e7",
+     "start": 114.0,
+     "end": 144.16,
+     "type": "调侃",
+     "importance": 0.556,
+     "contextTier": "context",
+     "reason": "llm_cut:other",
+     "detail": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）"
+    },
+    {
+     "unitId": "u7168a7448e",
+     "eventId": "e7",
+     "start": 144.16,
+     "end": 152.76,
+     "type": "调侃",
+     "importance": 0.556,
+     "contextTier": "context",
+     "reason": "llm_cut:other",
+     "detail": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）"
+    },
+    {
+     "unitId": "ub24eb417c0",
+     "eventId": "e14",
+     "start": 162.8,
+     "end": 184.4,
+     "type": "回应",
+     "importance": 0.439,
+     "contextTier": "core",
+     "reason": "budget_drop",
+     "detail": "超出目标预算，最小超额裁剪丢弃"
+    },
+    {
+     "unitId": "uf1df96c769",
+     "eventId": "e15",
+     "start": 200.4,
+     "end": 216.56,
+     "type": "转述冲突",
+     "importance": 0.653,
+     "contextTier": "core",
+     "reason": "llm_cut:other",
+     "detail": "低价值重复：与u669605b65d/u20f78e21da主题重叠，仅补充打电话细节，无独立叙事价值"
+    }
+   ]
+  },
+  "validation": {
+   "ok": true,
+   "errors": [],
+   "checks": {
+    "segmentsPositive": true,
+    "timelineContinuous": true,
+    "cutRespected": true,
+    "hookPresent": true,
+    "endingPresent": true,
+    "precedenceComplete": true,
+    "overHardLimit": false,
+    "underTarget85": false,
+    "protectedIntact": true,
+    "candidateIdsValid": true,
+    "takeRepresentativesValid": true
+   },
+   "precedenceMissing": [],
+   "takeErrors": [],
+   "hardLimit": 129.6,
+   "total": 120.97
+  }
+ },
+ "decision": {
+  "snapshotVersion": "r107.1",
+  "promptVersion": "r107.1",
+  "inputSha256": "69fd5678b40a9ec702a459fc1959244df7eb4b173d3c2a6255d2205cc50e59d0",
+  "reuseEnabled": true,
+  "cacheHit": false,
+  "cacheGeneration": 1,
+  "cacheSaved": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\8044e44e50e0\\decisions\\history\\69fd5678b40a-g001-da3eb24fee.json",
+  "callKeys": [
+   "single"
+  ],
+  "promptSha1": {
+   "single": "7a71d9fd9b6728a0"
+  },
+  "rawSha1": {
+   "single": "ba7c45344cf3847a"
+  }
+ },
+ "timeline": [
+  {
+   "segmentId": "s1",
+   "eventId": "e1",
+   "sourceStart": 0.0,
+   "sourceEnd": 30.6,
+   "timelineStart": 0.0,
+   "timelineEnd": 30.6,
+   "role": "开场"
+  },
+  {
+   "segmentId": "s2",
+   "eventId": "e2",
+   "sourceStart": 29.6,
+   "sourceEnd": 52.44,
+   "timelineStart": 30.6,
+   "timelineEnd": 53.44,
+   "role": "收尾"
+  },
+  {
+   "segmentId": "s3",
+   "eventId": "e3",
+   "sourceStart": 52.44,
+   "sourceEnd": 61.96,
+   "timelineStart": 53.44,
+   "timelineEnd": 62.96,
+   "role": "信息"
+  },
+  {
+   "segmentId": "s4",
+   "eventId": "e5",
+   "sourceStart": 73.92,
+   "sourceEnd": 76.941,
+   "timelineStart": 62.96,
+   "timelineEnd": 65.981,
+   "role": "铺垫"
+  },
+  {
+   "segmentId": "s5",
+   "eventId": "e5",
+   "sourceStart": 77.491,
+   "sourceEnd": 92.0,
+   "timelineStart": 65.981,
+   "timelineEnd": 80.49,
+   "role": "铺垫"
+  },
+  {
+   "segmentId": "s6",
+   "eventId": "e7",
+   "sourceStart": 86.4,
+   "sourceEnd": 114.0,
+   "timelineStart": 80.49,
+   "timelineEnd": 108.09,
+   "role": "笑点"
+  },
+  {
+   "segmentId": "s7",
+   "eventId": "e12",
+   "sourceStart": 149.92,
+   "sourceEnd": 162.8,
+   "timelineStart": 108.09,
+   "timelineEnd": 120.97,
+   "role": "铺垫"
+  }
+ ],
+ "result": {
+  "fingerprint": "76dc07e4b04d48b7a448c1c7f7e1c658babfe5c6",
+  "segments": 7,
+  "duration": 120.97
+ },
+ "elapsedSeconds": 5.97,
+ "replay": {
+  "how": "replay(record) 用 llm.calls 里的原始响应重算，不请求模型；指纹一致才算可复现。",
+  "llmKeys": [
+   "single"
+  ]
+ }
+}

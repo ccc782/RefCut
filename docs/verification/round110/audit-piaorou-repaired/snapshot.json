@@ -1,0 +1,49 @@
+{
+  "schema": "refcut.quality-audit.snapshot/1",
+  "version": "refcut.quality-audit/1",
+  "inputs": {
+    "plan": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round110\\real-piaorou\\piaorou-plan-repaired.json",
+      "sha256": "4b522edf410bb8eac5eb21644c189713f29ec8ad502d6fee80859fa566faef31"
+    },
+    "decision": {
+      "path": "C:\\CLuda\\RefCut\\docs\\verification\\round110\\real-piaorou\\piaorou-decision.json",
+      "sha256": "656d6e294fb9928be3be3e5a01b9d48413c65e3ce796999ad0671ec2c5c3d2bf"
+    },
+    "understanding": {
+      "path": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\8044e44e50e0\\understanding.json",
+      "sha256": "89a14f950a0691d1eb389878ef3e9ce1af6fa55bea6c7c62dfa6d17ec323f254"
+    },
+    "project": {
+      "path": "C:\\RefCutTest\\refcut110-piaorou-repaired\\round105-r110-piaorou-repaired.refcut",
+      "sha256": "c75ebcfa5970fb0c405c11c2b6641f208efb0a8046e628fef61388ae89d454ac"
+    },
+    "video": {
+      "path": "C:\\RefCutTest\\refcut110-piaorou-repaired\\round105-r110-piaorou-repaired.mp4",
+      "sha256": "d463bd22c7016c3d17257afc61b95c30dee34774bcd20673ef452852e4be2301"
+    },
+    "source": {
+      "path": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+      "sha256": "9f57e62e018c0ec5d80131789ad8627f22658024ef9a143ebd3eea142ba38bfc"
+    }
+  },
+  "options": {
+    "maxReview": 24,
+    "label": "piaorou-repaired"
+  },
+  "mappingStats": {
+    "segments": 6,
+    "mappedSegments": 6,
+    "v1Clips": 6,
+    "mappedV1Clips": 6,
+    "t1Clips": 5,
+    "v2Clips": 0,
+    "cutUnits": 6,
+    "cutEvents": 5,
+    "keptEvents": 6,
+    "understandingEvents": 16,
+    "mappingOk": true,
+    "roundTripOk": true
+  },
+  "resultFingerprint": "4018d14d450ca9e6fa6c6c253a253611d3d66bc0577d61c67b0b984b5245b4b0"
+}

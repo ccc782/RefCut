@@ -1,0 +1,92 @@
+{
+  "ok": true,
+  "expected": "ae7d6afed7d46c0ba4a9ebca849a62384ae0da1600914c5064df7d678e9fbd43",
+  "actual": "ae7d6afed7d46c0ba4a9ebca849a62384ae0da1600914c5064df7d678e9fbd43",
+  "summary": {
+    "counts": {
+      "P0": 0,
+      "P1": 2,
+      "P2": 3,
+      "P3": 0
+    },
+    "total": 5,
+    "byDimension": {
+      "narrative": {
+        "issues": 2,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 2,
+          "P3": 0
+        },
+        "status": "PARTIAL"
+      },
+      "humor_conflict": {
+        "issues": 2,
+        "levels": {
+          "P0": 0,
+          "P1": 2,
+          "P2": 0,
+          "P3": 0
+        },
+        "status": "PARTIAL"
+      },
+      "pacing": {
+        "issues": 1,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 1,
+          "P3": 0
+        },
+        "status": "PARTIAL"
+      },
+      "deletion": {
+        "issues": 0,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "status": "PASS"
+      },
+      "av": {
+        "issues": 0,
+        "levels": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "status": "PASS"
+      }
+    },
+    "mapping": {
+      "segments": 7,
+      "mappedSegments": 7,
+      "v1Clips": 7,
+      "mappedV1Clips": 7,
+      "t1Clips": 6,
+      "v2Clips": 0,
+      "cutUnits": 6,
+      "cutEvents": 5,
+      "keptEvents": 6,
+      "understandingEvents": 16,
+      "mappingOk": true,
+      "roundTripOk": true
+    },
+    "av": {
+      "checked": true,
+      "duration": 120.98,
+      "width": 3840,
+      "height": 2160,
+      "fps": 50.0,
+      "hasAudio": true,
+      "segmentsChecked": 7,
+      "captions": 6,
+      "v2Layers": 0
+    }
+  },
+  "issues": 5
+}

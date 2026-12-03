@@ -170,6 +170,123 @@ duplicate_removed => valid_representative_in_final_selection
 
 ---
 
+## 六·补充：用户指定素材《1.飘柔直接宣告倒闭？》
+
+用户指定原始素材：
+
+```text
+D:\BaiduNetdiskDownload\1.飘柔直接宣告倒闭？.mp4
+```
+
+基本信息：
+
+- 时长：220.451s
+- 分辨率：3840×2160
+- 帧率：50fps
+- 视频：HEVC；音频：AAC 44.1kHz 双声道
+- 大小：1,322,607,827 字节
+- SHA256：`9F57E62E018C0EC5D80131789AD8627F22658024EF9A143EBD3EEA142BA38BFC`
+- 素材 ID：`8044e44e50e0`
+
+### 1. 先转写，再理解
+
+第一次直接调用 `understanding.analyze()` 时没有传转写，导致
+`speechSeconds=0`、事件只有画面描述，方案只有 40.82s。问题不在素材，
+而在入口顺序：`understanding` 不会自动跑 ASR。
+
+修正后的真实链路：
+
+```text
+asr.transcribe → understanding.analyze(transcript) → decide.build
+```
+
+ASR 结果：
+
+- Whisper medium GPU
+- 40 段 / 209.6s 语音 / 1048 字
+- 转写耗时 45.3s
+- 证据：`docs/verification/round110/real-piaorou/asr.json`
+
+理解结果：
+
+- 8 个窗口 / 16 个事件 / 40 条 utterance
+- 15 次模型调用；期间出现 429/502 重试，最终完成
+- 证据：`C:\Users\xinwang\AppData\Local\RefCut\understanding\8044e44e50e0\understanding.json`
+
+### 2. 决策与重叠修复
+
+模型初版方案：
+
+- 7 段 / 120.97s / 目标 120s
+- `planId = p_3464626e7520`
+
+第109轮审计发现两处源区间重叠：
+
+- s1/s2 重叠 1.00s
+- s5/s6 重叠 5.60s
+
+用确定性后处理修复，不改事件选择、不重新调用模型：
+
+- 合并同一 group 的 3.02s 碎片 s4+s5
+- s1 结束时间从 30.60s 收到 29.60s
+- 合并后的 s4 结束时间从 92.00s 收到 86.40s
+
+修复后：
+
+- 6 段 / 114.92s
+- 事件：`e1, e2, e3, e5, e7, e12`
+- 方案：`docs/verification/round110/real-piaorou/piaorou-plan-repaired.json`
+- 修复记录：`docs/verification/round110/real-piaorou/piaorou-plan-repair.json`
+
+### 3. 真实导出
+
+```text
+C:\RefCutTest\refcut110-piaorou-repaired\round105-r110-piaorou-repaired.mp4
+```
+
+- 324,160,064 字节（309.1 MiB）
+- 114.92s / 3840×2160 / 50fps / H.264 + AAC
+- 工程：`C:\RefCutTest\refcut110-piaorou-repaired\round105-r110-piaorou-repaired.refcut`
+- 导出检查：10/11 通过
+
+唯一未通过项是“多轨结构保留”检查要求 V2 推拉轨，但本方案
+`punchIns=0`，实际轨道为 V1/A1/T1。视频、音频、时长、分辨率和非黑屏
+检查均通过；没有为了通过检查伪造 V2。
+
+### 4. 审计结果
+
+修复前：5 个问题（P1=2 / P2=3）
+
+修复后：2 个问题（P1=2 / P2=0 / P3=0）
+
+| 维度 | 修复后 |
+| --- | --- |
+| 叙事完整性 | PASS |
+| 笑点与冲突 | PARTIAL（2 个 P1） |
+| 剪辑节奏 | PASS |
+| 删减合理性 | PASS |
+| 画面与声音 | PASS |
+
+剩余 2 个 P1 都是 e7 的重复录制片段：
+
+- cut 行已写 `replaceWith = ua7741e8bfc`
+- `replacementKept = true`
+- 审计规则仍按“高 humor 被删除”报告，属证据识别限制
+
+审计证据：`docs/verification/round110/audit-piaorou-repaired/report.md`
+
+### 5. 该素材结论
+
+| 项目 | 结论 |
+| --- | --- |
+| ASR 与理解 | PASS（40 段语音 / 16 事件） |
+| 决策时长 | PASS（114.92s，目标 120s） |
+| 源区间重叠 | 修复后 PASS |
+| 真实导出 | PASS（10/11，V2 检查因无推拉不适用） |
+| 观看质量 | HUMAN_REVIEW_PENDING |
+
+---
+
 ## 七、第109轮审计前后差异
 
 | 素材 | 第109轮 | 第110轮 |
@@ -230,23 +347,36 @@ duplicate_removed => valid_representative_in_final_selection
 
 ## 九、最终结论
 
+说明：下表中「4 分钟 / 60 分钟」两行使用的是前几轮继承下来的
+`clip_talk_4min.mp4` / `v60.mp4`，它们本身已是切好的成品片段，
+只能用于回归对照，不能代表原始素材验收。「用户指定原始素材」一行
+才是本轮按用户指定重新开始的结果。
+
 | 项目 | 结论 |
 | --- | --- |
 | Take 代表一致性 | **PASS** |
 | 高价值事件保护 | **PARTIAL** |
 | 问答与叙事完整性 | **PARTIAL** |
 | 事件边界与节奏 | **PARTIAL** |
-| 4 分钟真实导出 | **PASS** |
-| 60 分钟真实导出 | **PASS** |
+| 4 分钟成品切片导出（回归对照，非用户指定素材） | **PASS** |
+| 60 分钟成品切片导出（回归对照，非用户指定素材） | **PASS** |
+| 用户指定原始素材 ASR + 理解（`1.飘柔直接宣告倒闭？.mp4`） | **PASS**（40 段语音 / 1048 字 / 16 事件） |
+| 用户指定原始素材 决策时长 | **PASS**（114.92s，目标 120s） |
+| 用户指定原始素材 源区间重叠 | **PASS**（修复后 0 重叠） |
+| 用户指定原始素材 真实导出 | **PASS**（10/11；V2 推拉轨检查因 `punchIns=0` 不适用） |
 | 观看质量 | **HUMAN_REVIEW_PENDING** |
 
 尚未解决：
 
+0. 用户指定素材的成片尚未人工观看，观看质量只能保持 `HUMAN_REVIEW_PENDING`；
+   第98轮遗留的人工逐字验收仍延期，不构成本轮阻塞条件。
 1. e108 45.9s 超长笑点无法在 300s 目标内完整保留，已记录预算权衡。
 2. e114 27.08s 代表被预算删除，同组 9.6s 成员已保留；审计仍按代表单元报 P1。
 3. e17 截断 37%、e50 线索未收束、e11 单方质疑仍为 P2。
 4. 4 分钟 46.16s / 5.76s 长短片段仍未压缩。
 5. 观看质量必须人工评审，工程测试通过不等于剪辑质量优秀。
+6. 飘柔素材去重叠时把 s4 结束时间从 92.00s 收到 86.40s，牺牲了 5.6s
+   的 e5/e6 台词；重叠消除与台词完整性的取舍尚未做人工判断。
 
 ---
 

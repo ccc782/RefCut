@@ -1,0 +1,1054 @@
+{
+  "stats": {
+    "segments": 6,
+    "mappedSegments": 6,
+    "v1Clips": 6,
+    "mappedV1Clips": 6,
+    "t1Clips": 5,
+    "v2Clips": 0,
+    "cutUnits": 6,
+    "cutEvents": 5,
+    "keptEvents": 6,
+    "understandingEvents": 16,
+    "mappingOk": true,
+    "roundTripOk": true
+  },
+  "segments": [
+    {
+      "segmentId": "s1",
+      "clipId": "c2",
+      "unitId": "u9bf1a06815",
+      "sourceEventId": "e1",
+      "sourceEventIds": [
+        "e1"
+      ],
+      "sourceStart": 0.0,
+      "sourceEnd": 29.6,
+      "sourceDuration": 29.6,
+      "outputStart": 0.0,
+      "outputEnd": 29.6,
+      "outputDuration": 29.6,
+      "decision": "keep",
+      "decisionReason": "引入话题：以'乐不思蜀'调侃开场，快速吸引注意力",
+      "importance": 0.685,
+      "narrativeRole": "铺垫",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "直播间互动与‘乐不思蜀’梗的延续",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g1",
+      "eventDuration": 30.6,
+      "coverageRatio": 0.9673,
+      "sourceText": "哎呦我兄弟兄弟来了来了来了这个说白了啊现在已经在东东定定待三天了明天也不走后天也不走啊 还是那句话已经乐不思蜀了 大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟 已经不走了啊 他已经走不了了兄弟 没毛病吧 啊乐不思蜀了已经",
+      "utteranceIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    {
+      "segmentId": "s2",
+      "clipId": "c3",
+      "unitId": "u12e6e50e26",
+      "sourceEventId": "e2",
+      "sourceEventIds": [
+        "e2"
+      ],
+      "sourceStart": 29.6,
+      "sourceEnd": 52.44,
+      "sourceDuration": 22.84,
+      "outputStart": 29.6,
+      "outputEnd": 52.44,
+      "outputDuration": 22.84,
+      "decision": "keep",
+      "decisionReason": "互动环节：感谢礼物并调侃人气，平衡直播氛围",
+      "importance": 0.677,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g2",
+      "eventDuration": 22.84,
+      "coverageRatio": 1.0,
+      "sourceText": "嘿嘿嘿嘿嘿 感谢感谢感谢感谢悠悠xii送的抖音号啊感谢感谢感谢 没毛病没毛病啊感谢哥哎没办法兄弟们主要是主要是人家来了东东定定发现东东定定确实好 不想走了感谢感谢悠悠xii送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢嘛你我",
+      "utteranceIds": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    {
+      "segmentId": "s3",
+      "clipId": "c4",
+      "unitId": "ubb7f745237",
+      "sourceEventId": "e3",
+      "sourceEventIds": [
+        "e3"
+      ],
+      "sourceStart": 52.44,
+      "sourceEnd": 61.96,
+      "sourceDuration": 9.52,
+      "outputStart": 52.44,
+      "outputEnd": 61.96,
+      "outputDuration": 9.52,
+      "decision": "keep",
+      "decisionReason": "背景交代：提出新学员观摩的冲突故事，为冲突建立上下文",
+      "importance": 0.68,
+      "narrativeRole": "提出问题",
+      "eventType": "转述冲突",
+      "eventForm": "转述",
+      "thread": "新学员强行观摩的冲突故事",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g3",
+      "eventDuration": 9.52,
+      "coverageRatio": 1.0,
+      "sourceText": "哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了 人过来学习了一直大将就来的第一天就跟我说",
+      "utteranceIds": [
+        11,
+        12
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    {
+      "segmentId": "s4",
+      "clipId": "c5",
+      "unitId": "",
+      "sourceEventId": "e5",
+      "sourceEventIds": [
+        "e5",
+        "e6"
+      ],
+      "sourceStart": 73.92,
+      "sourceEnd": 86.4,
+      "sourceDuration": 12.48,
+      "outputStart": 61.96,
+      "outputEnd": 74.44,
+      "outputDuration": 12.48,
+      "decision": "cleanup-trim",
+      "decisionReason": "过渡段落：调侃'强制围观'，自然连接冲突与结果 / 过渡段落：调侃'强制围观'，自然连接冲突与结果 / 故事结果：解释核心人物无法离开的现状，为冲突提供收尾",
+      "importance": 0.592,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "单方",
+      "thread": "新学员强行观摩的冲突故事",
+      "relatedEventIds": [
+        "e6"
+      ],
+      "parentEventId": "",
+      "groupId": "g5",
+      "eventDuration": 7.64,
+      "coverageRatio": 1.0,
+      "sourceText": "他必须得看全程观摩一下哎呀兄弟 可以吗没毛病来好吧 收编也不收编嘛兄弟只要咱说白了",
+      "utteranceIds": [
+        15,
+        16,
+        17
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    {
+      "segmentId": "s5",
+      "clipId": "c6",
+      "unitId": "ua7741e8bfc",
+      "sourceEventId": "e7",
+      "sourceEventIds": [
+        "e7",
+        "e8",
+        "e10",
+        "e9",
+        "e11"
+      ],
+      "sourceStart": 86.4,
+      "sourceEnd": 114.0,
+      "sourceDuration": 27.6,
+      "outputStart": 74.44,
+      "outputEnd": 102.04,
+      "outputDuration": 27.6,
+      "decision": "split",
+      "decisionReason": "高趣味段落：调侃'乐不思蜀'梗，延续话题并提升观看趣味性",
+      "importance": 0.713,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [
+        "e10",
+        "e11",
+        "e8",
+        "e9"
+      ],
+      "parentEventId": "e9",
+      "groupId": "g7",
+      "eventDuration": 37.72,
+      "coverageRatio": 0.7317,
+      "sourceText": "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了 搞搞了对吧其实软禁了这差不多了也就等于收编了啊明天就回西安了嘿嘿嘿嘿嘿 明天就回西安了兄弟哎呀我去感谢悠悠xii送的那个礼物啊感谢感谢感谢哎呦我感谢悠悠哥 是悠悠哥吗哎呦我感谢悠悠姐啊感悠悠姐",
+      "utteranceIds": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    {
+      "segmentId": "s6",
+      "clipId": "c7",
+      "unitId": "u669605b65d",
+      "sourceEventId": "e12",
+      "sourceEventIds": [
+        "e12",
+        "e13"
+      ],
+      "sourceStart": 149.92,
+      "sourceEnd": 162.8,
+      "sourceDuration": 12.88,
+      "outputStart": 102.04,
+      "outputEnd": 114.92,
+      "outputDuration": 12.88,
+      "decision": "keep",
+      "decisionReason": "关键铺垫：'不让他走了'为后续冲突和反转做必要引导 / 事件补充：解释'榜一'开庭事件，提供额外信息密度",
+      "importance": 0.495,
+      "narrativeRole": "冲突",
+      "eventType": "回应",
+      "eventForm": "单方",
+      "thread": "直播间人员流动与‘榜一’开庭事件",
+      "relatedEventIds": [
+        "e13"
+      ],
+      "parentEventId": "",
+      "groupId": "g8",
+      "eventDuration": 6.76,
+      "coverageRatio": 1.0,
+      "sourceText": "不让他走了 不让他走了 来来来来来来 榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+      "utteranceIds": [
+        28,
+        29,
+        30
+      ],
+      "auditStatus": "mapped",
+      "hasT1": false,
+      "hasV2": false
+    }
+  ],
+  "cuts": [
+    {
+      "unitId": "u9fdf79eb43",
+      "eventId": "e4",
+      "sourceStart": 61.96,
+      "sourceEnd": 78.04,
+      "type": "转述冲突",
+      "importance": 0.5605,
+      "contextTier": "core",
+      "kind": "other",
+      "status": "llm_cut",
+      "reason": "被替代版本：与ub24eb417c0描述同一冲突故事的不同片段，保留更完整的冲突片段",
+      "detail": "被替代版本：与ub24eb417c0描述同一冲突故事的不同片段，保留更完整的冲突片段",
+      "replaceWith": "",
+      "takeGroupId": "",
+      "takeGroupRole": "",
+      "attributionMismatch": false,
+      "eventIds": [
+        "e4"
+      ],
+      "eventType": "转述冲突",
+      "eventForm": "转述",
+      "arcRole": "冲突",
+      "summary": "男子带笑转述第三人在旁听时态度强硬、拒绝离开且要求全程观摩的冲突故事，左侧听众配合笑声回应。",
+      "value": {
+        "completeness": 0.9,
+        "conflict": 0.62,
+        "humor": 0.0,
+        "info": 0.45,
+        "narrative": 0.85,
+        "person": 1.0,
+        "contextDependency": 0.45,
+        "confidence": 0.98,
+        "duration": 16.08,
+        "evidenceSources": [
+          "window",
+          "deep",
+          "visual",
+          "text"
+        ],
+        "arcRole": "冲突"
+      },
+      "replacementKept": null
+    },
+    {
+      "unitId": "uc4bc99dcab",
+      "eventId": "e5",
+      "sourceStart": 73.92,
+      "sourceEnd": 81.56,
+      "type": "调侃",
+      "importance": 0.5916,
+      "contextTier": "context",
+      "kind": "not_selected",
+      "status": "not_selected",
+      "reason": "模型未选",
+      "detail": "",
+      "replaceWith": "",
+      "takeGroupId": "",
+      "takeGroupRole": "",
+      "attributionMismatch": false,
+      "eventIds": [
+        "e5"
+      ],
+      "eventType": "调侃",
+      "eventForm": "单方",
+      "arcRole": "回应",
+      "summary": "男子调侃这种'强制围观'的场面，并表示无奈接受",
+      "value": {
+        "completeness": 1.0,
+        "conflict": 0.0,
+        "humor": 0.6,
+        "info": 0.308,
+        "narrative": 0.7,
+        "person": 1.0,
+        "contextDependency": 0.45,
+        "confidence": 0.8,
+        "duration": 7.64,
+        "evidenceSources": [
+          "window",
+          "visual",
+          "text"
+        ],
+        "arcRole": "回应"
+      },
+      "replacementKept": null
+    },
+    {
+      "unitId": "u0a6259d8c0",
+      "eventId": "e7",
+      "sourceStart": 114.0,
+      "sourceEnd": 144.16,
+      "type": "调侃",
+      "importance": 0.5564,
+      "contextTier": "context",
+      "kind": "other",
+      "status": "llm_cut",
+      "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+      "detail": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+      "replaceWith": "ua7741e8bfc",
+      "takeGroupId": "t1",
+      "takeGroupRole": "alternative",
+      "attributionMismatch": false,
+      "eventIds": [
+        "e7"
+      ],
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "arcRole": "回应",
+      "summary": "右侧男子调侃一位未出镜的朋友（或嘉宾）被‘收编’或‘软禁’在淮南/西安，形容其在这里吃喝玩乐乐不思蜀。",
+      "value": {
+        "completeness": 0.9,
+        "conflict": 0.0,
+        "humor": 0.92,
+        "info": 0.25,
+        "narrative": 0.7,
+        "person": 1.0,
+        "contextDependency": 0.45,
+        "confidence": 0.9,
+        "duration": 37.72,
+        "evidenceSources": [
+          "window",
+          "recall",
+          "visual",
+          "text"
+        ],
+        "arcRole": "回应"
+      },
+      "replacementKept": true
+    },
+    {
+      "unitId": "u7168a7448e",
+      "eventId": "e7",
+      "sourceStart": 144.16,
+      "sourceEnd": 152.76,
+      "type": "调侃",
+      "importance": 0.5564,
+      "contextTier": "context",
+      "kind": "other",
+      "status": "llm_cut",
+      "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+      "detail": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+      "replaceWith": "ua7741e8bfc",
+      "takeGroupId": "t1",
+      "takeGroupRole": "alternative",
+      "attributionMismatch": false,
+      "eventIds": [
+        "e7"
+      ],
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "arcRole": "回应",
+      "summary": "右侧男子调侃一位未出镜的朋友（或嘉宾）被‘收编’或‘软禁’在淮南/西安，形容其在这里吃喝玩乐乐不思蜀。",
+      "value": {
+        "completeness": 0.9,
+        "conflict": 0.0,
+        "humor": 0.92,
+        "info": 0.25,
+        "narrative": 0.7,
+        "person": 1.0,
+        "contextDependency": 0.45,
+        "confidence": 0.9,
+        "duration": 37.72,
+        "evidenceSources": [
+          "window",
+          "recall",
+          "visual",
+          "text"
+        ],
+        "arcRole": "回应"
+      },
+      "replacementKept": true
+    },
+    {
+      "unitId": "ub24eb417c0",
+      "eventId": "e14",
+      "sourceStart": 162.8,
+      "sourceEnd": 184.4,
+      "type": "回应",
+      "importance": 0.4389,
+      "contextTier": "core",
+      "kind": "budget_drop",
+      "status": "budget_drop",
+      "reason": "超出目标预算，最小超额裁剪丢弃",
+      "detail": "超出目标预算，最小超额裁剪丢弃",
+      "replaceWith": "",
+      "takeGroupId": "",
+      "takeGroupRole": "",
+      "attributionMismatch": false,
+      "eventIds": [
+        "e14"
+      ],
+      "eventType": "回应",
+      "eventForm": "单方",
+      "arcRole": "回应",
+      "summary": "右侧男子拿起手机联系相关“明星”，并在直播中感谢观众",
+      "value": {
+        "completeness": 0.9,
+        "conflict": 0.0,
+        "humor": 0.0,
+        "info": 0.7,
+        "narrative": 0.7,
+        "person": 1.0,
+        "contextDependency": 0.85,
+        "confidence": 0.8,
+        "duration": 21.6,
+        "evidenceSources": [
+          "window",
+          "visual",
+          "text"
+        ],
+        "arcRole": "回应"
+      },
+      "replacementKept": null
+    },
+    {
+      "unitId": "uf1df96c769",
+      "eventId": "e15",
+      "sourceStart": 200.4,
+      "sourceEnd": 216.56,
+      "type": "转述冲突",
+      "importance": 0.6529,
+      "contextTier": "core",
+      "kind": "other",
+      "status": "llm_cut",
+      "reason": "低价值重复：与u669605b65d/u20f78e21da主题重叠，仅补充打电话细节，无独立叙事价值",
+      "detail": "低价值重复：与u669605b65d/u20f78e21da主题重叠，仅补充打电话细节，无独立叙事价值",
+      "replaceWith": "",
+      "takeGroupId": "",
+      "takeGroupRole": "",
+      "attributionMismatch": false,
+      "eventIds": [
+        "e15"
+      ],
+      "eventType": "转述冲突",
+      "eventForm": "转述",
+      "arcRole": "冲突",
+      "summary": "主播向观众转述昨日喝酒时与某人闹翻的过去，并吐槽该人为'纯小人'，左侧观众听完后调侃对方'个子挺大，人挺小'。",
+      "value": {
+        "completeness": 1.0,
+        "conflict": 0.59,
+        "humor": 0.0,
+        "info": 0.242,
+        "narrative": 0.85,
+        "person": 1.0,
+        "contextDependency": 0.45,
+        "confidence": 0.95,
+        "duration": 16.16,
+        "evidenceSources": [
+          "window",
+          "deep",
+          "visual",
+          "text"
+        ],
+        "arcRole": "冲突"
+      },
+      "replacementKept": null
+    }
+  ],
+  "bySourceEvent": {
+    "e1": [
+      {
+        "type": "segment",
+        "segmentId": "s1"
+      }
+    ],
+    "e2": [
+      {
+        "type": "segment",
+        "segmentId": "s2"
+      }
+    ],
+    "e3": [
+      {
+        "type": "segment",
+        "segmentId": "s3"
+      }
+    ],
+    "e5": [
+      {
+        "type": "segment",
+        "segmentId": "s4"
+      },
+      {
+        "type": "cut",
+        "unitId": "uc4bc99dcab"
+      }
+    ],
+    "e6": [
+      {
+        "type": "segment",
+        "segmentId": "s4"
+      }
+    ],
+    "e7": [
+      {
+        "type": "segment",
+        "segmentId": "s5"
+      },
+      {
+        "type": "cut",
+        "unitId": "u0a6259d8c0"
+      },
+      {
+        "type": "cut",
+        "unitId": "u7168a7448e"
+      }
+    ],
+    "e8": [
+      {
+        "type": "segment",
+        "segmentId": "s5"
+      }
+    ],
+    "e10": [
+      {
+        "type": "segment",
+        "segmentId": "s5"
+      }
+    ],
+    "e9": [
+      {
+        "type": "segment",
+        "segmentId": "s5"
+      }
+    ],
+    "e11": [
+      {
+        "type": "segment",
+        "segmentId": "s5"
+      }
+    ],
+    "e12": [
+      {
+        "type": "segment",
+        "segmentId": "s6"
+      }
+    ],
+    "e13": [
+      {
+        "type": "segment",
+        "segmentId": "s6"
+      }
+    ],
+    "e4": [
+      {
+        "type": "cut",
+        "unitId": "u9fdf79eb43"
+      }
+    ],
+    "e14": [
+      {
+        "type": "cut",
+        "unitId": "ub24eb417c0"
+      }
+    ],
+    "e15": [
+      {
+        "type": "cut",
+        "unitId": "uf1df96c769"
+      }
+    ]
+  },
+  "byOutput": {
+    "c2": {
+      "segmentId": "s1",
+      "clipId": "c2",
+      "unitId": "u9bf1a06815",
+      "sourceEventId": "e1",
+      "sourceEventIds": [
+        "e1"
+      ],
+      "sourceStart": 0.0,
+      "sourceEnd": 29.6,
+      "sourceDuration": 29.6,
+      "outputStart": 0.0,
+      "outputEnd": 29.6,
+      "outputDuration": 29.6,
+      "decision": "keep",
+      "decisionReason": "引入话题：以'乐不思蜀'调侃开场，快速吸引注意力",
+      "importance": 0.685,
+      "narrativeRole": "铺垫",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "直播间互动与‘乐不思蜀’梗的延续",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g1",
+      "eventDuration": 30.6,
+      "coverageRatio": 0.9673,
+      "sourceText": "哎呦我兄弟兄弟来了来了来了这个说白了啊现在已经在东东定定待三天了明天也不走后天也不走啊 还是那句话已经乐不思蜀了 大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟 已经不走了啊 他已经走不了了兄弟 没毛病吧 啊乐不思蜀了已经",
+      "utteranceIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "c3": {
+      "segmentId": "s2",
+      "clipId": "c3",
+      "unitId": "u12e6e50e26",
+      "sourceEventId": "e2",
+      "sourceEventIds": [
+        "e2"
+      ],
+      "sourceStart": 29.6,
+      "sourceEnd": 52.44,
+      "sourceDuration": 22.84,
+      "outputStart": 29.6,
+      "outputEnd": 52.44,
+      "outputDuration": 22.84,
+      "decision": "keep",
+      "decisionReason": "互动环节：感谢礼物并调侃人气，平衡直播氛围",
+      "importance": 0.677,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g2",
+      "eventDuration": 22.84,
+      "coverageRatio": 1.0,
+      "sourceText": "嘿嘿嘿嘿嘿 感谢感谢感谢感谢悠悠xii送的抖音号啊感谢感谢感谢 没毛病没毛病啊感谢哥哎没办法兄弟们主要是主要是人家来了东东定定发现东东定定确实好 不想走了感谢感谢悠悠xii送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢嘛你我",
+      "utteranceIds": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "c4": {
+      "segmentId": "s3",
+      "clipId": "c4",
+      "unitId": "ubb7f745237",
+      "sourceEventId": "e3",
+      "sourceEventIds": [
+        "e3"
+      ],
+      "sourceStart": 52.44,
+      "sourceEnd": 61.96,
+      "sourceDuration": 9.52,
+      "outputStart": 52.44,
+      "outputEnd": 61.96,
+      "outputDuration": 9.52,
+      "decision": "keep",
+      "decisionReason": "背景交代：提出新学员观摩的冲突故事，为冲突建立上下文",
+      "importance": 0.68,
+      "narrativeRole": "提出问题",
+      "eventType": "转述冲突",
+      "eventForm": "转述",
+      "thread": "新学员强行观摩的冲突故事",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g3",
+      "eventDuration": 9.52,
+      "coverageRatio": 1.0,
+      "sourceText": "哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了 人过来学习了一直大将就来的第一天就跟我说",
+      "utteranceIds": [
+        11,
+        12
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "c5": {
+      "segmentId": "s4",
+      "clipId": "c5",
+      "unitId": "",
+      "sourceEventId": "e5",
+      "sourceEventIds": [
+        "e5",
+        "e6"
+      ],
+      "sourceStart": 73.92,
+      "sourceEnd": 86.4,
+      "sourceDuration": 12.48,
+      "outputStart": 61.96,
+      "outputEnd": 74.44,
+      "outputDuration": 12.48,
+      "decision": "cleanup-trim",
+      "decisionReason": "过渡段落：调侃'强制围观'，自然连接冲突与结果 / 过渡段落：调侃'强制围观'，自然连接冲突与结果 / 故事结果：解释核心人物无法离开的现状，为冲突提供收尾",
+      "importance": 0.592,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "单方",
+      "thread": "新学员强行观摩的冲突故事",
+      "relatedEventIds": [
+        "e6"
+      ],
+      "parentEventId": "",
+      "groupId": "g5",
+      "eventDuration": 7.64,
+      "coverageRatio": 1.0,
+      "sourceText": "他必须得看全程观摩一下哎呀兄弟 可以吗没毛病来好吧 收编也不收编嘛兄弟只要咱说白了",
+      "utteranceIds": [
+        15,
+        16,
+        17
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "c6": {
+      "segmentId": "s5",
+      "clipId": "c6",
+      "unitId": "ua7741e8bfc",
+      "sourceEventId": "e7",
+      "sourceEventIds": [
+        "e7",
+        "e8",
+        "e10",
+        "e9",
+        "e11"
+      ],
+      "sourceStart": 86.4,
+      "sourceEnd": 114.0,
+      "sourceDuration": 27.6,
+      "outputStart": 74.44,
+      "outputEnd": 102.04,
+      "outputDuration": 27.6,
+      "decision": "split",
+      "decisionReason": "高趣味段落：调侃'乐不思蜀'梗，延续话题并提升观看趣味性",
+      "importance": 0.713,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [
+        "e10",
+        "e11",
+        "e8",
+        "e9"
+      ],
+      "parentEventId": "e9",
+      "groupId": "g7",
+      "eventDuration": 37.72,
+      "coverageRatio": 0.7317,
+      "sourceText": "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了 搞搞了对吧其实软禁了这差不多了也就等于收编了啊明天就回西安了嘿嘿嘿嘿嘿 明天就回西安了兄弟哎呀我去感谢悠悠xii送的那个礼物啊感谢感谢感谢哎呦我感谢悠悠哥 是悠悠哥吗哎呦我感谢悠悠姐啊感悠悠姐",
+      "utteranceIds": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "c7": {
+      "segmentId": "s6",
+      "clipId": "c7",
+      "unitId": "u669605b65d",
+      "sourceEventId": "e12",
+      "sourceEventIds": [
+        "e12",
+        "e13"
+      ],
+      "sourceStart": 149.92,
+      "sourceEnd": 162.8,
+      "sourceDuration": 12.88,
+      "outputStart": 102.04,
+      "outputEnd": 114.92,
+      "outputDuration": 12.88,
+      "decision": "keep",
+      "decisionReason": "关键铺垫：'不让他走了'为后续冲突和反转做必要引导 / 事件补充：解释'榜一'开庭事件，提供额外信息密度",
+      "importance": 0.495,
+      "narrativeRole": "冲突",
+      "eventType": "回应",
+      "eventForm": "单方",
+      "thread": "直播间人员流动与‘榜一’开庭事件",
+      "relatedEventIds": [
+        "e13"
+      ],
+      "parentEventId": "",
+      "groupId": "g8",
+      "eventDuration": 6.76,
+      "coverageRatio": 1.0,
+      "sourceText": "不让他走了 不让他走了 来来来来来来 榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+      "utteranceIds": [
+        28,
+        29,
+        30
+      ],
+      "auditStatus": "mapped",
+      "hasT1": false,
+      "hasV2": false
+    }
+  },
+  "byUnit": {
+    "u9bf1a06815": {
+      "segmentId": "s1",
+      "clipId": "c2",
+      "unitId": "u9bf1a06815",
+      "sourceEventId": "e1",
+      "sourceEventIds": [
+        "e1"
+      ],
+      "sourceStart": 0.0,
+      "sourceEnd": 29.6,
+      "sourceDuration": 29.6,
+      "outputStart": 0.0,
+      "outputEnd": 29.6,
+      "outputDuration": 29.6,
+      "decision": "keep",
+      "decisionReason": "引入话题：以'乐不思蜀'调侃开场，快速吸引注意力",
+      "importance": 0.685,
+      "narrativeRole": "铺垫",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "直播间互动与‘乐不思蜀’梗的延续",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g1",
+      "eventDuration": 30.6,
+      "coverageRatio": 0.9673,
+      "sourceText": "哎呦我兄弟兄弟来了来了来了这个说白了啊现在已经在东东定定待三天了明天也不走后天也不走啊 还是那句话已经乐不思蜀了 大将军来我这要吃的有吃的要喝的有喝的要美女给美女要要男的要给男的你知道吗反正就是说是来学习了反正就是不走了兄弟 已经不走了啊 他已经走不了了兄弟 没毛病吧 啊乐不思蜀了已经",
+      "utteranceIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "u12e6e50e26": {
+      "segmentId": "s2",
+      "clipId": "c3",
+      "unitId": "u12e6e50e26",
+      "sourceEventId": "e2",
+      "sourceEventIds": [
+        "e2"
+      ],
+      "sourceStart": 29.6,
+      "sourceEnd": 52.44,
+      "sourceDuration": 22.84,
+      "outputStart": 29.6,
+      "outputEnd": 52.44,
+      "outputDuration": 22.84,
+      "decision": "keep",
+      "decisionReason": "互动环节：感谢礼物并调侃人气，平衡直播氛围",
+      "importance": 0.677,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g2",
+      "eventDuration": 22.84,
+      "coverageRatio": 1.0,
+      "sourceText": "嘿嘿嘿嘿嘿 感谢感谢感谢感谢悠悠xii送的抖音号啊感谢感谢感谢 没毛病没毛病啊感谢哥哎没办法兄弟们主要是主要是人家来了东东定定发现东东定定确实好 不想走了感谢感谢悠悠xii送的抖音号啊感谢感谢感谢羡慕吗哎呀我靠都别送礼物啊感谢嘛你我",
+      "utteranceIds": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "ubb7f745237": {
+      "segmentId": "s3",
+      "clipId": "c4",
+      "unitId": "ubb7f745237",
+      "sourceEventId": "e3",
+      "sourceEventIds": [
+        "e3"
+      ],
+      "sourceStart": 52.44,
+      "sourceEnd": 61.96,
+      "sourceDuration": 9.52,
+      "outputStart": 52.44,
+      "outputEnd": 61.96,
+      "outputDuration": 9.52,
+      "decision": "keep",
+      "decisionReason": "背景交代：提出新学员观摩的冲突故事，为冲突建立上下文",
+      "importance": 0.68,
+      "narrativeRole": "提出问题",
+      "eventType": "转述冲突",
+      "eventForm": "转述",
+      "thread": "新学员强行观摩的冲突故事",
+      "relatedEventIds": [],
+      "parentEventId": "",
+      "groupId": "g3",
+      "eventDuration": 9.52,
+      "coverageRatio": 1.0,
+      "sourceText": "哈哈哈哈羡慕死了兄弟羡慕死了现在已经那啥了 人过来学习了一直大将就来的第一天就跟我说",
+      "utteranceIds": [
+        11,
+        12
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "ua7741e8bfc": {
+      "segmentId": "s5",
+      "clipId": "c6",
+      "unitId": "ua7741e8bfc",
+      "sourceEventId": "e7",
+      "sourceEventIds": [
+        "e7",
+        "e8",
+        "e10",
+        "e9",
+        "e11"
+      ],
+      "sourceStart": 86.4,
+      "sourceEnd": 114.0,
+      "sourceDuration": 27.6,
+      "outputStart": 74.44,
+      "outputEnd": 102.04,
+      "outputDuration": 27.6,
+      "decision": "split",
+      "decisionReason": "高趣味段落：调侃'乐不思蜀'梗，延续话题并提升观看趣味性",
+      "importance": 0.713,
+      "narrativeRole": "回应",
+      "eventType": "调侃",
+      "eventForm": "玩笑",
+      "thread": "",
+      "relatedEventIds": [
+        "e10",
+        "e11",
+        "e8",
+        "e9"
+      ],
+      "parentEventId": "e9",
+      "groupId": "g7",
+      "eventDuration": 37.72,
+      "coverageRatio": 0.7317,
+      "sourceText": "把他的主主要这个核心人物留在淮南也回不去了老铁这也回不去西安了 搞搞了对吧其实软禁了这差不多了也就等于收编了啊明天就回西安了嘿嘿嘿嘿嘿 明天就回西安了兄弟哎呀我去感谢悠悠xii送的那个礼物啊感谢感谢感谢哎呦我感谢悠悠哥 是悠悠哥吗哎呦我感谢悠悠姐啊感悠悠姐",
+      "utteranceIds": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "auditStatus": "mapped",
+      "hasT1": true,
+      "hasV2": false
+    },
+    "u669605b65d": {
+      "segmentId": "s6",
+      "clipId": "c7",
+      "unitId": "u669605b65d",
+      "sourceEventId": "e12",
+      "sourceEventIds": [
+        "e12",
+        "e13"
+      ],
+      "sourceStart": 149.92,
+      "sourceEnd": 162.8,
+      "sourceDuration": 12.88,
+      "outputStart": 102.04,
+      "outputEnd": 114.92,
+      "outputDuration": 12.88,
+      "decision": "keep",
+      "decisionReason": "关键铺垫：'不让他走了'为后续冲突和反转做必要引导 / 事件补充：解释'榜一'开庭事件，提供额外信息密度",
+      "importance": 0.495,
+      "narrativeRole": "冲突",
+      "eventType": "回应",
+      "eventForm": "单方",
+      "thread": "直播间人员流动与‘榜一’开庭事件",
+      "relatedEventIds": [
+        "e13"
+      ],
+      "parentEventId": "",
+      "groupId": "g8",
+      "eventDuration": 6.76,
+      "coverageRatio": 1.0,
+      "sourceText": "不让他走了 不让他走了 来来来来来来 榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+      "utteranceIds": [
+        28,
+        29,
+        30
+      ],
+      "auditStatus": "mapped",
+      "hasT1": false,
+      "hasV2": false
+    }
+  },
+  "sourcePath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4"
+}

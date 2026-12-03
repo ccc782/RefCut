@@ -1,0 +1,1042 @@
+{
+ "schema": "refcut.edit-decision/1",
+ "planId": "p_3464626e7520",
+ "sourceId": "8044e44e50e0",
+ "sourcePath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+ "sourceName": "1.飘柔直接宣告倒闭？.mp4",
+ "sourceDuration": 220.45,
+ "targetDuration": 120.0,
+ "style": "variety",
+ "engine": "rules+llm",
+ "createdAt": "2026-12-03 12:21:46",
+ "summary": {
+  "segments": 6,
+  "duration": 114.92,
+  "target": 120.0,
+  "eventCount": 16,
+  "candidateCount": 13,
+  "unitsTotal": 13,
+  "lowConfidence": 0,
+  "recallCandidates": 0,
+  "poolSeconds": 214.1,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitKept": 9,
+  "explicitCut": 4,
+  "uncovered": 0,
+  "initialMissing": 0,
+  "filledByLlm": 0,
+  "modelOmitted": 0,
+  "fillCalls": 0,
+  "narrativeEvents": 5,
+  "avgSegmentSeconds": 19.153,
+  "isolatedSegments": 4,
+  "incompleteDialogues": 2,
+  "antecedentsAdded": 0,
+  "orphanAntecedentsPruned": 0,
+  "takeGroups": 1,
+  "takeCollapsed": 0,
+  "takeRepaired": 0,
+  "highValueProtected": 0,
+  "narrativeClosures": 0,
+  "eventCoverageRepairs": 0,
+  "cacheHit": false,
+  "cleanupRemovedSeconds": 0.55,
+  "coveragePct": 61.5,
+  "validationOk": true,
+  "llmNote": "整体节奏围绕'乐不思蜀'梗引入，以新学员冲突为核心展开，最后以'榜一'事件收尾。删除替代录制和重叠内容，确保叙事紧凑且时长接近目标。"
+ },
+ "coverage": {
+  "analyzedWindows": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "pendingWindows": [],
+  "failedWindows": [],
+  "windowsTotal": 8,
+  "windowsAnalyzed": 8,
+  "allWindows": 8,
+  "skippedSilentWindows": [],
+  "coverageRatio": 1.0,
+  "coveredSeconds": 220.45,
+  "totalSeconds": 220.45,
+  "analyzedRanges": [
+   {
+    "start": 0.0,
+    "end": 220.45,
+    "seconds": 220.45
+   }
+  ],
+  "unprocessedRanges": [],
+  "partial": false,
+  "complete": true,
+  "reason": "",
+  "budgetLimited": false,
+  "note": "所有含语音的窗口都已分析",
+  "silentWindows": []
+ },
+ "analysisComplete": true,
+ "coverageLimited": false,
+ "candidatePool": {
+  "events": 16,
+  "units": 13,
+  "scored": 13,
+  "sentToLlm": 13,
+  "mode": "single",
+  "truncated": false
+ },
+ "segments": [
+  {
+   "segmentId": "s1",
+   "sourceId": "8044e44e50e0",
+   "sourcePath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+   "eventId": "e1",
+   "eventIds": [
+    "e1"
+   ],
+   "linkedEvents": [],
+   "groupId": "g1",
+   "sourceStart": 0.0,
+   "sourceEnd": 29.6,
+   "timelineStart": 0.0,
+   "timelineEnd": 29.6,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "开场",
+   "reason": "引入话题：以'乐不思蜀'调侃开场，快速吸引注意力",
+   "importance": 0.685,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "已经乐不思蜀了",
+     "要吃的有吃的... 要美女给美女",
+     "他已经走不了了兄弟"
+    ],
+    "visual": [
+     "左侧男子在00:21.25双手抱头，右侧男子随后放下手机与左侧男子对视而笑"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [
+     "右侧戴眼镜男子",
+     "左侧黑羽绒服男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "直播间互动与‘乐不思蜀’梗的延续",
+    "arcRole": "铺垫",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 0.9,
+     "conflict": 0.0,
+     "humor": 0.6,
+     "info": 0.45,
+     "narrative": 0.9,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "已经乐不思蜀了",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {},
+   "narrativeEventId": "nev001",
+   "narrativeIndex": 1
+  },
+  {
+   "segmentId": "s2",
+   "sourceId": "8044e44e50e0",
+   "sourcePath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+   "eventId": "e2",
+   "eventIds": [
+    "e2"
+   ],
+   "linkedEvents": [],
+   "groupId": "g2",
+   "sourceStart": 29.6,
+   "sourceEnd": 52.44,
+   "timelineStart": 29.6,
+   "timelineEnd": 52.44,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "收尾",
+   "reason": "互动环节：感谢礼物并调侃人气，平衡直播氛围",
+   "importance": 0.677,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "感谢感谢感谢感谢悠悠xii送的抖音号",
+     "东东定定确实好",
+     "不想走了"
+    ],
+    "visual": [
+     "左侧男子00:43.75手扶额头，00:46.25双手合十"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [
+     "右侧戴眼镜男子",
+     "左侧黑衣男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.92,
+     "info": 0.242,
+     "narrative": 0.7,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "感谢感谢感谢感谢悠悠xii送",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {},
+   "narrativeEventId": "nev002",
+   "narrativeIndex": 1
+  },
+  {
+   "segmentId": "s3",
+   "sourceId": "8044e44e50e0",
+   "sourcePath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+   "eventId": "e3",
+   "eventIds": [
+    "e3"
+   ],
+   "linkedEvents": [],
+   "groupId": "g3",
+   "sourceStart": 52.44,
+   "sourceEnd": 61.96,
+   "timelineStart": 52.44,
+   "timelineEnd": 61.96,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "信息",
+   "reason": "背景交代：提出新学员观摩的冲突故事，为冲突建立上下文",
+   "importance": 0.68,
+   "confidence": 0.95,
+   "evidence": {
+    "quotes": [
+     "羡慕死了兄弟",
+     "人过来学习了一直大将就来的第一天就跟我说",
+     "哎啥时候开庭啊我在你旁边学习一下本来我就寻思你赶紧走吧我今天都不播了"
+    ],
+    "visual": [
+     "右侧男子在00:49.44-00:51.44保持大笑，在讲述内容（01:01.44）时嘴角上扬，左侧男子配合大笑"
+    ],
+    "persons": [
+     "P2",
+     "P1"
+    ],
+    "who": [
+     "左侧黑衣男子",
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "开心",
+    "thread": "新学员强行观摩的冲突故事",
+    "arcRole": "提出问题",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.74,
+     "humor": 0.0,
+     "info": 0.45,
+     "narrative": 0.8,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "deep",
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "羡慕死了兄弟",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {},
+   "narrativeEventId": "nev003",
+   "narrativeIndex": 1
+  },
+  {
+   "segmentId": "s4",
+   "sourceId": "8044e44e50e0",
+   "sourcePath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+   "eventId": "e5",
+   "eventIds": [
+    "e5",
+    "e6"
+   ],
+   "linkedEvents": [
+    "e6"
+   ],
+   "groupId": "g5",
+   "sourceStart": 73.92,
+   "sourceEnd": 86.4,
+   "timelineStart": 61.96,
+   "timelineEnd": 74.44,
+   "trackId": "V1",
+   "decision": "cleanup-trim",
+   "role": "铺垫",
+   "reason": "过渡段落：调侃'强制围观'，自然连接冲突与结果 / 过渡段落：调侃'强制围观'，自然连接冲突与结果 / 故事结果：解释核心人物无法离开的现状，为冲突提供收尾",
+   "importance": 0.592,
+   "confidence": 0.8,
+   "evidence": {
+    "quotes": [
+     "哎呀兄弟可以吗没毛病来好吧"
+    ],
+    "visual": [
+     "男子面部表情比较轻松，虽然是在讲述被'逼迫'看庭审，但语气并不沉重"
+    ],
+    "persons": [
+     "P1"
+    ],
+    "who": [
+     "右侧眼镜男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "新学员强行观摩的冲突故事",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.6,
+     "info": 0.308,
+     "narrative": 0.7,
+     "person": 1.0,
+     "contextDependency": 0.45,
+     "evidenceSources": [
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "哎呀兄弟可以吗没毛病来好吧",
+    "zoom": 1.0,
+    "sfx": ""
+   },
+   "cleanup": {
+    "applied": true,
+    "removedSeconds": 0.55,
+    "cuts": [
+     {
+      "start": 76.941,
+      "end": 77.491,
+      "kind": "spoken",
+      "reasons": [
+       "filler"
+      ]
+     }
+    ]
+   },
+   "narrativeEventId": "nev003",
+   "narrativeIndex": 2
+  },
+  {
+   "segmentId": "s5",
+   "sourceId": "8044e44e50e0",
+   "sourcePath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+   "eventId": "e7",
+   "eventIds": [
+    "e7",
+    "e8",
+    "e10",
+    "e9",
+    "e11"
+   ],
+   "linkedEvents": [
+    "e8",
+    "e10",
+    "e9",
+    "e11"
+   ],
+   "groupId": "g7",
+   "sourceStart": 86.4,
+   "sourceEnd": 114.0,
+   "timelineStart": 74.44,
+   "timelineEnd": 102.04,
+   "trackId": "V1",
+   "decision": "split",
+   "role": "笑点",
+   "reason": "高趣味段落：调侃'乐不思蜀'梗，延续话题并提升观看趣味性",
+   "importance": 0.713,
+   "confidence": 0.9,
+   "evidence": {
+    "quotes": [
+     "把他的主主要这个核心人物留在淮南也回不去了",
+     "搞搞了对吧其实软禁了",
+     "要啥给他啥 反正就是让他乐不思蜀就行了"
+    ],
+    "visual": [
+     "01:38.75 右侧男子大笑"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "调侃",
+    "thread": "直播间互动与‘乐不思蜀’梗的延续",
+    "arcRole": "回应",
+    "stage": "window",
+    "recallConfirmed": true,
+    "value": {
+     "completeness": 1.0,
+     "conflict": 0.0,
+     "humor": 0.92,
+     "info": 0.7,
+     "narrative": 0.95,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "recall",
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {
+    "caption": "个核心人物留在淮南也回不去了",
+    "zoom": 1.0,
+    "sfx": "laugh"
+   },
+   "cleanup": {},
+   "narrativeEventId": "nev004",
+   "narrativeIndex": 1
+  },
+  {
+   "segmentId": "s6",
+   "sourceId": "8044e44e50e0",
+   "sourcePath": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+   "eventId": "e12",
+   "eventIds": [
+    "e12",
+    "e13"
+   ],
+   "linkedEvents": [
+    "e13"
+   ],
+   "groupId": "g8",
+   "sourceStart": 149.92,
+   "sourceEnd": 162.8,
+   "timelineStart": 102.04,
+   "timelineEnd": 114.92,
+   "trackId": "V1",
+   "decision": "keep",
+   "role": "铺垫",
+   "reason": "关键铺垫：'不让他走了'为后续冲突和反转做必要引导 / 事件补充：解释'榜一'开庭事件，提供额外信息密度",
+   "importance": 0.495,
+   "confidence": 0.7,
+   "evidence": {
+    "quotes": [
+     "不让他走了 不让他走了",
+     "来来来来来来",
+     "榜一又开庭 不是榜一咋又开庭了 来开庭了抢一下联卖一下啊",
+     "少少电竞那个事是吧 我去跟少少电竞打个电话"
+    ],
+    "visual": [
+     "02:31.25 右侧男子笑得很开心，身体朝向左侧"
+    ],
+    "persons": [
+     "P1",
+     "P2"
+    ],
+    "who": [
+     "右侧戴眼镜男子"
+    ],
+    "emotionType": "unknown",
+    "thread": "直播间人员流动与‘榜一’开庭事件",
+    "arcRole": "冲突",
+    "stage": "window",
+    "recallConfirmed": false,
+    "value": {
+     "completeness": 0.9,
+     "conflict": 0.0,
+     "humor": 0.0,
+     "info": 0.792,
+     "narrative": 0.85,
+     "person": 1.0,
+     "contextDependency": 0.85,
+     "evidenceSources": [
+      "text",
+      "visual",
+      "window"
+     ]
+    }
+   },
+   "transition": {
+    "in": "cut",
+    "duration": 0.0
+   },
+   "packagingHints": {},
+   "cleanup": {},
+   "mergedFrom": [
+    "s8",
+    "s9"
+   ],
+   "narrativeEventId": "nev005",
+   "narrativeIndex": 1
+  }
+ ],
+ "narrative": {
+  "segments": 7,
+  "narrativeEvents": 5,
+  "avgSegmentSeconds": 17.281,
+  "avgEventSeconds": 24.194,
+  "shortSegments": 0,
+  "isolatedSegments": 4,
+  "incompleteDialogues": 2,
+  "fragmentation": 1.4,
+  "groups": [
+   {
+    "thread": "直播间互动与‘乐不思蜀’梗的延续",
+    "segments": [
+     "s1"
+    ],
+    "start": 0.0,
+    "id": "nev001",
+    "end": 30.6,
+    "segmentCount": 1,
+    "seconds": 30.6
+   },
+   {
+    "thread": "",
+    "segments": [
+     "s2"
+    ],
+    "start": 29.6,
+    "id": "nev002",
+    "end": 52.44,
+    "segmentCount": 1,
+    "seconds": 22.84
+   },
+   {
+    "thread": "新学员强行观摩的冲突故事",
+    "segments": [
+     "s3",
+     "s4",
+     "s5"
+    ],
+    "start": 52.44,
+    "id": "nev003",
+    "end": 92.0,
+    "segmentCount": 3,
+    "seconds": 27.05
+   },
+   {
+    "thread": "直播间互动与‘乐不思蜀’梗的延续",
+    "segments": [
+     "s6"
+    ],
+    "start": 86.4,
+    "id": "nev004",
+    "end": 114.0,
+    "segmentCount": 1,
+    "seconds": 27.6
+   },
+   {
+    "thread": "直播间人员流动与‘榜一’开庭事件",
+    "segments": [
+     "s7"
+    ],
+    "start": 149.92,
+    "id": "nev005",
+    "end": 162.8,
+    "segmentCount": 1,
+    "seconds": 12.88
+   }
+  ]
+ },
+ "budget": {
+  "target": 120.0,
+  "hardLimit": 129.6,
+  "predicted": 142.57,
+  "beforeCleanup": 143.12,
+  "afterCleanup": 142.57,
+  "cleanupRemovedSeconds": 0.55,
+  "final": 120.97,
+  "deviationPct": 0.8,
+  "mustKeepSeconds": 36.72,
+  "compressibleSeconds": 105.85,
+  "dropped": [
+   {
+    "unitId": "ub24eb417c0",
+    "eventId": "e14",
+    "type": "回应",
+    "tier": "core",
+    "start": 162.8,
+    "end": 184.4,
+    "seconds": 21.6,
+    "duration": 21.6,
+    "importance": 0.439,
+    "valueScore": 0.569,
+    "reason": "超硬上限 12.97s；按价值分牺牲最低的可丢组",
+    "alternativesConsidered": [
+     {
+      "tier": 3,
+      "seconds": 21.6,
+      "value": 0.569,
+      "unitIds": [
+       "ub24eb417c0"
+      ]
+     },
+     {
+      "tier": 3,
+      "seconds": 21.6,
+      "value": 0.569,
+      "unitIds": [
+       "ub24eb417c0"
+      ]
+     },
+     {
+      "tier": 3,
+      "seconds": 22.84,
+      "value": 0.807,
+      "unitIds": [
+       "u12e6e50e26"
+      ]
+     },
+     {
+      "tier": 3,
+      "seconds": 22.84,
+      "value": 0.807,
+      "unitIds": [
+       "u12e6e50e26"
+      ]
+     },
+     {
+      "tier": 3,
+      "seconds": 27.6,
+      "value": 0.843,
+      "unitIds": [
+       "ua7741e8bfc"
+      ]
+     },
+     {
+      "tier": 3,
+      "seconds": 27.6,
+      "value": 0.843,
+      "unitIds": [
+       "ua7741e8bfc"
+      ]
+     }
+    ]
+   }
+  ],
+  "compressed": [],
+  "overrunReason": ""
+ },
+ "contract": {
+  "version": "refcut.cut-contract.v1",
+  "strict": true,
+  "candidates": 13,
+  "decided": 13,
+  "explicitKept": 9,
+  "explicitCut": 4,
+  "keepSeconds": 143.12,
+  "uncovered": [],
+  "uncoveredCount": 0,
+  "duplicateCount": 0,
+  "cutKinds": {
+   "other": 4
+  },
+  "replacementCuts": 0,
+  "sourceOrder": [
+   "u9bf1a06815",
+   "u12e6e50e26",
+   "ubb7f745237",
+   "uc4bc99dcab",
+   "uc125d21e96",
+   "ua7741e8bfc",
+   "u669605b65d",
+   "u20f78e21da",
+   "ub24eb417c0"
+  ],
+  "completion": [
+   {
+    "chunk": 1,
+    "candidates": 13,
+    "initialMissing": 0,
+    "filled": 0,
+    "rounds": [],
+    "finalMissing": 0
+   }
+  ],
+  "initialMissing": 0,
+  "filledByLlm": 0,
+  "modelOmitted": 0,
+  "fillCalls": 0,
+  "llmUsed": true,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitlyCut": 4,
+  "antecedentsAdded": 0,
+  "orphanAntecedentsPruned": 0,
+  "antecedentCutOverrides": 0,
+  "takeGroups": 1,
+  "takeCollapsed": 0,
+  "takeGroupDetails": [
+   {
+    "takeGroupId": "t1",
+    "unitIds": [
+     "ua7741e8bfc",
+     "u0a6259d8c0",
+     "u7168a7448e"
+    ],
+    "representativeId": "ua7741e8bfc",
+    "confidence": 1.0,
+    "basis": "exact_text",
+    "autoCollapse": true,
+    "start": 86.4
+   }
+  ],
+  "takeRepair": [],
+  "takeRepaired": 0,
+  "highValueAudit": [
+   {
+    "unitId": "u0a6259d8c0",
+    "eventId": "e7",
+    "type": "调侃",
+    "kind": "humor",
+    "humor": 0.92,
+    "conflict": 0.0,
+    "importance": 0.5564,
+    "cutKind": "other",
+    "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠",
+    "independent": true,
+    "meaningfulChars": 69,
+    "substituteUnitId": "ua7741e8bfc",
+    "substituteBasis": "same_take_group",
+    "substituteAccepted": true,
+    "decision": "covered_by_retained_substitute"
+   },
+   {
+    "unitId": "u7168a7448e",
+    "eventId": "e7",
+    "type": "调侃",
+    "kind": "humor",
+    "humor": 0.92,
+    "conflict": 0.0,
+    "importance": 0.5564,
+    "cutKind": "other",
+    "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠",
+    "independent": true,
+    "meaningfulChars": 69,
+    "substituteUnitId": "ua7741e8bfc",
+    "substituteBasis": "same_take_group",
+    "substituteAccepted": true,
+    "decision": "covered_by_retained_substitute"
+   }
+  ],
+  "highValueProtected": 0,
+  "narrativeClosure": [],
+  "eventCoverageRepair": [],
+  "cutRespected": true,
+  "finalSegments": 7,
+  "narrativeEvents": 5,
+  "avgSegmentSeconds": 17.281,
+  "finalSeconds": 120.97,
+  "cacheHit": false,
+  "cleanupAppliedCuts": 1,
+  "cleanupRemovedSeconds": 0.55,
+  "coveragePct": 61.5,
+  "validationOk": true
+ },
+ "decisionInputSha256": "69fd5678b40a9ec702a459fc1959244df7eb4b173d3c2a6255d2205cc50e59d0",
+ "decision": {
+  "snapshotVersion": "r107.1",
+  "promptVersion": "r107.1",
+  "inputSha256": "69fd5678b40a9ec702a459fc1959244df7eb4b173d3c2a6255d2205cc50e59d0",
+  "reuseEnabled": true,
+  "cacheHit": false,
+  "cacheGeneration": 1,
+  "cacheSaved": "C:\\Users\\xinwang\\AppData\\Local\\RefCut\\understanding\\8044e44e50e0\\decisions\\history\\69fd5678b40a-g001-da3eb24fee.json",
+  "callKeys": [
+   "single"
+  ],
+  "promptSha1": {
+   "single": "7a71d9fd9b6728a0"
+  },
+  "rawSha1": {
+   "single": "ba7c45344cf3847a"
+  }
+ },
+ "cleanup": {
+  "ok": true,
+  "error": "",
+  "stats": {
+   "pages": 2,
+   "semanticUnits": 40,
+   "candidates": 78,
+   "accepted": 69,
+   "rejected": 8,
+   "cuts": 40,
+   "cutSeconds": 28.965,
+   "byReason": {
+    "filler": 43,
+    "stutter": 24,
+    "retake": 2
+   }
+  },
+  "protectedRanges": 0,
+  "candidateCuts": 40,
+  "appliedCuts": 1,
+  "removedSeconds": 0.55,
+  "skippedCoreSpeech": 23,
+  "skippedUnsafe": 0,
+  "shrunkPauses": 0,
+  "byReason": {
+   "filler": 1
+  },
+  "pieces": 10
+ },
+ "coverageAudit": {
+  "candidates": 13,
+  "selected": 8,
+  "coveragePct": 61.5,
+  "uncoveredCount": 0,
+  "counts": {
+   "llm_cut:other": 4,
+   "budget_drop": 1
+  },
+  "chosenTiers": {
+   "core": 6,
+   "setup": 1,
+   "context": 2
+  },
+  "rows": [
+   {
+    "unitId": "u9fdf79eb43",
+    "eventId": "e4",
+    "start": 61.96,
+    "end": 78.04,
+    "type": "转述冲突",
+    "importance": 0.56,
+    "contextTier": "core",
+    "reason": "llm_cut:other",
+    "detail": "被替代版本：与ub24eb417c0描述同一冲突故事的不同片段，保留更完整的冲突片段"
+   },
+   {
+    "unitId": "u0a6259d8c0",
+    "eventId": "e7",
+    "start": 114.0,
+    "end": 144.16,
+    "type": "调侃",
+    "importance": 0.556,
+    "contextTier": "context",
+    "reason": "llm_cut:other",
+    "detail": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）"
+   },
+   {
+    "unitId": "u7168a7448e",
+    "eventId": "e7",
+    "start": 144.16,
+    "end": 152.76,
+    "type": "调侃",
+    "importance": 0.556,
+    "contextTier": "context",
+    "reason": "llm_cut:other",
+    "detail": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）"
+   },
+   {
+    "unitId": "ub24eb417c0",
+    "eventId": "e14",
+    "start": 162.8,
+    "end": 184.4,
+    "type": "回应",
+    "importance": 0.439,
+    "contextTier": "core",
+    "reason": "budget_drop",
+    "detail": "超出目标预算，最小超额裁剪丢弃"
+   },
+   {
+    "unitId": "uf1df96c769",
+    "eventId": "e15",
+    "start": 200.4,
+    "end": 216.56,
+    "type": "转述冲突",
+    "importance": 0.653,
+    "contextTier": "core",
+    "reason": "llm_cut:other",
+    "detail": "低价值重复：与u669605b65d/u20f78e21da主题重叠，仅补充打电话细节，无独立叙事价值"
+   }
+  ]
+ },
+ "validation": {
+  "ok": true,
+  "errors": [],
+  "checks": {
+   "segmentsPositive": true,
+   "timelineContinuous": true,
+   "cutRespected": true,
+   "hookPresent": true,
+   "endingPresent": true,
+   "precedenceComplete": true,
+   "overHardLimit": false,
+   "underTarget85": false,
+   "protectedIntact": true,
+   "candidateIdsValid": true,
+   "takeRepresentativesValid": true
+  },
+  "precedenceMissing": [],
+  "takeErrors": [],
+  "hardLimit": 129.6,
+  "total": 120.97
+ },
+ "takeGroups": [
+  {
+   "takeGroupId": "t1",
+   "unitIds": [
+    "ua7741e8bfc",
+    "u0a6259d8c0",
+    "u7168a7448e"
+   ],
+   "representativeId": "ua7741e8bfc",
+   "confidence": 1.0,
+   "basis": "exact_text",
+   "autoCollapse": true,
+   "start": 86.4
+  }
+ ],
+ "cut": [
+  {
+   "id": "uf1df96c769",
+   "eventId": "e15",
+   "start": 200.4,
+   "end": 216.56,
+   "kind": "other",
+   "replaceWith": "",
+   "reason": "低价值重复：与u669605b65d/u20f78e21da主题重叠，仅补充打电话细节，无独立叙事价值"
+  },
+  {
+   "id": "u0a6259d8c0",
+   "eventId": "e7",
+   "start": 114.0,
+   "end": 144.16,
+   "kind": "other",
+   "replaceWith": "ua7741e8bfc",
+   "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+   "replacementKept": true,
+   "repairAction": "covered_by_retained_substitute",
+   "representativeBasis": "reason_named_substitute"
+  },
+  {
+   "id": "u7168a7448e",
+   "eventId": "e7",
+   "start": 144.16,
+   "end": 152.76,
+   "kind": "other",
+   "replaceWith": "ua7741e8bfc",
+   "reason": "同义重复：与ua7741e8bfc为同一话题的替代录制，内容完全重叠；已由保留的 ua7741e8bfc 覆盖（reason_named_substitute）",
+   "replacementKept": true,
+   "repairAction": "covered_by_retained_substitute",
+   "representativeBasis": "reason_named_substitute"
+  },
+  {
+   "id": "u9fdf79eb43",
+   "eventId": "e4",
+   "start": 61.96,
+   "end": 78.04,
+   "kind": "other",
+   "replaceWith": "",
+   "reason": "被替代版本：与ub24eb417c0描述同一冲突故事的不同片段，保留更完整的冲突片段"
+  }
+ ],
+ "invalidEvents": [],
+ "warnings": [
+  "超预算丢弃 1 段",
+  "高价值事件复核 2 项：恢复 0、有保留替代 2（见 contract.highValueAudit）"
+ ],
+ "repair": {
+  "sourceOverlap": [
+   {
+    "action": "merge_same_group_fragment",
+    "from": [
+     "s4",
+     "s5"
+    ],
+    "sourceStart": 73.92,
+    "sourceEnd": 92.0,
+    "gap": 0.55
+   },
+   {
+    "action": "trim_source_overlap",
+    "segment": "s1",
+    "oldEnd": 30.6,
+    "newEnd": 29.6,
+    "nextStart": 29.6,
+    "removedSeconds": 1.0
+   },
+   {
+    "action": "trim_source_overlap",
+    "segment": "s4",
+    "oldEnd": 92.0,
+    "newEnd": 86.4,
+    "nextStart": 86.4,
+    "removedSeconds": 5.6
+   }
+  ]
+ }
+}

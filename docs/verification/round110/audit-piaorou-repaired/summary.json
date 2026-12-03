@@ -1,0 +1,91 @@
+{
+  "label": "piaorou-repaired",
+  "fingerprint": "4018d14d450ca9e6fa6c6c253a253611d3d66bc0577d61c67b0b984b5245b4b0",
+  "counts": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 0,
+    "P3": 0
+  },
+  "total": 2,
+  "dimensions": {
+    "narrative": {
+      "issues": 0,
+      "levels": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "status": "PASS"
+    },
+    "humor_conflict": {
+      "issues": 2,
+      "levels": {
+        "P0": 0,
+        "P1": 2,
+        "P2": 0,
+        "P3": 0
+      },
+      "status": "PARTIAL"
+    },
+    "pacing": {
+      "issues": 0,
+      "levels": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "status": "PASS"
+    },
+    "deletion": {
+      "issues": 0,
+      "levels": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "status": "PASS"
+    },
+    "av": {
+      "issues": 0,
+      "levels": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 0
+      },
+      "status": "PASS"
+    }
+  },
+  "mapping": {
+    "segments": 6,
+    "mappedSegments": 6,
+    "v1Clips": 6,
+    "mappedV1Clips": 6,
+    "t1Clips": 5,
+    "v2Clips": 0,
+    "cutUnits": 6,
+    "cutEvents": 5,
+    "keptEvents": 6,
+    "understandingEvents": 16,
+    "mappingOk": true,
+    "roundTripOk": true
+  },
+  "av": {
+    "checked": true,
+    "duration": 114.92,
+    "width": 3840,
+    "height": 2160,
+    "fps": 50.0,
+    "hasAudio": true,
+    "segmentsChecked": 6,
+    "captions": 5,
+    "v2Layers": 0
+  },
+  "modelCalls": 0,
+  "semanticEngine": "event-evidence-rules",
+  "outdir": "docs\\verification\\round110\\audit-piaorou-repaired"
+}
