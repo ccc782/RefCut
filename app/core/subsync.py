@@ -159,6 +159,17 @@ def _cue_words(buf):
 
 def _cues(mapped, max_chars=MAX_CHARS):
     """映射后的词 → 字幕行。"""
+    def _pack(start, end, buf):
+        srcs = [w.get("src_s") for w in buf if w.get("src_s") is not None]
+        srce = [w.get("src_e") for w in buf if w.get("src_e") is not None]
+        speeds = [w.get("speed") for w in buf if w.get("speed")]
+        return {"start": start, "end": end,
+                "text": "".join(x["text"] for x in buf).strip(),
+                "sourceStart": round(min(srcs), 3) if srcs else None,
+                "sourceEnd": round(max(srce), 3) if srce else None,
+                "speed": round(float(speeds[0]), 3) if speeds else 1.0,
+                **_cue_words(buf)}
+
     cues = []
     buf, t0, prev_e = [], None, None
     prev_clip = None
@@ -171,16 +182,13 @@ def _cues(mapped, max_chars=MAX_CHARS):
         splice = prev_clip is not None and w.get("clip") != prev_clip
         if buf and (splice or gap > MAX_GAP or len(text) >= max_chars
                     or (w["e"] - t0) > MAX_DUR):
-            cues.append({"start": t0, "end": prev_e, "text": text.strip(),
-                         **_cue_words(buf)})
+            cues.append(_pack(t0, prev_e, buf))
             t0, buf = w["s"], []
         prev_clip = w.get("clip")
         buf.append(w)
         prev_e = w["e"]
     if buf:
-        text = "".join(x["text"] for x in buf).strip()
-        cues.append({"start": t0, "end": prev_e, "text": text,
-                     **_cue_words(buf)})
+        cues.append(_pack(t0, prev_e, buf))
     out = []
     for c in cues:
         text = c["text"].strip()
@@ -209,11 +217,14 @@ def _looks_manual(old, words):
 
 
 def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
-                     push_undo=True, force=False):
+                     push_undo=True, force=False, create=False):
     """按主轨当前剪法重排字幕。返回 {"ok", "count", "track"}。
 
     push_undo=False 用在「刚刚那刀已经压过 undo」的调用点：字幕重排跟那一刀
     共用同一个撤销点，用户按一次 Ctrl+Z 就全回去。
+
+    create=True 用在「第一次给 AI 粗剪铺字幕」：轨上还没有字幕条也照样生成。
+    花字 / 标题 / 贴纸（style 不是 subtitle）不会被删，字幕重排只替换普通字幕。
     """
     tid = track
     if not tid:
@@ -228,12 +239,16 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
     if t.get("locked"):
         return {"ok": False, "count": 0, "error": "字幕轨锁住了"}
 
-    old_all = [c for c in doc.clips_on(tid) if (c.get("text") or "").strip()]
-    if not old_all:
+    text_clips = [c for c in doc.clips_on(tid) if (c.get("text") or "").strip()]
+    # 只认普通字幕。花字（style=huazi）和标题属于包装层，不能被重排冲掉。
+    old = [c for c in text_clips
+           if not c.get("manual")
+           and (c.get("style") or "subtitle") in ("", "subtitle")]
+    manual = [c for c in text_clips
+              if c.get("manual")
+              and (c.get("style") or "subtitle") in ("", "subtitle")]
+    if not old and not create:
         return {"ok": True, "count": 0, "track": tid, "skipped": "没有字幕条"}
-    # 用户手动拖过 / 裁过 / 改过的字幕条：不动，重新对齐时绕开
-    manual = [c for c in old_all if c.get("manual")]
-    old = [c for c in old_all if not c.get("manual")]
 
     aid, words = _words_of(doc, asset_id)
     if not words:
@@ -259,7 +274,16 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
         if e is None or e <= s:
             # 词尾落在被剪掉的缝里：保留半个字宽，别让整词消失
             e = s + max(0.08, min(0.30, w["e"] - w["s"]))
+        # 词尾不能越过本段主轨的末端：字幕比画面长会把工程时长撑出去。
+        if 0 <= slot < len(segs):
+            seg_end = segs[slot]["tl0"] + clip_duration(segs[slot]["clip"])
+            if e > seg_end:
+                e = seg_end
+            if s >= seg_end - 1e-6:
+                continue
         mapped.append({"text": w["text"], "s": s, "e": e,
+                       "src_s": w["s"], "src_e": w["e"],
+                       "speed": segs[slot]["speed"] if 0 <= slot < len(segs) else 1.0,
                        "seg": w["seg"], "clip": slot,
                        "segIndex": w.get("segIndex"),
                        "method": w.get("method") or "",
@@ -294,6 +318,13 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
     added = []
     for cue in cues:
         dur = max(0.10, round(cue["end"] - cue["start"], 3))
+        src0 = cue.get("sourceStart")
+        src1 = cue.get("sourceEnd")
+        src_segs = cue.get("sourceSegments") or []
+        try:
+            from core import subtitles as SUB
+        except ImportError:  # 直接跑 app/core/subsync.py 时
+            import subtitles as SUB  # type: ignore
         payload = {
             "start": round(cue["start"], 3),
             "srcStart": 0.0,
@@ -301,6 +332,17 @@ def rebuild_captions(doc, asset_id=None, track=None, max_chars=MAX_CHARS,
             "duration": dur,
             "text": cue["text"],
             "style": "subtitle",
+            "subtitleId": SUB.subtitle_id(aid, src0 or cue["start"],
+                                          src1 or cue["end"], cue["text"]),
+            "utteranceId": ("asr:%d" % src_segs[0]) if src_segs else "",
+            "sourceMediaId": aid,
+            "sourceStart": round(float(src0), 3) if src0 is not None else None,
+            "sourceEnd": round(float(src1), 3) if src1 is not None else None,
+            "timelineStart": round(cue["start"], 3),
+            "timelineEnd": round(cue["end"], 3),
+            "speed": cue.get("speed") or 1.0,
+            "outputStart": round(cue["start"], 3),
+            "outputEnd": round(cue["end"], 3),
         }
         if cue.get("alignmentStatus"):
             payload["caption"] = {

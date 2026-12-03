@@ -49,6 +49,11 @@ STYLES = {
     # 说明条：小字，左上角
     "note":     dict(font_scale=0.040, bold=0, outline=2, margin_v=0,
                      primary="&H00E0E0E0", outline_c="&H00000000", shadow=0),
+    # 花字：比字幕大、加粗、抬高，避免和底部逐句字幕叠在一起。
+    # 以前 style=huazi 不在表里，build_ass 会退回 subtitle，等于两条一样的
+    # 字压在同一位置；第 113 轮补上真正的花字样式。
+    "huazi":    dict(font_scale=0.075, bold=-1, outline=5, margin_v=300,
+                     primary="&H0000D7FF", outline_c="&H00000000", shadow=1),
 }
 
 KEYFRAME_PROPS = ("x", "y", "scale", "rotate", "opacity", "volume")

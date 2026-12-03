@@ -1036,15 +1036,8 @@ class Bridge:
 
     def _asset_sheet_dir(self, a):
         """场景表的存放目录：按素材路径+大小+修改时间生成指纹，换片不串。"""
-        import hashlib
-        p = Path(a.get("path") or "")
-        try:
-            st = p.stat()
-            key = "%s|%s|%s" % (str(p).lower(), st.st_size, int(st.st_mtime))
-        except OSError:
-            key = str(p).lower()
-        h = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
-        d = Path(persist.data_root()) / "sheets" / h
+        from core import subtitles as SUB
+        d = SUB.sheet_dir(a.get("path") or "")
         d.mkdir(parents=True, exist_ok=True)
         return d
 
@@ -1259,6 +1252,22 @@ class Bridge:
                 def prog(msg):
                     self._js("RefCutUI.aiEditProgress(" + json.dumps(
                         str(msg or ""), ensure_ascii=False) + ")")
+
+                # 台词是理解、决策和字幕的共同底座。没有就先读已经跑过的
+                # 词级 ASR；再没有才转写。已有结果绝不重新识别。
+                from core import asr as asr_mod
+                from core import subtitles as SUB
+                if not (a.get("transcript") or []):
+                    segs0 = SUB.load_transcript(a["path"])
+                    if segs0:
+                        a["transcript"] = segs0
+                        self.doc._touch()
+                if not (a.get("transcript") or []):
+                    prog("听台词……")
+                    tr = asr_mod.transcribe(a["path"], progress=prog)
+                    if tr.get("ok"):
+                        a["transcript"] = tr.get("segments") or []
+                        self.doc._touch()
 
                 # AI 剪辑依赖 understanding.json。界面上原来没有入口生成它，
                 # 用户点“AI 剪辑”只会看到“先跑 understand_material”的死路。

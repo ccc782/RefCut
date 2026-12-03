@@ -1,0 +1,190 @@
+{
+ "schema": "refcut.round113.rootcause/1",
+ "wrong_chain": {
+  "caption": "已经乐不思蜀了",
+  "caption_source": "decide._caption(e1) -> evidence.quotes[0]",
+  "plan_segment": {
+   "segmentId": "s1",
+   "eventId": "e1",
+   "sourceStart": 0.0,
+   "sourceEnd": 30.6,
+   "timelineStart": 0.0,
+   "timelineEnd": 30.6
+  },
+  "apply_rule_round112": "start=segment.timelineStart; dur=min(4s,段长); srcStart/srcEnd 写死 0/4",
+  "project_clip": {
+   "start": 0.0,
+   "duration": 4.0,
+   "srcStart": 0.0,
+   "srcEnd": 4.0,
+   "text": "已经乐不思蜀了",
+   "track": "T1"
+  },
+  "audio_actually_at_0_4s": {
+   "utterance": "asr:0",
+   "start": 0.0,
+   "end": 6.9,
+   "text": "哎呦我兄弟兄弟来了来了来了这个说白了啊现在已经在东东丁丁待三天了明天也不走后天也不走啊",
+   "first_words": [
+    {
+     "word": "哎",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "word": "呦",
+     "start": 0.24,
+     "end": 0.36
+    },
+    {
+     "word": "我",
+     "start": 0.36,
+     "end": 0.44
+    },
+    {
+     "word": "兄",
+     "start": 0.44,
+     "end": 0.62
+    },
+    {
+     "word": "弟",
+     "start": 0.62,
+     "end": 0.72
+    },
+    {
+     "word": "兄",
+     "start": 0.72,
+     "end": 0.96
+    },
+    {
+     "word": "弟",
+     "start": 0.96,
+     "end": 1.08
+    },
+    {
+     "word": "来了",
+     "start": 1.08,
+     "end": 1.38
+    }
+   ]
+  },
+  "real_position": {
+   "utterance": "asr:1",
+   "segmentStart": 6.9,
+   "segmentEnd": 8.78,
+   "text": "还是那句话已经乐不私属了",
+   "charStart": 5,
+   "charEnd": 12,
+   "sourceStart": 7.7,
+   "sourceEnd": 8.78,
+   "words": [
+    {
+     "word": "已经",
+     "start": 7.7,
+     "end": 7.9
+    },
+    {
+     "word": "乐",
+     "start": 7.9,
+     "end": 8.06
+    },
+    {
+     "word": "不",
+     "start": 8.06,
+     "end": 8.22
+    },
+    {
+     "word": "私",
+     "start": 8.22,
+     "end": 8.4
+    },
+    {
+     "word": "属",
+     "start": 8.4,
+     "end": 8.56
+    },
+    {
+     "word": "了",
+     "start": 8.56,
+     "end": 8.78
+    }
+   ]
+  },
+  "timing_error_s": -7.7
+ },
+ "right_chain": {
+  "plan_segment": {
+   "segmentId": "s1",
+   "eventId": "e1",
+   "sourceStart": 0.0,
+   "sourceEnd": 30.6,
+   "timelineStart": 0.0,
+   "timelineEnd": 30.6
+  },
+  "captionMeta": {
+   "status": "fuzzy",
+   "matchScore": 0.714,
+   "utteranceId": "asr:1",
+   "segmentIndex": 1,
+   "segmentStart": 6.9,
+   "segmentEnd": 8.78,
+   "sourceStart": 7.7,
+   "sourceEnd": 8.78,
+   "charStart": 5,
+   "charEnd": 12,
+   "text": "已经乐不思蜀了"
+  },
+  "project_huazi": {
+   "track": "T2",
+   "start": 7.7,
+   "duration": 1.08,
+   "text": "已经乐不思蜀了",
+   "utteranceId": "asr:1",
+   "sourceStart": 7.7,
+   "sourceEnd": 8.78
+  },
+  "project_subtitle_first": {
+   "track": "T1",
+   "start": 0.0,
+   "text": "哎呦我兄弟兄弟来了来了来了这个说",
+   "utteranceId": "asr:0",
+   "sourceStart": 0.0,
+   "sourceEnd": 2.86
+  }
+ },
+ "v1_mapping": [
+  {
+   "start": 0.0,
+   "srcStart": 0.0,
+   "srcEnd": 30.6,
+   "duration": 30.6,
+   "speed": 1.0,
+   "eventId": "e1"
+  },
+  {
+   "start": 30.6,
+   "srcStart": 52.44,
+   "srcEnd": 78.04,
+   "duration": 25.6,
+   "speed": 1.0,
+   "eventId": "e3"
+  },
+  {
+   "start": 56.2,
+   "srcStart": 86.4,
+   "srcEnd": 99.2,
+   "duration": 12.8,
+   "speed": 1.0,
+   "eventId": "e7"
+  },
+  {
+   "start": 69.0,
+   "srcStart": 149.92,
+   "srcEnd": 162.8,
+   "duration": 12.88,
+   "speed": 1.0,
+   "eventId": "e12"
+  }
+ ],
+ "conclusion": "花字文本来自 e1 的 quote，但 112 轮 apply 只按片段起点摆；文本真正对应 asr:1 的 7.7-8.78s，被压到了 0-4s 的 asr:0「兄弟们」上。"
+}

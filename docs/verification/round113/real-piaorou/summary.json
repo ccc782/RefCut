@@ -1,0 +1,77 @@
+{
+ "source": "D:\\BaiduNetdiskDownload\\1.飘柔直接宣告倒闭？.mp4",
+ "target": 120.0,
+ "style": "variety",
+ "planId": "p_c247f0f2669a",
+ "segments": 4,
+ "durationSeconds": 81.88,
+ "eventIds": [
+  "e1",
+  "e3",
+  "e7",
+  "e12"
+ ],
+ "validationOk": true,
+ "summary": {
+  "segments": 4,
+  "duration": 81.88,
+  "target": 120.0,
+  "eventCount": 16,
+  "candidateCount": 13,
+  "unitsTotal": 13,
+  "lowConfidence": 0,
+  "recallCandidates": 0,
+  "poolSeconds": 199.3,
+  "autoFilled": 0,
+  "autoFilledSeconds": 0,
+  "explicitKept": 8,
+  "explicitCut": 5,
+  "uncovered": 0,
+  "initialMissing": 0,
+  "filledByLlm": 0,
+  "modelOmitted": 0,
+  "fillCalls": 0,
+  "narrativeEvents": 4,
+  "avgSegmentSeconds": 20.47,
+  "isolatedSegments": 4,
+  "incompleteDialogues": 3,
+  "antecedentsAdded": 0,
+  "orphanAntecedentsPruned": 0,
+  "takeGroups": 1,
+  "takeCollapsed": 0,
+  "takeRepaired": 0,
+  "highValueProtected": 0,
+  "broadcastOpsCut": 0,
+  "mixedTrimmed": 1,
+  "overlapDropped": 2,
+  "overlapTrimmed": 0,
+  "narrativeClosures": 0,
+  "eventCoverageRepairs": 0,
+  "cacheHit": true,
+  "cleanupRemovedSeconds": 0.0,
+  "coveragePct": 46.2,
+  "validationOk": true,
+  "llmNote": "节奏以幽默冲突为骨架：乐不思蜀（开场）→新学员强占（冲突高潮）→软禁梗（二次强化）→榜一事件（信息收尾）。总时长约111.4s，符合±15%预算。"
+ },
+ "contentFunctionAudit": [
+  {
+   "unitId": "ua7741e8bfc",
+   "eventId": "e7",
+   "decision": "trimmed_mixed_content",
+   "requested": [
+    86.4,
+    99.2
+   ],
+   "applied": [
+    86.4,
+    99.2
+   ],
+   "from": [
+    86.4,
+    114.0
+   ],
+   "reason": "模型判定为混合内容，只保留有效子区间"
+  }
+ ],
+ "fingerprint": "8972dc1b269c11f5b0bf7ae21704b8808c9d400b"
+}

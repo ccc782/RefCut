@@ -2598,6 +2598,66 @@ def _caption(unit):
     return (pick[-14:] if len(pick) > 18 else pick)[:14]
 
 
+def _anchor_captions(segments, source_path, utterances, ev=None):
+    """给每条花字钉上它在素材里真正出现的时间。
+
+    第 113 轮之前，花字只记文本，apply 时按“片段起点 + 4 秒”摆；一句话
+    被挑出来以后就丢了它原本的位置。这里用已有的词级 ASR 找回位置，
+    结果写进 packagingHints.captionMeta，apply 只按锚点摆，不再猜。
+    """
+    try:
+        from core import subtitles as SUB
+    except ImportError:  # 直接跑 app/core/decide.py 时
+        import subtitles as SUB  # type: ignore
+    real = SUB.load_transcript(source_path)
+    segs = real
+    if not segs and utterances:
+        segs = [{"start": float(u.get("start") or 0.0),
+                 "end": float(u.get("end") or 0.0),
+                 "text": str(u.get("text") or ""), "words": []}
+                for u in utterances]
+    # 有真实词级 ASR 时严格：找不到就不显示，避免压到别人音频上。
+    # 没有 ASR（老工程 / 合成测试）时退回旧行为，交给 apply 按片段起点摆，
+    # 否则这些方案会一条花字都没有。
+    strict = bool(real)
+    audit = []
+    for s in segments:
+        pack = s.get("packagingHints")
+        if not isinstance(pack, dict):
+            continue
+        cap = str(pack.get("caption") or "").strip()
+        if not cap:
+            continue
+        meta = SUB.locate(segs, cap, s.get("sourceStart") or 0.0,
+                          s.get("sourceEnd") or 0.0)
+        if meta:
+            pack["captionMeta"] = meta
+            audit.append({"segmentId": s.get("segmentId"),
+                          "eventId": s.get("eventId"),
+                          "caption": cap,
+                          "status": meta.get("status"),
+                          "utteranceId": meta.get("utteranceId"),
+                          "sourceStart": meta.get("sourceStart"),
+                          "sourceEnd": meta.get("sourceEnd")})
+        else:
+            if strict:
+                pack["captionMeta"] = {"status": "unresolved", "text": cap}
+                audit.append({"segmentId": s.get("segmentId"),
+                              "eventId": s.get("eventId"),
+                              "caption": cap, "status": "unresolved"})
+                if ev:
+                    ev("花字定位失败，按规则不显示：%s（%s）"
+                       % (cap, s.get("segmentId")))
+            else:
+                audit.append({"segmentId": s.get("segmentId"),
+                              "eventId": s.get("eventId"),
+                              "caption": cap, "status": "legacy"})
+    ok = sum(1 for x in audit if x.get("status") in ("exact", "fuzzy"))
+    if ev and audit:
+        ev("花字锚定：%d/%d 条找到原句位置" % (ok, len(audit)))
+    return audit
+
+
 def _build_segments(units, role_map, source_id, source_path):
     rows, cursor = [], 0.0
     for u in units:
@@ -3976,6 +4036,9 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
     contract_audit["mixedTrimmed"] = sum(
         1 for a in content_audit if a.get("decision") == "trimmed_mixed_content")
 
+    caption_audit = _anchor_captions(
+        segments, resolved, u.get("utterances") or [], ev)
+
     plan = {
         "schema": SCHEMA,
         "planId": plan_id,
@@ -3988,6 +4051,7 @@ def build(source, transcript=None, target=180.0, style="variety", extra="",
         "engine": ("rules+llm" if per else "rules"),
         "createdAt": time.strftime("%Y-%m-%d %H:%M:%S"),
         "contentFunctionAudit": content_audit,
+        "captionAudit": caption_audit,
         "overlapAudit": overlap_actions,
         "summary": {
             "segments": len(segments),

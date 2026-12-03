@@ -1217,6 +1217,30 @@ class Doc:
         cap = _norm_caption(c.get("caption"))
         if cap:
             out["caption"] = cap
+        # 第 113 轮：字幕 / 花字与音频的强绑定。这些字段必须能存能读，
+        # 否则重新打开工程就只剩 start/text，追不回是哪句 ASR。
+        for k in ("subtitleId", "utteranceId", "sourceMediaId",
+                  "textCorrectedFrom"):
+            if c.get(k):
+                out[k] = str(c[k])
+        # 用户手改过的字幕要能存下来。以前这个标记只在内存里，重开工程就
+        # 丢了，下一次字幕重排会把人工修改覆盖掉。
+        if c.get("manual"):
+            out["manual"] = True
+        for k in ("sourceStart", "sourceEnd", "timelineStart", "timelineEnd",
+                  "outputStart", "outputEnd"):
+            if c.get(k) is not None:
+                out[k] = round(_f(c.get(k)), 3)
+        if c.get("captionAnchor"):
+            ca = c.get("captionAnchor")
+            if isinstance(ca, dict):
+                out["captionAnchor"] = {
+                    "status": str(ca.get("status") or ""),
+                    "matchScore": ca.get("matchScore"),
+                    "segmentIndex": ca.get("segmentIndex"),
+                    "charStart": ca.get("charStart"),
+                    "charEnd": ca.get("charEnd"),
+                }
         return out
 
     def _norm_marker(self, m):

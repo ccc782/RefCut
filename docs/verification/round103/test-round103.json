@@ -299,7 +299,7 @@
   {
    "name": "单飞锁：同素材两次提交被串行化（不并发重复跑）",
    "ok": true,
-   "detail": "[(1796275494.0964358, 1796275495.2968054), (1796275495.2968054, 1796275496.4971466)]"
+   "detail": "[(1796279003.1474352, 1796279004.3482146), (1796279004.3482146, 1796279005.548745)]"
   },
   {
    "name": "单飞锁：第二条标记 deduped",
@@ -309,7 +309,7 @@
   {
    "name": "单飞锁：第二条等了第一条一整轮",
    "ok": true,
-   "detail": "[1.27, 2.47]"
+   "detail": "[1.28, 2.48]"
   },
   {
    "name": "单飞锁：排队时长写进 performance",
@@ -334,7 +334,7 @@
   {
    "name": "recall 坏 JSON 落 llm_incidents.jsonl",
    "ok": true,
-   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r103-ipvuzan6\\r-bad\\llm_incidents.jsonl"
+   "detail": "C:\\Users\\xinwang\\AppData\\Local\\Temp\\r103-yd4rthyn\\r-bad\\llm_incidents.jsonl"
   },
   {
    "name": "recall 留档含 kind=understand.recall",
